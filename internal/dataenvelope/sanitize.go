@@ -22,7 +22,7 @@ const (
 	MarkerReplacement = "purplespider-data-marker-removed"
 )
 
-var markerStemBytes = [len(MarkerStem)]byte{'A', 'R', 'T', 'E', 'X', '_', 'D', 'A', 'T', 'A'}
+var markerStemBytes = [len(MarkerStem)]byte{'P', 'U', 'R', 'P', 'L', 'E', 'S', 'P', 'I', 'D', 'E', 'R', '_', 'D', 'A', 'T', 'A'}
 
 // chatTokenRe matches the control tokens of common chat templates, as text or
 // as json.Marshal writes them.

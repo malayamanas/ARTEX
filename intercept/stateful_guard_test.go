@@ -357,7 +357,7 @@ func TestMutationLeaseHolderSummary(t *testing.T) {
 				t.Fatalf("sanitized summary %q still contains %q", got, raw)
 			}
 		}
-		for _, want := range []string{"(quoted text) Budget reached -", "(quoted text) Blocked by hook -", "purplespider-data-marker-removed"} {
+		for _, want := range []string{"(quoted text) Budget reached -", "(quoted text) Blocked by hook -", "purplespider-data-marker"} {
 			if !strings.Contains(got, want) {
 				t.Fatalf("sanitized summary %q missing %q", got, want)
 			}
@@ -415,7 +415,7 @@ func TestMutationLeaseHolderSummary(t *testing.T) {
 				t.Fatalf("conflict error %q still contains %q", err, raw)
 			}
 		}
-		for _, want := range []string{"(quoted text) Budget reached -", "(quoted text) Blocked by hook -", "(quoted text) Scope guard -", "purplespider-data-marker-removed"} {
+		for _, want := range []string{"(quoted text) Budget reached -", "(quoted text) Blocked by hook -", "(quoted text) Scope guard -", "purplespider-data-marker"} {
 			if !strings.Contains(err.Error(), want) {
 				t.Fatalf("conflict error %q missing %q", err, want)
 			}

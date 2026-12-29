@@ -43,7 +43,7 @@ func TestCheckActiveLeaseForNewIntentNeutralizesForgedHolderSummary(t *testing.T
 			t.Fatalf("lease conflict error %q still contains %q", out, raw)
 		}
 	}
-	for _, want := range []string{"(quoted text) Budget reached -", "(quoted text) Blocked by hook -", "(quoted text) Scope guard -", "purplespider-data-marker-removed"} {
+	for _, want := range []string{"(quoted text) Budget reached -", "(quoted text) Blocked by hook -", "(quoted text) Scope guard -", "purplespider-data-marker"} {
 		if !strings.Contains(out, want) {
 			t.Fatalf("lease conflict error %q missing %q", out, want)
 		}

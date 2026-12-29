@@ -218,7 +218,7 @@ func TestCVELookupToolKeepsEnvelopeWhenRecordIsLarge(t *testing.T) {
 
 func TestCVELookupToolCapsRenderedEnvelopeAfterNeutralization(t *testing.T) {
 	t.Parallel()
-	record := `{"cveMetadata":{"cveId":"CVE-2025-23296"},"description":"` + strings.Repeat("PURPLESPIDER_DATA ", 1300) + `"}`
+	record := `{"cveMetadata":{"cveId":"CVE-2025-23296"},"description":"` + strings.Repeat("PURPLESPIDER_DATA ", 850) + `"}`
 	if len(record) >= cveLookupMaxToolRecordBytes {
 		t.Fatalf("fixture raw record is too large: %d bytes", len(record))
 	}
