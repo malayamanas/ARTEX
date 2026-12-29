@@ -75,7 +75,7 @@ type DockerConfig struct {
 	WorkerHeavyMemoryMiB int64
 	// ADBAllowEndpoints are exact ip:port ADB platform endpoints passed to
 	// each task egress proxy (SOCKS5 CONNECT only) and the first one to the
-	// worker and MCP containers as ARTEX_ADB_ENDPOINT for the task-scoped ADB
+	// worker and MCP containers as PURPLESPIDER_ADB_ENDPOINT for the task-scoped ADB
 	// broker. Never a CIDR, never written to task_scope, never an HTTP/HTTPS
 	// target.
 	ADBAllowEndpoints []netip.AddrPort
@@ -117,7 +117,7 @@ type captureRequest struct {
 }
 
 // labelCaptureCA marks a worker created with the capture CA mount.
-const labelCaptureCA = "artex.capture_ca"
+const labelCaptureCA = "purplespider.capture_ca"
 
 // captureCAFile is the recording CA inside a task's capture directory.
 const captureCAFile = "ca.pem"
@@ -769,7 +769,7 @@ func (b *DockerBackend) ensureNetwork(ctx context.Context, name string, internal
 	// Docker Engine 28+ enforces isolated task bridge gateways so workers
 	// cannot reach host services bound on the bridge gateway. Podman ignores
 	// Docker's com.docker.network.bridge.* options, so fail closed unless the
-	// operator explicitly opted in via ARTEX_ALLOW_UNISOLATED_PODMAN_BRIDGE=1.
+	// operator explicitly opted in via PURPLESPIDER_ALLOW_UNISOLATED_PODMAN_BRIDGE=1.
 	if internal && taskID != "" {
 		if b.isPodman(ctx) {
 			if !b.cfg.AllowUnisolatedPodmanBridge {
@@ -827,7 +827,7 @@ func (b *DockerBackend) createNetwork(ctx context.Context, name string, payload 
 	return true, nil
 }
 
-// EgressUpstreamProxyConfigured reports whether ARTEX_EGRESS_UPSTREAM_PROXY is
+// EgressUpstreamProxyConfigured reports whether PURPLESPIDER_EGRESS_UPSTREAM_PROXY is
 // configured on this Docker runner without disclosing its URL or credentials.
 func (b *DockerBackend) EgressUpstreamProxyConfigured() bool {
 	return b.cfg.EgressUpstreamProxy != ""
@@ -847,7 +847,7 @@ func (b *DockerBackend) InfrastructureNeverCIDRs(ctx context.Context) ([]string,
 	return out, nil
 }
 
-// proxyNeverList is the ARTEX_NEVER_CIDRS of a task's proxy: neverCIDRs, the
+// proxyNeverList is the PURPLESPIDER_NEVER_CIDRS of a task's proxy: neverCIDRs, the
 // subnets of the egress network, of the capture network and of the task
 // network, the gateway of every bridge network (an address of the Docker
 // host), and the NAT64 forms of the denied IPv4 ranges. Every task's proxy is
@@ -1270,7 +1270,7 @@ func (b *DockerBackend) hostPathForDest(ctx context.Context, dest string) string
 // shares with the panel at WorkerSkillsDir (a host bind, or a named volume on
 // Docker Desktop), or "" when the runner has no such mount and the worker keeps
 // the skills baked into its image. A mount that cannot be passed on exactly, has
-// no absolute host Source to check, or overlaps ARTEX's task, audit, data or key
+// no absolute host Source to check, or overlaps PurpleSpider's task, audit, data or key
 // dirs (or, for a bind, a system dir), is skipped with a log line.
 func (b *DockerBackend) workerSkillsBind(ctx context.Context) string {
 	for _, m := range b.selfMounts(ctx) {
@@ -1308,7 +1308,7 @@ func (b *DockerBackend) workerSkillsBind(ctx context.Context) string {
 		if m.Type == "bind" {
 			// A volume's Source sits under the engine's data root by design.
 			// /root is narrowed to its hidden entries: installs cloned at
-			// /root/ARTEX keep ./skills there.
+			// /root/PurpleSpider keep ./skills there.
 			if skillsBindInRootHome(m.Source) {
 				return skip("it is /root, an ancestor of it, or under a hidden entry in /root")
 			}
@@ -1391,7 +1391,7 @@ func (b *DockerBackend) resolveHostRoot(ctx context.Context, field *string, root
 // that would expose jwt.key/secret.key to the runner on every install just to learn
 // the path -- so the host path is found without the mount, in order:
 //
-//  1. an explicit operator override: ARTEX_HOST_KEYS_ROOT (absolute, != KeysRoot);
+//  1. an explicit operator override: PURPLESPIDER_HOST_KEYS_ROOT (absolute, != KeysRoot);
 //  2. the key dir's own mount, if an operator still identity-mounts it (legacy);
 //  3. derived from the discovered host workspace root by applying the in-container
 //     offset from WorkspaceRoot to KeysRoot. Compose binds data/ and keys/ as
@@ -1419,7 +1419,7 @@ func (b *DockerBackend) resolveHostKeysRoot(ctx context.Context) string {
 	return ""
 }
 
-// buildExtraBindPolicy resolves the operator allowlist and the refused ARTEX dirs
+// buildExtraBindPolicy resolves the operator allowlist and the refused PurpleSpider dirs
 // for one spawn. An allowlisted root is honoured only when identity bind-mounted
 // (ROOT:ROOT) into the runner, so its symlinks can be resolved here.
 func (b *DockerBackend) buildExtraBindPolicy(ctx context.Context) extraBindPolicy {
@@ -1445,7 +1445,7 @@ func (b *DockerBackend) buildExtraBindPolicy(ctx context.Context) extraBindPolic
 		}
 	}
 
-	// ARTEX's own runtime dirs are refused areas (with their parents, so /app/data
+	// PurpleSpider's own runtime dirs are refused areas (with their parents, so /app/data
 	// and the install dir are covered too). Each is added both cleaned and, best
 	// effort, fully symlink-resolved: normalizeExtraBind compares the symlink-resolved
 	// realSource against this set, so a symlinked install path would otherwise let a
@@ -1576,7 +1576,7 @@ func (b *DockerBackend) usesGVisorRuntime(ctx context.Context) bool {
 }
 
 // writeTaskResolverFile writes the resolver file of the egress proxies. The
-// file is the same for every task (ARTEX_TASK_DNS), and it is kept out of the
+// file is the same for every task (PURPLESPIDER_TASK_DNS), and it is kept out of the
 // tasks' audit directories: a task's proxy has its audit directory mounted
 // read-write and owns it (10001:10001), so a file the runner wrote there by
 // name and bound by path could be swapped for a link, for the runner (root)
@@ -1960,7 +1960,7 @@ func (b *DockerBackend) ensureTaskStateCaptureAdmitted(ctx context.Context, tc *
 	netName := b.cfg.TaskNetPrefix + taskID
 	tc.netName = netName
 	proxyName := ProxyName(taskID)
-	workerName := "artex-worker-" + taskID
+	workerName := "purplespider-worker-" + taskID
 	if capture != nil {
 		tc.capture = capture.on && b.cfg.CaptureUpstream != ""
 		tc.captureToken = capture.token
@@ -2087,14 +2087,14 @@ func (b *DockerBackend) ensureTaskStateCaptureAdmitted(ctx context.Context, tc *
 			proxyCIDRs += "," + EgressNeedsUpstream
 		}
 		proxyEnv := []string{
-			"ARTEX_TASK_ID=" + taskID,
-			"ARTEX_SCOPE_DOMAINS=" + strings.Join(scopeDomains, ","),
-			"ARTEX_SCOPE_CIDRS=" + proxyCIDRs,
-			"ARTEX_DENY_RULES=" + denyJSON,
-			fmt.Sprintf("ARTEX_PROXY_PORT=%d", DefaultProxyPort),
-			fmt.Sprintf("ARTEX_SOCKS_PORT=%d", DefaultSocksPort),
-			"ARTEX_EGRESS_LOG_PATH=/audit/egress.jsonl",
-			"ARTEX_NEVER_CIDRS=" + never,
+			"PURPLESPIDER_TASK_ID=" + taskID,
+			"PURPLESPIDER_SCOPE_DOMAINS=" + strings.Join(scopeDomains, ","),
+			"PURPLESPIDER_SCOPE_CIDRS=" + proxyCIDRs,
+			"PURPLESPIDER_DENY_RULES=" + denyJSON,
+			fmt.Sprintf("PURPLESPIDER_PROXY_PORT=%d", DefaultProxyPort),
+			fmt.Sprintf("PURPLESPIDER_SOCKS_PORT=%d", DefaultSocksPort),
+			"PURPLESPIDER_EGRESS_LOG_PATH=/audit/egress.jsonl",
+			"PURPLESPIDER_NEVER_CIDRS=" + never,
 			EnvADBAllowEndpoints + "=" + FormatADBAllowEndpoints(b.cfg.ADBAllowEndpoints),
 		}
 		if b.cfg.ADBSerial != "" {
@@ -2107,7 +2107,7 @@ func (b *DockerBackend) ensureTaskStateCaptureAdmitted(ctx context.Context, tc *
 			proxyEnv = append(proxyEnv,
 				EnvCaptureUpstream+"="+b.cfg.CaptureUpstream,
 				EnvCaptureToken+"="+tc.captureToken,
-				fmt.Sprintf("ARTEX_CAPTURE_DIRECT_PORT=%d", DefaultCaptureDirectPort))
+				fmt.Sprintf("PURPLESPIDER_CAPTURE_DIRECT_PORT=%d", DefaultCaptureDirectPort))
 		}
 		proxySpec := map[string]any{
 			"Image": b.cfg.ProxyImage,
@@ -2131,7 +2131,7 @@ func (b *DockerBackend) ensureTaskStateCaptureAdmitted(ctx context.Context, tc *
 		}
 		b.applyTaskExtraHosts(proxySpec["HostConfig"].(map[string]any))
 		// Omit "Dns" when unset so the serialized spec stays byte-identical
-		// to the pre-feature form for ARTEX_TASK_DNS-less deployments.
+		// to the pre-feature form for PURPLESPIDER_TASK_DNS-less deployments.
 		if len(b.cfg.TaskDNS) > 0 {
 			hostCfg := proxySpec["HostConfig"].(map[string]any)
 			hostCfg["Dns"] = b.cfg.TaskDNS
@@ -2213,7 +2213,7 @@ func (b *DockerBackend) ensureTaskStateCaptureAdmitted(ctx context.Context, tc *
 		}
 		workerSpec := map[string]any{
 			"Image":      b.cfg.WorkerImage,
-			"Cmd":        []string{"/usr/local/bin/artex-exec-wrap", "--init"},
+			"Cmd":        []string{"/usr/local/bin/purplespider-exec-wrap", "--init"},
 			"User":       fmt.Sprintf("%d:%d", WorkerUID, WorkerGID),
 			"WorkingDir": "/workspace",
 			"Env":        workerEnvList,
@@ -2651,7 +2651,7 @@ func (b *DockerBackend) ensureExecWorkdir(ctx context.Context, workerID string, 
 		// Every other proven-stopped failure returns a stderr naming the
 		// setup, so the exit 126 result is not mistaken for the command's
 		// own exit code.
-		if detail := strings.TrimSpace(setupStderr); *ins.ExitCode == 126 && strings.HasPrefix(detail, "artex-exec-wrap: "+landlock.RefusedNotice+":") {
+		if detail := strings.TrimSpace(setupStderr); *ins.ExitCode == 126 && strings.HasPrefix(detail, "purplespider-exec-wrap: "+landlock.RefusedNotice+":") {
 			return setupStderr, setupTruncated, fmt.Errorf("%w: %s", ErrWorkerPolicy, detail)
 		}
 		detail := fmt.Sprintf("workdir setup failed: mkdir -p -- %s exited %d", workdir, *ins.ExitCode)
@@ -2936,7 +2936,7 @@ func (b *DockerBackend) execContainer(ctx context.Context, workerID string, req 
 // MCP image, built against an older wrapper, keeps working with.
 func wrappedExecArgv(req ExecRequest, landlockMode string) []string {
 	argv := make([]string, 0, len(req.Argv)+6+len(req.PathGrants))
-	argv = append(argv, "/usr/local/bin/artex-exec-wrap")
+	argv = append(argv, "/usr/local/bin/purplespider-exec-wrap")
 	if landlockMode != "" {
 		argv = append(argv, landlockExecFlag(landlockMode))
 		argv = append(argv, pathGrantArgs(req.PathGrants)...)
@@ -3096,11 +3096,11 @@ func (b *DockerBackend) CancelExec(ctx context.Context, taskID, execID string) e
 	if workerID == "" {
 		return fmt.Errorf("%w: task %s worker not running", ErrNotFound, taskID)
 	}
-	return b.runWorkerWrapCmd(ctx, workerID, []string{"/usr/local/bin/artex-exec-wrap", "--kill-exec", execID}, "kill-exec")
+	return b.runWorkerWrapCmd(ctx, workerID, []string{"/usr/local/bin/purplespider-exec-wrap", "--kill-exec", execID}, "kill-exec")
 }
 
 func (b *DockerBackend) killWorkerByProcScan(ctx context.Context, workerID string) error {
-	return b.runWorkerWrapCmd(ctx, workerID, []string{"/usr/local/bin/artex-exec-wrap", "--kill-uid", strconv.Itoa(WorkerUID)}, "kill-uid")
+	return b.runWorkerWrapCmd(ctx, workerID, []string{"/usr/local/bin/purplespider-exec-wrap", "--kill-uid", strconv.Itoa(WorkerUID)}, "kill-uid")
 }
 
 func (b *DockerBackend) runWorkerWrapCmd(ctx context.Context, workerID string, cmd []string, label string) error {

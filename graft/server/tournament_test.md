@@ -1,0 +1,43 @@
+# server/tournament_test.go
+
+- newTournamentServer · function · L24-L27 — func newTournamentServer(t *testing.T, branches int) *stallLab
+- newTournamentServerWith · function · L29-L41 — func newTournamentServerWith(t *testing.T, branches int, beforeNew func(*Manager, *testing.T)) *stallLab
+- defaultSlots · function · L45-L52 — func defaultSlots(t *testing.T, l *stallLab)
+- bindCitedTraffic · function · L56-L61 — func bindCitedTraffic(t *testing.T)
+- branches · method · L64-L76 — func (l *stallLab) branches(t *testing.T) (out []*db.Node)
+- keys · method · L78-L88 — func (l *stallLab) keys(t *testing.T, id int64) (state string, p map[string]any)
+- notes · method · L90-L102 — func (l *stallLab) notes(t *testing.T, part string) (out []string)
+- TestTournamentBranches · function · L104-L148 — func TestTournamentBranches(t *testing.T)
+- TestOpenTournament · function · L150-L357 — func TestOpenTournament(t *testing.T)
+- TestOpenTournamentAssets · function · L361-L397 — func TestOpenTournamentAssets(t *testing.T)
+- TestTournamentInPlannerLoop · function · L400-L424 — func TestTournamentInPlannerLoop(t *testing.T)
+- provingRecorder · struct · L427-L427 — provingRecorder
+- Record · method · L429-L436 — func (r provingRecorder) Record(ctx context.Context, in db.RecordFindingInput, _ []db.TrafficRef) (*db.RecordedFinding, error)
+- bindProof · method · L438-L446 — func (l *stallLab) bindProof(finding int64) error
+- slowRecorder · struct · L449-L453 — slowRecorder
+- Record · method · L455-L460 — func (r slowRecorder) Record(ctx context.Context, in db.RecordFindingInput, refs []db.TrafficRef) (*db.RecordedFinding, error)
+- citingRecorder · struct · L464-L464 — citingRecorder
+- Record · method · L466-L472 — func (r citingRecorder) Record(ctx context.Context, in db.RecordFindingInput, refs []db.TrafficRef) (*db.RecordedFinding, error)
+- BindForTask · method · L474-L486 — func (r citingRecorder) BindForTask(_ context.Context, _, finding int64, refs []db.TrafficRef) (*db.FindingTraffic, error)
+- start · method · L489-L498 — func (l *stallLab) start(t *testing.T, id int64, p *requestLog, recorder ...agent.FindingRecorder) (ended chan struct{})
+- goOn · method · L500-L518 — func (l *stallLab) goOn(t *testing.T, id int64, token string, p *requestLog, recorder ...agent.FindingRecorder) (ended chan struct{})
+- script · function · L520-L522 — func script(hold map[int64]chan struct{}, calls ...scriptedCall) *requestLog
+- waitEnd · function · L524-L532 — func waitEnd(t *testing.T, ended chan struct{})
+- open3 · method · L537-L546 — func (l *stallLab) open3(t *testing.T) []*db.Node
+- TestTournamentWinnerStopsSiblings · function · L550-L620 — func TestTournamentWinnerStopsSiblings(t *testing.T)
+- TestTournamentKeepsTheReportInFlight · function · L623-L646 — func TestTournamentKeepsTheReportInFlight(t *testing.T)
+- knownReport · function · L648-L650 — func knownReport(refs string) scriptedCall
+- TestTournamentProofOfAKnownFinding · function · L654-L680 — func TestTournamentProofOfAKnownFinding(t *testing.T)
+- slowBinder · struct · L683-L686 — slowBinder
+- BindForTask · method · L688-L695 — func (r slowBinder) BindForTask(ctx context.Context, task, finding int64, refs []db.TrafficRef) (*db.FindingTraffic, error)
+- TestTournamentKeepsTheProofInFlight · function · L699-L720 — func TestTournamentKeepsTheProofInFlight(t *testing.T)
+- TestTournamentDecidesAfterALock · function · L724-L753 — func TestTournamentDecidesAfterALock(t *testing.T)
+- TestTournamentDoubtedReport · function · L757-L768 — func TestTournamentDoubtedReport(t *testing.T)
+- TestTournamentProofBoundLater · function · L772-L811 — func TestTournamentProofBoundLater(t *testing.T)
+- TestTournamentStopsWaitingBranches · function · L814-L826 — func TestTournamentStopsWaitingBranches(t *testing.T)
+- TestTournamentTwoWinners · function · L829-L859 — func TestTournamentTwoWinners(t *testing.T)
+- TestTournamentAfterRestart · function · L862-L888 — func TestTournamentAfterRestart(t *testing.T)
+- TestTournamentAgainstOtherStops · function · L892-L958 — func TestTournamentAgainstOtherStops(t *testing.T)
+- TestTournamentGoalProvenByPlanner · function · L962-L1016 — func TestTournamentGoalProvenByPlanner(t *testing.T)
+- TestTournamentProfiles · function · L1019-L1072 — func TestTournamentProfiles(t *testing.T)
+- TestCreateTaskHypothesisBranches · function · L1075-L1107 — func TestCreateTaskHypothesisBranches(t *testing.T)

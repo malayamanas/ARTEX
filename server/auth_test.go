@@ -305,7 +305,7 @@ func TestAuthInitRequiresSetupToken(t *testing.T) {
 		db.SkipPGUnavailable(t, err)
 	}
 	defer m.Close()
-	defer clearArtexPassword(t, m)()
+	defer clearPurpleSpiderPassword(t, m)()
 	clearPassword := func() {
 		if _, err := m.pg.Exec(`DELETE FROM settings WHERE key IN ($1, $2, $3, $4)`, authPassKey, authPwdVersionKey, authLegacyRefusedKey, authLegacyCutoffKey); err != nil {
 			t.Fatal(err)
@@ -320,7 +320,7 @@ func TestAuthInitRequiresSetupToken(t *testing.T) {
 		t.Helper()
 		u, err := m.pg.GetUserByUsername(artexUsername)
 		if err != nil || u == nil {
-			t.Fatalf("ARTEX user: %v, %v", u, err)
+			t.Fatalf("PurpleSpider user: %v, %v", u, err)
 		}
 		return u.PasswordHash
 	}

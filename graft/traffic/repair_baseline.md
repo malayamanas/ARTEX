@@ -1,0 +1,31 @@
+# traffic/repair_baseline.go
+
+- RepairBaseline · method · L49-L96 — func (t *Traffic) RepairBaseline(ctx context.Context, taskID int64, failed AccessExchange) (base AccessExchange, found bool, err error)
+- repairPayloadBody · function · L98-L101 — func repairPayloadBody(x AccessExchange) bool
+- LooksLikePayload · function · L105-L105 — func LooksLikePayload(value string) bool
+- NormalAnswer · function · L113-L136 — func NormalAnswer(a, normal AccessAnswer, sent, original string) bool
+- LoginRedirect · function · L143-L147 — func LoginRedirect(requestURL string, a AccessAnswer) bool
+- LoginRoute · function · L150-L153 — func LoginRoute(rawURL string) bool
+- AsksForLogin · function · L156-L156 — func AsksForLogin(a AccessAnswer) bool
+- RefusesRequest · function · L160-L162 — func RefusesRequest(a AccessAnswer) bool
+- SentValue · struct · L193-L196 — SentValue
+- AntiForgery · method · L199-L199 — func (v SentValue) AntiForgery() bool
+- Password · method · L202-L204 — func (v SentValue) Password() bool
+- RefusesToken · function · L208-L215 — func RefusesToken(a AccessAnswer) bool
+- SentValues · function · L220-L263 — func SentValues(x AccessExchange) []SentValue
+- credentialValues · function · L268-L305 — func credentialValues(h HARHeader) []SentValue
+- pathSegments · function · L309-L316 — func pathSegments(u *url.URL) (segments []string, secret []bool)
+- repairBodyKind · function · L319-L336 — func repairBodyKind(x AccessExchange) (kind string, root any)
+- partValues · function · L339-L364 — func partValues(x AccessExchange) []SentValue
+- secretField · function · L367-L369 — func secretField(name, value string) bool
+- pairValues · function · L371-L390 — func pairValues(in, raw string) []SentValue
+- unescapeQuery · function · L392-L397 — func unescapeQuery(s string) string
+- jsonValues · function · L401-L427 — func jsonValues(root any) []SentValue
+- AnswerSecrets · function · L431-L442 — func AnswerSecrets(a AccessAnswer) []SentValue
+- markupSecrets · function · L448-L504 — func markupSecrets(text string) []SentValue
+- credentialName · function · L508-L511 — func credentialName(name string) bool
+- MaskNamed · function · L515-L558 — func MaskNamed(text, mask string) string
+- RequestText · function · L563-L622 — func RequestText(x AccessExchange, mask string, show func(name, value string) string) (head, body string)
+- pairText · function · L624-L638 — func pairText(raw, mask string, clean func(name, value string) string) string
+- cleanEncoded · function · L642-L667 — func cleanEncoded(name, raw, mask string, clean func(name, value string) string) string
+- jsonText · function · L669-L694 — func jsonText(v any, key, mask string, clean func(name, value string) string) any

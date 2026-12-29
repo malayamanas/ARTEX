@@ -162,7 +162,7 @@ func declarePathAccess(ctx context.Context, taskID int64, store pathScopeStore, 
 		return actool.Errorf("PATH_INVALID_INPUT: " + err.Error()), nil
 	}
 	if !SandboxRequired() {
-		return actool.Errorf("PATH_POLICY_UNAVAILABLE: path_access requires the worker sandbox (ARTEX_SANDBOX=required)"), nil
+		return actool.Errorf("PATH_POLICY_UNAVAILABLE: path_access requires the worker sandbox (PURPLESPIDER_SANDBOX=required)"), nil
 	}
 	info, err := CurrentSandboxRunInfo(ctx)
 	if err != nil || taskID <= 0 || info.TaskID != fmt.Sprint(taskID) {

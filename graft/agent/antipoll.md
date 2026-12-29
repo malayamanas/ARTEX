@@ -1,0 +1,25 @@
+# agent/antipoll.go
+
+- pollLoopRepeatThreshold · function · L27-L29 — func pollLoopRepeatThreshold() int
+- envIntInRange · function · L34-L44 — func envIntInRange(key string, def, min, max int) int
+- pollPending · struct · L92-L95 — pollPending
+- pollLoopDetector · struct · L97-L103 — pollLoopDetector
+- newPollLoopDetector · function · L105-L107 — func newPollLoopDetector() *pollLoopDetector
+- pollCall · struct · L113-L118 — pollCall
+- onToolUse · method · L120-L141 — func (d *pollLoopDetector) onToolUse(toolUseID, toolName, inputJSON string)
+- classifyPollCall · function · L146-L166 — func classifyPollCall(toolName, inputJSON string) pollCall
+- builtinPollTool · function · L168-L175 — func builtinPollTool(name string) bool
+- platformToolResetsPoll · function · L180-L190 — func platformToolResetsPoll(name string) bool
+- classifyBashPoll · function · L192-L212 — func classifyBashPoll(inputJSON string) pollCall
+- classifyPyExecPoll · function · L214-L234 — func classifyPyExecPoll(inputJSON string) pollCall
+- classifyWebFetchPoll · function · L236-L251 — func classifyWebFetchPoll(inputJSON string) pollCall
+- pollToolListed · function · L253-L261 — func pollToolListed(key, name string) bool
+- classifyExtraPoll · function · L266-L297 — func classifyExtraPoll(name, paramsJSON string, autoClassify bool) pollCall
+- pollExtraRequireResponseHash · function · L300-L307 — func pollExtraRequireResponseHash() bool
+- extraToolParticipates · function · L314-L336 — func extraToolParticipates(name string) bool
+- unwrapExecuteExtraTool · function · L342-L362 — func unwrapExecuteExtraTool(toolName, inputJSON string) (inner, params string, ok bool)
+- extraCallMutates · function · L364-L373 — func extraCallMutates(toolName, paramsJSON string) bool
+- jsonHasMutatingSignal · function · L375-L405 — func jsonHasMutatingSignal(v any, depth int) bool
+- canonicalFailIdentity · function · L412-L423 — func canonicalFailIdentity(toolName, inputJSON string) (tool, input string)
+- onToolResult · method · L425-L454 — func (d *pollLoopDetector) onToolResult(toolUseID, output string, isError bool) bool
+- reset · method · L456-L461 — func (d *pollLoopDetector) reset()

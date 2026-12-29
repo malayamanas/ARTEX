@@ -1,0 +1,30 @@
+# server/chatbridge_approvals.go
+
+- runChatBridgeApprovals · method · L56-L69 — func (s *Server) runChatBridgeApprovals(ctx context.Context)
+- chatBridgeApprovalTick · method · L73-L80 — func (s *Server) chatBridgeApprovalTick(ctx context.Context, kind string)
+- pushChatBridgeApprovals · method · L82-L133 — func (s *Server) pushChatBridgeApprovals(ctx context.Context, kind string, tr chatbridge.Transport, cfg map[string]any, b *db.ChatBridge)
+- closeChatBridgeApprovals · method · L135-L160 — func (s *Server) closeChatBridgeApprovals(ctx context.Context, kind string, tr chatbridge.Transport, cfg map[string]any)
+- bridgeApprovalPress · method · L163-L211 — func (s *Server) bridgeApprovalPress(ctx context.Context, req chatbridge.Request) chatbridge.CallbackReply
+- approvalMessage · method · L222-L224 — func (s *Server) approvalMessage(p db.ChatBridgePush, share bool) (string, bool)
+- approvalMessageForTransport · method · L226-L228 — func (s *Server) approvalMessageForTransport(tr chatbridge.Transport, p db.ChatBridgePush, share bool) (string, bool)
+- approvalMessageForLimit · method · L230-L236 — func (s *Server) approvalMessageForLimit(p db.ChatBridgePush, share bool, limit int) (string, bool)
+- approvalMessageWithSecrets · method · L238-L240 — func (s *Server) approvalMessageWithSecrets(p db.ChatBridgePush, share bool, secrets []string) (string, bool)
+- approvalMessageWithSecretsLimit · method · L242-L244 — func (s *Server) approvalMessageWithSecretsLimit(p db.ChatBridgePush, share bool, secrets []string, limit int) (string, bool)
+- formatApprovalMessage · function · L246-L357 — func formatApprovalMessage(p db.ChatBridgePush, share bool, secrets []string, link string, limit int) (string, bool)
+- approvalAuditHasRebind · function · L359-L369 — func approvalAuditHasRebind(audit *db.InterceptAudit) bool
+- approvalAuditHasExemptVoid · function · L371-L381 — func approvalAuditHasExemptVoid(audit *db.InterceptAudit) bool
+- appendApprovalTargets · function · L387-L433 — func appendApprovalTargets(b *strings.Builder, audit *db.InterceptAudit) bool
+- approvalInputExcerpt · function · L440-L478 — func approvalInputExcerpt(raw json.RawMessage, secrets []string) (string, bool)
+- formatApprovalValue · function · L480-L552 — func formatApprovalValue(val any, secrets []string, forceMask, topLevel bool) (string, bool)
+- approvalInlineString · function · L554-L557 — func approvalInlineString(s string) string
+- approvalReasonExcerpt · function · L559-L562 — func approvalReasonExcerpt(p db.ChatBridgePush, secrets []string) string
+- approvalReasonExcerptCheck · function · L564-L586 — func approvalReasonExcerptCheck(p db.ChatBridgePush, secrets []string) (string, bool)
+- bridgeApprovalsLink · method · L588-L597 — func (s *Server) bridgeApprovalsLink() string
+- bridgeApprover · function · L601-L603 — func bridgeApprover(req chatbridge.Request) string
+- bridgeUserLabel · function · L605-L610 — func bridgeUserLabel(req chatbridge.Request) string
+- approvalStatusWord · function · L612-L623 — func approvalStatusWord(status string) string
+- newApprovalNonce · function · L625-L631 — func newApprovalNonce() (string, error)
+- approvalNonceHash · function · L633-L636 — func approvalNonceHash(nonce string) string
+- approvalBlockOnlyNonceHash · function · L638-L641 — func approvalBlockOnlyNonceHash(nonce string) string
+- approvalData · function · L643-L645 — func approvalData(nonce string, allow bool) string
+- parseApprovalData · function · L647-L659 — func parseApprovalData(data string) (nonce string, allow, ok bool)

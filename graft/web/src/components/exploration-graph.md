@@ -1,0 +1,22 @@
+# web/src/components/exploration-graph.tsx
+
+- TypeMeta · type · L66-L72 — type TypeMeta = { label: string; icon: LucideIcon; iconBg: string; chip: string; hex: string; };
+- viewKind · function · L141-L143 — function viewKind(n: TaskNode): ExploreKind
+- prioTone · function · L145-L147 — function prioTone(p: number): Tone
+- nodeSummary · function · L161-L178 — function nodeSummary(n: TaskNode): string
+- digestMemberIds · function · L182-L192 — function digestMemberIds(n: TaskNode): string[]
+- collapseDigestGraph · function · L202-L233 — function collapseDigestGraph(nodes: TaskNode[], edges: Edge[]): { viewNodes: TaskNode[]; viewEdges: Edge[] }
+- remap · function · L209-L209 — remap = (id: string)
+- sessionDeepLink · function · L238-L247 — function sessionDeepLink(node: TaskNode, taskId: string | undefined): string | null
+- ExploreNodeData · type · L252-L252 — type ExploreNodeData = { node: TaskNode };
+- ExploreRFNode · type · L253-L253 — type ExploreRFNode = RFNode<ExploreNodeData, "explore">;
+- pushMap · function · L255-L259 — function pushMap(m: Map<string, string[]>, k: string, v: string)
+- computeLayout · function · L263-L365 — function computeLayout(nodes: TaskNode[], edges: Edge[]): Map<string, { x: number; y: number }>
+- key · function · L267-L267 — key = (s: string, d: string)
+- sweep · function · L333-L349 — sweep = (dir: 1 | -1)
+- ExploreNode · function · L368-L446 — function ExploreNode({ data, selected }: NodeProps<ExploreRFNode>)
+- DetailRow · function · L450-L457 — function DetailRow({ label, children }: { label: string; children: React.ReactNode })
+- NodeDetailSheet · function · L459-L648 — function NodeDetailSheet({ node, nodesById, taskId, onSelect, onOpenChange, }: { node: TaskNode | null; nodesById: Map<string, TaskNode>; /** When set, a linkable node (an intent) shows a link to its session in the task view. */ taskId?: string; onSelect: (n: TaskNode) => void; onOpenChange: (open: boolean) => void; })
+- copy · function · L482-L488 — copy = ()
+- ExplorationGraphInner · function · L653-L787 — function ExplorationGraphInner({ nodes, edges, taskId, emptyHint = t("No exploration data"), }: { nodes: TaskNode[]; edges: Edge[]; taskId?: string; emptyHint?: string; })
+- ExplorationGraph · function · L791-L812 — function ExplorationGraph({ nodes, edges, className, emptyHint, taskId, }: { nodes: TaskNode[]; edges: Edge[]; className?: string; emptyHint?: string; /** When set, intent-node drawers link to that intent's session in the task view. */ taskId?: string; })

@@ -1,0 +1,30 @@
+# server/execpriv_root_linux_test.go
+
+- execRootFixture · struct · L35-L38 — execRootFixture
+- newExecRootFixture · function · L40-L93 — func newExecRootFixture(t *testing.T) *execRootFixture
+- probe · method · L96-L103 — func (f *execRootFixture) probe() string
+- check · method · L105-L126 — func (f *execRootFixture) check(t *testing.T, path, out string)
+- TestExecutorBashShimAsRoot · function · L129-L141 — func TestExecutorBashShimAsRoot(t *testing.T)
+- TestExecutorCustomToolAsRoot · function · L144-L157 — func TestExecutorCustomToolAsRoot(t *testing.T)
+- TestExecutorPyExecAsRoot · function · L160-L178 — func TestExecutorPyExecAsRoot(t *testing.T)
+- TestExecPythonScriptDirAsRoot · function · L184-L267 — func TestExecPythonScriptDirAsRoot(t *testing.T)
+- TestExecutorMCPStdioAsRoot · function · L271-L284 — func TestExecutorMCPStdioAsRoot(t *testing.T)
+- TestPrepareNormaTaskDir · function · L289-L321 — func TestPrepareNormaTaskDir(t *testing.T)
+- TestNormaTaskDirExecWrite · function · L325-L347 — func TestNormaTaskDirExecWrite(t *testing.T)
+- normaTempDir · function · L351-L355 — func normaTempDir(t *testing.T) string
+- fillNormaDir · function · L359-L371 — func fillNormaDir(t *testing.T, dir string)
+- treeDigest · function · L377-L414 — func treeDigest(t *testing.T, path string) string
+- wantNormaRefusal · function · L418-L439 — func wantNormaRefusal(t *testing.T, err error, dir string, priv ExecPrivilege)
+- TestCheckNormaTaskDir · function · L443-L498 — func TestCheckNormaTaskDir(t *testing.T)
+- TestPrepareNormaTaskDirAlreadyThere · function · L507-L570 — func TestPrepareNormaTaskDirAlreadyThere(t *testing.T)
+- TestPrepareNormaTaskDirParent · function · L577-L633 — func TestPrepareNormaTaskDirParent(t *testing.T)
+- TestPrepareNormaTaskDirNotADirectory · function · L638-L672 — func TestPrepareNormaTaskDirNotADirectory(t *testing.T)
+- TestPrepareNormaTaskDirDropDisabled · function · L678-L708 — func TestPrepareNormaTaskDirDropDisabled(t *testing.T)
+- TestNormaTaskDirAsRoot · function · L713-L737 — func TestNormaTaskDirAsRoot(t *testing.T)
+- TestNormaTaskDirPlantedByExecutorAsRoot · function · L742-L762 — func TestNormaTaskDirPlantedByExecutorAsRoot(t *testing.T)
+- envNames · function · L765-L773 — func envNames(out string) map[string]string
+- checkExecutorEnv · function · L778-L799 — func checkExecutorEnv(t *testing.T, path, out, home string, want ...string)
+- slicesContains · function · L801-L803 — func slicesContains(s []string, v string) bool
+- TestExecutorEnvAllowlistAsRoot · function · L809-L862 — func TestExecutorEnvAllowlistAsRoot(t *testing.T)
+- TestPrepareExecPrivilegeSetsFileToolIdentityAsRoot · function · L866-L878 — func TestPrepareExecPrivilegeSetsFileToolIdentityAsRoot(t *testing.T)
+- TestApplyExecCredentialSetsExecutorHome · function · L882-L899 — func TestApplyExecCredentialSetsExecutorHome(t *testing.T)

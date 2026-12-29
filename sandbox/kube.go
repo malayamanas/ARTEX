@@ -32,17 +32,17 @@ import (
 // lengths that Kubernetes names and label values reject, so objects are keyed by a
 // short hash of the task ID (LabelTaskHash) and carry the real ID in an annotation.
 const (
-	LabelTaskHash    = "artex.task_hash"
-	AnnotationTaskID = "artex.task"
-	AnnotationScope  = "artex.scope_hash"
+	LabelTaskHash    = "purplespider.task_hash"
+	AnnotationTaskID = "purplespider.task"
+	AnnotationScope  = "purplespider.scope_hash"
 	// AnnotationLandlock records the policy mode a worker pod was created with,
 	// so a runner started with a different mode replaces the pod (and the
 	// interactive sessions it holds) instead of reusing a weaker one.
-	AnnotationLandlock = "artex.landlock"
+	AnnotationLandlock = "purplespider.landlock"
 	// AnnotationCaptureCA marks a worker pod created with the read-only
 	// capture CA mount at WorkerCaptureDir, so an adopted worker created
 	// without it is replaced when traffic capture turns on.
-	AnnotationCaptureCA       = "artex.capture_ca"
+	AnnotationCaptureCA       = "purplespider.capture_ca"
 	kubeSATokenPath           = "/var/run/secrets/kubernetes.io/serviceaccount/token"
 	kubeSACAPath              = "/var/run/secrets/kubernetes.io/serviceaccount/ca.crt"
 	kubeSANSPath              = "/var/run/secrets/kubernetes.io/serviceaccount/namespace"
@@ -227,7 +227,7 @@ var DefaultProxyDeniedCIDRs = []string{
 // A deny probe passes only when it prints kubeProbeBlocked.
 const (
 	kubeProbePublicAddr = "1.1.1.1/443"
-	kubeProbeBlocked    = "artex-probe:blocked"
+	kubeProbeBlocked    = "purplespider-probe:blocked"
 )
 
 // NewKubernetesBackend builds a backend from cfg, filling defaults from the
@@ -359,7 +359,7 @@ func NewKubernetesBackend(cfg KubeConfig) (*KubernetesBackend, error) {
 	if heavy := cfg.WorkerHeavyMemoryMiB; heavy != 0 {
 		standard := kubeMemoryMiB(cfg.WorkerMemoryLimit)
 		if standard < 128 || heavy <= standard {
-			return nil, fmt.Errorf("ARTEX_KUBE_WORKER_MEMORY_LIMIT must be whole Mi or Gi, at least 128Mi and below %s", EnvWorkerHeavyMemoryMiB)
+			return nil, fmt.Errorf("PURPLESPIDER_KUBE_WORKER_MEMORY_LIMIT must be whole Mi or Gi, at least 128Mi and below %s", EnvWorkerHeavyMemoryMiB)
 		}
 		if !validKubeHeavyMemory(cfg.WorkerHeavyMemoryRequestMiB, heavy) {
 			return nil, fmt.Errorf("%s must be %d..%d MiB with a request between 128 MiB and the limit", EnvWorkerHeavyMemoryMiB, MinWorkerMemoryMiB, MaxWorkerMemoryMiB)
@@ -452,54 +452,54 @@ func (b *KubernetesBackend) Namespace() string { return b.cfg.Namespace }
 
 // KubeConfigFromEnv reads the Kubernetes backend settings:
 //
-//	ARTEX_KUBE_NAMESPACE            namespace for task pods (default: the runner's own)
-//	ARTEX_KUBE_DATA_CLAIM           shared data PersistentVolumeClaim (required)
-//	ARTEX_KUBE_TASKS_SUBPATH        default "tasks"
-//	ARTEX_KUBE_AUDIT_SUBPATH        default "egress-audit"
-//	ARTEX_KUBE_IMAGE_PULL_POLICY    default IfNotPresent
-//	ARTEX_KUBE_RUNTIME_CLASS        optional RuntimeClass (gvisor, kata, ...)
-//	ARTEX_KUBE_SERVICE_ACCOUNT      service account for task pods (token never mounted)
-//	ARTEX_KUBE_PROXY_DENIED_CIDRS   comma list added to DefaultProxyDeniedCIDRs
-//	ARTEX_KUBE_CLUSTER_CIDRS        pod, service and node CIDRs no scope may open, and
+//	PURPLESPIDER_KUBE_NAMESPACE            namespace for task pods (default: the runner's own)
+//	PURPLESPIDER_KUBE_DATA_CLAIM           shared data PersistentVolumeClaim (required)
+//	PURPLESPIDER_KUBE_TASKS_SUBPATH        default "tasks"
+//	PURPLESPIDER_KUBE_AUDIT_SUBPATH        default "egress-audit"
+//	PURPLESPIDER_KUBE_IMAGE_PULL_POLICY    default IfNotPresent
+//	PURPLESPIDER_KUBE_RUNTIME_CLASS        optional RuntimeClass (gvisor, kata, ...)
+//	PURPLESPIDER_KUBE_SERVICE_ACCOUNT      service account for task pods (token never mounted)
+//	PURPLESPIDER_KUBE_PROXY_DENIED_CIDRS   comma list added to DefaultProxyDeniedCIDRs
+//	PURPLESPIDER_KUBE_CLUSTER_CIDRS        pod, service and node CIDRs no scope may open, and
 //	                                the API server endpoint addresses when outside them
-//	ARTEX_KUBE_DNS_NAMESPACE        default kube-system
-//	ARTEX_KUBE_DNS_LABELS           comma list of k=v; default k8s-app=kube-dns
-//	ARTEX_KUBE_POD_READY_TIMEOUT    Go duration; default 2m
-//	ARTEX_KUBE_PIN_NODE             node name task pods must run on (ReadWriteOnce data volume)
-//	ARTEX_KUBE_SELINUX_LEVEL        shared SELinux MCS level for panel, runner and task pods
-//	ARTEX_KUBE_WORKER_CPU_LIMIT     default "2"
-//	ARTEX_KUBE_WORKER_MEMORY_LIMIT  default "2Gi"
-//	ARTEX_WORKER_HEAVY_MEMORY_MIB   optional heavy limit, above the standard worker limit
-//	ARTEX_KUBE_WORKER_HEAVY_MEMORY_REQUEST_MIB  optional scheduling request, default 128
-//	ARTEX_LANDLOCK                  worker filesystem policy: "enforce" (default, degrades
+//	PURPLESPIDER_KUBE_DNS_NAMESPACE        default kube-system
+//	PURPLESPIDER_KUBE_DNS_LABELS           comma list of k=v; default k8s-app=kube-dns
+//	PURPLESPIDER_KUBE_POD_READY_TIMEOUT    Go duration; default 2m
+//	PURPLESPIDER_KUBE_PIN_NODE             node name task pods must run on (ReadWriteOnce data volume)
+//	PURPLESPIDER_KUBE_SELINUX_LEVEL        shared SELinux MCS level for panel, runner and task pods
+//	PURPLESPIDER_KUBE_WORKER_CPU_LIMIT     default "2"
+//	PURPLESPIDER_KUBE_WORKER_MEMORY_LIMIT  default "2Gi"
+//	PURPLESPIDER_WORKER_HEAVY_MEMORY_MIB   optional heavy limit, above the standard worker limit
+//	PURPLESPIDER_KUBE_WORKER_HEAVY_MEMORY_REQUEST_MIB  optional scheduling request, default 128
+//	PURPLESPIDER_LANDLOCK                  worker filesystem policy: "enforce" (default, degrades
 //	                                with a warning on a node that cannot enforce it),
 //	                                "required" (fails such an exec closed) or "off";
 //	                                see docs/SANDBOX.md (gVisor support is version dependent)
-//	ARTEX_CAPTURE_UPSTREAM          recording proxy host:port (empty disables capture chain)
-//	ARTEX_KUBE_CAPTURE_LABELS       comma list of k=v selecting the recording proxy pods
-//	                                (required when ARTEX_CAPTURE_UPSTREAM is set)
+//	PURPLESPIDER_CAPTURE_UPSTREAM          recording proxy host:port (empty disables capture chain)
+//	PURPLESPIDER_KUBE_CAPTURE_LABELS       comma list of k=v selecting the recording proxy pods
+//	                                (required when PURPLESPIDER_CAPTURE_UPSTREAM is set)
 func KubeConfigFromEnv() (KubeConfig, error) {
 	get := func(k string) string { return strings.TrimSpace(os.Getenv(k)) }
 	cfg := KubeConfig{
-		Namespace:        get("ARTEX_KUBE_NAMESPACE"),
-		DataClaim:        get("ARTEX_KUBE_DATA_CLAIM"),
-		TasksSubPath:     get("ARTEX_KUBE_TASKS_SUBPATH"),
-		AuditSubPath:     get("ARTEX_KUBE_AUDIT_SUBPATH"),
-		ImagePullPolicy:  get("ARTEX_KUBE_IMAGE_PULL_POLICY"),
-		RuntimeClassName: get("ARTEX_KUBE_RUNTIME_CLASS"),
-		ServiceAccount:   get("ARTEX_KUBE_SERVICE_ACCOUNT"),
-		DNSNamespace:     get("ARTEX_KUBE_DNS_NAMESPACE"),
-		PinNode:          get("ARTEX_KUBE_PIN_NODE"),
-		SELinuxLevel:     get("ARTEX_KUBE_SELINUX_LEVEL"),
-		ClusterCIDRs:     ParseCSV(get("ARTEX_KUBE_CLUSTER_CIDRS")),
+		Namespace:        get("PURPLESPIDER_KUBE_NAMESPACE"),
+		DataClaim:        get("PURPLESPIDER_KUBE_DATA_CLAIM"),
+		TasksSubPath:     get("PURPLESPIDER_KUBE_TASKS_SUBPATH"),
+		AuditSubPath:     get("PURPLESPIDER_KUBE_AUDIT_SUBPATH"),
+		ImagePullPolicy:  get("PURPLESPIDER_KUBE_IMAGE_PULL_POLICY"),
+		RuntimeClassName: get("PURPLESPIDER_KUBE_RUNTIME_CLASS"),
+		ServiceAccount:   get("PURPLESPIDER_KUBE_SERVICE_ACCOUNT"),
+		DNSNamespace:     get("PURPLESPIDER_KUBE_DNS_NAMESPACE"),
+		PinNode:          get("PURPLESPIDER_KUBE_PIN_NODE"),
+		SELinuxLevel:     get("PURPLESPIDER_KUBE_SELINUX_LEVEL"),
+		ClusterCIDRs:     ParseCSV(get("PURPLESPIDER_KUBE_CLUSTER_CIDRS")),
 		CaptureUpstream:  get(EnvCaptureUpstream),
 
-		WorkerCPULimit:    get("ARTEX_KUBE_WORKER_CPU_LIMIT"),
-		WorkerMemoryLimit: get("ARTEX_KUBE_WORKER_MEMORY_LIMIT"),
+		WorkerCPULimit:    get("PURPLESPIDER_KUBE_WORKER_CPU_LIMIT"),
+		WorkerMemoryLimit: get("PURPLESPIDER_KUBE_WORKER_MEMORY_LIMIT"),
 	}
 	for key, dst := range map[string]*int64{
-		EnvWorkerHeavyMemoryMiB:                      &cfg.WorkerHeavyMemoryMiB,
-		"ARTEX_KUBE_WORKER_HEAVY_MEMORY_REQUEST_MIB": &cfg.WorkerHeavyMemoryRequestMiB,
+		EnvWorkerHeavyMemoryMiB:                             &cfg.WorkerHeavyMemoryMiB,
+		"PURPLESPIDER_KUBE_WORKER_HEAVY_MEMORY_REQUEST_MIB": &cfg.WorkerHeavyMemoryRequestMiB,
 	} {
 		if raw := get(key); raw != "" {
 			n, err := strconv.ParseInt(raw, 10, 64)
@@ -514,52 +514,52 @@ func KubeConfigFromEnv() (KubeConfig, error) {
 		return KubeConfig{}, err
 	}
 	cfg.Landlock = landlockMode
-	if v := get("ARTEX_KUBE_PROXY_DENIED_CIDRS"); v != "" {
+	if v := get("PURPLESPIDER_KUBE_PROXY_DENIED_CIDRS"); v != "" {
 		for _, c := range ParseCSV(v) {
 			p, err := netip.ParsePrefix(c)
 			if err != nil || !p.Addr().Is4() {
-				return KubeConfig{}, fmt.Errorf("ARTEX_KUBE_PROXY_DENIED_CIDRS: %q is not an IPv4 CIDR", c)
+				return KubeConfig{}, fmt.Errorf("PURPLESPIDER_KUBE_PROXY_DENIED_CIDRS: %q is not an IPv4 CIDR", c)
 			}
 			cfg.ProxyDeniedCIDRs = append(cfg.ProxyDeniedCIDRs, p.Masked().String())
 		}
 	}
-	if v := get("ARTEX_KUBE_DNS_LABELS"); v != "" {
+	if v := get("PURPLESPIDER_KUBE_DNS_LABELS"); v != "" {
 		cfg.DNSPodLabels = map[string]string{}
 		for _, kv := range ParseCSV(v) {
 			k, val, ok := strings.Cut(kv, "=")
 			if !ok || k == "" {
-				return KubeConfig{}, fmt.Errorf("ARTEX_KUBE_DNS_LABELS: %q is not key=value", kv)
+				return KubeConfig{}, fmt.Errorf("PURPLESPIDER_KUBE_DNS_LABELS: %q is not key=value", kv)
 			}
 			cfg.DNSPodLabels[k] = val
 		}
 	}
-	if v := get("ARTEX_KUBE_CAPTURE_LABELS"); v != "" {
+	if v := get("PURPLESPIDER_KUBE_CAPTURE_LABELS"); v != "" {
 		cfg.CapturePodLabels = map[string]string{}
 		for _, kv := range ParseCSV(v) {
 			k, val, ok := strings.Cut(kv, "=")
 			if !ok || k == "" {
-				return KubeConfig{}, fmt.Errorf("ARTEX_KUBE_CAPTURE_LABELS: %q is not key=value", kv)
+				return KubeConfig{}, fmt.Errorf("PURPLESPIDER_KUBE_CAPTURE_LABELS: %q is not key=value", kv)
 			}
 			cfg.CapturePodLabels[k] = val
 		}
 	}
-	if v := get("ARTEX_KUBE_POD_READY_TIMEOUT"); v != "" {
+	if v := get("PURPLESPIDER_KUBE_POD_READY_TIMEOUT"); v != "" {
 		d, err := time.ParseDuration(v)
 		if err != nil || d <= 0 {
-			return KubeConfig{}, fmt.Errorf("ARTEX_KUBE_POD_READY_TIMEOUT: %q is not a positive duration", v)
+			return KubeConfig{}, fmt.Errorf("PURPLESPIDER_KUBE_POD_READY_TIMEOUT: %q is not a positive duration", v)
 		}
 		cfg.PodReadyTimeout = d
 	}
 	if v := cfg.SELinuxLevel; v != "" {
 		m := kubeSELinuxLevelRE.FindStringSubmatch(v)
 		if m == nil || m[1] == m[2] {
-			return KubeConfig{}, fmt.Errorf("ARTEX_KUBE_SELINUX_LEVEL: %q (want s0:cN,cM with N != M in 0..1023)", v)
+			return KubeConfig{}, fmt.Errorf("PURPLESPIDER_KUBE_SELINUX_LEVEL: %q (want s0:cN,cM with N != M in 0..1023)", v)
 		}
 	}
 	switch cfg.ImagePullPolicy {
 	case "", "Always", "IfNotPresent", "Never":
 	default:
-		return KubeConfig{}, fmt.Errorf("ARTEX_KUBE_IMAGE_PULL_POLICY: %q (want Always, IfNotPresent or Never)", cfg.ImagePullPolicy)
+		return KubeConfig{}, fmt.Errorf("PURPLESPIDER_KUBE_IMAGE_PULL_POLICY: %q (want Always, IfNotPresent or Never)", cfg.ImagePullPolicy)
 	}
 	return cfg, nil
 }
@@ -587,7 +587,7 @@ func kubeTaskID(id string) error {
 }
 
 // kubePodNameRE matches task pod names: artex-<w|p>-<task hash>-<generation>.
-var kubePodNameRE = regexp.MustCompile(`^artex-([wp])-([0-9a-f]{32})-[0-9a-f]{6}$`)
+var kubePodNameRE = regexp.MustCompile(`^purplespider-([wp])-([0-9a-f]{32})-[0-9a-f]{6}$`)
 
 // kubePodName returns a new pod name for the task, never old. Each pod gets a
 // fresh name, so an exec still on its way to a replaced pod fails (404) instead
@@ -690,7 +690,7 @@ func (b *KubernetesBackend) Recover(ctx context.Context) (int, error) {
 	svcIP := map[string]string{}
 	svcCreated := map[string]int64{}
 	for _, s := range svcs {
-		if h := s.Metadata.Labels[LabelTaskHash]; s.Metadata.Name == "artex-p-"+h && net.ParseIP(s.Spec.ClusterIP) != nil {
+		if h := s.Metadata.Labels[LabelTaskHash]; s.Metadata.Name == "purplespider-p-"+h && net.ParseIP(s.Spec.ClusterIP) != nil {
 			svcIP[h] = s.Spec.ClusterIP
 			svcCreated[h] = s.Metadata.createdNano()
 		}
@@ -749,8 +749,8 @@ func (b *KubernetesBackend) Recover(ctx context.Context) (int, error) {
 			return
 		}
 		component := m.Labels[LabelComponent]
-		if (component == ComponentProxy && m.Name == "artex-p-"+hash) ||
-			(policy && component == ComponentWorker && m.Name == "artex-w-"+hash) {
+		if (component == ComponentProxy && m.Name == "purplespider-p-"+hash) ||
+			(policy && component == ComponentWorker && m.Name == "purplespider-w-"+hash) {
 			b.tasks[id] = &kubeTask{taskID: id, hash: hash, generation: workerGeneration("kube", "")}
 		}
 	}
@@ -914,14 +914,14 @@ func (b *KubernetesBackend) proxyPodObj(name string, kt *kubeTask, scopeDomains,
 	// ndots 1: scope names are looked up as given, not first as *.svc.cluster.local.
 	spec["dnsConfig"] = map[string]any{"options": []any{map[string]any{"name": "ndots", "value": "1"}}}
 	env := []any{
-		map[string]any{"name": "ARTEX_TASK_ID", "value": kt.taskID},
-		map[string]any{"name": "ARTEX_SCOPE_DOMAINS", "value": strings.Join(scopeDomains, ",")},
-		map[string]any{"name": "ARTEX_SCOPE_CIDRS", "value": strings.Join(scopeCIDRs, ",")},
-		map[string]any{"name": "ARTEX_PROXY_PORT", "value": strconv.Itoa(DefaultProxyPort)},
-		map[string]any{"name": "ARTEX_SOCKS_PORT", "value": strconv.Itoa(DefaultSocksPort)},
-		map[string]any{"name": "ARTEX_EGRESS_LOG_PATH", "value": "/audit/egress.jsonl"},
-		map[string]any{"name": "ARTEX_NEVER_CIDRS", "value": b.neverList()},
-		map[string]any{"name": "ARTEX_DENY_RULES", "value": denyJSON},
+		map[string]any{"name": "PURPLESPIDER_TASK_ID", "value": kt.taskID},
+		map[string]any{"name": "PURPLESPIDER_SCOPE_DOMAINS", "value": strings.Join(scopeDomains, ",")},
+		map[string]any{"name": "PURPLESPIDER_SCOPE_CIDRS", "value": strings.Join(scopeCIDRs, ",")},
+		map[string]any{"name": "PURPLESPIDER_PROXY_PORT", "value": strconv.Itoa(DefaultProxyPort)},
+		map[string]any{"name": "PURPLESPIDER_SOCKS_PORT", "value": strconv.Itoa(DefaultSocksPort)},
+		map[string]any{"name": "PURPLESPIDER_EGRESS_LOG_PATH", "value": "/audit/egress.jsonl"},
+		map[string]any{"name": "PURPLESPIDER_NEVER_CIDRS", "value": b.neverList()},
+		map[string]any{"name": "PURPLESPIDER_DENY_RULES", "value": denyJSON},
 	}
 	ports := []any{
 		map[string]any{"name": "http-proxy", "containerPort": DefaultProxyPort, "protocol": "TCP"},
@@ -931,7 +931,7 @@ func (b *KubernetesBackend) proxyPodObj(name string, kt *kubeTask, scopeDomains,
 		env = append(env,
 			map[string]any{"name": EnvCaptureUpstream, "value": b.cfg.CaptureUpstream},
 			map[string]any{"name": EnvCaptureToken, "value": kt.captureToken},
-			map[string]any{"name": "ARTEX_CAPTURE_DIRECT_PORT", "value": strconv.Itoa(DefaultCaptureDirectPort)},
+			map[string]any{"name": "PURPLESPIDER_CAPTURE_DIRECT_PORT", "value": strconv.Itoa(DefaultCaptureDirectPort)},
 		)
 		ports = append(ports, map[string]any{"name": "capture-direct", "containerPort": DefaultCaptureDirectPort, "protocol": "TCP"})
 	}
@@ -1030,7 +1030,7 @@ func (b *KubernetesBackend) workerPodObj(name string, kt *kubeTask) map[string]a
 		"name":            kubeWorkerName,
 		"image":           b.cfg.WorkerImage,
 		"imagePullPolicy": b.cfg.ImagePullPolicy,
-		"command":         []string{"/usr/local/bin/artex-exec-wrap", "--init"},
+		"command":         []string{"/usr/local/bin/purplespider-exec-wrap", "--init"},
 		"workingDir":      "/workspace",
 		"env":             env,
 		"securityContext": ctrSec,
@@ -1223,7 +1223,7 @@ func (b *KubernetesBackend) scopeForCluster(cidrs []string) []string {
 		}
 	}
 	if n := len(cidrs) - len(out); n > 0 {
-		log.Printf("[runner] dropped %d scope CIDRs overlapping private ranges (set ARTEX_KUBE_CLUSTER_CIDRS to allow them)", n)
+		log.Printf("[runner] dropped %d scope CIDRs overlapping private ranges (set PURPLESPIDER_KUBE_CLUSTER_CIDRS to allow them)", n)
 	}
 	return out
 }
@@ -1583,15 +1583,15 @@ func (b *KubernetesBackend) setupTask(ctx context.Context, kt *kubeTask, sh stri
 	name := func(prefix string) string { return prefix + kt.hash }
 
 	// Policies first: a pod must never run before its isolation exists.
-	if err := b.applyPolicy(ctx, b.workerPolicyObj(name("artex-w-"), kt)); err != nil {
+	if err := b.applyPolicy(ctx, b.workerPolicyObj(name("purplespider-w-"), kt)); err != nil {
 		return fmt.Errorf("worker network policy: %w", err)
 	}
-	if err := b.applyPolicy(ctx, b.proxyPolicyObj(name("artex-p-"), kt, scopeCIDRs)); err != nil {
+	if err := b.applyPolicy(ctx, b.proxyPolicyObj(name("purplespider-p-"), kt, scopeCIDRs)); err != nil {
 		return fmt.Errorf("proxy network policy: %w", err)
 	}
 
 	if kt.proxyIP == "" {
-		svcName := name("artex-p-")
+		svcName := name("purplespider-p-")
 		err := b.create(ctx, "services", b.proxyServiceObj(svcName, kt), nil)
 		if err != nil && !isKubeStatus(err, http.StatusConflict) {
 			return fmt.Errorf("proxy service: %w", err)
@@ -1653,7 +1653,7 @@ func (b *KubernetesBackend) setupTask(ctx context.Context, kt *kubeTask, sh stri
 	if !keepProxy {
 		var created kubePod
 		kt.scopeHash = sh
-		n := kubePodName("artex-p-", kt.hash, kt.proxyPod)
+		n := kubePodName("purplespider-p-", kt.hash, kt.proxyPod)
 		obj, err := b.proxyPodObj(n, kt, scopeDomains, scopeCIDRs, denyRules)
 		if err != nil {
 			return err
@@ -1664,7 +1664,7 @@ func (b *KubernetesBackend) setupTask(ctx context.Context, kt *kubeTask, sh stri
 		kt.proxyPod, kt.proxyUID = n, created.Metadata.UID
 	}
 	if !keepWorker {
-		n := kubePodName("artex-w-", kt.hash, kt.workerPod)
+		n := kubePodName("purplespider-w-", kt.hash, kt.workerPod)
 		var created kubePod
 		if err := createPod(n, ComponentWorker, b.workerPodObj(n, kt), &created); err != nil {
 			return fmt.Errorf("create worker pod: %w", err)
@@ -1697,13 +1697,13 @@ func (b *KubernetesBackend) setupTask(ctx context.Context, kt *kubeTask, sh stri
 func (b *KubernetesBackend) waitNetworkReady(ctx context.Context, kt *kubeTask) error {
 	ctx, cancel := context.WithTimeout(ctx, b.cfg.PodReadyTimeout)
 	defer cancel()
-	wrap := []string{"/usr/local/bin/artex-exec-wrap", landlockExecFlag(b.LandlockMode()), "8000", "--", "bash", "-c"}
+	wrap := []string{"/usr/local/bin/purplespider-exec-wrap", landlockExecFlag(b.LandlockMode()), "8000", "--", "bash", "-c"}
 	workerProbe := append(slices.Clone(wrap), fmt.Sprintf("exec 3<>/dev/tcp/%s/%d", kt.proxyIP, DefaultProxyPort))
 	proxyProbe := []string{"getent", "hosts", "kubernetes.default.svc"}
 	deny := func(targets string) string {
-		return `[ -n "$KUBERNETES_SERVICE_HOST" ] || { echo artex-probe:noenv; exit; }
+		return `[ -n "$KUBERNETES_SERVICE_HOST" ] || { echo purplespider-probe:noenv; exit; }
 for t in "$KUBERNETES_SERVICE_HOST/$KUBERNETES_SERVICE_PORT" ` + targets + `; do e=$(timeout 2 bash -c "exec 3<>/dev/tcp/$t" 2>&1); case $?:$e in
-124:*|1:*"Connection refused"*|1:*"No route to host"*|1:*"Network is unreachable"*) ;; 0:*) echo artex-probe:open; exit;; *) echo artex-probe:error; exit;;
+124:*|1:*"Connection refused"*|1:*"No route to host"*|1:*"Network is unreachable"*) ;; 0:*) echo purplespider-probe:open; exit;; *) echo purplespider-probe:error; exit;;
 esac; done; echo ` + kubeProbeBlocked
 	}
 	for _, p := range []struct {
@@ -1717,7 +1717,7 @@ esac; done; echo ` + kubeProbeBlocked
 		{kt.proxyPod, kubeProxyName, []string{"bash", "-c", deny("")}, "proxy deny of the API server"},
 	} {
 		isDeny := strings.Contains(p.what, "deny")
-		isWorkerProbe := len(p.argv) > 0 && p.argv[0] == "/usr/local/bin/artex-exec-wrap"
+		isWorkerProbe := len(p.argv) > 0 && p.argv[0] == "/usr/local/bin/purplespider-exec-wrap"
 		for {
 			pctx, pcancel := context.WithTimeout(ctx, 10*time.Second)
 			out, serr, _, code, err := b.containerExec(pctx, p.pod, p.container, p.argv, 4096)
@@ -1736,7 +1736,7 @@ esac; done; echo ` + kubeProbeBlocked
 				}
 			}
 			last := fmt.Sprintf("task %s probe %s: exit %d err %v out %.64q stderr %.256q", kt.taskID, p.what, code, err, out, serr)
-			if isDeny && err == nil && out != "artex-probe:open" {
+			if isDeny && err == nil && out != "purplespider-probe:open" {
 				log.Printf("[runner] %s", last)
 				return fmt.Errorf("network probe %s failed (see runner log)", p.what) // details stay out of the panel
 			}
@@ -1768,21 +1768,21 @@ func wrapperStartFailure(code int, stderr string) error {
 	if i := strings.IndexByte(line, '\n'); i >= 0 {
 		line = line[:i]
 	}
-	hasWrapper := strings.Contains(stderr, "artex-exec-wrap")
+	hasWrapper := strings.Contains(stderr, "purplespider-exec-wrap")
 	switch {
 	case (code == 126 || code == 1) && hasWrapper && strings.Contains(stderr, landlock.RefusedNotice):
 		return fmt.Errorf("%w: %s", ErrWorkerPolicy, line)
 	case (code == 126 || code == 1) && hasWrapper && strings.Contains(stderr, "cannot enforce the filesystem policy"):
 		return fmt.Errorf("%w: %s", ErrWorkerPolicy, line)
-	case code == 2 && strings.Contains(stderr, "usage: artex-exec-wrap"):
-		return fmt.Errorf("the worker image's artex-exec-wrap does not accept the policy flag (%s); rebuild artex-worker from this release", line)
+	case code == 2 && strings.Contains(stderr, "usage: purplespider-exec-wrap"):
+		return fmt.Errorf("the worker image's purplespider-exec-wrap does not accept the policy flag (%s); rebuild purplespider-worker from this release", line)
 	case code == 127 && hasWrapper && !strings.Contains(stderr, "resource temporarily unavailable") &&
 		(strings.Contains(stderr, "no such file") || strings.Contains(stderr, "not found")):
 		// "resource temporarily unavailable" is a transient fork failure, not a
 		// missing binary: it stays retryable.
-		return fmt.Errorf("the worker image has no artex-exec-wrap (%s); rebuild artex-worker from this release", line)
+		return fmt.Errorf("the worker image has no purplespider-exec-wrap (%s); rebuild purplespider-worker from this release", line)
 	case code == 127 && missingTaskShell(stderr):
-		return fmt.Errorf("the worker image cannot run the task shell (%s); rebuild artex-worker from this release", line)
+		return fmt.Errorf("the worker image cannot run the task shell (%s); rebuild purplespider-worker from this release", line)
 	}
 	return nil
 }
@@ -1829,7 +1829,7 @@ func kubeExecArgv(req ExecRequest, proxyIP, landlockMode string) []string {
 	for _, kv := range workerBaseEnvWithCallToken(proxyIP, callToken) {
 		out = append(out, kv[0]+"="+kv[1])
 	}
-	out = append(out, "/usr/local/bin/artex-exec-wrap", landlockExecFlag(landlockMode))
+	out = append(out, "/usr/local/bin/purplespider-exec-wrap", landlockExecFlag(landlockMode))
 	out = append(out, pathGrantArgs(req.PathGrants)...)
 	if req.ExecID != "" {
 		out = append(out, "--exec-id="+req.ExecID)
@@ -1922,7 +1922,7 @@ func (b *KubernetesBackend) CancelExec(ctx context.Context, taskID, execID strin
 	}
 	kctx, cancel := context.WithTimeout(ctx, 10*time.Second)
 	defer cancel()
-	_, stderr, _, code, err := b.podExec(kctx, kt.workerPod, []string{"/usr/local/bin/artex-exec-wrap", "--kill-exec", execID}, 4096)
+	_, stderr, _, code, err := b.podExec(kctx, kt.workerPod, []string{"/usr/local/bin/purplespider-exec-wrap", "--kill-exec", execID}, 4096)
 	if err != nil {
 		return err
 	}
@@ -1986,7 +1986,7 @@ func (b *KubernetesBackend) killWorker(ctx context.Context, taskID, uid string) 
 	if kt.workerMemory.profile != WorkerMemoryProfileHeavy || (kt.heavyExecs != nil && kt.heavyExecs.Load() == 0) {
 		kctx, cancel := context.WithTimeout(ctx, 10*time.Second)
 		defer cancel()
-		_, _, _, code, err := b.podExec(kctx, kt.workerPod, []string{"/usr/local/bin/artex-exec-wrap", "--kill-uid", strconv.Itoa(WorkerUID)}, 4096)
+		_, _, _, code, err := b.podExec(kctx, kt.workerPod, []string{"/usr/local/bin/purplespider-exec-wrap", "--kill-uid", strconv.Itoa(WorkerUID)}, 4096)
 		if err == nil && code == 0 {
 			return nil
 		}

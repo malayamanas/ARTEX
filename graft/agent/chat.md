@@ -1,0 +1,21 @@
+# agent/chat.go
+
+- ChatAgent · struct · L31-L44 — ChatAgent
+- NewChatAgent · function · L46-L48 — func NewChatAgent(prov llm.Provider, model, workDir string, tx *transcript.Store, window int) *ChatAgent
+- SetNonStreaming · method · L52-L52 — func (c *ChatAgent) SetNonStreaming(fn func() bool)
+- nonStreaming · method · L54-L54 — func (c *ChatAgent) nonStreaming() bool
+- SetNoaEnabled · method · L59-L59 — func (c *ChatAgent) SetNoaEnabled(fn func() bool)
+- SetMaxTokens · method · L63-L63 — func (c *ChatAgent) SetMaxTokens(fn func() int)
+- maxTokens · method · L65-L70 — func (c *ChatAgent) maxTokens() int
+- SetProxy · method · L74-L74 — func (c *ChatAgent) SetProxy(addr, caCert string)
+- SetWebSearch · method · L77-L77 — func (c *ChatAgent) SetWebSearch(o WebSearchOpts)
+- SetGuard · method · L81-L81 — func (c *ChatAgent) SetGuard(g *guard.Guard)
+- chatWorkDirSpec · function · L86-L88 — func chatWorkDirSpec(workDir string) string
+- isOrchestrationChatAgent · function · L93-L95 — func isOrchestrationChatAgent(agentKey string) bool
+- chatSystem · function · L103-L110 — func chatSystem(agentKey, dataDir, workDir string) string
+- chatBaseTools · function · L115-L120 — func chatBaseTools(agentKey, workDir string) []actool.CoreTool
+- assembleChatTools · function · L124-L134 — func assembleChatTools(ctx context.Context, agentKey, workDir, proxyAddr, proxyCACert string, noSandbox bool) ([]actool.CoreTool, DeferredInfo, func())
+- chatVars · struct · L142-L142 — chatVars
+- validChatSessionID · function · L149-L162 — func validChatSessionID(id string) bool
+- sessionDirInside · function · L164-L169 — func sessionDirInside(workDir, sessionWorkDir string) bool
+- Chat · method · L180-L303 — func (c *ChatAgent) Chat(ctx context.Context, agentKey, sessionID, message string, maxTurns int, maxDuration time.Duration, webSearch bool, emit func(db.Activity)) (string, error)

@@ -1,0 +1,65 @@
+# server/auth.go
+
+- validatePassword · function · L74-L82 — func validatePassword(pw string) string
+- loadOrCreateJWTKey · function · L96-L146 — func loadOrCreateJWTKey(keyDir, dataDir string) ([]byte, error)
+- migrateJWTKey · function · L150-L176 — func migrateJWTKey(dst, dataDir string) error
+- writeNewJWTKey · function · L179-L194 — func writeNewJWTKey(path string, data []byte) error
+- samePath · function · L196-L204 — func samePath(a, b string) bool
+- sessionClaims · struct · L216-L219 — sessionClaims
+- signSessionJWT · function · L225-L240 — func signSessionJWT(key []byte, version int64, jti, sub string, exp time.Time) (string, error)
+- parseSessionJWT · function · L246-L261 — func parseSessionJWT(tokenStr string, key []byte) (*sessionClaims, bool)
+- verifyJWT · function · L266-L269 — func verifyJWT(tokenStr string, key []byte, version int64) bool
+- verifiedClaims · function · L275-L281 — func verifiedClaims(tokenStr string, key []byte, version int64) (*sessionClaims, bool)
+- sessionOK · method · L287-L290 — func (s *Server) sessionOK(ctx context.Context, token string) bool
+- principalForToken · method · L303-L337 — func (s *Server) principalForToken(ctx context.Context, token string) (Principal, error)
+- legacyTokenOK · function · L352-L354 — func legacyTokenOK(c *sessionClaims) bool
+- legacyTokenOKAt · function · L356-L371 — func legacyTokenOKAt(c *sessionClaims, cutoff, now time.Time) bool
+- sessionStore · interface · L379-L386 — sessionStore
+- sessionStore · method · L390-L398 — func (s *Server) sessionStore() sessionStore
+- sessionActive · method · L409-L454 — func (s *Server) sessionActive(ctx context.Context, id, sub string) (userID int64, active bool, err error)
+- logSessionStoreError · function · L461-L471 — func logSessionStoreError(what string, err error)
+- sessionCache · struct · L494-L506 — sessionCache
+- setLegacyUser · method · L511-L513 — func (c *sessionCache) setLegacyUser(artex *db.User, refused bool)
+- setLegacyPolicy · method · L515-L524 — func (c *sessionCache) setLegacyPolicy(artex *db.User, refused bool, cutoff time.Time)
+- refuseLegacy · method · L526-L531 — func (c *sessionCache) refuseLegacy()
+- legacyUser · method · L535-L539 — func (c *sessionCache) legacyUser() (userID int64, cutoff time.Time, allowed bool)
+- sessionCacheEntry · struct · L541-L546 — sessionCacheEntry
+- generation · method · L548-L552 — func (c *sessionCache) generation() uint64
+- fresh · method · L556-L564 — func (c *sessionCache) fresh(id, user string, now time.Time) (userID int64, ok bool)
+- touchDue · method · L568-L578 — func (c *sessionCache) touchDue(id string, now time.Time) bool
+- remember · method · L582-L594 — func (c *sessionCache) remember(id, user string, userID int64, gen uint64, now, expires time.Time)
+- put · method · L597-L614 — func (c *sessionCache) put(id string, e sessionCacheEntry, now time.Time)
+- forget · method · L617-L621 — func (c *sessionCache) forget(id string)
+- revoked · method · L625-L633 — func (c *sessionCache) revoked(id string)
+- revokedAll · method · L636-L641 — func (c *sessionCache) revokedAll()
+- newSessionID · function · L644-L650 — func newSessionID() (string, error)
+- issueSession · method · L657-L684 — func (s *Server) issueSession(r *http.Request, u *db.User, version int64) (string, error)
+- issueSessionFailed · function · L690-L697 — func issueSessionFailed(w http.ResponseWriter, err error)
+- sessionUserAgent · function · L703-L714 — func sessionUserAgent(r *http.Request) string
+- passwordHashKey · method · L719-L724 — func (s *Server) passwordHashKey() string
+- passwordVersionKey · method · L726-L731 — func (s *Server) passwordVersionKey() string
+- legacyRefusedKey · method · L736-L741 — func (s *Server) legacyRefusedKey() string
+- legacyCutoffKey · method · L743-L748 — func (s *Server) legacyCutoffKey() string
+- applyPasswordVersion · method · L751-L754 — func (s *Server) applyPasswordVersion(n int64)
+- approver · method · L760-L766 — func (s *Server) approver(r *http.Request) string
+- parseBearerToken · function · L774-L780 — func parseBearerToken(header string) string
+- extractToken · function · L782-L784 — func extractToken(r *http.Request) string
+- parseOriginHeader · function · L790-L799 — func parseOriginHeader(raw string) (*url.URL, bool)
+- originMatchesRequest · function · L801-L815 — func originMatchesRequest(r *http.Request) bool
+- hostWithPort · function · L819-L829 — func hostWithPort(host, scheme string) string
+- loopbackOrigin · function · L836-L843 — func loopbackOrigin(r *http.Request) bool
+- isLoopbackHost · function · L845-L852 — func isLoopbackHost(host string) bool
+- requireAuth · method · L861-L875 — func (s *Server) requireAuth(h http.Handler) http.Handler
+- authStatus · method · L881-L899 — func (s *Server) authStatus(w http.ResponseWriter, r *http.Request)
+- initSetupToken · method · L910-L951 — func (s *Server) initSetupToken()
+- loadPasswordVersion · method · L962-L1023 — func (s *Server) loadPasswordVersion()
+- resolveLegacyPolicy · method · L1028-L1071 — func (s *Server) resolveLegacyPolicy(artex *db.User, moved, refused bool, cutoffRaw string, hasCutoff bool) (bool, time.Time, error)
+- checkSetupToken · method · L1075-L1079 — func (s *Server) checkSetupToken(got string) bool
+- authInit · method · L1083-L1159 — func (s *Server) authInit(w http.ResponseWriter, r *http.Request)
+- authChangePassword · method · L1165-L1242 — func (s *Server) authChangePassword(w http.ResponseWriter, r *http.Request)
+- authLogout · method · L1249-L1267 — func (s *Server) authLogout(w http.ResponseWriter, r *http.Request)
+- passwordChangeWait · method · L1272-L1279 — func (s *Server) passwordChangeWait(r *http.Request) time.Duration
+- passwordChangeReset · method · L1281-L1287 — func (s *Server) passwordChangeReset(r *http.Request)
+- authLogin · method · L1290-L1295 — func (s *Server) authLogin(w http.ResponseWriter, r *http.Request)
+- login · method · L1311-L1375 — func (s *Server) login(w http.ResponseWriter, r *http.Request)
+- possibleUsername · function · L1382-L1385 — func possibleUsername(name string) bool

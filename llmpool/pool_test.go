@@ -787,8 +787,8 @@ func TestLLMPoolCustomRoundTripperEOFHandling(t *testing.T) {
 		"data: {\"id\":\"1\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"
 
 	t.Run("idle timeout returning io.EOF records failure and preserves prior failure", func(t *testing.T) {
-		t.Setenv("ARTEX_LLM_RESPONSE_HEADER_TIMEOUT", "5s")
-		t.Setenv("ARTEX_LLM_STREAM_IDLE_TIMEOUT", "80ms")
+		t.Setenv("PURPLESPIDER_LLM_RESPONSE_HEADER_TIMEOUT", "5s")
+		t.Setenv("PURPLESPIDER_LLM_STREAM_IDLE_TIMEOUT", "80ms")
 
 		t.Run("before first content fails over and increments failures", func(t *testing.T) {
 			provA := newPoolCustomTransportProvider(t, poolRoundTripperFunc(func(req *http.Request) (*http.Response, error) {
@@ -878,8 +878,8 @@ func TestLLMPoolCustomRoundTripperEOFHandling(t *testing.T) {
 	})
 
 	t.Run("parent cancel returning io.EOF preserves prior failure and does not blame profile", func(t *testing.T) {
-		t.Setenv("ARTEX_LLM_RESPONSE_HEADER_TIMEOUT", "5s")
-		t.Setenv("ARTEX_LLM_STREAM_IDLE_TIMEOUT", "5s")
+		t.Setenv("PURPLESPIDER_LLM_RESPONSE_HEADER_TIMEOUT", "5s")
+		t.Setenv("PURPLESPIDER_LLM_STREAM_IDLE_TIMEOUT", "5s")
 
 		blocking := make(chan struct{})
 		provA := newPoolCustomTransportProvider(t, poolRoundTripperFunc(func(req *http.Request) (*http.Response, error) {
@@ -923,8 +923,8 @@ func TestLLMPoolCustomRoundTripperEOFHandling(t *testing.T) {
 	})
 
 	t.Run("normal EOF controls succeed and clear prior failure", func(t *testing.T) {
-		t.Setenv("ARTEX_LLM_RESPONSE_HEADER_TIMEOUT", "5s")
-		t.Setenv("ARTEX_LLM_STREAM_IDLE_TIMEOUT", "5s")
+		t.Setenv("PURPLESPIDER_LLM_RESPONSE_HEADER_TIMEOUT", "5s")
+		t.Setenv("PURPLESPIDER_LLM_STREAM_IDLE_TIMEOUT", "5s")
 
 		for _, tc := range []struct {
 			name  string

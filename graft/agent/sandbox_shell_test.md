@@ -1,0 +1,34 @@
+# agent/sandbox_shell_test.go
+
+- fakeShellRunner · struct · L25-L29 — fakeShellRunner
+- Exec · method · L31-L39 — func (f *fakeShellRunner) Exec(_ context.Context, taskID string, req sandbox.ExecRequest) (sandbox.ExecResponse, error)
+- CancelExec · method · L41-L41 — func (f *fakeShellRunner) CancelExec(context.Context, string, string) error
+- recorded · method · L43-L49 — func (f *fakeShellRunner) recorded() []sandbox.ExecRequest
+- realTmuxRunner · struct · L53-L55 — realTmuxRunner
+- Exec · method · L57-L80 — func (r *realTmuxRunner) Exec(ctx context.Context, _ string, req sandbox.ExecRequest) (sandbox.ExecResponse, error)
+- CancelExec · method · L82-L82 — func (r *realTmuxRunner) CancelExec(context.Context, string, string) error
+- errorAs · function · L84-L90 — func errorAs(err error, target **exec.ExitError) bool
+- findShellTool · function · L92-L101 — func findShellTool(t *testing.T, name string) actool.CoreTool
+- resultText · function · L103-L109 — func resultText(r actool.Result) string
+- TestSandboxInteractiveShellOptInDefaultOff · function · L111-L131 — func TestSandboxInteractiveShellOptInDefaultOff(t *testing.T)
+- TestSandboxShellToolsFailClosedWithoutSandboxOrContext · function · L133-L173 — func TestSandboxShellToolsFailClosedWithoutSandboxOrContext(t *testing.T)
+- TestSandboxShellRejectsBadSessionIDsKeysAndModes · function · L175-L226 — func TestSandboxShellRejectsBadSessionIDsKeysAndModes(t *testing.T)
+- TestSandboxShellEnforcesMaxSessionsCap · function · L228-L253 — func TestSandboxShellEnforcesMaxSessionsCap(t *testing.T)
+- TestSandboxShellFullLifecycleUsesExactTargetsAndHexSend · function · L255-L371 — func TestSandboxShellFullLifecycleUsesExactTargetsAndHexSend(t *testing.T)
+- TestSandboxShellRealTmuxIntegration · function · L381-L467 — func TestSandboxShellRealTmuxIntegration(t *testing.T)
+- mustJSONStr · function · L469-L476 — func mustJSONStr(t *testing.T, s string) string
+- TestInteractiveShellRecordsWorkerDegradationOnce · function · L482-L518 — func TestInteractiveShellRecordsWorkerDegradationOnce(t *testing.T)
+- TestInteractiveShellSurfacesPolicyRefusal · function · L523-L534 — func TestInteractiveShellSurfacesPolicyRefusal(t *testing.T)
+- TestSandboxShellOpenAndSendEnforceSafetyFloorAndAsk · function · L536-L838 — func TestSandboxShellOpenAndSendEnforceSafetyFloorAndAsk(t *testing.T)
+- TestSandboxShellEffectiveSessionInputSafetyFloor · function · L840-L1656 — func TestSandboxShellEffectiveSessionInputSafetyFloor(t *testing.T)
+- TestSandboxShellContinuationPrefixAndPasteStateInvariants · function · L1658-L1771 — func TestSandboxShellContinuationPrefixAndPasteStateInvariants(t *testing.T)
+- TestSandboxShellTrackerPinsActiveSendsAndFailsClosedAtCapacity · function · L1773-L1975 — func TestSandboxShellTrackerPinsActiveSendsAndFailsClosedAtCapacity(t *testing.T)
+- atomicBoolForTest · struct · L1977-L1980 — atomicBoolForTest
+- store · method · L1982-L1986 — func (b *atomicBoolForTest) store(v bool)
+- swap · method · L1988-L1994 — func (b *atomicBoolForTest) swap(v bool) bool
+- TestHasShellLineContinuation · function · L1996-L2059 — func TestHasShellLineContinuation(t *testing.T)
+- TestSandboxShellTrackerUnknownDefaultsIndeterminate · function · L2061-L2089 — func TestSandboxShellTrackerUnknownDefaultsIndeterminate(t *testing.T)
+- TestSandboxShellMultilinePasteLinearPerformanceAndSafety · function · L2091-L2274 — func TestSandboxShellMultilinePasteLinearPerformanceAndSafety(t *testing.T)
+- TestSandboxShellSafetyFloorHardeningRegressions · function · L2276-L2882 — func TestSandboxShellSafetyFloorHardeningRegressions(t *testing.T)
+- TestSandboxShellSendApprovalPromptIncludesPendingContext · function · L2884-L3026 — func TestSandboxShellSendApprovalPromptIncludesPendingContext(t *testing.T)
+- BenchmarkSandboxShellMultilinePaste16K · function · L3028-L3038 — func BenchmarkSandboxShellMultilinePaste16K(b *testing.B)

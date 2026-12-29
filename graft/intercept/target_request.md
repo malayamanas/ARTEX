@@ -1,0 +1,29 @@
+# intercept/target_request.go
+
+- TargetRequest · struct · L33-L52 — TargetRequest
+- TargetResult · struct · L59-L69 — TargetResult
+- ref · method · L71-L92 — func (s TargetScope) ref() (db.TargetScopeRef, error)
+- turbo · method · L96-L101 — func (s TargetScope) turbo() func() bool
+- scopeName · method · L104-L109 — func (s TargetScope) scopeName() string
+- targetWaiter · struct · L112-L116 — targetWaiter
+- RequestTargets · method · L135-L365 — func (i *Interceptor) RequestTargets(ctx context.Context, scope TargetScope, toolName string, input []byte, targets []TargetRequest, ask *Decision) TargetResult
+- openTargetRequest · method · L370-L426 — func (i *Interceptor) openTargetRequest(ctx context.Context, ref db.TargetScopeRef, scope TargetScope, toolName string, input []byte, t TargetRequest, ask *Decision) (*targetWaiter, error)
+- awaitTarget · method · L456-L519 — func (i *Interceptor) awaitTarget(ctx context.Context, id int64, bound, ruleTimeout <-chan time.Time, enabled, turbo func() bool) string
+- turboAcceptContext · method · L522-L557 — func (i *Interceptor) turboAcceptContext(ctx context.Context, pendingID int64) error
+- resolveApprovedNameContext · method · L561-L615 — func (i *Interceptor) resolveApprovedNameContext(ctx context.Context, pendingID int64) (*db.TargetAddresses, error)
+- settleMerged · method · L620-L623 — func (i *Interceptor) settleMerged(id int64, status, reason string) bool
+- settleTargetRequest · method · L627-L629 — func (i *Interceptor) settleTargetRequest(id int64, status, reason string) (bool, error)
+- settleTargetRequestContext · method · L631-L638 — func (i *Interceptor) settleTargetRequestContext(ctx context.Context, id int64, status, reason string) (bool, error)
+- CloseTargetRequests · method · L642-L644 — func (i *Interceptor) CloseTargetRequests(scope db.TargetScopeRef, reason string) error
+- CloseTargetRequestsContext · method · L648-L657 — func (i *Interceptor) CloseTargetRequestsContext(ctx context.Context, scope db.TargetScopeRef, reason string) error
+- targetAllowed · method · L659-L661 — func (i *Interceptor) targetAllowed(id int64) bool
+- targetAllowedContext · method · L663-L666 — func (i *Interceptor) targetAllowedContext(ctx context.Context, id int64) bool
+- blockedAddressReason · function · L670-L672 — func blockedAddressReason(t TargetRequest) string
+- unresolvedNameReason · function · L676-L678 — func unresolvedNameReason(t TargetRequest) string
+- targetsAllowed · method · L682-L684 — func (i *Interceptor) targetsAllowed(waiters []*targetWaiter) bool
+- targetsAllowedContext · method · L686-L693 — func (i *Interceptor) targetsAllowedContext(ctx context.Context, waiters []*targetWaiter) bool
+- wasMerged · method · L695-L697 — func (i *Interceptor) wasMerged(id int64) bool
+- wasMergedContext · method · L699-L702 — func (i *Interceptor) wasMergedContext(ctx context.Context, id int64) bool
+- targetName · function · L704-L709 — func targetName(t TargetRequest) string
+- targetReason · function · L716-L718 — func targetReason(scope TargetScope, t TargetRequest, ask *Decision, nameOnly bool) string
+- targetReasonForCall · function · L720-L763 — func targetReasonForCall(scope TargetScope, toolName string, input []byte, t TargetRequest, ask *Decision, nameOnly bool) string

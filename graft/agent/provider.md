@@ -1,0 +1,34 @@
+# agent/provider.go
+
+- Config · struct · L38-L121 — Config
+- RetryConfig · struct · L128-L147 — RetryConfig
+- normalizeOllamaBaseURL · function · L190-L199 — func normalizeOllamaBaseURL(raw string) string
+- NeedsAPIKey · method · L205-L210 — func (c Config) NeedsAPIKey() bool
+- CompactionWindow · method · L215-L227 — func (c Config) CompactionWindow() int
+- ContextWindowTokens · method · L234-L243 — func (c Config) ContextWindowTokens() int
+- compactionConfig · function · L248-L253 — func compactionConfig(windowTokens int) *compaction.Config
+- FromEnv · function · L267-L335 — func FromEnv() (Config, bool)
+- ConfigFrom · function · L341-L387 — func ConfigFrom(provider, model, baseURL, apiKey, proxy string) Config
+- isFalsy · function · L391-L397 — func isFalsy(s string) bool
+- Provider · method · L401-L413 — func (c Config) Provider() string
+- sameOriginRedirect · function · L419-L431 — func sameOriginRedirect(req *http.Request, via []*http.Request) error
+- NewProvider · method · L436-L537 — func (c Config) NewProvider() (llm.Provider, error)
+- IsQuotaExhaustedMessage · function · L541-L543 — func IsQuotaExhaustedMessage(message string) bool
+- ParseExtraBody · function · L547-L565 — func ParseExtraBody(raw string) (map[string]json.RawMessage, error)
+- mergeExtraBody · function · L567-L604 — func mergeExtraBody(req *http.Request, extra map[string]json.RawMessage) (*http.Request, error)
+- extraBodyTransport · struct · L608-L611 — extraBodyTransport
+- RoundTrip · method · L613-L619 — func (t extraBodyTransport) RoundTrip(req *http.Request) (*http.Response, error)
+- quotaAwareTransport · struct · L626-L635 — quotaAwareTransport
+- RoundTrip · method · L637-L683 — func (t quotaAwareTransport) RoundTrip(req *http.Request) (*http.Response, error)
+- requestBodySnapshot · function · L688-L702 — func requestBodySnapshot(req *http.Request) string
+- ResponseTimeouts · method · L708-L717 — func (c Config) ResponseTimeouts() (header, idle time.Duration)
+- quotaAwareHTTPClient · method · L719-L756 — func (c Config) quotaAwareHTTPClient(sessionHeaderKey string) (*http.Client, error)
+- ValidateUserAgent · function · L766-L780 — func ValidateUserAgent(raw string) (string, error)
+- logTestConnection · function · L787-L809 — func logTestConnection(c Config, capt *llmrec.Capture)
+- clipBody · function · L813-L828 — func clipBody(s string) string
+- TestConnection · function · L833-L910 — func TestConnection(ctx context.Context, c Config) (time.Duration, string, error)
+- emptyReplyError · function · L915-L931 — func emptyReplyError(p *connTestProvider) error
+- connTestProvider · struct · L935-L940 — connTestProvider
+- Stream · method · L942-L961 — func (p *connTestProvider) Stream(ctx context.Context, req llm.CompletionRequest) iter.Seq2[llm.StreamEvent, error]
+- Complete · method · L963-L980 — func (p *connTestProvider) Complete(ctx context.Context, req llm.CompletionRequest) (llm.Message, string, llm.Usage, error)
+- isToolCallStopReason · function · L982-L989 — func isToolCallStopReason(stopReason string) bool

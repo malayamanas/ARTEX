@@ -88,8 +88,8 @@ func TestPlannerSearchNoticeFilteredReaders(t *testing.T) {
 }
 
 func TestPlannerGrepStoredPrompt(t *testing.T) {
-	t.Setenv("ARTEX_TOOL_RAG", "1")
-	t.Setenv("ARTEX_TOOL_RAG_TOPK", "1")
+	t.Setenv("PURPLESPIDER_TOOL_RAG", "1")
+	t.Setenv("PURPLESPIDER_TOOL_RAG_TOPK", "1")
 	d := testDB(t)
 	defer d.Close()
 	oldPrompt, oldResolve := PromptOverride(), ToolResolve()

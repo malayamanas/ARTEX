@@ -1,0 +1,23 @@
+# db/exploration_sources.go
+
+- DirectSourceStore · struct · L13-L16 — DirectSourceStore
+- DirectSourceStores · method · L22-L24 — func (s *ExplorationStore) DirectSourceStores() ([]DirectSourceStore, error)
+- DirectSourceStoresContext · method · L26-L47 — func (s *ExplorationStore) DirectSourceStoresContext(ctx context.Context) ([]DirectSourceStore, error)
+- TaskID · method · L51-L61 — func (s *ExplorationStore) TaskID() (int64, error)
+- markInheritedNode · function · L63-L70 — func markInheritedNode(n *Node, taskID int64) *Node
+- markInheritedActivities · function · L72-L78 — func markInheritedActivities(in []Activity, taskID int64) []Activity
+- inheritedIntentTerminal · function · L80-L87 — func inheritedIntentTerminal(state string) bool
+- ListByKindWithSources · method · L93-L115 — func (s *ExplorationStore) ListByKindWithSources(kind string, limit int) ([]*Node, error)
+- ListByKindPageWithSources · method · L123-L162 — func (s *ExplorationStore) ListByKindPageWithSources(kind string, before int64, limit int, q string) (nodes []*Node, hasMore bool, total int, err error)
+- GetNodeWithSources · method · L167-L169 — func (s *ExplorationStore) GetNodeWithSources(id int64) (*Node, error)
+- GetNodeWithSourcesContext · method · L171-L193 — func (s *ExplorationStore) GetNodeWithSourcesContext(ctx context.Context, id int64) (*Node, error)
+- FindingIntentsWithSources · method · L197-L214 — func (s *ExplorationStore) FindingIntentsWithSources() (map[int64]int64, error)
+- ActivityTraceWithSources · method · L218-L244 — func (s *ExplorationStore) ActivityTraceWithSources(nodeID int64, limit int) ([]Activity, error)
+- ActivityListWithSources · method · L249-L276 — func (s *ExplorationStore) ActivityListWithSources(nodeID, sinceID int64, limit int) ([]Activity, int64, error)
+- ActivityDetailWithSources · method · L282-L292 — func (s *ExplorationStore) ActivityDetailWithSources(id int64) (string, error)
+- ActivityTraceSearchWithSources · method · L297-L299 — func (s *ExplorationStore) ActivityTraceSearchWithSources(nodeID int64, q string, limit int) ([]Activity, error)
+- ActivityTraceSearchWithSourcesContext · method · L303-L338 — func (s *ExplorationStore) ActivityTraceSearchWithSourcesContext(ctx context.Context, nodeID int64, q string, limit int) ([]Activity, error)
+- ActivityTraceSearchAllWithSources · method · L343-L345 — func (s *ExplorationStore) ActivityTraceSearchAllWithSources(excludeNodeID int64, q string, limit int) ([]Activity, error)
+- ActivityTraceSearchAllWithSourcesContext · method · L349-L373 — func (s *ExplorationStore) ActivityTraceSearchAllWithSourcesContext(ctx context.Context, excludeNodeID int64, q string, limit int, includeDetail bool) ([]Activity, error)
+- ActivityByIDsWithSources · method · L378-L396 — func (s *ExplorationStore) ActivityByIDsWithSources(ids []int64) ([]Activity, error)
+- AssetRefsWithSources · method · L401-L426 — func (s *ExplorationStore) AssetRefsWithSources(assetID int64) ([]AssetRef, error)

@@ -1,0 +1,22 @@
+# server/target_fingerprint_test.go
+
+- fingerprintRoundTripFunc · type · L26-L26 — fingerprintRoundTripFunc func(*http.Request) (*http.Response, error)
+- RoundTrip · method · L28-L30 — func (f fingerprintRoundTripFunc) RoundTrip(req *http.Request) (*http.Response, error)
+- TestProbeHeadThenGetDrainsFingerprintRecordLimit · function · L32-L57 — func TestProbeHeadThenGetDrainsFingerprintRecordLimit(t *testing.T)
+- TestProbeHeadThenGetSlowDrainDoesNotStarveFollowingProbe · function · L59-L94 — func TestProbeHeadThenGetSlowDrainDoesNotStarveFollowingProbe(t *testing.T)
+- blockingReadCloser · struct · L96-L100 — blockingReadCloser
+- newBlockingReadCloser · function · L102-L104 — func newBlockingReadCloser(ctx context.Context) *blockingReadCloser
+- Read · method · L106-L113 — func (r *blockingReadCloser) Read([]byte) (int, error)
+- Close · method · L115-L120 — func (r *blockingReadCloser) Close() error
+- countingReadCloser · struct · L122-L126 — countingReadCloser
+- Read · method · L128-L132 — func (r *countingReadCloser) Read(p []byte) (int, error)
+- Close · method · L134-L137 — func (r *countingReadCloser) Close() error
+- TestAsyncFingerprintParticipatesInTaskDeleteBarrier · function · L139-L207 — func TestAsyncFingerprintParticipatesInTaskDeleteBarrier(t *testing.T)
+- TestAsyncFingerprintContinuesWhileTaskPaused · function · L209-L272 — func TestAsyncFingerprintContinuesWhileTaskPaused(t *testing.T)
+- TestUntrustedOriginDoesNotStoreFingerprintFactWithCapture · function · L274-L327 — func TestUntrustedOriginDoesNotStoreFingerprintFactWithCapture(t *testing.T)
+- TestMidBodyOriginFailureDoesNotStoreFingerprintFactWithCapture · function · L329-L388 — func TestMidBodyOriginFailureDoesNotStoreFingerprintFactWithCapture(t *testing.T)
+- TestTargetFingerprintFactAndWarningsTableDriven · function · L390-L609 — func TestTargetFingerprintFactAndWarningsTableDriven(t *testing.T)
+- TestFingerprintExtraProbesRespectPolicyUnit · function · L611-L672 — func TestFingerprintExtraProbesRespectPolicyUnit(t *testing.T)
+- TestFingerprintExtraProbesDistinguishSandboxDNSFromPolicyDenial · function · L674-L719 — func TestFingerprintExtraProbesDistinguishSandboxDNSFromPolicyDenial(t *testing.T)
+- TestFingerprintExtraProbesPropagatePolicyBlockedRedirects · function · L721-L807 — func TestFingerprintExtraProbesPropagatePolicyBlockedRedirects(t *testing.T)
+- TestFingerprintExtraProbesRespectURLBlockRules · function · L809-L913 — func TestFingerprintExtraProbesRespectURLBlockRules(t *testing.T)

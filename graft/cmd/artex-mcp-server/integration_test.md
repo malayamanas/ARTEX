@@ -1,0 +1,24 @@
+# cmd/artex-mcp-server/integration_test.go
+
+- TestMain · function · L23-L31 — func TestMain(m *testing.M)
+- TestMCPFindingRetestListingPG · function · L36-L316 — func TestMCPFindingRetestListingPG(t *testing.T)
+- decodeFindingRetests · function · L318-L330 — func decodeFindingRetests(t *testing.T, raw string) []db.FindingRetest
+- decodeActiveRetests · function · L332-L344 — func decodeActiveRetests(t *testing.T, raw string) []db.ActiveFindingRetest
+- assertFindingRetestsShape · function · L346-L365 — func assertFindingRetestsShape(t *testing.T, raw string)
+- assertActiveRetestsCompactShape · function · L367-L398 — func assertActiveRetestsCompactShape(t *testing.T, raw string)
+- filterActiveRetests · function · L400-L412 — func filterActiveRetests(items []db.ActiveFindingRetest, findingIDs ...int64) []db.ActiveFindingRetest
+- callMCPTool · function · L414-L452 — func callMCPTool(t *testing.T, srv *mcpServer, name string, args map[string]any) (text string, isErr bool)
+- callMCPToolOK · function · L454-L461 — func callMCPToolOK(t *testing.T, srv *mcpServer, name string, args map[string]any) string
+- callMCPToolErr · function · L463-L470 — func callMCPToolErr(t *testing.T, srv *mcpServer, name string, args map[string]any) string
+- loginForTestToken · function · L472-L502 — func loginForTestToken(t *testing.T, baseURL, username, password string) string
+- TestMaxTaskCompanyCountMatchesDB · function · L507-L512 — func TestMaxTaskCompanyCountMatchesDB(t *testing.T)
+- TestMCPCreateTaskTurboDefaultAndScopeApprovalPG · function · L517-L778 — func TestMCPCreateTaskTurboDefaultAndScopeApprovalPG(t *testing.T)
+- createdTaskResp · struct · L780-L787 — createdTaskResp
+- createTaskViaMCP · function · L789-L804 — func createTaskViaMCP(t *testing.T, srv *mcpServer, pg *db.DB, args map[string]any) createdTaskResp
+- countTurboChangedActivity · function · L806-L813 — func countTurboChangedActivity(t *testing.T, pg *db.DB, expID int64) int
+- verifyCompanyScopeRow · function · L815-L837 — func verifyCompanyScopeRow(t *testing.T, pg *db.DB, taskID, companyID int64)
+- TestValidFindingStatusesMatchDB · function · L843-L859 — func TestValidFindingStatusesMatchDB(t *testing.T)
+- TestMCPSetFindingStatusPG · function · L863-L1065 — func TestMCPSetFindingStatusPG(t *testing.T)
+- assertFindingDTOStatus · function · L1067-L1084 — func assertFindingDTOStatus(t *testing.T, raw string, wantID int64, wantStatus string)
+- assertStoredFindingAndNodeStatus · function · L1086-L1106 — func assertStoredFindingAndNodeStatus(t *testing.T, pg *db.DB, findingID, nodeID int64, wantStatus, wantNodeStatus string)
+- assertGoalNodeState · function · L1108-L1117 — func assertGoalNodeState(t *testing.T, es *db.ExplorationStore, goalID int64, wantState string)

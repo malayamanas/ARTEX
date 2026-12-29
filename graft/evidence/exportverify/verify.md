@@ -1,0 +1,35 @@
+# evidence/exportverify/verify.go
+
+- Limits · struct · L43-L48 — Limits
+- DefaultLimits · function · L67-L74 — func DefaultLimits() Limits
+- validate · method · L76-L88 — func (l Limits) validate() error
+- Pin · type · L91-L91 — Pin string
+- Outcome · type · L100-L100 — Outcome string
+- Failure · struct · L117-L123 — Failure
+- String · method · L125-L135 — func (f Failure) String() string
+- Result · struct · L138-L155 — Result
+- fail · method · L157-L163 — func (r *Result) fail(f Failure)
+- ParsePin · function · L167-L180 — func ParsePin(s string) (string, error)
+- isSHA256Hex · function · L182-L193 — func isSHA256Hex(s string) bool
+- VerifyFile · function · L198-L276 — func VerifyFile(path, expected string, limits Limits) Result
+- preflight · function · L282-L327 — func preflight(r io.ReaderAt, size int64, limits Limits) error
+- group · struct · L331-L335 — group
+- checkEntries · function · L337-L410 — func checkEntries(files []*zip.File, limits Limits, res *Result)
+- isEvidencePath · function · L414-L425 — func isEvidencePath(segs []string) bool
+- isID · function · L429-L432 — func isID(s string) bool
+- badName · function · L434-L452 — func badName(name string) string
+- quote · function · L455-L460 — func quote(name string) string
+- readReason · function · L462-L470 — func readReason(err error) string
+- entryReader · struct · L474-L477 — entryReader
+- Read · method · L479-L485 — func (r *entryReader) Read(p []byte) (int, error)
+- openEntry · function · L492-L499 — func openEntry(e *zip.File) (*entryReader, error)
+- drain · function · L503-L514 — func drain(e *zip.File, h hash.Hash) (int64, error)
+- checkGroup · function · L516-L587 — func checkGroup(g *group, limits Limits, res *Result)
+- checkRendered · function · L593-L622 — func checkRendered(e *zip.File, file, head, wantHash string, wantLen int64, fail func(file, check, format string, args ...any))
+- snapshot · struct · L626-L643 — snapshot
+- manifest · struct · L654-L660 — manifest
+- parseManifest · function · L662-L707 — func parseManifest(raw []byte) (manifest, error)
+- classifyKeys · function · L709-L729 — func classifyKeys(obj map[string]json.RawMessage, known, required []string, what string) (unknown int, err error)
+- rejectDuplicateKeys · function · L733-L785 — func rejectDuplicateKeys(raw []byte) error
+- snapshotIdentity · function · L790-L801 — func snapshotIdentity(s snapshot) string
+- SnapshotIdentity · function · L805-L819 — func SnapshotIdentity(snapshotJSON []byte) (id string, recognized bool, err error)

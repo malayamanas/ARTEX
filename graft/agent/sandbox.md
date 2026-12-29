@@ -1,0 +1,65 @@
+# agent/sandbox.go
+
+- SandboxRunner · interface · L31-L34 — SandboxRunner
+- sandboxHealthRunner · interface · L38-L40 — sandboxHealthRunner
+- SandboxExecutor · struct · L55-L82 — SandboxExecutor
+- UpdateNeverCIDRs · method · L88-L104 — func (ex *SandboxExecutor) UpdateNeverCIDRs(cidrs []string)
+- NeverPrefixes · method · L109-L112 — func (ex *SandboxExecutor) NeverPrefixes(ctx context.Context) []netip.Prefix
+- hasHealthRunner · method · L114-L120 — func (ex *SandboxExecutor) hasHealthRunner() bool
+- neverPrefixesState · method · L125-L143 — func (ex *SandboxExecutor) neverPrefixesState(ctx context.Context) ([]netip.Prefix, bool)
+- refreshNeverPrefixes · method · L145-L205 — func (ex *SandboxExecutor) refreshNeverPrefixes(ctx context.Context) ([]netip.Prefix, bool)
+- fetchNeverPrefixes · method · L207-L253 — func (ex *SandboxExecutor) fetchNeverPrefixes(hr sandboxHealthRunner, wait chan struct{}, startVersion uint64, timeout time.Duration)
+- SetSandboxExecutor · function · L258-L260 — func SetSandboxExecutor(ex *SandboxExecutor)
+- CurrentSandboxExecutor · function · L263-L265 — func CurrentSandboxExecutor() *SandboxExecutor
+- SandboxRequired · function · L268-L271 — func SandboxRequired() bool
+- SandboxContextMissing · function · L274-L277 — func SandboxContextMissing(ctx context.Context) bool
+- SandboxRunInfo · struct · L280-L316 — SandboxRunInfo
+- sandboxCtxKey · struct · L318-L318 — sandboxCtxKey
+- WithSandboxRunInfo · function · L321-L328 — func WithSandboxRunInfo(ctx context.Context, info SandboxRunInfo) context.Context
+- CurrentSandboxRunInfo · function · L331-L355 — func CurrentSandboxRunInfo(ctx context.Context) (SandboxRunInfo, error)
+- SandboxRunInfoFromContext · function · L358-L364 — func SandboxRunInfoFromContext(ctx context.Context) (SandboxRunInfo, bool)
+- ResolveSandboxRunInfo · function · L369-L372 — func ResolveSandboxRunInfo(ctx context.Context) (SandboxRunInfo, bool)
+- containerWorkdir · function · L375-L384 — func containerWorkdir(taskDir, workingDir string) string
+- ExecInSandbox · function · L389-L391 — func ExecInSandbox(ctx context.Context, argv []string, workingDir string, timeoutMS int, env []string) (sandbox.ExecResponse, error)
+- execInSandbox · function · L397-L463 — func execInSandbox(ctx context.Context, argv []string, workingDir string, timeoutMS int, env []string, notifyUnavailable bool) (sandbox.ExecResponse, error)
+- sandboxCapture · function · L469-L482 — func sandboxCapture(ex *SandboxExecutor) *sandbox.ExecCapture
+- CaptureState · method · L488-L490 — func (ex *SandboxExecutor) CaptureState() *sandbox.ExecCapture
+- sandboxBashTool · struct · L494-L496 — sandboxBashTool
+- Call · method · L506-L514 — func (t *sandboxBashTool) Call(ctx context.Context, input json.RawMessage, tc *actool.ToolContext) (actool.Result, error)
+- withBashLoop · function · L520-L607 — func withBashLoop(ctx context.Context, tc *actool.ToolContext, command string, run func(ctx context.Context, tc *actool.ToolContext, preempted *atomic.Bool) (actool.Result, error)) (actool.Result, error)
+- callBash · method · L609-L641 — func (t *sandboxBashTool) callBash(ctx context.Context, input json.RawMessage, tc *actool.ToolContext, preempted *atomic.Bool) (actool.Result, error)
+- sandboxExecError · function · L645-L659 — func sandboxExecError(tool string, err error, preempted *atomic.Bool) actool.Result
+- formatPreemptedSandboxExecResult · function · L661-L683 — func formatPreemptedSandboxExecResult(resp sandbox.ExecResponse, tc *actool.ToolContext) actool.Result
+- FormatSandboxOutput · function · L693-L709 — func FormatSandboxOutput(stdout, stderr string) string
+- splitPolicyDiagnostics · function · L713-L725 — func splitPolicyDiagnostics(stderr string) (diag, rest []string)
+- formatSandboxExecResult · function · L727-L751 — func formatSandboxExecResult(resp sandbox.ExecResponse, tc *actool.ToolContext) actool.Result
+- panelCommonNeverPrefixes · function · L765-L776 — func panelCommonNeverPrefixes() []netip.Prefix
+- parseNeverPrefix · function · L778-L807 — func parseNeverPrefix(raw string) (netip.Prefix, bool)
+- parseNeverPrefixes · function · L809-L820 — func parseNeverPrefixes(raw []string) []netip.Prefix
+- appendUniquePrefix · function · L822-L827 — func appendUniquePrefix(dst []netip.Prefix, pfx netip.Prefix) []netip.Prefix
+- sandboxNeverPrefixes · function · L829-L845 — func sandboxNeverPrefixes(ctx context.Context, info SandboxRunInfo) ([]netip.Prefix, bool)
+- SandboxEgressPolicy · function · L852-L906 — func SandboxEgressPolicy(ctx context.Context) *sandbox.EgressPolicy
+- RecordingProxyPin · type · L915-L915 — RecordingProxyPin func(ctx context.Context, local net.Addr, taskID string, dial func(ctx context.Context, network, target string, open func(ctx context.Context, network, addr string) (net.Conn, error)) (net.Conn, error)) (release func(), err error)
+- RecordingProxyTaskURL · type · L919-L919 — RecordingProxyTaskURL func(rawURL, taskID string, paced bool) string
+- RecordingProxyPanelURL · type · L923-L923 — RecordingProxyPanelURL func() string
+- recordingProxyRegistration · struct · L929-L932 — recordingProxyRegistration
+- SetSandboxRecordingProxy · function · L949-L955 — func SetSandboxRecordingProxy(proxyURL string, pin RecordingProxyPin)
+- SetRecordingProxyTaskURL · function · L960-L966 — func SetRecordingProxyTaskURL(fn RecordingProxyTaskURL)
+- SetRecordingProxyPanelURL · function · L971-L977 — func SetRecordingProxyPanelURL(fn RecordingProxyPanelURL)
+- RecordingProxyPanelURLFor · function · L982-L994 — func RecordingProxyPanelURLFor(proxyURL string) string
+- recordingProxyHopFor · function · L1000-L1028 — func recordingProxyHopFor(proxy string) string
+- RecordingProxyPinnedDialContext · function · L1035-L1066 — func RecordingProxyPinnedDialContext(proxyURL string, baseDial func(ctx context.Context, network, addr string) (net.Conn, error)) func(ctx context.Context, network, addr string) (net.Conn, error)
+- RecordingProxyTaskURLFor · function · L1073-L1089 — func RecordingProxyTaskURLFor(proxyURL, taskID string, paced bool) string
+- recordingProxyTaskID · function · L1093-L1118 — func recordingProxyTaskID(ctx context.Context, policy *sandbox.EgressPolicy) string
+- SandboxProxyHop · function · L1128-L1130 — func SandboxProxyHop(proxy string) string
+- dialRecordingProxyHop · function · L1138-L1163 — func dialRecordingProxyHop(ctx context.Context, label string, policy *sandbox.EgressPolicy, policyFn func(context.Context) *sandbox.EgressPolicy, hop, network string, baseDial func(ctx context.Context, network, addr string) (net.Conn, error)) (net.Conn, error)
+- pinnedHopConn · struct · L1167-L1171 — pinnedHopConn
+- Close · method · L1173-L1176 — func (c *pinnedHopConn) Close() error
+- proxyHostPort · function · L1181-L1194 — func proxyHostPort(raw string) string
+- SandboxScopeDialContext · function · L1202-L1204 — func SandboxScopeDialContext(label string, policy *sandbox.EgressPolicy, baseDial func(ctx context.Context, network, addr string) (net.Conn, error)) func(ctx context.Context, network, addr string) (net.Conn, error)
+- SandboxScopeDialContextVia · function · L1210-L1212 — func SandboxScopeDialContextVia(label string, policy *sandbox.EgressPolicy, hop string, baseDial func(ctx context.Context, network, addr string) (net.Conn, error)) func(ctx context.Context, network, addr string) (net.Conn, error)
+- sandboxScopeDialContextDynamic · function · L1214-L1254 — func sandboxScopeDialContextDynamic(label string, policyFn func(context.Context) *sandbox.EgressPolicy, hop string, baseDial func(ctx context.Context, network, addr string) (net.Conn, error)) func(ctx context.Context, network, addr string) (net.Conn, error)
+- sandboxRedirectCheck · function · L1260-L1265 — func sandboxRedirectCheck(policy *sandbox.EgressPolicy, check func(*http.Request, []*http.Request) error) func(*http.Request, []*http.Request) error
+- sandboxRedirectCheckDynamic · function · L1267-L1281 — func sandboxRedirectCheckDynamic(policyFn func(context.Context) *sandbox.EgressPolicy, check func(*http.Request, []*http.Request) error) func(*http.Request, []*http.Request) error
+- sandboxScopeWebFetchTool · struct · L1285-L1289 — sandboxScopeWebFetchTool
+- Call · method · L1291-L1311 — func (t *sandboxScopeWebFetchTool) Call(ctx context.Context, input json.RawMessage, tc *actool.ToolContext) (actool.Result, error)

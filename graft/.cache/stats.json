@@ -1,0 +1,18 @@
+{
+  "nodeCount": 27523,
+  "edgeCount": 80582,
+  "languages": [
+    "go",
+    "javascript",
+    "python",
+    "tsx",
+    "typescript"
+  ],
+  "totalCount": 27523,
+  "readyCount": 0,
+  "staleCount": 0,
+  "dirty": true,
+  "syncing": false,
+  "syncedAt": "2026-12-29T10:28:26.267Z",
+  "lastFile": "auth.ts"
+}

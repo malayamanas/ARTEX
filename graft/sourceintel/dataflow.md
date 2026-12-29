@@ -1,0 +1,25 @@
+# sourceintel/dataflow.go
+
+- codeBlock · struct · L21-L36 — codeBlock
+- input · struct · L39-L43 — input
+- flowReader · struct · L100-L108 — flowReader
+- attributeSinks · function · L112-L148 — func attributeSinks(lang string, lines []string, routes []SourceRoute, sinks []SourceSink)
+- withKeys · function · L150-L158 — func withKeys(set map[string]bool, keys []string) map[string]bool
+- push · method · L160-L173 — func (f *flowReader) push(b *codeBlock)
+- top · method · L175-L175 — func (f *flowReader) top() *codeBlock
+- pop · method · L177-L177 — func (f *flowReader) pop()
+- enter · method · L180-L207 — func (f *flowReader) enter(i int, lines []string)
+- indentOf · function · L209-L209 — func indentOf(line string) int
+- enterPython · method · L213-L221 — func (f *flowReader) enterPython(line, trimmed string) bool
+- class · method · L224-L231 — func (f *flowReader) class() string
+- declared · method · L233-L250 — func (f *flowReader) declared(i int, line string) *codeBlock
+- leave · method · L254-L277 — func (f *flowReader) leave(i int, line string)
+- over · method · L282-L294 — func (f *flowReader) over(b *codeBlock, line string, braces bool) bool
+- function · method · L298-L320 — func (f *flowReader) function() (name string, line int)
+- follow · method · L323-L374 — func (f *flowReader) follow(line string)
+- param · method · L378-L414 — func (f *flowReader) param(code string) input
+- variable · method · L416-L427 — func (f *flowReader) variable(name string) input
+- arguments · method · L432-L467 — func (f *flowReader) arguments(b *codeBlock, signature []string) int
+- firstGroup · function · L469-L476 — func firstGroup(m []string) string
+- codeOf · function · L480-L525 — func codeOf(line string) string
+- codeLines · function · L529-L596 — func codeLines(lang string, lines []string) []string

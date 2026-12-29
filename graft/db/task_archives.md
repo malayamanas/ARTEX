@@ -1,0 +1,36 @@
+# db/task_archives.go
+
+- IsTaskArchiveFormatSupported · function · L24-L26 — func IsTaskArchiveFormatSupported(version int) bool
+- TaskArchive · struct · L53-L81 — TaskArchive
+- TaskArchiveBlockers · method · L95-L111 — func (d *DB) TaskArchiveBlockers() (map[int64]int64, error)
+- TaskArchiveBlocker · method · L116-L123 — func (d *DB) TaskArchiveBlocker(taskID int64) (int64, error)
+- TaskArchivePage · struct · L125-L130 — TaskArchivePage
+- TaskArchiveSnapshot · struct · L135-L148 — TaskArchiveSnapshot
+- scanTaskArchive · function · L150-L184 — func scanTaskArchive(sc interface{ Scan(...any) error }) (*TaskArchive, error)
+- GetTaskArchive · method · L194-L200 — func (d *DB) GetTaskArchive(id int64) (*TaskArchive, error)
+- GetTaskArchiveByTask · method · L202-L208 — func (d *DB) GetTaskArchiveByTask(taskID int64) (*TaskArchive, error)
+- ListTaskArchives · method · L210-L242 — func (d *DB) ListTaskArchives(search, state string, page, size int) (TaskArchivePage, error)
+- QueueTaskArchive · method · L246-L329 — func (d *DB) QueueTaskArchive(taskID int64) (*TaskArchive, error)
+- QueueTaskArchiveRestore · method · L331-L339 — func (d *DB) QueueTaskArchiveRestore(id int64) (*TaskArchive, error)
+- QueueTaskArchiveDelete · method · L341-L370 — func (d *DB) QueueTaskArchiveDelete(id int64) (*TaskArchive, error)
+- RecoverTaskArchiveJobs · method · L375-L384 — func (d *DB) RecoverTaskArchiveJobs() error
+- ClaimTaskArchiveJob · method · L388-L412 — func (d *DB) ClaimTaskArchiveJob(ctx context.Context) (*TaskArchive, error)
+- UpdateTaskArchiveProgress · method · L414-L428 — func (d *DB) UpdateTaskArchiveProgress(id int64, phase string, progress int) error
+- AppendTaskArchiveWarning · method · L430-L436 — func (d *DB) AppendTaskArchiveWarning(id int64, warning string) error
+- TaskArchiveIDForTask · method · L441-L451 — func (d *DB) TaskArchiveIDForTask(taskID int64) (int64, error)
+- TaskArchiveOutcome · struct · L455-L459 — TaskArchiveOutcome
+- ReadTaskArchiveOutcome · method · L464-L478 — func (d *DB) ReadTaskArchiveOutcome(ctx context.Context, id int64) (*TaskArchiveOutcome, error)
+- IsTaskArchiveRestored · method · L480-L488 — func (d *DB) IsTaskArchiveRestored(id int64) (bool, error)
+- FailTaskArchiveJob · method · L490-L504 — func (d *DB) FailTaskArchiveJob(id int64, activeState string, cause error) error
+- queryArchiveRows · function · L506-L519 — func queryArchiveRows(q interface { Query(query string, args ...any) (*sql.Rows, error) }, inner string, args ...any) (json.RawMessage, int64, error)
+- encodeArchiveRows · function · L521-L545 — func encodeArchiveRows(rows interface { Next() bool Scan(dest ...any) error Err() error }) (json.RawMessage, int64, error)
+- writeArchiveRows · function · L547-L574 — func writeArchiveRows(rows interface { Next() bool Scan(dest ...any) error Err() error }, writer io.Writer) (int64, error)
+- streamArchiveRows · function · L576-L585 — func streamArchiveRows(q interface { Query(query string, args ...any) (*sql.Rows, error) }, writer io.Writer, inner string, args ...any) (int64, error)
+- rawRowCount · function · L587-L593 — func rawRowCount(raw json.RawMessage) int64
+- archiveAssetIDsQuery · function · L595-L604 — func archiveAssetIDsQuery() string
+- SnapshotTaskArchive · method · L609-L611 — func (d *DB) SnapshotTaskArchive(taskID int64) (*TaskArchiveSnapshot, error)
+- SnapshotTaskArchiveWithLLMRecords · method · L616-L621 — func (d *DB) SnapshotTaskArchiveWithLLMRecords(taskID int64, llmRecords io.Writer) (*TaskArchiveSnapshot, error)
+- snapshotTaskArchive · method · L634-L725 — func (d *DB) snapshotTaskArchive(taskID int64, llmRecords io.Writer) (*TaskArchiveSnapshot, error)
+- archiveAssetMetadata · function · L727-L783 — func archiveAssetMetadata(tx *sql.Tx, taskID, expID int64, assetRows json.RawMessage) ([]int64, []int64, []string, []string, error)
+- taskArchiveAggregates · function · L785-L852 — func taskArchiveAggregates(tx *sql.Tx, taskID, expID int64) (map[string]any, error)
+- jsonInt64 · function · L854-L867 — func jsonInt64(value any) (int64, bool)

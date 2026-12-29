@@ -1,0 +1,27 @@
+# intercept/stateful_guard_oneliner.go
+
+- oneLinerNamesMutatingCall · function · L37-L55 — func oneLinerNamesMutatingCall(text string) bool
+- oneLinerMatchIsPrinted · function · L71-L84 — func oneLinerMatchIsPrinted(text string, loc []int, idx *statementIndex) bool
+- regexInterpScan · struct · L90-L95 — regexInterpScan
+- regexInterpFrame · struct · L97-L100 — regexInterpFrame
+- regexMatchInInterpolation · method · L111-L174 — func (idx *statementIndex) regexMatchInInterpolation(text string, span [2]int, matchStart int) bool
+- statementIndex · struct · L199-L210 — statementIndex
+- stmtScan · struct · L221-L235 — stmtScan
+- newStatementIndex · function · L237-L239 — func newStatementIndex(text string) *statementIndex
+- startBefore · method · L243-L252 — func (idx *statementIndex) startBefore(end int) int
+- regexSpanAt · method · L255-L264 — func (idx *statementIndex) regexSpanAt(pos int) ([2]int, bool)
+- scanTo · method · L271-L286 — func (idx *statementIndex) scanTo(stmtStart, upto int) *stmtScan
+- readKeyword · method · L290-L315 — func (scan *stmtScan) readKeyword(text string)
+- advance · method · L321-L355 — func (scan *stmtScan) advance(idx *statementIndex, upto int)
+- feedCurl · method · L360-L374 — func (scan *stmtScan) feedCurl(segment string)
+- feedByte · method · L379-L407 — func (scan *stmtScan) feedByte(b byte, pos int)
+- build · method · L409-L482 — func (idx *statementIndex) build()
+- regexLiteralEnd · function · L495-L520 — func regexLiteralEnd(text string, i, end int, cache *regexScanCache) (int, bool)
+- regexScanCache · struct · L534-L536 — regexScanCache
+- newRegexScanCache · function · L546-L548 — func newRegexScanCache() *regexScanCache
+- closingSlash · method · L554-L622 — func (c *regexScanCache) closingSlash(text string, pos, end int) int
+- regexScanStep · function · L627-L668 — func regexScanStep(text string, j, state int) (int, int)
+- regexCanStartAt · function · L672-L698 — func regexCanStartAt(text string, i int) bool
+- hashStartsComment · function · L707-L725 — func hashStartsComment(text string, i int) bool
+- isIdentifierByte · function · L729-L731 — func isIdentifierByte(b byte) bool
+- oneLinerMatchIsCode · function · L735-L752 — func oneLinerMatchIsCode(text string, loc []int, idx *statementIndex) bool

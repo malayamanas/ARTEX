@@ -1,0 +1,40 @@
+# jepa_service/src/jepa_service/serve.py
+
+- BadRequest · class · L51-L52 — class BadRequest(Exception)
+- Model · class · L55-L63 — class Model
+- __init__ · method · L58-L59 — def __init__(self, net=None, calib=None, model_id=UNTRAINED, device="cpu")
+- trained · method · L62-L63 — def trained(self)
+- load_model · function · L66-L71 — def load_model(path, device)
+- _bounded · function · L74-L76 — def _bounded(x, hi)
+- score · function · L79-L104 — def score(model, items, with_next)
+- batch · function · L86-L87 — def batch(key, encode)
+- _parse · function · L107-L111 — def _parse(body)
+- parse_items · function · L114-L131 — def parse_items(body, keys)
+- App · class · L134-L162 — class App
+- __init__ · method · L137-L151 — def __init__(self, token, checkpoint_path, device="cpu")
+- current · method · L153-L155 — def current(self)
+- reload · method · L157-L162 — def reload(self)
+- _info · function · L165-L166 — def _info(model)
+- route_health · function · L169-L170 — def route_health(app, _body)
+- route_score · function · L173-L176 — def route_score(app, body)
+- route_observe · function · L179-L182 — def route_observe(app, body)
+- route_reload · function · L185-L194 — def route_reload(app, body)
+- Handler · class · L205-L290 — class Handler(BaseHTTPRequestHandler)
+- __getattr__ · method · L210-L215 — def __getattr__(self, name): # Every method, known or not, goes through the same checks, so that # an unauthenticated request never learns more than 401.
+- _handle · method · L217-L236 — def _handle(self)
+- _authorized · method · L238-L245 — def _authorized(self, token)
+- _read_body · method · L247-L265 — def _read_body(self)
+- _reply · method · L267-L283 — def _reply(self, status, obj=None)
+- send_error · method · L285-L287 — def send_error(self, code, message=None, explain=None): # Protocol errors found before routing: same JSON, nothing echoed.
+- log_message · method · L289-L290 — def log_message(self, format, *args)
+- json_bytes · function · L293-L294 — def json_bytes(obj)
+- _TCPServer · class · L297-L301 — class _TCPServer(ThreadingHTTPServer)
+- server_bind · method · L298-L301 — def server_bind(self): # HTTPServer.server_bind resolves the host name, which may query DNS.
+- _TCPServer6 · class · L304-L305 — class _TCPServer6(_TCPServer)
+- _parse_addr · function · L308-L320 — def _parse_addr(addr)
+- _unix_server · function · L323-L347 — def _unix_server(path)
+- UnixHTTPServer · class · L324-L325 — class UnixHTTPServer(socketserver.ThreadingMixIn, socketserver.UnixStreamServer)
+- _unexpanded · function · L350-L355 — def _unexpanded(token)
+- make_server · function · L358-L373 — def make_server(token, checkpoint_path, addr=("127.0.0.1", 0), device="cpu", uds=None)
+- _single_thread · function · L376-L384 — def _single_thread()
+- main · function · L387-L418 — def main()

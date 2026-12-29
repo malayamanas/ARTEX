@@ -1,0 +1,34 @@
+# server/clean_room_replay_test.go
+
+- replayTarget · struct · L34-L39 — replayTarget
+- requests · method · L41-L45 — func (rt *replayTarget) requests() []string
+- newReplayTarget · function · L47-L64 — func newReplayTarget(t *testing.T) *replayTarget
+- replayFixture · struct · L66-L73 — replayFixture
+- newReplayFixture · function · L78-L103 — func newReplayFixture(t *testing.T) *replayFixture
+- exec · method · L105-L110 — func (fx *replayFixture) exec(t *testing.T, query string, args ...any)
+- bind · method · L113-L127 — func (fx *replayFixture) bind(t *testing.T, id, role, method, path string, status int, header, body string)
+- openNetworkOnly · method · L131-L135 — func (fx *replayFixture) openNetworkOnly(t *testing.T)
+- report · method · L137-L142 — func (fx *replayFixture) report(t *testing.T, extra string)
+- replays · method · L146-L152 — func (fx *replayFixture) replays(t *testing.T) (n int)
+- ranModel · method · L155-L167 — func (fx *replayFixture) ranModel(t *testing.T, sent int)
+- TestCleanRoomReplayConfirmsWithoutAModel · function · L169-L246 — func TestCleanRoomReplayConfirmsWithoutAModel(t *testing.T)
+- TestCleanRoomReplayLeavesDoubtToTheSession · function · L249-L400 — func TestCleanRoomReplayLeavesDoubtToTheSession(t *testing.T)
+- TestCleanRoomReplayStopsWhenTheScopeIsWithdrawn · function · L404-L417 — func TestCleanRoomReplayStopsWhenTheScopeIsWithdrawn(t *testing.T)
+- TestCleanRoomReplayIsStoppedWithTheConversation · function · L419-L455 — func TestCleanRoomReplayIsStoppedWithTheConversation(t *testing.T)
+- TestCleanRoomReplayWaitsForAPlaceOnlyUntilTheStop · function · L458-L477 — func TestCleanRoomReplayWaitsForAPlaceOnlyUntilTheStop(t *testing.T)
+- TestCleanRoomReplayIsOffWithTheSwitch · function · L479-L489 — func TestCleanRoomReplayIsOffWithTheSwitch(t *testing.T)
+- reserve · method · L492-L503 — func (fx *replayFixture) reserve(t *testing.T) (*db.FindingRetest, *db.Conversation)
+- TestCleanRoomReplayReadsTheCurrentState · function · L506-L659 — func TestCleanRoomReplayReadsTheCurrentState(t *testing.T)
+- TestCleanRoomReplayChecksAgainOnTheOpenConnection · function · L663-L721 — func TestCleanRoomReplayChecksAgainOnTheOpenConnection(t *testing.T)
+- TestCleanRoomReplaySendCheckRechecksPinnedAddr · function · L725-L891 — func TestCleanRoomReplaySendCheckRechecksPinnedAddr(t *testing.T)
+- TestCleanRoomReplayTellsTheCaller · function · L894-L909 — func TestCleanRoomReplayTellsTheCaller(t *testing.T)
+- TestSettleReplayedCleanRoom · function · L913-L967 — func TestSettleReplayedCleanRoom(t *testing.T)
+- replayBinding · function · L970-L978 — func replayBinding(role, target, answer string, edit func(*db.TrafficEvidenceSnapshot)) db.FindingTrafficBinding
+- TestReplayExchangeIsAPlainReadSentAsRecorded · function · L980-L1122 — func TestReplayExchangeIsAPlainReadSentAsRecorded(t *testing.T)
+- asLink · function · L1125-L1127 — func asLink(snap *db.TrafficEvidenceSnapshot)
+- TestReplayExchangesAreBounded · function · L1129-L1180 — func TestReplayExchangesAreBounded(t *testing.T)
+- freshReply · function · L1182-L1196 — func freshReply(role, target string, status int, head, body string) (replayReply, error)
+- TestReplayReadsOnlyAnAnswerOfTheApplication · function · L1198-L1224 — func TestReplayReadsOnlyAnAnswerOfTheApplication(t *testing.T)
+- TestJudgeReplay · function · L1226-L1268 — func TestJudgeReplay(t *testing.T)
+- sent · struct · L1227-L1227 — sent
+- TestReplayEvidenceIsBoundedAndHoldsNoSecret · function · L1270-L1298 — func TestReplayEvidenceIsBoundedAndHoldsNoSecret(t *testing.T)

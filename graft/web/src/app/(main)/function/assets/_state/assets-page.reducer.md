@@ -1,0 +1,15 @@
+# web/src/app/(main)/function/assets/_state/assets-page.reducer.ts
+
+- NumberUpdate · type · L17-L17 — type NumberUpdate = number | ((prev: number) => number);
+- AssetsFilters · type · L19-L24 — type AssetsFilters = { /** Active tab: "company" or an asset type. */ tab: string; /** DSL search text for the active data tab. */ query: string; };
+- AssetsListInfo · type · L27-L33 — type AssetsListInfo = { /** Tab the rows belong to, so rows of another tab are never shown. */ rowsTab: string; dslError: string; /** Bumped to force a refetch with unchanged filters. */ refreshKey: number; };
+- AssetsMeta · type · L36-L39 — type AssetsMeta = { companies: Company[]; counts: Record<string, number>; };
+- AssetsDeleteDialog · type · L41-L45 — type AssetsDeleteDialog = { ids: number[]; open: boolean; deleting: boolean; };
+- CompanyDeleteDialog · type · L47-L52 — type CompanyDeleteDialog = { target: Company | null; /** Also delete the company's assets. */ deleteAssets: boolean; deleting: boolean; };
+- AssetsPageState · type · L54-L66 — type AssetsPageState = { filters: AssetsFilters; /** Zero-based pages. */ pagination: Pagination; /** Current server-side page of the active data tab; `loaded` is true once the first load for the tab finished. */ list: ListState<Asset>; listInfo: AssetsListInfo; meta: AssetsMeta; /** Selected asset IDs. */ selection: Set<number>; assetDelete: AssetsDeleteDialog; companyDelete: CompanyDeleteDialog; };
+- AssetsPageAction · type · L68-L89 — type AssetsPageAction = | PaginationAction | ListAction<Asset> | SelectionAction<number> | { type: "tabChanged"; tab: string } | { type: "queryChanged"; query: string } | { type: "pageSizeChanged"; size: NumberUpdate } | { type: "pageChanged"; page: NumberUpdate } | { type: "listLoaded"; tab: string; rows: Asset[]; total: number } | { type: "listLoadFailed"; tab: string; error: string } | { type: "companiesLoaded"; companies: Company[] } | { type: "countsLoaded"; counts: Record<string, number> } | { type: "refreshRequested" } | { type: "pageRowsToggled"; ids: number[] } | { type: "assetDeleteChanged"; patch: Partial<AssetsDeleteDialog> } | { type: "assetDeleteStarted" } | { type: "assetDeleteFinished" } | { type: "companyDeleteRequested"; company: Company } | { type: "companyDeleteDismissed" } | { type: "companyDeleteAssetsChanged"; deleteAssets: boolean } | { type: "companyDeleteStarted" } | { type: "companyDeleteFinished" };
+- resolve · function · L102-L104 — function resolve(update: NumberUpdate, prev: number): number
+- withPagination · function · L106-L108 — function withPagination(state: AssetsPageState, action: PaginationAction): AssetsPageState
+- withList · function · L110-L112 — function withList(state: AssetsPageState, action: ListAction<Asset>): AssetsPageState
+- withSelection · function · L114-L116 — function withSelection(state: AssetsPageState, action: SelectionAction<number>): AssetsPageState
+- assetsPageReducer · function · L118-L198 — function assetsPageReducer(state: AssetsPageState, action: AssetsPageAction): AssetsPageState

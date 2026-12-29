@@ -1,0 +1,60 @@
+# server/sharedbrowser.go
+
+- sharedBrowserConfig · struct · L72-L93 — sharedBrowserConfig
+- sbPage · struct · L96-L102 — sbPage
+- sbCaptcha · struct · L105-L109 — sbCaptcha
+- sbLease · struct · L112-L119 — sbLease
+- activeLocked · method · L122-L124 — func (l sbLease) activeLocked(now time.Time) bool
+- SharedBrowserStatus · struct · L127-L140 — SharedBrowserStatus
+- sharedBrowser · struct · L144-L180 — sharedBrowser
+- newSharedBrowser · function · L182-L192 — func newSharedBrowser(parent context.Context, cfg sharedBrowserConfig) *sharedBrowser
+- now · method · L194-L199 — func (b *sharedBrowser) now() time.Time
+- operatorLockTimeout · method · L201-L206 — func (b *sharedBrowser) operatorLockTimeout() time.Duration
+- operatorActiveLocked · method · L210-L221 — func (b *sharedBrowser) operatorActiveLocked(now time.Time) bool
+- profileDirFor · method · L224-L226 — func (b *sharedBrowser) profileDirFor(scope string) string
+- certSPKIHash · function · L230-L245 — func certSPKIHash(pemPath string) (string, error)
+- findChromium · function · L252-L313 — func findChromium() (string, error)
+- cand · struct · L282-L285 — cand
+- sharedBrowserArgs · function · L324-L368 — func sharedBrowserArgs(profileDir, proxy, caSPKI, goos string, headed bool) []string
+- Ensure · method · L372-L424 — func (b *sharedBrowser) Ensure(ctx context.Context, scope, proxy, caCertPath, holder string) error
+- EnsureTask · method · L433-L497 — func (b *sharedBrowser) EnsureTask(ctx context.Context, scope, proxy, caCertPath, holder, taskID string) error
+- IssueMCPEndpoint · method · L501-L516 — func (b *sharedBrowser) IssueMCPEndpoint(holder string) (endpoint string, revoke func(), err error)
+- requireHeadedDisplay · method · L526-L534 — func (b *sharedBrowser) requireHeadedDisplay() error
+- sharedBrowserProcessEnv · function · L540-L560 — func sharedBrowserProcessEnv(p ExecPrivilege, headed bool) []string
+- launch · method · L562-L609 — func (b *sharedBrowser) launch(ctx context.Context, scope, proxy, caSPKI string) error
+- isBrowserStderrNoise · function · L618-L629 — func isBrowserStderrNoise(line string) bool
+- drainBrowserLog · function · L631-L646 — func drainBrowserLog(r interface{ Read([]byte) (int, error) })
+- waitDevToolsPort · function · L650-L673 — func waitDevToolsPort(ctx context.Context, profileDir string, exited <-chan struct{}) (string, string, error)
+- watch · method · L677-L707 — func (b *sharedBrowser) watch(cmd *exec.Cmd, conn *cdpConn, exited <-chan struct{})
+- stopLocked · method · L709-L724 — func (b *sharedBrowser) stopLocked()
+- Stop · method · L727-L740 — func (b *sharedBrowser) Stop()
+- Running · method · L743-L747 — func (b *sharedBrowser) Running() bool
+- cdpTargetInfo · struct · L751-L756 — cdpTargetInfo
+- onEvent · method · L758-L864 — func (b *sharedBrowser) onEvent(method, sessionID string, params json.RawMessage)
+- newestPageLocked · method · L866-L875 — func (b *sharedBrowser) newestPageLocked() string
+- session · method · L878-L903 — func (b *sharedBrowser) session(ctx context.Context, targetID string) (string, *cdpConn, error)
+- Subscribe · method · L909-L931 — func (b *sharedBrowser) Subscribe() (<-chan []byte, func())
+- publish · method · L935-L944 — func (b *sharedBrowser) publish(ev []byte)
+- broadcastStatus · method · L946-L951 — func (b *sharedBrowser) broadcastStatus()
+- refreshScreencast · method · L955-L994 — func (b *sharedBrowser) refreshScreencast()
+- Status · method · L997-L1021 — func (b *sharedBrowser) Status() SharedBrowserStatus
+- SetOperator · method · L1027-L1038 — func (b *sharedBrowser) SetOperator(on bool)
+- takeControlLocked · method · L1040-L1046 — func (b *sharedBrowser) takeControlLocked(now time.Time)
+- SelectTab · method · L1049-L1060 — func (b *sharedBrowser) SelectTab(id string) error
+- viewedSession · method · L1063-L1076 — func (b *sharedBrowser) viewedSession(ctx context.Context) (string, *cdpConn, float64, float64, error)
+- sbInput · struct · L1080-L1094 — sbInput
+- Input · method · L1098-L1171 — func (b *sharedBrowser) Input(ctx context.Context, events []sbInput) error
+- onlyMouseMoves · function · L1173-L1180 — func onlyMouseMoves(events []sbInput) bool
+- Navigate · method · L1184-L1243 — func (b *sharedBrowser) Navigate(ctx context.Context, action, target string) error
+- normalizeBrowserURL · function · L1248-L1260 — func normalizeBrowserURL(in string) string
+- AgentGate · method · L1266-L1304 — func (b *sharedBrowser) AgentGate(ctx context.Context, holder, label, tool string) string
+- AgentDone · method · L1307-L1319 — func (b *sharedBrowser) AgentDone(holder string)
+- NoteAsk · method · L1323-L1337 — func (b *sharedBrowser) NoteAsk(holder string)
+- UsedRecentlyBy · method · L1340-L1344 — func (b *sharedBrowser) UsedRecentlyBy(holder string) bool
+- browserToolIsReadOnly · function · L1348-L1359 — func browserToolIsReadOnly(tool string) bool
+- classifyHumanCheck · function · L1383-L1401 — func classifyHumanCheck(pageURL string, frames []string, widget, text string) string
+- captchaFor · method · L1422-L1432 — func (b *sharedBrowser) captchaFor(ctx context.Context) (kind, url string, since time.Time)
+- scanCaptchas · method · L1435-L1464 — func (b *sharedBrowser) scanCaptchas(ctx context.Context)
+- inspectTab · method · L1466-L1500 — func (b *sharedBrowser) inspectTab(ctx context.Context, id, pageURL string) string
+- collectFrameURLs · function · L1503-L1520 — func collectFrameURLs(raw json.RawMessage, out []string) []string
+- captchaLoop · method · L1524-L1544 — func (b *sharedBrowser) captchaLoop(conn *cdpConn)

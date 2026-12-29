@@ -1,0 +1,31 @@
+# intercept/target_prompt.go
+
+- targetPrompt · struct · L18-L25 — targetPrompt
+- targetPromptFor · function · L33-L73 — func targetPromptFor(toolName string, input []byte, t TargetRequest) targetPrompt
+- promptToolName · function · L75-L77 — func promptToolName(name string) string
+- targetLiteral · function · L82-L123 — func targetLiteral(input []byte, t TargetRequest) string
+- commandText · function · L125-L134 — func commandText(toolName string, input []byte) string
+- shellTargetPrompt · function · L136-L210 — func shellTargetPrompt(command string, t TargetRequest, fallback targetPrompt) targetPrompt
+- nonNetworkArgumentPrompt · function · L212-L219 — func nonNetworkArgumentPrompt(name string, fallback targetPrompt) targetPrompt
+- shellHTTPDataLocation · function · L221-L231 — func shellHTTPDataLocation(command string, t TargetRequest) string
+- stringNamesTarget · function · L233-L245 — func stringNamesTarget(s string, t TargetRequest) bool
+- containsHostToken · function · L247-L264 — func containsHostToken(s, host string) bool
+- isHostTokenByte · function · L268-L270 — func isHostTokenByte(b byte) bool
+- queryParameterLocation · function · L272-L288 — func queryParameterLocation(command string, t TargetRequest) string
+- shellConnection · struct · L290-L297 — shellConnection
+- networkClientCall · struct · L299-L302 — networkClientCall
+- httpData · method · L304-L310 — func (c shellConnection) httpData() string
+- headerDestination · method · L312-L330 — func (c shellConnection) headerDestination(value string, flagged TargetRequest) string
+- queryDestination · method · L332-L350 — func (c shellConnection) queryDestination(flagged TargetRequest) string
+- headerValueNamesTarget · function · L352-L359 — func headerValueNamesTarget(command, value string, target TargetRequest) bool
+- shellConnectionDestination · function · L365-L424 — func shellConnectionDestination(command string, flagged TargetRequest) shellConnection
+- recognizedNetworkClient · function · L426-L433 — func recognizedNetworkClient(program string) bool
+- normalizeConnectionArg · function · L435-L446 — func normalizeConnectionArg(raw string) (Target, bool)
+- networkDestinationArgs · function · L448-L504 — func networkDestinationArgs(words []callWord) ([]string, bool, bool, bool)
+- unwrapNetworkClient · function · L520-L556 — func unwrapNetworkClient(words []callWord) ([]callWord, bool)
+- networkWrapperOptionsSupported · function · L561-L616 — func networkWrapperOptionsSupported(program string, args []callWord) bool
+- isHTTPMethod · function · L618-L625 — func isHTTPMethod(value string) bool
+- firstPositionalAfterShortOptions · function · L627-L659 — func firstPositionalAfterShortOptions(words []argvWord, argOptions, flagOptions string) []string
+- optionDestinations · function · L665-L728 — func optionDestinations(words []argvWord, opts commandOptionSet, curlURL bool) ([]string, bool)
+- connectionAffectingOption · function · L730-L744 — func connectionAffectingOption(long string, short byte, curl bool) bool
+- targetArgumentLocation · function · L746-L780 — func targetArgumentLocation(input []byte, t TargetRequest) string

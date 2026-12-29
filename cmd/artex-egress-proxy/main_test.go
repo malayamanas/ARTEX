@@ -20,7 +20,7 @@ import (
 )
 
 // With runMainEnv set, the test binary is the egress proxy.
-const runMainEnv = "ARTEX_EGRESS_PROXY_TEST_RUN_MAIN"
+const runMainEnv = "PURPLESPIDER_EGRESS_PROXY_TEST_RUN_MAIN"
 
 func TestMain(m *testing.M) {
 	if os.Getenv(runMainEnv) != "" {
@@ -45,9 +45,9 @@ func proxyCommand(t *testing.T, env ...string) (cmd *exec.Cmd, addr string) {
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	t.Cleanup(cancel)
 	cmd = exec.CommandContext(ctx, os.Args[0])
-	cmd.Env = append(os.Environ(), runMainEnv+"=1", "ARTEX_TASK_ID=t1", "ARTEX_SCOPE_CIDRS=127.0.0.1/32",
-		"ARTEX_PROXY_PORT="+ports[0], "ARTEX_SOCKS_PORT="+ports[1],
-		"ARTEX_EGRESS_LOG_PATH="+filepath.Join(t.TempDir(), "egress.jsonl"))
+	cmd.Env = append(os.Environ(), runMainEnv+"=1", "PURPLESPIDER_TASK_ID=t1", "PURPLESPIDER_SCOPE_CIDRS=127.0.0.1/32",
+		"PURPLESPIDER_PROXY_PORT="+ports[0], "PURPLESPIDER_SOCKS_PORT="+ports[1],
+		"PURPLESPIDER_EGRESS_LOG_PATH="+filepath.Join(t.TempDir(), "egress.jsonl"))
 	cmd.Env = append(cmd.Env, env...)
 	return cmd, "127.0.0.1:" + ports[0]
 }
@@ -74,7 +74,7 @@ func TestUnusableUpstreamProxyEndsTheProcess(t *testing.T) {
 // The entry that keeps an older image from connecting directly asks for an
 // upstream proxy, so the process does not go on without one.
 func TestMissingUpstreamProxyEndsTheProcess(t *testing.T) {
-	cmd, _ := proxyCommand(t, "ARTEX_SCOPE_CIDRS=127.0.0.1/32,"+sandbox.EgressNeedsUpstream, sandbox.EnvEgressUpstreamProxy+"= ")
+	cmd, _ := proxyCommand(t, "PURPLESPIDER_SCOPE_CIDRS=127.0.0.1/32,"+sandbox.EgressNeedsUpstream, sandbox.EnvEgressUpstreamProxy+"= ")
 	out, err := cmd.CombinedOutput()
 	if cmd.ProcessState.ExitCode() != 1 || !strings.Contains(string(out), sandbox.EnvEgressUpstreamProxy+" is empty") {
 		t.Errorf("%v, output %q, want exit status 1 naming the setting", err, out)
@@ -140,7 +140,7 @@ func TestEgressProxyProcessUsesTheUpstreamProxy(t *testing.T) {
 	}()
 
 	cmd, addr := proxyCommand(t, fmt.Sprintf("%s=http://op:s3cr3t@%s", sandbox.EnvEgressUpstreamProxy, upstream.Addr()),
-		"ARTEX_SCOPE_CIDRS=127.0.0.1/32,"+sandbox.EgressNeedsUpstream)
+		"PURPLESPIDER_SCOPE_CIDRS=127.0.0.1/32,"+sandbox.EgressNeedsUpstream)
 	var out strings.Builder
 	cmd.Stdout, cmd.Stderr = &out, &out
 	if err := cmd.Start(); err != nil {

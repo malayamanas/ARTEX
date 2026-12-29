@@ -1380,7 +1380,7 @@ func (e *Engine) runAdmitted(ctx context.Context, t *Task) bool {
 	if e.sandboxMode == sandbox.ModeOff && t.Store != nil {
 		_, _ = t.Store.AppendActivity(db.Activity{
 			Kind:    "system",
-			Summary: "sandbox=off: task running without container sandbox (ARTEX_SANDBOX=off)",
+			Summary: "sandbox=off: task running without container sandbox (PURPLESPIDER_SANDBOX=off)",
 		})
 	}
 	workers := e.m.Workers()

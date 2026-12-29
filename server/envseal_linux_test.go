@@ -12,7 +12,7 @@ import (
 	"testing"
 )
 
-const sealHelperEnv = "ARTEX_SEAL_TEST_HELPER"
+const sealHelperEnv = "PURPLESPIDER_SEAL_TEST_HELPER"
 
 // sealHelper is the server's start sequence in miniature: seal, scrub, then report
 // what the kernel environment block and a child process see. It runs in the
@@ -51,22 +51,22 @@ func TestSealedEnvironmentHandoff(t *testing.T) {
 	}
 	t.Parallel()
 	want := map[string]string{
-		"ARTEX_PG_DSN":      "postgres://artex:p@ss@db.internal/artex?sslmode=disable\nsecond line\twith tab",
-		"ARTEX_PG_PASSWORD": "p/ss w@rd?#%",
-		"ARTEX_SECRET_KEY":  "",
-		"ANTHROPIC_API_KEY": "sk-ant-test",
-		"OPENAI_API_KEY":    "=leading-equals",
+		"PURPLESPIDER_PG_DSN":      "postgres://purplespider:p@ss@db.internal/purplespider?sslmode=disable\nsecond line\twith tab",
+		"PURPLESPIDER_PG_PASSWORD": "p/ss w@rd?#%",
+		"PURPLESPIDER_SECRET_KEY":  "",
+		"ANTHROPIC_API_KEY":        "sk-ant-test",
+		"OPENAI_API_KEY":           "=leading-equals",
 		// The Bedrock gateway reads a bearer token and supports multiline headers.
-		"ARTEX_LLM_API_KEY":        "synthetic-gateway-token",
-		"ARTEX_LLM_CUSTOM_HEADERS": "X-Example-Secret: synthetic-header-value\nX-Example-Route: demo",
+		"PURPLESPIDER_LLM_API_KEY":        "synthetic-gateway-token",
+		"PURPLESPIDER_LLM_CUSTOM_HEADERS": "X-Example-Secret: synthetic-header-value\nX-Example-Route: demo",
 		// Proxy and endpoint URLs can carry credentials in their userinfo.
-		"ARTEX_LLM_PROXY":                    "http://proxyuser:proxypass@proxy.internal:3128",
-		"ARTEX_LLM_BASE_URL":                 "https://apiuser:apipass@llm.internal/v1",
-		"ARTEX_ARCHIVE_S3_ACCESS_KEY_ID":     "AKIATESTONLY",
-		"ARTEX_ARCHIVE_S3_SECRET_ACCESS_KEY": "s3-secret-test",
-		"ARTEX_ARCHIVE_S3_SESSION_TOKEN":     "",
+		"PURPLESPIDER_LLM_PROXY":                    "http://proxyuser:proxypass@proxy.internal:3128",
+		"PURPLESPIDER_LLM_BASE_URL":                 "https://apiuser:apipass@llm.internal/v1",
+		"PURPLESPIDER_ARCHIVE_S3_ACCESS_KEY_ID":     "AKIATESTONLY",
+		"PURPLESPIDER_ARCHIVE_S3_SECRET_ACCESS_KEY": "s3-secret-test",
+		"PURPLESPIDER_ARCHIVE_S3_SESSION_TOKEN":     "",
 		// The bearer token of the world model service.
-		"ARTEX_JEPA_TOKEN": "synthetic-world-model-token",
+		"PURPLESPIDER_JEPA_TOKEN": "synthetic-world-model-token",
 		// The OTLP exporter's headers, which usually carry the collector's credential.
 		"OTEL_EXPORTER_OTLP_HEADERS":        "Authorization=Basic c3ludGhldGljOnRlc3Q=",
 		"OTEL_EXPORTER_OTLP_TRACES_HEADERS": "Authorization=Bearer synthetic-collector-token",

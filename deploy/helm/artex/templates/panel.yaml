@@ -1,5 +1,5 @@
-{{- $full := include "artex.fullname" . }}
-{{- $secret := include "artex.secretName" . }}
+{{- $full := include "purplespider.fullname" . }}
+{{- $secret := include "purplespider.secretName" . }}
 {{- $pg := .Values.postgres }}
 {{- $pgHost := printf "%s-postgres" $full }}
 {{- if not $pg.enabled }}
@@ -11,7 +11,7 @@ kind: ServiceAccount
 metadata:
   name: {{ $full }}-panel
   labels:
-    {{- include "artex.labels" (list . "panel") | nindent 4 }}
+    {{- include "purplespider.labels" (list . "panel") | nindent 4 }}
 automountServiceAccountToken: false
 ---
 apiVersion: apps/v1
@@ -19,7 +19,7 @@ kind: Deployment
 metadata:
   name: {{ $full }}-panel
   labels:
-    {{- include "artex.labels" (list . "panel") | nindent 4 }}
+    {{- include "purplespider.labels" (list . "panel") | nindent 4 }}
 spec:
   # The data and keys volumes have one writer: never run two panels at once.
   replicas: 1
@@ -27,13 +27,13 @@ spec:
     type: Recreate
   selector:
     matchLabels:
-      {{- include "artex.selector" (list . "panel") | nindent 6 }}
+      {{- include "purplespider.selector" (list . "panel") | nindent 6 }}
   template:
     metadata:
       labels:
-        {{- include "artex.labels" (list . "panel") | nindent 8 }}
+        {{- include "purplespider.labels" (list . "panel") | nindent 8 }}
     spec:
-      {{- with include "artex.pullSecrets" . }}{{ . | nindent 6 }}{{ end }}
+      {{- with include "purplespider.pullSecrets" . }}{{ . | nindent 6 }}{{ end }}
       serviceAccountName: {{ $full }}-panel
       automountServiceAccountToken: false
       enableServiceLinks: false
@@ -52,7 +52,7 @@ spec:
       tolerations:
         {{- toYaml . | nindent 8 }}
       {{- end }}
-      {{- if include "artex.pinToNode" . }}
+      {{- if include "purplespider.pinToNode" . }}
       # ReadWriteOnce sandbox volume: run on the runner's node.
       affinity:
         podAffinity:
@@ -60,7 +60,7 @@ spec:
             - topologyKey: kubernetes.io/hostname
               labelSelector:
                 matchLabels:
-                  {{- include "artex.selector" (list . "runner") | nindent 18 }}
+                  {{- include "purplespider.selector" (list . "runner") | nindent 18 }}
       {{- else if .Values.panel.affinity }}
       affinity:
         {{- toYaml .Values.panel.affinity | nindent 8 }}
@@ -76,7 +76,7 @@ spec:
         # replaces a link there instead of writing through it, and chown -h
         # changes links, not what they point to.
         - name: volume-permissions
-          image: {{ include "artex.image" (list . .Values.images.artex) | quote }}
+          image: {{ include "purplespider.image" (list . .Values.images.purplespider) | quote }}
           imagePullPolicy: {{ .Values.images.pullPolicy }}
           command:
             - sh
@@ -112,28 +112,28 @@ spec:
             - name: skills
               mountPath: /skills
       containers:
-        - name: artex
-          image: {{ include "artex.image" (list . .Values.images.artex) | quote }}
+        - name: purplespider
+          image: {{ include "purplespider.image" (list . .Values.images.purplespider) | quote }}
           imagePullPolicy: {{ .Values.images.pullPolicy }}
           # The recording proxy stays on loopback unless recordingProxy.enabled.
           args: ["-addr", ":8787", "-proxy", {{ ternary ":8788" "127.0.0.1:8788" .Values.panel.recordingProxy.enabled | quote }}]
           env:
-            - name: ARTEX_PG_HOST
+            - name: PURPLESPIDER_PG_HOST
               value: {{ $pgHost | quote }}
-            - name: ARTEX_PG_PORT
+            - name: PURPLESPIDER_PG_PORT
               value: {{ ternary 5432 $pg.external.port $pg.enabled | toString | quote }}
-            - name: ARTEX_PG_USER
+            - name: PURPLESPIDER_PG_USER
               value: {{ $pg.user | quote }}
-            - name: ARTEX_PG_DBNAME
+            - name: PURPLESPIDER_PG_DBNAME
               value: {{ $pg.database | quote }}
-            - name: ARTEX_PG_SSLMODE
+            - name: PURPLESPIDER_PG_SSLMODE
               value: {{ ternary "disable" $pg.external.sslMode $pg.enabled | quote }}
-            - name: ARTEX_PG_PASSWORD
+            - name: PURPLESPIDER_PG_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: {{ $secret }}
                   key: POSTGRES_PASSWORD
-            {{- range list "ANTHROPIC_API_KEY" "OPENAI_API_KEY" "ARTEX_SECRET_KEY" }}
+            {{- range list "ANTHROPIC_API_KEY" "OPENAI_API_KEY" "PURPLESPIDER_SECRET_KEY" }}
             - name: {{ . }}
               valueFrom:
                 secretKeyRef:
@@ -141,28 +141,28 @@ spec:
                   key: {{ . }}
                   optional: true
             {{- end }}
-            - name: ARTEX_JWT_KEY_DIR
+            - name: PURPLESPIDER_JWT_KEY_DIR
               value: /app/keys
-            - name: ARTEX_SANDBOX
+            - name: PURPLESPIDER_SANDBOX
               value: required
-            - name: ARTEX_RUNNER_URL
+            - name: PURPLESPIDER_RUNNER_URL
               value: {{ printf "http://%s-runner:8789" $full | quote }}
-            - name: ARTEX_RUNNER_TOKEN
+            - name: PURPLESPIDER_RUNNER_TOKEN
               valueFrom:
                 secretKeyRef:
                   name: {{ $secret }}
-                  key: ARTEX_RUNNER_TOKEN
+                  key: PURPLESPIDER_RUNNER_TOKEN
             {{- if .Values.jepa.enabled }}
-            - name: ARTEX_JEPA_MODE
+            - name: PURPLESPIDER_JEPA_MODE
               value: {{ .Values.jepa.mode | quote }}
-            - name: ARTEX_JEPA_URL
+            - name: PURPLESPIDER_JEPA_URL
               value: {{ printf "http://%s-jepa:8790" $full | quote }}
-            - name: ARTEX_JEPA_TOKEN
+            - name: PURPLESPIDER_JEPA_TOKEN
               valueFrom:
                 secretKeyRef:
                   name: {{ $secret }}
-                  key: ARTEX_JEPA_TOKEN
-            - name: ARTEX_JEPA_RECORD
+                  key: PURPLESPIDER_JEPA_TOKEN
+            - name: PURPLESPIDER_JEPA_RECORD
               value: {{ .Values.jepa.record | toString | quote }}
             {{- end }}
             {{- range $k, $v := .Values.panel.env }}
@@ -226,13 +226,13 @@ spec:
       volumes:
         - name: data
           persistentVolumeClaim:
-            claimName: {{ include "artex.dataClaim" . }}
+            claimName: {{ include "purplespider.dataClaim" . }}
         - name: keys
           persistentVolumeClaim:
-            claimName: {{ include "artex.keysClaim" . }}
+            claimName: {{ include "purplespider.keysClaim" . }}
         - name: sandbox
           persistentVolumeClaim:
-            claimName: {{ include "artex.sandboxClaim" . }}
+            claimName: {{ include "purplespider.sandboxClaim" . }}
         - name: tmp
           emptyDir:
             sizeLimit: 4Gi
@@ -245,11 +245,11 @@ kind: Service
 metadata:
   name: {{ $full }}-panel
   labels:
-    {{- include "artex.labels" (list . "panel") | nindent 4 }}
+    {{- include "purplespider.labels" (list . "panel") | nindent 4 }}
 spec:
   type: {{ .Values.panel.service.type }}
   selector:
-    {{- include "artex.selector" (list . "panel") | nindent 4 }}
+    {{- include "purplespider.selector" (list . "panel") | nindent 4 }}
   ports:
     - name: http
       port: {{ .Values.panel.service.port }}
@@ -267,7 +267,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: {{ $full }}-{{ $name }}
   labels:
-    {{- include "artex.labels" (list $ "panel") | nindent 4 }}
+    {{- include "purplespider.labels" (list $ "panel") | nindent 4 }}
   annotations:
     helm.sh/resource-policy: keep
 spec:
@@ -287,7 +287,7 @@ kind: Ingress
 metadata:
   name: {{ $full }}
   labels:
-    {{- include "artex.labels" (list . "panel") | nindent 4 }}
+    {{- include "purplespider.labels" (list . "panel") | nindent 4 }}
   {{- with .Values.ingress.annotations }}
   annotations:
     {{- toYaml . | nindent 4 }}

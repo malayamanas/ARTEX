@@ -299,7 +299,7 @@ func TestOpenTournament(t *testing.T) {
 		}, 0, ""},
 		{"no budget for a worker", 3, func(l *stallLab, t *testing.T) {
 			dead(l, t)
-			t.Setenv("ARTEX_TASK_BUDGET_TOKENS", "100000")
+			t.Setenv("PURPLESPIDER_TASK_BUDGET_TOKENS", "100000")
 			ledger := testBudgetLedger(t, l.s.engine, l.task.ID)
 			_, meter := budgetIntent(t.Context(), ledger)
 			meter.Record(llm.Usage{InputTokens: 60_000})

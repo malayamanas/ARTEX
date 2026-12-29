@@ -1,0 +1,25 @@
+# sandbox/mcp_test.go
+
+- TestMCPProfilesAreAdministratorConfiguration · function · L23-L42 — func TestMCPProfilesAreAdministratorConfiguration(t *testing.T)
+- TestMCPProfileEnvAllowsWgetRC · function · L48-L61 — func TestMCPProfileEnvAllowsWgetRC(t *testing.T)
+- TestMCPRouteRejectsRuntimeOverrides · function · L63-L85 — func TestMCPRouteRejectsRuntimeOverrides(t *testing.T)
+- mcpFrame · function · L87-L98 — func mcpFrame(t *testing.T, v any) []byte
+- seedMCP · function · L100-L109 — func seedMCP(t *testing.T, b *DockerBackend) *taskContainers
+- fmtMCPHash · function · L111-L111 — func fmtMCPHash(raw []byte) string
+- TestMCPResetRemovesOnlyMCP · function · L113-L124 — func TestMCPResetRemovesOnlyMCP(t *testing.T)
+- TestMCPQueuedTimeoutPreservesActiveSession · function · L126-L157 — func TestMCPQueuedTimeoutPreservesActiveSession(t *testing.T)
+- TestMCPActiveTimeoutResetsOnlyMCP · function · L159-L170 — func TestMCPActiveTimeoutResetsOnlyMCP(t *testing.T)
+- TestMCPSetupTimeoutIsNotRunnerOutage · function · L172-L189 — func TestMCPSetupTimeoutIsNotRunnerOutage(t *testing.T)
+- TestMCPPauseDeleteAndRetry · function · L191-L237 — func TestMCPPauseDeleteAndRetry(t *testing.T)
+- TestMCPLostCreateResponseRetainsOnlyOwnedContainer · function · L239-L270 — func TestMCPLostCreateResponseRetainsOnlyOwnedContainer(t *testing.T)
+- TestMCPCancelResetsCapturedContainer · function · L272-L291 — func TestMCPCancelResetsCapturedContainer(t *testing.T)
+- TestMCPCancelDuringContainerStart · function · L293-L335 — func TestMCPCancelDuringContainerStart(t *testing.T)
+- TestMCPContainerHardening · function · L337-L377 — func TestMCPContainerHardening(t *testing.T)
+- TestMCPRecoveryRetainsUnknownProfileForCleanup · function · L379-L407 — func TestMCPRecoveryRetainsUnknownProfileForCleanup(t *testing.T)
+- TestDockerMCPIsolation · function · L411-L599 — func TestDockerMCPIsolation(t *testing.T)
+- TestDockerREAImage · function · L601-L648 — func TestDockerREAImage(t *testing.T)
+- mcpTestTransport · type · L650-L650 — mcpTestTransport func(*http.Request) (*http.Response, error)
+- RoundTrip · method · L652-L652 — func (f mcpTestTransport) RoundTrip(r *http.Request) (*http.Response, error)
+- TestMCPNamesDoNotCollideAcrossTaskBoundaries · function · L699-L703 — func TestMCPNamesDoNotCollideAcrossTaskBoundaries(t *testing.T)
+- TestMCPDeadPIDResetsContainer · function · L704-L714 — func TestMCPDeadPIDResetsContainer(t *testing.T)
+- TestMCPProfilesRejectControlCharacters · function · L715-L732 — func TestMCPProfilesRejectControlCharacters(t *testing.T)

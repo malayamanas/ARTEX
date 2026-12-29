@@ -1,0 +1,33 @@
+# jepa_service/tests/test_fetch_weights.py
+
+- Response · class · L22-L37 — class Response
+- __init__ · method · L23-L24 — def __init__(self, body=BODY, headers=None, url=URL)
+- __enter__ · method · L26-L27 — def __enter__(self)
+- __exit__ · method · L29-L30 — def __exit__(self, *exc)
+- geturl · method · L32-L33 — def geturl(self)
+- read · method · L35-L37 — def read(self, n)
+- Opener · class · L40-L48 — class Opener
+- __init__ · method · L41-L42 — def __init__(self, response=None, error=None)
+- open · method · L44-L48 — def open(self, request, timeout=None)
+- names · function · L51-L52 — def names(directory)
+- test_installs_only_after_the_digest_matches · function · L55-L66 — def test_installs_only_after_the_digest_matches(tmp_path)
+- test_digest_mismatch_installs_nothing · function · L69-L73 — def test_digest_mismatch_installs_nothing(tmp_path)
+- test_digest_mismatch_keeps_the_checkpoint_it_was_to_replace · function · L76-L82 — def test_digest_mismatch_keeps_the_checkpoint_it_was_to_replace(tmp_path)
+- test_size_limit_from_the_header_reads_nothing · function · L86-L91 — def test_size_limit_from_the_header_reads_nothing(tmp_path, length)
+- test_the_announced_length_is_not_trusted · function · L95-L103 — def test_the_announced_length_is_not_trusted(tmp_path, length): # A header that is malformed, or smaller than the body: the bytes are counted.
+- test_size_limit_without_a_header · function · L106-L109 — def test_size_limit_without_a_header(tmp_path)
+- test_deadline · function · L112-L115 — def test_deadline(tmp_path)
+- test_present_and_kept_download_nothing · function · L118-L131 — def test_present_and_kept_download_nothing(tmp_path)
+- test_only_https_urls_without_credentials · function · L145-L150 — def test_only_https_urls_without_credentials(tmp_path, url)
+- test_digest_must_be_sha256_hex · function · L154-L158 — def test_digest_must_be_sha256_hex(tmp_path, digest)
+- test_redirects_stay_on_https · function · L161-L170 — def test_redirects_stay_on_https()
+- test_final_url_must_be_https · function · L173-L176 — def test_final_url_must_be_https(tmp_path)
+- test_opener_has_no_handler_but_https · function · L179-L203 — def test_opener_has_no_handler_but_https(tmp_path)
+- Handler · class · L182-L189 — class Handler(http.server.BaseHTTPRequestHandler)
+- do_GET · method · L183-L186 — def do_GET(self)
+- log_message · method · L188-L189 — def log_message(self, format, *args)
+- test_a_failed_download_is_reported_without_the_url · function · L206-L216 — def test_a_failed_download_is_reported_without_the_url(tmp_path)
+- test_leftovers_of_an_interrupted_run_are_removed · function · L219-L235 — def test_leftovers_of_an_interrupted_run_are_removed(tmp_path)
+- test_missing_directory_fails_before_connecting · function · L238-L242 — def test_missing_directory_fails_before_connecting(tmp_path)
+- test_output_must_be_a_regular_file · function · L245-L256 — def test_output_must_be_a_regular_file(tmp_path)
+- test_main_exit_codes_and_messages · function · L259-L281 — def test_main_exit_codes_and_messages(tmp_path, monkeypatch, capsys)

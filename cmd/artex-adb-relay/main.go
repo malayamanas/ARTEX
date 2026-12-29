@@ -33,27 +33,27 @@ const (
 
 func main() {
 	listen := flag.String("listen", "127.0.0.1:5037", "loopback address to listen on")
-	endpointArg := flag.String("endpoint", os.Getenv("ARTEX_ADB_ENDPOINT"), "ADB endpoint ip:port to tunnel to")
+	endpointArg := flag.String("endpoint", os.Getenv("PURPLESPIDER_ADB_ENDPOINT"), "ADB endpoint ip:port to tunnel to")
 	proxyArg := flag.String("proxy", "", "SOCKS5 proxy URL (default: ALL_PROXY)")
 	flag.Parse()
 
 	if err := validateListen(*listen); err != nil {
-		fmt.Fprintln(os.Stderr, "artex-adb-relay:", err)
+		fmt.Fprintln(os.Stderr, "purplespider-adb-relay:", err)
 		os.Exit(2)
 	}
 	endpoint, err := parseEndpoint(*endpointArg)
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "artex-adb-relay:", err)
+		fmt.Fprintln(os.Stderr, "purplespider-adb-relay:", err)
 		os.Exit(2)
 	}
 	proxyAddr, err := resolveProxy(*proxyArg, os.Getenv)
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "artex-adb-relay:", err)
+		fmt.Fprintln(os.Stderr, "purplespider-adb-relay:", err)
 		os.Exit(2)
 	}
 	ln, err := net.Listen("tcp", *listen)
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "artex-adb-relay: listen:", err)
+		fmt.Fprintln(os.Stderr, "purplespider-adb-relay: listen:", err)
 		os.Exit(1)
 	}
 	defer ln.Close()
@@ -64,7 +64,7 @@ func main() {
 		<-ctx.Done()
 		_ = ln.Close()
 	}()
-	fmt.Fprintf(os.Stderr, "artex-adb-relay: listening on %s -> %s via %s\n", ln.Addr(), endpoint, proxyAddr)
+	fmt.Fprintf(os.Stderr, "purplespider-adb-relay: listening on %s -> %s via %s\n", ln.Addr(), endpoint, proxyAddr)
 	acceptLoop(ln, endpoint, proxyAddr)
 }
 
@@ -83,7 +83,7 @@ func validateListen(addr string) error {
 func parseEndpoint(raw string) (netip.AddrPort, error) {
 	s := strings.TrimSpace(raw)
 	if s == "" {
-		return netip.AddrPort{}, errors.New("no ADB endpoint: set -endpoint or ARTEX_ADB_ENDPOINT to ip:port")
+		return netip.AddrPort{}, errors.New("no ADB endpoint: set -endpoint or PURPLESPIDER_ADB_ENDPOINT to ip:port")
 	}
 	host, portStr, err := net.SplitHostPort(s)
 	if err != nil {
@@ -139,7 +139,7 @@ func handleConn(client net.Conn, endpoint netip.AddrPort, proxyAddr string) {
 	defer client.Close()
 	up, err := sandbox.ADBDialSOCKS5(proxyAddr, endpoint, dialTimeout)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "artex-adb-relay: connect %s via %s: %v\n", endpoint, proxyAddr, err)
+		fmt.Fprintf(os.Stderr, "purplespider-adb-relay: connect %s via %s: %v\n", endpoint, proxyAddr, err)
 		return
 	}
 	defer up.Close()

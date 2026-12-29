@@ -1,0 +1,24 @@
+# server/jepa.go
+
+- jepaLink · struct · L49-L57 — jepaLink
+- jepaHostKey · struct · L59-L62 — jepaHostKey
+- jepaHostAsset · struct · L64-L67 — jepaHostAsset
+- startJepa · method · L72-L103 — func (m *Manager) startJepa(cfg jepa.Config)
+- openJepaDir · function · L116-L137 — func openJepaDir(dataDir string) (*os.Root, error)
+- narrowJepaDir · function · L141-L162 — func narrowJepaDir(dir *os.Root) error
+- close · method · L165-L170 — func (l *jepaLink) close()
+- jepaHost · function · L176-L195 — func jepaHost(u *url.URL) string
+- jepaHeaders · function · L197-L205 — func jepaHeaders(h http.Header) []jepa.Header
+- observed · method · L209-L229 — func (l *jepaLink) observed(o traffic.Observed)
+- cached · method · L234-L242 — func (l *jepaLink) cached(task int64, host string) (asset int64, ok bool)
+- resolve · method · L247-L274 — func (l *jepaLink) resolve(task int64, host string) int64
+- save · method · L278-L286 — func (l *jepaLink) save(task int64, d jepa.Delta) error
+- signal · method · L297-L329 — func (l *jepaLink) signal(s jepa.Signal)
+- jepaHintText · function · L347-L355 — func jepaHintText(s jepa.Signal) (text string, ok bool)
+- withJepaAdvisor · method · L361-L373 — func (m *Manager) withJepaAdvisor(ctx context.Context, taskID string) context.Context
+- advise · method · L386-L413 — func (l *jepaLink) advise(ctx context.Context, task int64, tool string, input []byte) (message string, hold bool)
+- jepaHoldMessage · function · L419-L427 — func jepaHoldMessage(adv jepa.Advice) string
+- jepaStatus · method · L430-L435 — func (m *Manager) jepaStatus(ctx context.Context) jepa.Status
+- jepaStatus · method · L439-L441 — func (s *Server) jepaStatus(w http.ResponseWriter, r *http.Request)
+- taskJepaResponse · struct · L443-L448 — taskJepaResponse
+- taskJepa · method · L453-L481 — func (s *Server) taskJepa(w http.ResponseWriter, r *http.Request)

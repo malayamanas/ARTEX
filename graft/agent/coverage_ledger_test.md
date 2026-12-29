@@ -1,0 +1,20 @@
+# agent/coverage_ledger_test.go
+
+- hasTool · function · L16-L23 — func hasTool(ts *ToolSet, name string) bool
+- TestRecordCoverageDisabledPassthrough · function · L26-L43 — func TestRecordCoverageDisabledPassthrough(t *testing.T)
+- TestRenderCoverageLedger · function · L45-L86 — func TestRenderCoverageLedger(t *testing.T)
+- TestRenderCoverageLedgerInjection · function · L90-L119 — func TestRenderCoverageLedgerInjection(t *testing.T)
+- TestRenderCoverageLedgerWrapupCap · function · L122-L144 — func TestRenderCoverageLedgerWrapupCap(t *testing.T)
+- TestRecordCoverageSeededOnExistingDB · function · L148-L180 — func TestRecordCoverageSeededOnExistingDB(t *testing.T)
+- TestRecordCoverageToolWritesEntry · function · L184-L205 — func TestRecordCoverageToolWritesEntry(t *testing.T)
+- TestRecordCoverageCanceledWithoutDiscoveryPG · function · L207-L230 — func TestRecordCoverageCanceledWithoutDiscoveryPG(t *testing.T)
+- TestRecordCoverageDescriptionNamesCanonicalClasses · function · L232-L274 — func TestRecordCoverageDescriptionNamesCanonicalClasses(t *testing.T)
+- TestRecordCoverageChecksCitedTrafficIDs · function · L277-L318 — func TestRecordCoverageChecksCitedTrafficIDs(t *testing.T)
+- TestRecordCoverageEnforcesTrafficTaskOwnershipPG · function · L323-L408 — func TestRecordCoverageEnforcesTrafficTaskOwnershipPG(t *testing.T)
+- TestRecordCoverageValidatesAutoSummaryGeneratedEvidencePG · function · L414-L504 — func TestRecordCoverageValidatesAutoSummaryGeneratedEvidencePG(t *testing.T)
+- TestRecordCoverageConfigReadFailurePG · function · L506-L541 — func TestRecordCoverageConfigReadFailurePG(t *testing.T)
+- TestRecordCoverageConfigDeadlinePG · function · L543-L574 — func TestRecordCoverageConfigDeadlinePG(t *testing.T)
+- TestRecordCoverageDiscoverySurfacePG · function · L576-L631 — func TestRecordCoverageDiscoverySurfacePG(t *testing.T)
+- TestRecordCoverageOverlongDiscoveryMakesNoWritesPG · function · L635-L687 — func TestRecordCoverageOverlongDiscoveryMakesNoWritesPG(t *testing.T)
+- TestRecordCoverageSchemaRepairsSurfaceAndReasonDescriptions · function · L689-L713 — func TestRecordCoverageSchemaRepairsSurfaceAndReasonDescriptions(t *testing.T)
+- TestRecordCoverageNULDiscoveryMakesNoWritesPG · function · L715-L760 — func TestRecordCoverageNULDiscoveryMakesNoWritesPG(t *testing.T)

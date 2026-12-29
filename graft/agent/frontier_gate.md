@@ -1,0 +1,26 @@
+# agent/frontier_gate.go
+
+- FrontierBlindSpot · struct · L33-L41 — FrontierBlindSpot
+- FrontierCompletenessVetoError · struct · L46-L49 — FrontierCompletenessVetoError
+- Error · method · L51-L53 — func (e *FrontierCompletenessVetoError) Error() string
+- FrontierEndpoint · struct · L56-L60 — FrontierEndpoint
+- FrontierGateInput · struct · L64-L74 — FrontierGateInput
+- isStaticNonAppPath · function · L102-L118 — func isStaticNonAppPath(route string) bool
+- isMutatingMethod · function · L130-L136 — func isMutatingMethod(method string) bool
+- isSensitiveOrMutatingRoute · function · L138-L159 — func isSensitiveOrMutatingRoute(route string, methods map[string]bool) bool
+- isDecoySignalKind · function · L161-L164 — func isDecoySignalKind(kind string) bool
+- decoyRoutesFromDetail · function · L168-L180 — func decoyRoutesFromDetail(detail string) []string
+- decoyRef · struct · L184-L184 — decoyRef
+- decoysInFact · function · L200-L236 — func decoysInFact(summary string, info func() plannerFactSurfaceInfo) []decoyRef
+- decoyTargets · function · L240-L270 — func decoyTargets(text string) []decoyRef
+- hostUnhealthy · function · L272-L282 — func hostUnhealthy(host string, unhealthy map[string]bool) bool
+- ComputeUncoveredBlindSpots · function · L288-L633 — func ComputeUncoveredBlindSpots(in FrontierGateInput) []FrontierBlindSpot
+- gateRouteEpochs · struct · L636-L639 — gateRouteEpochs
+- split · method · L644-L665 — func (e *gateRouteEpochs) split(spots []FrontierBlindSpot, asked func(FrontierBlindSpot) bool) (held, late []FrontierBlindSpot)
+- formatFrontierGatePayload · function · L667-L685 — func formatFrontierGatePayload(spots []FrontierBlindSpot) string
+- SetUnhealthyHosts · method · L690-L692 — func (p *Planner) SetUnhealthyHosts(fn func(taskID int64) map[string]bool)
+- collectEndpointsForFrontierGate · function · L694-L734 — func collectEndpointsForFrontierGate(as *db.AssetStore, taskID int64) []FrontierEndpoint
+- collectUnhealthyHostsForTask · function · L738-L799 — func collectUnhealthyHostsForTask(p *Planner, taskID int64, ts *db.ExplorationStore, triggers []TriggerEvent) map[string]bool
+- evaluateFrontierCompletenessGate · method · L806-L951 — func (p *Planner) evaluateFrontierCompletenessGate( ctx context.Context, taskID int64, as *db.AssetStore, ts *db.ExplorationStore, overview map[string]any, passiveAll []PassiveSignalSummary, stacksAll []traffic.ProxyStack, triggers []TriggerEvent, ) (*FrontierCompletenessVetoError, []FrontierBlindSpot)
+- ResetFrontierGate · method · L957-L966 — func (p *Planner) ResetFrontierGate(taskID int64)
+- unmarkFrontierSpotsPrompted · method · L972-L989 — func (p *Planner) unmarkFrontierSpotsPrompted(taskID int64, ts *db.ExplorationStore, spots []FrontierBlindSpot)

@@ -1,0 +1,43 @@
+# agent/attack_state.go
+
+- attackHostView · struct · L54-L61 — attackHostView
+- attackAccess · struct · L63-L67 — attackAccess
+- attackEdge · struct · L69-L73 — attackEdge
+- attackHost · struct · L75-L82 — attackHost
+- attackState · struct · L85-L94 — attackState
+- attackState · method · L98-L144 — func (t *ToolSet) attackState(ctx context.Context, about []string) *attackState
+- declaredScope · method · L148-L184 — func (t *ToolSet) declaredScope() (func(host string) bool, error)
+- provenAccess · struct · L188-L195 — provenAccess
+- provenAccesses · method · L199-L236 — func (t *ToolSet) provenAccesses() ([]provenAccess, error)
+- anchorHosts · method · L239-L262 — func (t *ToolSet) anchorHosts(nodes []int64) (map[int64][]string, error)
+- readAccess · function · L267-L303 — func readAccess(ref capRef, proofs map[int64]*db.Node, anchored map[int64][]string) (provenAccess, bool)
+- provesNow · function · L307-L319 — func provesNow(n *db.Node) bool
+- hostMention · struct · L322-L330 — hostMention
+- hostAddress · function · L333-L339 — func hostAddress(raw string) string
+- hostName · function · L343-L349 — func hostName(raw string) string
+- wordHost · function · L355-L379 — func wordHost(word string) (m hostMention)
+- hostMentions · function · L386-L430 — func hostMentions(text string) []hostMention
+- buildAttackState · function · L435-L457 — func buildAttackState(held []provenAccess, assets []*db.Asset, creds []db.TaskCredential, about []string, inScope func(string) bool) *attackState
+- host · method · L459-L466 — func (s *attackState) host(name string) *attackHost
+- shown · method · L470-L477 — func (s *attackState) shown(raw string) string
+- allKnown · method · L482-L490 — func (s *attackState) allKnown(hosts []string) []string
+- addServices · method · L492-L551 — func (s *attackState) addServices(assets []*db.Asset, about []string)
+- binding · struct · L500-L500 — binding
+- outside · method · L564-L570 — func (m hostMention) outside(data bool) bool
+- named · method · L573-L581 — func (s *attackState) named(mentions []hostMention, roles ...string) []string
+- places · method · L585-L605 — func (s *attackState) places(a provenAccess, kind string, filed []string) ([]string, bool)
+- origin · method · L609-L633 — func (s *attackState) origin(a provenAccess, kind string, places, filed []string) string
+- addAccess · method · L637-L670 — func (s *attackState) addAccess(a provenAccess)
+- word · method · L684-L704 — func (s *attackState) word(form *regexp.Regexp, v, tail string) string
+- account · method · L708-L715 — func (s *attackState) account(holder string) string
+- splitAccount · function · L718-L724 — func splitAccount(account string) (user, realm string)
+- sameRealm · function · L727-L730 — func sameRealm(realm, domain string) bool
+- sameAccount · function · L734-L755 — func sameAccount(holder, host, account, domain string) bool
+- principals · method · L759-L775 — func (s *attackState) principals(name string, h *attackHost) []string
+- ranked · method · L780-L793 — func (s *attackState) ranked(names []string) []string
+- view · method · L797-L827 — func (s *attackState) view(name string, entries int, keep func(attackEdge) bool) attackHostView
+- render · method · L832-L852 — func (s *attackState) render(names []string, hosts, size int, keep func(attackEdge) bool) map[string]any
+- atMost · function · L855-L860 — func atMost(list []string, n int) []string
+- overview · method · L863-L868 — func (s *attackState) overview() map[string]any
+- around · method · L872-L906 — func (s *attackState) around(about []string) map[string]any
+- hostStateBlock · method · L910-L940 — func (t *ToolSet) hostStateBlock(ctx context.Context, intent *db.Node, env dataEnvelope) string

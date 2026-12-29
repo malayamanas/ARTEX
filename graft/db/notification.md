@@ -1,0 +1,32 @@
+# db/notification.go
+
+- ValidNotifyMode · function · L50-L52 — func ValidNotifyMode(m string) bool
+- NotificationChannel · struct · L57-L70 — NotificationChannel
+- IsEnabled · method · L73-L73 — func (c *NotificationChannel) IsEnabled() bool
+- NotificationEvent · struct · L76-L82 — NotificationEvent
+- scanNotificationChannel · function · L86-L99 — func scanNotificationChannel(sc interface{ Scan(...any) error }) (*NotificationChannel, error)
+- ListNotificationChannels · method · L103-L119 — func (d *DB) ListNotificationChannels(ctx context.Context) ([]*NotificationChannel, error)
+- NotificationChannelByID · method · L122-L129 — func (d *DB) NotificationChannelByID(ctx context.Context, id int64) (*NotificationChannel, error)
+- SaveNotificationChannel · method · L137-L185 — func (d *DB) SaveNotificationChannel(ctx context.Context, c *NotificationChannel) (int64, error)
+- SetNotificationChannelEnabled · method · L192-L210 — func (d *DB) SetNotificationChannelEnabled(ctx context.Context, id int64, enabled bool) error
+- DeleteNotificationChannel · method · L214-L223 — func (d *DB) DeleteNotificationChannel(ctx context.Context, id int64) error
+- RecordNotificationEventTx · function · L248-L270 — func RecordNotificationEventTx(ctx context.Context, tx *sql.Tx, kind string, findingID int64, snap notify.Snapshot) bool
+- AddNotificationEvent · method · L275-L284 — func (d *DB) AddNotificationEvent(ctx context.Context, kind string, findingID int64, snap notify.Snapshot) (int64, error)
+- FanOutPendingEvents · method · L301-L392 — func (d *DB) FanOutPendingEvents(ctx context.Context, limit int) (eventCount, deliveryCount int, err error)
+- pending · struct · L354-L357 — pending
+- listEnabledNotificationChannelsTx · function · L397-L418 — func listEnabledNotificationChannelsTx(ctx context.Context, tx *sql.Tx) ([]*NotificationChannel, error)
+- NotificationAssetNames · method · L426-L464 — func (d *DB) NotificationAssetNames(ctx context.Context, ids []int64) ([]string, error)
+- assetDisplayName · function · L470-L491 — func assetDisplayName(typ, domain, ip, url, appName, bundleID string) string
+- SetFindingStatusWithNotify · method · L508-L510 — func (d *DB) SetFindingStatusWithNotify(ctx context.Context, id int64, status string) (from string, found bool, notified bool, err error)
+- FindingStatusBatchResult · struct · L513-L519 — FindingStatusBatchResult
+- SetFindingStatusesWithNotify · method · L526-L528 — func (d *DB) SetFindingStatusesWithNotify(ctx context.Context, ids []int64, status string) ([]FindingStatusBatchResult, error)
+- SetFindingStatusesWithNotifyForTasks · method · L534-L539 — func (d *DB) SetFindingStatusesWithNotifyForTasks(ctx context.Context, ids []int64, status string, taskIDs []int64) ([]FindingStatusBatchResult, error)
+- setFindingStatusesWithNotify · method · L541-L575 — func (d *DB) setFindingStatusesWithNotify(ctx context.Context, ids []int64, status string, taskIDs []int64) ([]FindingStatusBatchResult, error)
+- FindingStatusInvalidatesGoal · function · L594-L597 — func FindingStatusInvalidatesGoal(status string) bool
+- reopenGoalsProvedByNodeTx · function · L641-L858 — func reopenGoalsProvedByNodeTx(ctx context.Context, tx *sql.Tx, nodeID int64, decoyChecker DecoyTrafficChecker) error
+- findDecoyOnlyFindingNodesTx · function · L865-L1005 — func findDecoyOnlyFindingNodesTx(ctx context.Context, tx *sql.Tx, candidateIDs []int64, decoyChecker DecoyTrafficChecker) ([]int64, error)
+- findingProofs · struct · L954-L957 — findingProofs
+- SetFindingStatusTx · function · L1020-L1022 — func SetFindingStatusTx(ctx context.Context, tx *sql.Tx, id int64, status string) (from string, found bool, changed bool, notified bool, err error)
+- setFindingStatusTx · function · L1024-L1076 — func setFindingStatusTx(ctx context.Context, tx *sql.Tx, id int64, status string, decoyChecker DecoyTrafficChecker) (from string, found bool, changed bool, notified bool, err error)
+- NotificationStats · struct · L1079-L1086 — NotificationStats
+- NotificationStatsSnapshot · method · L1091-L1105 — func (d *DB) NotificationStatsSnapshot(ctx context.Context) (*NotificationStats, error)

@@ -51,18 +51,18 @@ func TestParseExecArgsAndFindExecTargets(t *testing.T) {
 	if _, _, _, _, err := parseExecArgs([]string{"--exec-id=NOTHEX", "5000", "--", "true"}); err == nil {
 		t.Fatal("invalid --exec-id accepted")
 	}
-	if !hasExecIDFlag([]string{"/usr/local/bin/artex-exec-wrap", "--exec-id=" + idA, "5000", "--", "bash"}, idA) {
+	if !hasExecIDFlag([]string{"/usr/local/bin/purplespider-exec-wrap", "--exec-id=" + idA, "5000", "--", "bash"}, idA) {
 		t.Fatal("expected hasExecIDFlag true")
 	}
-	if hasExecIDFlag([]string{"/usr/local/bin/artex-exec-wrap", "5000", "--", "bash", "--exec-id=" + idA}, idA) {
+	if hasExecIDFlag([]string{"/usr/local/bin/purplespider-exec-wrap", "5000", "--", "bash", "--exec-id=" + idA}, idA) {
 		t.Fatal("hasExecIDFlag matched argument after --")
 	}
 
 	procs := []procInfo{
-		{pid: 100, ppid: 1, cmdline: []string{"artex-exec-wrap", "--exec-id=" + idA, "60000", "--", "bash"}},
+		{pid: 100, ppid: 1, cmdline: []string{"purplespider-exec-wrap", "--exec-id=" + idA, "60000", "--", "bash"}},
 		{pid: 101, ppid: 100, cmdline: []string{"bash", "-c", "sleep 60"}},
 		{pid: 102, ppid: 101, cmdline: []string{"sleep", "60"}},
-		{pid: 200, ppid: 1, cmdline: []string{"artex-exec-wrap", "--exec-id=" + idB, "60000", "--", "bash"}},
+		{pid: 200, ppid: 1, cmdline: []string{"purplespider-exec-wrap", "--exec-id=" + idB, "60000", "--", "bash"}},
 		{pid: 201, ppid: 200, cmdline: []string{"sleep", "60"}},
 	}
 	wrappers, descendants := findExecTargets(procs, idA)

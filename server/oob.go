@@ -18,8 +18,8 @@ type oobLink struct {
 }
 
 // initOOB starts the opt-in task-scoped OOB listener. It is a no-op unless
-// ARTEX_OOB_HTTP_ADDR and ARTEX_OOB_PUBLIC_BASE_URL are both configured (and
-// ARTEX_OOB_MODE is not off), so no port is opened by default. Configuration
+// PURPLESPIDER_OOB_HTTP_ADDR and PURPLESPIDER_OOB_PUBLIC_BASE_URL are both configured (and
+// PURPLESPIDER_OOB_MODE is not off), so no port is opened by default. Configuration
 // errors disable the feature without blocking the server.
 func (m *Manager) initOOB() {
 	if m == nil {

@@ -1,0 +1,18 @@
+# web/src/components/ui/combobox.tsx
+
+- ComboboxValue · function · L19-L21 — function ComboboxValue({ ...props }: ComboboxPrimitive.Value.Props)
+- ComboboxTrigger · function · L23-L38 — function ComboboxTrigger({ className, children, ...props }: ComboboxPrimitive.Trigger.Props)
+- ComboboxClear · function · L40-L52 — function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props)
+- ComboboxInput · function · L54-L93 — function ComboboxInput({ className, children, disabled = false, showTrigger = true, showClear = false, ...props }: ComboboxPrimitive.Input.Props & { showTrigger?: boolean showClear?: boolean })
+- ComboboxContent · function · L95-L130 — function ComboboxContent({ className, side = "bottom", sideOffset = 6, align = "start", alignOffset = 0, anchor, portalContainer, ...props }: ComboboxPrimitive.Popup.Props & Pick< ComboboxPrimitive.Positioner.Props, "side" | "align" | "sideOffset" | "alignOffset" | "anchor" > & { portalContainer?: ComboboxPrimitive.Portal.Props["container"] })
+- ComboboxList · function · L132-L143 — function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props)
+- ComboboxItem · function · L145-L169 — function ComboboxItem({ className, children, ...props }: ComboboxPrimitive.Item.Props)
+- ComboboxGroup · function · L171-L179 — function ComboboxGroup({ className, ...props }: ComboboxPrimitive.Group.Props)
+- ComboboxLabel · function · L181-L192 — function ComboboxLabel({ className, ...props }: ComboboxPrimitive.GroupLabel.Props)
+- ComboboxCollection · function · L194-L198 — function ComboboxCollection({ ...props }: ComboboxPrimitive.Collection.Props)
+- ComboboxEmpty · function · L200-L211 — function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props)
+- ComboboxSeparator · function · L213-L224 — function ComboboxSeparator({ className, ...props }: ComboboxPrimitive.Separator.Props)
+- ComboboxChips · function · L226-L241 — function ComboboxChips({ className, ...props }: React.ComponentPropsWithRef<typeof ComboboxPrimitive.Chips> & ComboboxPrimitive.Chips.Props)
+- ComboboxChip · function · L243-L277 — function ComboboxChip({ className, children, showRemove = true, ...props }: ComboboxPrimitive.Chip.Props & { showRemove?: boolean })
+- ComboboxChipsInput · function · L279-L290 — function ComboboxChipsInput({ className, ...props }: ComboboxPrimitive.Input.Props)
+- useComboboxAnchor · function · L292-L294 — function useComboboxAnchor()

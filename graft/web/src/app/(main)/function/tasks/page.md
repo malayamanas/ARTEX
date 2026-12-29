@@ -1,0 +1,75 @@
+# web/src/app/(main)/function/tasks/page.tsx
+
+- fmtDuration · function · L183-L193 — function fmtDuration(sec: number): string
+- taskDuration · function · L198-L208 — function taskDuration(task: Task, nowSec: number): number
+- DeleteCounts · type · L212-L212 — type DeleteCounts = Omit<DeleteTaskResult, "deleted" | "cleanup_warning">;
+- deleteDetails · function · L214-L224 — function deleteDetails(result: DeleteCounts): string[]
+- deleteSummary · function · L226-L229 — function deleteSummary(result: DeleteTaskResult): string
+- fmtDateTime · function · L233-L238 — function fmtDateTime(unix?: number): string
+- p · function · L236-L236 — p = (n: number)
+- taskControlAction · function · L260-L264 — function taskControlAction(status: TaskStatus): "pause" | "resume" | null
+- TaskSortField · type · L266-L266 — type TaskSortField = "id" | "created" | "duration" | "status";
+- taskIsPinned · function · L274-L276 — function taskIsPinned(task: Task): boolean
+- compareTaskIDs · function · L278-L280 — function compareTaskIDs(left: string, right: string): number
+- taskCreatedUnix · function · L282-L286 — function taskCreatedUnix(task: Task): number
+- compareTasks · function · L288-L312 — function compareTasks(left: Task, right: Task, field: TaskSortField, direction: SortDirection, nowSec: number): number
+- TasksPage · function · L314-L1075 — function TasksPage()
+- taskSortIcon · function · L1077-L1083 — function taskSortIcon(active: boolean, direction: SortDirection)
+- SortableTaskHead · function · L1085-L1130 — function SortableTaskHead({ field, label, activeField, direction, align = "left", className, onSort, }: { field: TaskSortField; label: string; activeField: TaskSortField; direction: SortDirection; align?: "left" | "right"; className?: string; onSort: (field: TaskSortField) => void; })
+- ConcurrencySettingsDialog · function · L1132-L1229 — function ConcurrencySettingsDialog()
+- save · function · L1156-L1172 — async function save()
+- GoalCell · function · L1234-L1261 — function GoalCell({ task }: { task: Task })
+- stop · function · L1237-L1237 — stop = ()
+- loadSoon · function · L1239-L1249 — loadSoon = ()
+- seg · function · L1338-L1338 — seg = (n: number, cls: string)
+- TaskNameEditor · function · L1420-L1512 — function TaskNameEditor({ task, onRename }: { task: Task; onRename: (task: Task, name: string) => Promise<void> })
+- finishEditing · function · L1431-L1455 — async function finishEditing()
+- taskPinIcon · function · L1514-L1518 — function taskPinIcon(pinning: boolean, pinned: boolean)
+- TaskPinAction · function · L1520-L1552 — function TaskPinAction({ task, disabled, onTogglePinned, }: { task: Task; disabled: boolean; onTogglePinned: (task: Task) => Promise<void>; })
+- taskControlIcon · function · L1555-L1559 — function taskControlIcon(pending: boolean, action: "pause" | "resume" | null)
+- TaskControlButton · function · L1563-L1595 — function TaskControlButton({ task, disabled, onControl, }: { task: Task; disabled: boolean; onControl: (id: string, action: "pause" | "resume") => Promise<void>; })
+- archiveBlockReason · function · L1597-L1606 — function archiveBlockReason(task: Task): string
+- ArchiveConfirmDialog · function · L1608-L1653 — function ArchiveConfirmDialog({ count, trigger, onConfirm, }: { count: number; trigger: React.ReactNode; onConfirm: () => Promise<void>; })
+- TaskArchiveAction · function · L1655-L1686 — function TaskArchiveAction({ task, disabled, onArchive, }: { task: Task; disabled: boolean; onArchive: (task: Task) => Promise<void>; })
+- archiveStateLabel · function · L1712-L1726 — function archiveStateLabel(state: TaskArchiveState): string
+- ArchiveStateBadge · function · L1728-L1734 — function ArchiveStateBadge({ state }: { state: TaskArchiveState })
+- archiveCompressionLabel · function · L1736-L1743 — function archiveCompressionLabel(archive: TaskArchive): string
+- archiveDataTotal · function · L1745-L1747 — function archiveDataTotal(archive: TaskArchive): number
+- archiveDate · function · L1749-L1754 — function archiveDate(value?: string): string
+- ArchiveDeleteDialog · function · L1756-L1812 — function ArchiveDeleteDialog({ archives, onConfirm, trigger, disabled = false, }: { archives: TaskArchive[]; onConfirm: () => Promise<unknown>; trigger: React.ReactNode; disabled?: boolean; })
+- ArchiveOverviewDialog · function · L1814-L1959 — function ArchiveOverviewDialog({ archiveID, taskID, onRestore, onDelete, onClose, onReturnFocus, }: { archiveID: number; taskID: number; onRestore: (archive: TaskArchive) => Promise<TaskArchive | undefined>; onDelete: (archive: TaskArchive) => Promise<TaskArchive | undefined>; onClose: () => void; onReturnFocus: () => void; })
+- runOperation · function · L1870-L1887 — async function runOperation( operation: ArchiveOperation, action: (archive: TaskArchive) => Promise<TaskArchive | undefined>, )
+- TaskArchivesPanel · function · L1961-L2344 — function TaskArchivesPanel({ onChanged }: { onChanged: () => void })
+- restoreMany · function · L2029-L2052 — async function restoreMany(items: TaskArchive[])
+- deleteMany · function · L2054-L2074 — async function deleteMany(items: TaskArchive[])
+- retry · function · L2076-L2086 — async function retry(archive: TaskArchive)
+- emptyDeleteOptions · function · L2346-L2352 — emptyDeleteOptions = (): DeleteTaskOptions
+- DeleteOptionFields · function · L2365-L2487 — function DeleteOptionFields({ idPrefix, options, onOptionsChange, disabled, }: { idPrefix: string; options: DeleteTaskOptions; onOptionsChange: React.Dispatch<React.SetStateAction<DeleteTaskOptions>>; disabled: boolean; })
+- updateOption · function · L2384-L2386 — updateOption = (key: keyof DeleteTaskOptions, checked: boolean)
+- updateAllOptions · function · L2388-L2396 — updateAllOptions = (checked: boolean)
+- DeleteTaskDialog · function · L2489-L2557 — function DeleteTaskDialog({ task, disabled, onDelete, }: { task: Task; disabled: boolean; onDelete: (id: string, options: DeleteTaskOptions) => Promise<void>; })
+- handleOpenChange · function · L2502-L2506 — handleOpenChange = (next: boolean)
+- handleDelete · function · L2508-L2516 — handleDelete = async ()
+- MoveTasksCategoryDialog · function · L2565-L2643 — function MoveTasksCategoryDialog({ categories, count, moving, disabled, onMove, }: { categories: TaskCategory[]; count: number; moving: boolean; disabled: boolean; onMove: (categoryID?: number) => Promise<void>; })
+- handleOpenChange · function · L2581-L2585 — handleOpenChange = (next: boolean)
+- BulkDeleteTasksDialog · function · L2645-L2723 — function BulkDeleteTasksDialog({ ids, disabled, onDelete, }: { ids: string[]; disabled: boolean; onDelete: (ids: string[], options: DeleteTaskOptions, onProgress: (done: number) => void) => Promise<void>; })
+- handleOpenChange · function · L2659-L2666 — handleOpenChange = (next: boolean)
+- handleDelete · function · L2668-L2677 — handleDelete = async ()
+- SourceTaskPicker · function · L2729-L2798 — function SourceTaskPicker({ tasks, value, onValueChange, portalContainer, }: { tasks: Task[]; value: string[]; onValueChange: (value: string[]) => void; portalContainer?: React.RefObject<HTMLElement | null>; })
+- handleValueChange · function · L2744-L2746 — handleValueChange = (next: string[])
+- CategoryPicker · function · L2803-L2924 — function CategoryPicker({ categories, value, onValueChange, onCategoryCreated, portalContainer, }: { categories: TaskCategory[]; value?: number; onValueChange: (categoryID?: number) => void; onCategoryCreated: () => void; portalContainer?: React.RefObject<HTMLElement | null>; })
+- createAndSelect · function · L2840-L2862 — createAndSelect = async ()
+- companyScopeSummary · function · L2934-L2943 — function companyScopeSummary(company: Company): string
+- CompanyPicker · function · L2945-L3013 — function CompanyPicker({ companies, value, onValueChange, portalContainer, }: { companies: Company[]; value: number[]; onValueChange: (value: number[]) => void; portalContainer?: React.RefObject<HTMLElement | null>; })
+- CategoryDropTarget · function · L3015-L3049 — function CategoryDropTarget({ value, name, count, selected, disabled, onSelect, }: { value: string; name: string; count: number; selected: boolean; disabled: boolean; onSelect: () => void; })
+- DraggableCategoryTask · function · L3051-L3093 — function DraggableCategoryTask({ task, disabled, moving }: { task: Task; disabled: boolean; moving: boolean })
+- CategoryTaskDragPreview · function · L3095-L3109 — function CategoryTaskDragPreview({ task }: { task: Task })
+- CategoryManagementSheet · function · L3111-L3452 — function CategoryManagementSheet({ categories, tasks, onChanged, onTaskMoved, }: { categories: TaskCategory[]; tasks: Task[]; onChanged: () => void; onTaskMoved: (taskID: string, category: TaskCategory | null) => void; })
+- saveCategory · function · L3167-L3192 — async function saveCategory()
+- deleteCategory · function · L3194-L3211 — async function deleteCategory()
+- moveTask · function · L3213-L3235 — async function moveTask(task: Task, destination: string)
+- handleDragStart · function · L3237-L3241 — function handleDragStart(event: DragStartEvent)
+- handleDragEnd · function · L3243-L3253 — function handleDragEnd(event: DragEndEvent)
+- CreateTaskSheet · function · L3454-L4029 — function CreateTaskSheet({ tasks, categories, onCreated, onCategoriesChanged, }: { tasks: Task[]; categories: TaskCategory[]; onCreated: () => void; onCategoriesChanged: () => void; })
+- pickFiles · function · L3513-L3533 — async function pickFiles(files: FileList | null)
+- createTask · function · L3535-L3586 — async function createTask()

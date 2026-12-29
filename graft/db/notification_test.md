@@ -1,0 +1,32 @@
+# db/notification_test.go
+
+- notifyTestDB · function · L18-L26 — func notifyTestDB(t *testing.T) *DB
+- newTestChannel · function · L29-L49 — func newTestChannel(t *testing.T, d *DB, kind, mode string, filter string) *NotificationChannel
+- addTestEvent · function · L52-L62 — func addTestEvent(t *testing.T, d *DB, kind string, findingID int64, snap notify.Snapshot) int64
+- TestNotificationAssetNamesResolvesAndPreservesOrder · function · L64-L98 — func TestNotificationAssetNamesResolvesAndPreservesOrder(t *testing.T)
+- TestRecordNotificationEventTxUnwindsOnFailure · function · L113-L152 — func TestRecordNotificationEventTxUnwindsOnFailure(t *testing.T)
+- TestFanOutRoutesEventsByFilter · function · L154-L204 — func TestFanOutRoutesEventsByFilter(t *testing.T)
+- TestFanOutNormalizesLegacyPendingModerateSnapshot · function · L206-L230 — func TestFanOutNormalizesLegacyPendingModerateSnapshot(t *testing.T)
+- TestFanOutMarksEventsWithNoMatchingChannel · function · L235-L256 — func TestFanOutMarksEventsWithNoMatchingChannel(t *testing.T)
+- TestClaimRealtimeDeliveriesHonorsLeaseAndMode · function · L258-L307 — func TestClaimRealtimeDeliveriesHonorsLeaseAndMode(t *testing.T)
+- TestClaimExpiredLeaseRecovers · function · L312-L338 — func TestClaimExpiredLeaseRecovers(t *testing.T)
+- TestClaimExpiredFinalLease · function · L340-L435 — func TestClaimExpiredFinalLease(t *testing.T)
+- TestDigestFinalAttemptDefersUnsentTail · function · L437-L467 — func TestDigestFinalAttemptDefersUnsentTail(t *testing.T)
+- TestClaimExhaustedLeaseOnly · function · L469-L494 — func TestClaimExhaustedLeaseOnly(t *testing.T)
+- TestClaimSkipsDisabledChannel · function · L496-L522 — func TestClaimSkipsDisabledChannel(t *testing.T)
+- addDigestDelivery · function · L526-L534 — func addDigestDelivery(t *testing.T, d *DB, channelID, findingID int64) int64
+- TestDigestBatchDueIgnoresUnavailableDeliveries · function · L536-L579 — func TestDigestBatchDueIgnoresUnavailableDeliveries(t *testing.T)
+- TestDigestAgePrecedesBatchLimit · function · L581-L595 — func TestDigestAgePrecedesBatchLimit(t *testing.T)
+- TestDigestRetiresExpiredFinalLeaseWithoutSendingFreshRows · function · L597-L633 — func TestDigestRetiresExpiredFinalLeaseWithoutSendingFreshRows(t *testing.T)
+- TestDigestBatchDueAndStableBatchID · function · L635-L713 — func TestDigestBatchDueAndStableBatchID(t *testing.T)
+- TestDeliveryStateTransitions · function · L715-L782 — func TestDeliveryStateTransitions(t *testing.T)
+- TestListNotificationDeliveriesPagingAndFilter · function · L784-L829 — func TestListNotificationDeliveriesPagingAndFilter(t *testing.T)
+- TestSetFindingStatusWithNotifyOnlyEmitsOnRealChange · function · L831-L913 — func TestSetFindingStatusWithNotifyOnlyEmitsOnRealChange(t *testing.T)
+- TestSetFindingStatusesWithNotify · function · L917-L979 — func TestSetFindingStatusesWithNotify(t *testing.T)
+- TestSetFindingStatusesWithNotifyForTasksRejectsForeignBatchAtomically · function · L981-L1019 — func TestSetFindingStatusesWithNotifyForTasksRejectsForeignBatchAtomically(t *testing.T)
+- TestNotificationStatsSnapshot · function · L1021-L1044 — func TestNotificationStatsSnapshot(t *testing.T)
+- TestNotificationChannelCRUDRoundTrip · function · L1046-L1114 — func TestNotificationChannelCRUDRoundTrip(t *testing.T)
+- TestSaveNotificationChannelKeepsExplicitZeroRate · function · L1127-L1160 — func TestSaveNotificationChannelKeepsExplicitZeroRate(t *testing.T)
+- TestDeleteChannelCascadesDeliveries · function · L1166-L1198 — func TestDeleteChannelCascadesDeliveries(t *testing.T)
+- TestClaimDigestBatchHonorsCallerLimit · function · L1203-L1225 — func TestClaimDigestBatchHonorsCallerLimit(t *testing.T)
+- TestFinishFindingRetestEmitsStatusChange · function · L1234-L1303 — func TestFinishFindingRetestEmitsStatusChange(t *testing.T)

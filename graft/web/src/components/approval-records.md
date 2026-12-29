@@ -1,0 +1,30 @@
+# web/src/components/approval-records.tsx
+
+- source · function · L56-L60 — function source(row: InterceptApprovalRow)
+- originLabel · function · L62-L66 — function originLabel(row: InterceptApprovalRow)
+- ApprovalOrigin · function · L68-L106 — function ApprovalOrigin({ row, detail = false }: { row: InterceptApprovalRow; detail?: boolean })
+- StatusBadge · function · L108-L120 — function StatusBadge({ status }: { status: string })
+- DecidedByBadge · function · L133-L152 — function DecidedByBadge({ row }: { row: InterceptApprovalRow })
+- RiskBadge · function · L157-L167 — function RiskBadge({ risk }: { risk?: InterceptRisk })
+- MatchCell · function · L169-L188 — function MatchCell({ row, showReason = true }: { row: InterceptApprovalRow; showReason?: boolean })
+- CodeBlock · function · L190-L213 — function CodeBlock({ label, text, truncated = false }: { label: string; text: string; truncated?: boolean })
+- copy · function · L191-L194 — async function copy()
+- ModelReviewContext · function · L237-L359 — function ModelReviewContext({ input }: { input: InterceptReviewInput })
+- Decide · type · L361-L361 — type Decide = (id: number, decision: "allowed" | "denied", allowEgress?: boolean) => Promise<void>;
+- egressGrantLines · function · L363-L370 — function egressGrantLines(targets: { host: string; resolved_ips?: string[] | null }[] | undefined): string[]
+- EgressOptIn · function · L372-L409 — function EgressOptIn({ checked, disabled, onCheckedChange, lines, }: { checked: boolean; disabled: boolean; onCheckedChange: (value: boolean) => void; lines: string[]; })
+- DecisionActions · function · L411-L454 — function DecisionActions({ row, busy, decide, allowEgress: allowEgressProp, onAllowEgressChange, grantTargets, }: { row: InterceptApprovalRow; busy: boolean; decide: Decide; allowEgress?: boolean; onAllowEgressChange?: (value: boolean) => void; grantTargets?: { host: string; resolved_ips?: string[] | null }[]; })
+- AlwaysAllowAction · function · L458-L487 — function AlwaysAllowAction({ id, prefix }: { id: number; prefix?: string })
+- create · function · L460-L474 — async function create()
+- ApprovalDetail · function · L489-L805 — function ApprovalDetail({ row, busy, decide, revision, readOnly = false, defaultExpanded = false, onResolved, allowEgress, onAllowEgressChange, }: { row: InterceptApprovalRow; busy: boolean; decide: Decide; revision: number; readOnly?: boolean; defaultExpanded?: boolean; onResolved?: (status: "allowed" | "denied" | "timeout") => void; allowEgress?: boolean; onAllowEgressChange?: (value: boolean) => void; })
+- load · function · L519-L531 — async function load()
+- subscribeColumns · function · L810-L816 — function subscribeColumns(onChange: () => void)
+- visibleColumnCount · function · L817-L820 — function visibleColumnCount()
+- serverColumnCount · function · L821-L823 — function serverColumnCount()
+- Selection · type · L825-L825 — type Selection = { selected: Set<number>; toggle: (id: number) => void; toggleAll: () => void };
+- ApprovalTable · function · L830-L980 — function ApprovalTable({ rows, busy, decide, revision, label, selection, }: { rows: InterceptApprovalRow[]; busy: boolean; decide: Decide; revision: number; label: string; selection?: Selection; })
+- toggle · function · L852-L859 — function toggle(id: number)
+- ApprovalRecords · function · L982-L1435 — function ApprovalRecords({ taskId }: { taskId?: string })
+- changeFilter · function · L1055-L1059 — changeFilter = (next: InterceptApprovalFilter)
+- decide · function · L1061-L1082 — decide: Decide = async (id, decision, allowEgress)
+- batchDecide · function · L1115-L1165 — batchDecide = async (decision: "allowed" | "denied")

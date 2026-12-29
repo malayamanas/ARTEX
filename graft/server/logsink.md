@@ -1,0 +1,21 @@
+# server/logsink.go
+
+- LogLine · struct · L19-L26 — LogLine
+- logLineFromDB · function · L35-L43 — func logLineFromDB(row *db.DBLog) LogLine
+- logSinkT · struct · L48-L59 — logSinkT
+- StartLogCapture · function · L65-L65 — func StartLogCapture()
+- SetDB · method · L71-L105 — func (s *logSinkT) SetDB(ctx context.Context, pg *db.DB)
+- logFailureReason · function · L109-L114 — func logFailureReason(err error) string
+- persistLogs · method · L116-L144 — func (s *logSinkT) persistLogs(ctx context.Context, pg *db.DB, ch <-chan LogLine)
+- slot · method · L148-L154 — func (s *logSinkT) slot(offset int) int
+- stampDBID · method · L158-L166 — func (s *logSinkT) stampDBID(seq, id int64)
+- maskURLCredentials · function · L175-L180 — func maskURLCredentials(text string) string
+- Write · method · L183-L191 — func (s *logSinkT) Write(p []byte) (int, error)
+- add · method · L193-L224 — func (s *logSinkT) add(l LogLine)
+- recent · method · L227-L229 — func (s *logSinkT) recent(since int64, limit int) (lines []LogLine, cursor int64)
+- readWindow · method · L234-L256 — func (s *logSinkT) readWindow(since int64, tail, batch int) (lines []LogLine, cursor int64)
+- subscribe · method · L258-L275 — func (s *logSinkT) subscribe() (<-chan struct{}, func())
+- parseLog · function · L282-L296 — func parseLog(line string) LogLine
+- slogLevel · function · L299-L309 — func slogLevel(word string) string
+- splitTag · function · L312-L319 — func splitTag(msg string) (tag, text string)
+- levelOf · function · L321-L334 — func levelOf(msg string) string

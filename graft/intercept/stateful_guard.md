@@ -1,0 +1,114 @@
+# intercept/stateful_guard.go
+
+- StatefulGuardEnabled · function · L47-L54 — func StatefulGuardEnabled() bool
+- StatefulLeaseTTL · function · L60-L70 — func StatefulLeaseTTL() time.Duration
+- LeaseStatus · struct · L73-L83 — LeaseStatus
+- WaitLeaseResult · struct · L86-L95 — WaitLeaseResult
+- mutationLease · struct · L97-L102 — mutationLease
+- StatefulTargetGuard · struct · L111-L116 — StatefulTargetGuard
+- NewStatefulTargetGuard · function · L118-L124 — func NewStatefulTargetGuard() *StatefulTargetGuard
+- SetClock · method · L127-L134 — func (g *StatefulTargetGuard) SetClock(fn func() time.Time)
+- clockNow · method · L136-L141 — func (g *StatefulTargetGuard) clockNow() time.Time
+- effectiveTTL · method · L143-L145 — func (g *StatefulTargetGuard) effectiveTTL() time.Duration
+- EffectiveTTL · method · L148-L155 — func (g *StatefulTargetGuard) EffectiveTTL() time.Duration
+- statefulGuardKey · struct · L157-L157 — statefulGuardKey
+- statefulActorKey · struct · L158-L158 — statefulActorKey
+- StatefulActor · struct · L161-L165 — StatefulActor
+- WithStatefulGuard · function · L167-L172 — func WithStatefulGuard(ctx context.Context, g *StatefulTargetGuard) context.Context
+- StatefulGuardFromContext · function · L174-L177 — func StatefulGuardFromContext(ctx context.Context) *StatefulTargetGuard
+- WithStatefulActor · function · L179-L181 — func WithStatefulActor(ctx context.Context, taskID string, intentID int64) context.Context
+- WithStatefulActorSummary · function · L185-L191 — func WithStatefulActorSummary(ctx context.Context, taskID string, intentID int64, summary string) context.Context
+- StatefulActorFromContext · function · L193-L196 — func StatefulActorFromContext(ctx context.Context) (StatefulActor, bool)
+- canonicalHost · function · L198-L201 — func canonicalHost(host string) string
+- canonicalGuardKey · function · L203-L205 — func canonicalGuardKey(taskID, host string) string
+- nonNegDuration · function · L207-L212 — func nonNegDuration(d time.Duration) time.Duration
+- compactLeaseSummary · function · L217-L219 — func compactLeaseSummary(summary string) string
+- actorIntentSummary · function · L221-L230 — func actorIntentSummary(ctx context.Context, taskID string, intentID int64) string
+- buildLeaseStatus · function · L232-L246 — func buildLeaseStatus(host string, entry mutationLease, now time.Time, ttl time.Duration) LeaseStatus
+- RecordBaseline · method · L250-L257 — func (g *StatefulTargetGuard) RecordBaseline(taskID, host string)
+- HasBaseline · method · L261-L269 — func (g *StatefulTargetGuard) HasBaseline(taskID, host string) bool
+- AcquireMutationLease · method · L274-L277 — func (g *StatefulTargetGuard) AcquireMutationLease(taskID, host string, intentID int64) (bool, int64)
+- AcquireMutationLeaseStatus · method · L281-L283 — func (g *StatefulTargetGuard) AcquireMutationLeaseStatus(taskID, host string, intentID int64) (bool, LeaseStatus)
+- acquireMutationLeaseStatusCtx · method · L285-L340 — func (g *StatefulTargetGuard) acquireMutationLeaseStatusCtx(ctx context.Context, taskID, host string, intentID int64, summary string) (bool, LeaseStatus)
+- AcquireMutationLeasesStatus · method · L347-L349 — func (g *StatefulTargetGuard) AcquireMutationLeasesStatus(taskID string, hosts []string, intentID int64) (bool, string, LeaseStatus)
+- acquireMutationLeasesStatus · method · L351-L422 — func (g *StatefulTargetGuard) acquireMutationLeasesStatus(taskID string, hosts []string, intentID int64, summary string) (bool, string, LeaseStatus)
+- WaitForMutationLease · method · L426-L549 — func (g *StatefulTargetGuard) WaitForMutationLease(ctx context.Context, taskID, host string, intentID int64, maxWait, pollInterval time.Duration) WaitLeaseResult
+- clockNowSnapshot · method · L551-L555 — func (g *StatefulTargetGuard) clockNowSnapshot() time.Time
+- Heartbeat · method · L559-L573 — func (g *StatefulTargetGuard) Heartbeat(taskID string, intentID int64)
+- activeStatefulActor · function · L575-L585 — func activeStatefulActor(ctx context.Context) (*StatefulTargetGuard, StatefulActor, bool)
+- StartStatefulHeartbeat · function · L590-L627 — func StartStatefulHeartbeat(ctx context.Context) func()
+- TouchStatefulHeartbeat · function · L631-L637 — func TouchStatefulHeartbeat(ctx context.Context)
+- LeaseStatuses · method · L641-L666 — func (g *StatefulTargetGuard) LeaseStatuses(taskID, hostFilter string) []LeaseStatus
+- ReleaseIntent · method · L669-L681 — func (g *StatefulTargetGuard) ReleaseIntent(taskID string, intentID int64)
+- isScriptInterpreter · function · L790-L803 — func isScriptInterpreter(prog string) bool
+- httpieDataItem · function · L823-L839 — func httpieDataItem(tok string) bool
+- httpieArgsMutating · function · L855-L968 — func httpieArgsMutating(prog string, rest []callWord) (mutating bool, localOnlyMode bool)
+- httpieExpandedItemClearlyNonBody · function · L981-L1009 — func httpieExpandedItemClearlyNonBody(item callWord) bool
+- httpieURLLike · function · L1015-L1036 — func httpieURLLike(w callWord) bool
+- httpieMethodLike · function · L1041-L1051 — func httpieMethodLike(tok string) bool
+- sqlmapDirectMode · function · L1058-L1077 — func sqlmapDirectMode(rest []callWord) bool
+- hostTextSegment · struct · L1090-L1115 — hostTextSegment
+- shellVarUse · struct · L1122-L1131 — shellVarUse
+- collectParamRefs · function · L1138-L1159 — func collectParamRefs(words ...*syntax.Word) []string
+- envParamRefs · function · L1166-L1177 — func envParamRefs(words ...callWord) []string
+- isPositionalName · function · L1181-L1194 — func isPositionalName(name string) bool
+- wordGuaranteesField · function · L1202-L1233 — func wordGuaranteesField(w *syntax.Word) bool
+- assignValueWords · function · L1236-L1253 — func assignValueWords(a *syntax.Assign) []*syntax.Word
+- callParamRefs · function · L1257-L1271 — func callParamRefs(call *syntax.CallExpr, stmt *syntax.Stmt) []string
+- renderAssignSegment · function · L1274-L1295 — func renderAssignSegment(a *syntax.Assign) string
+- isAssignmentBuiltin · function · L1299-L1308 — func isAssignmentBuiltin(words []callWord) bool
+- droppedHostSegments · function · L1322-L1400 — func droppedHostSegments(segments []hostTextSegment, uses []shellVarUse) []bool
+- shellUseSummary · function · L1409-L1446 — func shellUseSummary(segments []hostTextSegment, uses []shellVarUse, dropped []bool) (skippedOnly, other map[string]bool)
+- commandMatchesMutatingHTTP · function · L1453-L1525 — func commandMatchesMutatingHTTP(prog string, rest []callWord, shallow string, stmt *syntax.Stmt, depth int) bool
+- readingMutatesHTTP · function · L1529-L1549 — func readingMutatesHTTP(r wrappedCommand, shallow string, stmt *syntax.Stmt, depth int) bool
+- clientMutatesHTTP · function · L1553-L1558 — func clientMutatesHTTP(words []callWord, text string, depth int) bool
+- extractScriptPayloads · function · L1560-L1695 — func extractScriptPayloads(prog string, rest []callWord, stmt *syntax.Stmt) []string
+- scriptLiteralSpan · struct · L1697-L1701 — scriptLiteralSpan
+- extractScriptLiterals · function · L1703-L1764 — func extractScriptLiterals(s string) []scriptLiteralSpan
+- isCommandWrapperName · function · L1770-L1779 — func isCommandWrapperName(prog string) bool
+- scriptPayloadMatchesMutatingHTTP · function · L1781-L1850 — func scriptPayloadMatchesMutatingHTTP(prog, payload string, depth int) bool
+- textMatchesMutatingHTTP · function · L1852-L1863 — func textMatchesMutatingHTTP(text string) bool
+- isMutatingHTTPMethod · function · L1865-L1872 — func isMutatingHTTPMethod(method string) bool
+- extractShellCommandText · function · L1874-L1906 — func extractShellCommandText(toolName string, input json.RawMessage, renderedText string) (string, bool)
+- wrappedCommand · struct · L1911-L1914 — wrappedCommand
+- unwrapReadings · function · L1921-L1932 — func unwrapReadings(words []callWord) (readings []wrappedCommand, incomplete bool)
+- unwrapWrapperWords · function · L1936-L1991 — func unwrapWrapperWords(words []callWord) (cmd wrappedCommand, others [][]callWord, truncated bool)
+- wrappedCandidates · function · L1995-L2010 — func wrappedCandidates(prog string, args []callWord) (out [][]callWord, truncated bool)
+- isWrapperOption · function · L2014-L2019 — func isWrapperOption(prog string, w callWord) bool
+- envSplitStringWords · function · L2026-L2066 — func envSplitStringWords(args []callWord) (words []callWord, ok bool)
+- splitStringWords · function · L2074-L2129 — func splitStringWords(text string) []callWord
+- adbShellRemoteWords · function · L2133-L2184 — func adbShellRemoteWords(args []callWord) (isShell bool, remote []callWord)
+- isDirectAndroidCommand · function · L2186-L2198 — func isDirectAndroidCommand(prog string, args []callWord) bool
+- extractShellDashCPayload · function · L2200-L2203 — func extractShellDashCPayload(prog string, args []callWord) (string, bool)
+- extractShellDashCParts · function · L2209-L2246 — func extractShellDashCParts(prog string, args []callWord) (string, int, bool)
+- extractEvalPayload · function · L2248-L2271 — func extractEvalPayload(prog string, args []callWord) (string, bool)
+- unescapeBashDblQuoteLit · function · L2273-L2291 — func unescapeBashDblQuoteLit(s string) string
+- renderWordUnquotedShallow · function · L2293-L2321 — func renderWordUnquotedShallow(w *syntax.Word) string
+- renderWordShallow · function · L2323-L2325 — func renderWordShallow(w *syntax.Word) string
+- renderWordSubst · function · L2329-L2355 — func renderWordSubst(w *syntax.Word, subst string) string
+- renderStmtShallow · function · L2357-L2359 — func renderStmtShallow(stmt *syntax.Stmt) string
+- renderStmtSubst · function · L2361-L2382 — func renderStmtSubst(stmt *syntax.Stmt, subst string) string
+- extractHostsFromText · function · L2384-L2398 — func extractHostsFromText(text string, addHost func(string))
+- joinRemoteWords · function · L2400-L2410 — func joinRemoteWords(words []callWord) string
+- adbShellHTTPAction · function · L2420-L2501 — func adbShellHTTPAction(remoteWords []callWord, depth int) (hosts []string, mutating bool, httpClient bool)
+- androidRemoteReadings · function · L2505-L2550 — func androidRemoteReadings(words []callWord) (out []wrappedCommand, incomplete bool)
+- classifyShellCommand · function · L2561-L3106 — func classifyShellCommand(cmd string, depth int) (hosts []string, mutating bool, skippedNonHTTP bool, ok bool, skippedOnlyVars, otherUseVars map[string]bool)
+- sourceRange · struct · L2588-L2591 — sourceRange
+- statefulAction · struct · L3111-L3115 — statefulAction
+- addHost · method · L3117-L3128 — func (a *statefulAction) addHost(host string)
+- addMutationHost · method · L3130-L3142 — func (a *statefulAction) addMutationHost(host string)
+- wireHeaderShape · struct · L3144-L3147 — wireHeaderShape
+- wireRequestShape · struct · L3149-L3161 — wireRequestShape
+- structuredWireBoundaryVerified · function · L3170-L3192 — func structuredWireBoundaryVerified(r wireRequestShape) bool
+- rawWireBoundaryVerified · function · L3198-L3253 — func rawWireBoundaryVerified(raw string) bool
+- inspectRawWire · function · L3258-L3286 — func inspectRawWire(raw string) ([]string, bool)
+- classifyWireHTTPAction · function · L3288-L3620 — func classifyWireHTTPAction(toolName string, input json.RawMessage) (statefulAction, error)
+- classifyHTTPActionDetailed · function · L3622-L3632 — func classifyHTTPActionDetailed(toolName string, input json.RawMessage, renderedText string, explicitMethod string) (statefulAction, error)
+- ClassifyHTTPAction · function · L3639-L3645 — func ClassifyHTTPAction(toolName string, input json.RawMessage, renderedText string, explicitMethod string) (hosts []string, mutating bool)
+- classifyHTTPActionOther · function · L3647-L3735 — func classifyHTTPActionOther(toolName string, input json.RawMessage, renderedText string, explicitMethod string) (hosts []string, mutating bool)
+- LeaseConflictError · struct · L3741-L3748 — LeaseConflictError
+- Error · method · L3750-L3760 — func (e *LeaseConflictError) Error() string
+- CheckStatefulTool · function · L3765-L3790 — func CheckStatefulTool(ctx context.Context, toolName string, input json.RawMessage, renderedText string, explicitMethod string) error
+- CheckStatefulBaseline · function · L3796-L3803 — func CheckStatefulBaseline(ctx context.Context, toolName string, input json.RawMessage, renderedText string, explicitMethod string) error
+- requireStatefulBaselines · function · L3805-L3817 — func requireStatefulBaselines(g *StatefulTargetGuard, actor StatefulActor, toolName string, input json.RawMessage, renderedText, explicitMethod string) ([]string, error)
+- RecordStatefulReadOnly · function · L3821-L3834 — func RecordStatefulReadOnly(ctx context.Context, toolName string, input json.RawMessage, renderedText string, explicitMethod string)

@@ -1,0 +1,26 @@
+# traffic/blind_diff.go
+
+- BlindDiffRequest · struct · L32-L37 — BlindDiffRequest
+- BlindSampleStats · struct · L40-L48 — BlindSampleStats
+- BlindBooleanOracle · struct · L51-L62 — BlindBooleanOracle
+- BlindTimingOracle · struct · L65-L74 — BlindTimingOracle
+- ReflectionHit · struct · L80-L87 — ReflectionHit
+- BlindDiffResult · struct · L90-L98 — BlindDiffResult
+- blindSample · struct · L100-L107 — blindSample
+- DiffBlind · method · L116-L208 — func (t *Traffic) DiffBlind(ctx context.Context, req BlindDiffRequest) (BlindDiffResult, error)
+- hasIncompleteBody · function · L210-L219 — func hasIncompleteBody(groups ...[]blindSample) bool
+- cleanIDs · function · L221-L233 — func cleanIDs(in []string) []string
+- countLines · function · L235-L240 — func countLines(s string) int
+- responseStructureHash · function · L245-L273 — func responseStructureHash(body []byte, contentType string) string
+- collectJSONShape · function · L275-L295 — func collectJSONShape(v any, prefix string, depth int, out *[]string)
+- bodyTokenSet · function · L297-L309 — func bodyTokenSet(s string) map[string]struct{}
+- jaccardSimilarity · function · L311-L329 — func jaccardSimilarity(a, b map[string]struct{}) float64
+- evalBooleanOracle · function · L336-L402 — func evalBooleanOracle(base, probes, falseProbes []blindSample) *BlindBooleanOracle
+- evalTimingOracle · function · L404-L456 — func evalTimingOracle(base, probes []blindSample) *BlindTimingOracle
+- medianInt64 · function · L458-L467 — func medianInt64(sorted []int64) int64
+- evalReflections · function · L469-L562 — func evalReflections(base, probes []blindSample, canary string) []ReflectionHit
+- canaryStem · function · L565-L573 — func canaryStem(canary string) string
+- survivingMeta · function · L575-L583 — func survivingMeta(canary string, chars []string) []string
+- classifyReflectionContext · function · L585-L613 — func classifyReflectionContext(body string, pos int, isJSON bool, scriptSpans [][]int) string
+- clipSnippet · function · L615-L621 — func clipSnippet(s string, pos, n int) string
+- blindDiffTool · method · L623-L678 — func (t *Traffic) blindDiffTool(scope TaskScope) actool.CoreTool

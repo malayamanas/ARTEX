@@ -1,0 +1,24 @@
+# agent/budget_test.go
+
+- spend · function · L16-L16 — func spend(l *BudgetLedger, n int)
+- finishWorker · function · L18-L22 — func finishWorker(l *BudgetLedger, n int)
+- TestEffectiveBudgetNeverExceedsParent · function · L24-L53 — func TestEffectiveBudgetNeverExceedsParent(t *testing.T)
+- TestWrapupMarginTriggersOnceAndStopsDispatch · function · L55-L86 — func TestWrapupMarginTriggersOnceAndStopsDispatch(t *testing.T)
+- TestDispatchStopsUnderOneWorkerEstimate · function · L88-L109 — func TestDispatchStopsUnderOneWorkerEstimate(t *testing.T)
+- TestBudgetUnsetIsPassthrough · function · L111-L134 — func TestBudgetUnsetIsPassthrough(t *testing.T)
+- TestBudgetCountsMatchUsageFixture · function · L136-L156 — func TestBudgetCountsMatchUsageFixture(t *testing.T)
+- TestRestoreSpendCountsTowardCap · function · L158-L167 — func TestRestoreSpendCountsTowardCap(t *testing.T)
+- TestBudgetMeterFinishIsTerminalAndIdempotent · function · L169-L204 — func TestBudgetMeterFinishIsTerminalAndIdempotent(t *testing.T)
+- TestBudgetEarlyWrapupConsumesReserveOnce · function · L206-L238 — func TestBudgetEarlyWrapupConsumesReserveOnce(t *testing.T)
+- TestPlannerRoundReservationAndMetering · function · L240-L309 — func TestPlannerRoundReservationAndMetering(t *testing.T)
+- TestPlannerBudgetHooksAndTurnCap · function · L311-L368 — func TestPlannerBudgetHooksAndTurnCap(t *testing.T)
+- budgetCountingProvider · struct · L370-L370 — budgetCountingProvider
+- Complete · method · L372-L375 — func (p *budgetCountingProvider) Complete(context.Context, llm.CompletionRequest) (llm.Message, string, llm.Usage, error)
+- Stream · method · L377-L382 — func (p *budgetCountingProvider) Stream(context.Context, llm.CompletionRequest) iter.Seq2[llm.StreamEvent, error]
+- TestPlanningProviderHardExhaustedRefusesBeforeTransport · function · L384-L413 — func TestPlanningProviderHardExhaustedRefusesBeforeTransport(t *testing.T)
+- TestParseCostMicros · function · L415-L455 — func TestParseCostMicros(t *testing.T)
+- TestBudgetsFromEnvCostAndAliases · function · L457-L504 — func TestBudgetsFromEnvCostAndAliases(t *testing.T)
+- TestCostBudgetHierarchyMarginWrapupAndLine · function · L506-L620 — func TestCostBudgetHierarchyMarginWrapupAndLine(t *testing.T)
+- TestMeterAddCostMicrosReconcilesBeforeAndAfterFinish · function · L622-L647 — func TestMeterAddCostMicrosReconcilesBeforeAndAfterFinish(t *testing.T)
+- TestBudgetCacheFactorFromEnv · function · L649-L675 — func TestBudgetCacheFactorFromEnv(t *testing.T)
+- TestBudgetLedgerCacheFactorAccounting · function · L677-L754 — func TestBudgetLedgerCacheFactorAccounting(t *testing.T)

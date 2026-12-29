@@ -1,0 +1,31 @@
+# web/src/app/(main)/function/tasks/detail/_tabs/overview-tab.tsx
+
+- cacheHitRate · function · L69-L72 — function cacheHitRate(cacheRead: number, input: number): string
+- scopeValue · function · L75-L81 — function scopeValue(row: TaskScopeRow): string
+- StatCard · function · L101-L123 — function StatCard({ label, value, sub, icon: Icon, }: { label: string; value: React.ReactNode; sub?: string; icon: React.ElementType; })
+- OverviewTab · function · L125-L1346 — function OverviewTab({ taskId }: { taskId: string })
+- addGoal · function · L183-L196 — addGoal = async ()
+- saveEditGoal · function · L198-L211 — saveEditGoal = async (g: TaskGoal)
+- removeGoal · function · L213-L220 — removeGoal = async (g: TaskGoal)
+- waiveGoal · function · L224-L239 — waiveGoal = async (g: TaskGoal)
+- addConstraint · function · L250-L267 — addConstraint = async ()
+- saveEditConstraint · function · L269-L286 — saveEditConstraint = async (c: TaskConstraint)
+- removeConstraint · function · L288-L295 — removeConstraint = async (c: TaskConstraint)
+- addScope · function · L297-L315 — addScope = async ()
+- removeScope · function · L317-L324 — removeScope = async (row: TaskScopeRow)
+- rerunOne · function · L327-L337 — rerunOne = async (id: string)
+- rerunAll · function · L340-L350 — rerunAll = async ()
+- load · function · L356-L413 — load = async ()
+- submitFrontierWaive · function · L438-L449 — submitFrontierWaive = async ()
+- egressDecisionVariant · function · L1348-L1352 — function egressDecisionVariant(decision: string)
+- TaskEgressCard · function · L1357-L1474 — function TaskEgressCard({ taskId }: { taskId: string })
+- jepaServiceVariant · function · L1498-L1503 — function jepaServiceVariant(service: string)
+- jepaRate · function · L1506-L1509 — function jepaRate(hit: number, other: number): string
+- TaskJepaCard · function · L1515-L1647 — function TaskJepaCard({ taskId }: { taskId: string })
+- TaskInterceptRulesCard · function · L1666-L2104 — function TaskInterceptRulesCard({ taskId }: { taskId: string })
+- toggleTargetGate · function · L1742-L1756 — async function toggleTargetGate(next: boolean)
+- toggleTurbo · function · L1760-L1774 — async function toggleTurbo(next: boolean)
+- add · function · L1776-L1798 — async function add()
+- saveEdit · function · L1800-L1820 — async function saveEdit(r: AssetInterceptRule)
+- remove · function · L1822-L1829 — async function remove(r: AssetInterceptRule)
+- toggle · function · L1831-L1838 — async function toggle(r: AssetInterceptRule)

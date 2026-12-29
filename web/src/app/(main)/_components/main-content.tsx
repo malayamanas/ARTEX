@@ -37,7 +37,7 @@ const UPDATE_DISMISSED_KEY = "purplespider-update-dismissed";
 
 export function MainContent({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  // Only set when the backend has the opt-in update check on (ARTEX_UPDATE_CHECK) and found a newer release.
+  // Only set when the backend has the opt-in update check on (PURPLESPIDER_UPDATE_CHECK) and found a newer release.
   const [latest, setLatest] = useState("");
   // Set when the server started with agent isolation degraded (server/isolation.go): the self-test failure.
   const [degraded, setDegraded] = useState<string | null>(null);

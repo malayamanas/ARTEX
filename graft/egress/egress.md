@@ -1,0 +1,47 @@
+# egress/egress.go
+
+- Profile · struct · L39-L51 — Profile
+- ProfileByName · function · L66-L80 — func ProfileByName(name string) (p Profile, ok bool)
+- ProfileFromEnv · function · L84-L91 — func ProfileFromEnv() Profile
+- Current · function · L106-L118 — func Current() *Governor
+- CurrentProfile · function · L121-L121 — func CurrentProfile() Profile
+- SetProfile · function · L125-L131 — func SetProfile(p Profile) *Governor
+- startReporter · function · L136-L146 — func startReporter()
+- reportCurrent · function · L148-L155 — func reportCurrent()
+- HoldReport · function · L160-L163 — func HoldReport() (release func())
+- Governor · struct · L166-L173 — Governor
+- hostState · struct · L175-L185 — hostState
+- flight · struct · L187-L192 — flight
+- New · function · L195-L197 — func New(p Profile) *Governor
+- off · method · L199-L199 — func (g *Governor) off() bool
+- Profile · method · L202-L202 — func (g *Governor) Profile() Profile
+- HostKey · function · L206-L224 — func HostKey(u *url.URL) string
+- jitterBound · method · L226-L228 — func (g *Governor) jitterBound() time.Duration
+- jitter · method · L230-L230 — func (g *Governor) jitter() time.Duration
+- host · method · L232-L243 — func (g *Governor) host(key string) *hostState
+- put · method · L247-L251 — func (g *Governor) put(h *hostState)
+- pruneLocked · method · L270-L276 — func (g *Governor) pruneLocked(keep string)
+- pruneSettledLocked · method · L290-L312 — func (g *Governor) pruneSettledLocked(keep string, limit int)
+- acquire · method · L319-L375 — func (g *Governor) acquire(ctx context.Context, key string) (release func(), err error)
+- reserve · method · L379-L387 — func (g *Governor) reserve(h *hostState) (wait time.Duration, turn time.Time, n int)
+- refill · method · L390-L394 — func (g *Governor) refill(h *hostState)
+- untilTurn · method · L398-L400 — func (h *hostState) untilTurn(turn time.Time) time.Duration
+- pause · method · L404-L417 — func (g *Governor) pause(h *hostState, d time.Duration)
+- backoff · method · L422-L444 — func (g *Governor) backoff(h http.Header, attempt int) (d time.Duration, ok bool)
+- sleep · function · L446-L458 — func sleep(ctx context.Context, d time.Duration) error
+- report · method · L461-L477 — func (g *Governor) report() []string
+- HostNoise · struct · L484-L491 — HostNoise
+- Snapshot · method · L495-L508 — func (g *Governor) Snapshot() []HostNoise
+- share · method · L517-L560 — func (g *Governor) share(ctx context.Context, host, key string, fn func() (any, time.Duration, error)) (any, error)
+- taskKey · function · L564-L573 — func taskKey(ctx context.Context) string
+- Do · function · L582-L593 — func Do[T any](g *Governor, ctx context.Context, u *url.URL, fn func() (T, error)) (T, error)
+- Transport · method · L599-L607 — func (g *Governor) Transport(namespace string, base http.RoundTripper) http.RoundTripper
+- transport · struct · L609-L613 — transport
+- Dynamic · function · L618-L623 — func Dynamic(namespace string, base http.RoundTripper) http.RoundTripper
+- dynamicTransport · struct · L625-L628 — dynamicTransport
+- RoundTrip · method · L630-L632 — func (d dynamicTransport) RoundTrip(req *http.Request) (*http.Response, error)
+- RoundTrip · method · L636-L686 — func (t *transport) RoundTrip(req *http.Request) (*http.Response, error)
+- stored · struct · L689-L692 — stored
+- send · method · L699-L734 — func (t *transport) send(req *http.Request) (*http.Response, error)
+- releaseBody · struct · L736-L739 — releaseBody
+- Close · method · L741-L745 — func (b *releaseBody) Close() error

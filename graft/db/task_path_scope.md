@@ -1,0 +1,28 @@
+# db/task_path_scope.go
+
+- PathDecisionAudit · struct · L31-L40 — PathDecisionAudit
+- TaskPathScope · struct · L46-L58 — TaskPathScope
+- Approved · method · L62-L64 — func (ts TaskPathScope) Approved() bool
+- normalizePathScope · function · L79-L95 — func normalizePathScope(taskID int64, path, access, reason string) (string, string, error)
+- decodePathAudit · function · L97-L107 — func decodePathAudit(raw string, ts *TaskPathScope) error
+- encodePathAudit · function · L109-L118 — func encodePathAudit(audit *PathDecisionAudit) (any, error)
+- scanTaskPathScope · function · L120-L132 — func scanTaskPathScope(row interface{ Scan(...any) error }) (TaskPathScope, error)
+- scanTaskPathScopeReviewState · function · L135-L147 — func scanTaskPathScopeReviewState(row interface{ Scan(...any) error }) (ts TaskPathScope, claim string, claimActive, reviewed bool, err error)
+- lockTaskForPathScope · function · L149-L156 — func lockTaskForPathScope(ctx context.Context, tx *sql.Tx, taskID int64) error
+- withPathScopeTx · method · L158-L180 — func (s *AssetStore) withPathScopeTx(ctx context.Context, taskID int64, fn func(*sql.Tx) error) error
+- AddAgentPathScope · method · L185-L187 — func (s *AssetStore) AddAgentPathScope(taskID int64, path, access, reason string) (TaskPathScope, error)
+- AddAgentPathScopeContext · method · L189-L211 — func (s *AssetStore) AddAgentPathScopeContext(ctx context.Context, taskID int64, path, access, reason string) (TaskPathScope, error)
+- ClaimAgentPathScopeReview · method · L217-L260 — func (s *AssetStore) ClaimAgentPathScopeReview(ctx context.Context, taskID int64, path, access, reason, token string) (TaskPathScope, bool, error)
+- FinishAgentPathScopeReview · method · L267-L401 — func (s *AssetStore) FinishAgentPathScopeReview(ctx context.Context, taskID int64, path, access, token string, allow bool, decisionReason string, audit *PathDecisionAudit, allowCheck func(*sql.Tx) (bool, error)) (TaskPathScope, error)
+- ReleaseAgentPathScopeReview · method · L405-L422 — func (s *AssetStore) ReleaseAgentPathScopeReview(ctx context.Context, taskID int64, path, access, token string) error
+- AddOperatorPathScope · method · L425-L427 — func (s *AssetStore) AddOperatorPathScope(taskID int64, path, access, reason string) (TaskPathScope, error)
+- AddOperatorPathScopeContext · method · L429-L475 — func (s *AssetStore) AddOperatorPathScopeContext(ctx context.Context, taskID int64, path, access, reason string) (TaskPathScope, error)
+- PinTaskPathGrants · method · L487-L529 — func (d *DB) PinTaskPathGrants(ctx context.Context, taskID int64) ([]sandbox.PathGrant, func(), error)
+- ApprovedTaskPathScope · method · L533-L535 — func (s *AssetStore) ApprovedTaskPathScope(taskID int64) ([]TaskPathScope, error)
+- ApprovedTaskPathScopeContext · method · L537-L539 — func (s *AssetStore) ApprovedTaskPathScopeContext(ctx context.Context, taskID int64) ([]TaskPathScope, error)
+- ListTaskPathScope · method · L542-L544 — func (s *AssetStore) ListTaskPathScope(taskID int64) ([]TaskPathScope, error)
+- ListTaskPathScopeContext · method · L546-L549 — func (s *AssetStore) ListTaskPathScopeContext(ctx context.Context, taskID int64) ([]TaskPathScope, error)
+- DeleteTaskPathScope · method · L552-L554 — func (s *AssetStore) DeleteTaskPathScope(taskID, id int64) (bool, error)
+- DeleteTaskPathScopeContext · method · L556-L574 — func (s *AssetStore) DeleteTaskPathScopeContext(ctx context.Context, taskID, id int64) (bool, error)
+- pathScopeLockError · function · L576-L582 — func pathScopeLockError(err error) error
+- queryPathScope · method · L584-L608 — func (s *AssetStore) queryPathScope(ctx context.Context, q string, taskID int64) ([]TaskPathScope, error)

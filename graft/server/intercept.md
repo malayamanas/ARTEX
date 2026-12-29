@@ -1,0 +1,47 @@
+# server/intercept.go
+
+- chatGuard · method · L30-L32 — func (s *Server) chatGuard() *guard.Guard
+- wireInterceptReviewer · method · L38-L67 — func (s *Server) wireInterceptReviewer()
+- judgeProvider · method · L77-L103 — func (s *Server) judgeProvider(profileID int64) (llm.Provider, int64, error)
+- reviewCompletion · function · L105-L111 — func reviewCompletion(ctx context.Context, prov llm.Provider, prompt string, input intercept.ReviewInput) (string, error)
+- streamCollectText · function · L116-L135 — func streamCollectText(ctx context.Context, prov llm.Provider, system, user string, maxTokens int) (string, error)
+- interceptListRules · method · L139-L153 — func (s *Server) interceptListRules(w http.ResponseWriter, r *http.Request)
+- interceptCreateRule · method · L155-L176 — func (s *Server) interceptCreateRule(w http.ResponseWriter, r *http.Request)
+- interceptUpdateRule · method · L178-L204 — func (s *Server) interceptUpdateRule(w http.ResponseWriter, r *http.Request)
+- interceptDeleteRule · method · L206-L222 — func (s *Server) interceptDeleteRule(w http.ResponseWriter, r *http.Request)
+- interceptToggleRule · method · L224-L247 — func (s *Server) interceptToggleRule(w http.ResponseWriter, r *http.Request)
+- interceptPendingDTO · struct · L254-L258 — interceptPendingDTO
+- pendingDTO · function · L260-L266 — func pendingDTO(p db.InterceptPending) interceptPendingDTO
+- interceptApprovalRowDTO · struct · L268-L271 — interceptApprovalRowDTO
+- approvalRowDTOs · function · L273-L282 — func approvalRowDTOs(rows []db.InterceptApprovalRow) []interceptApprovalRowDTO
+- interceptListPending · method · L284-L299 — func (s *Server) interceptListPending(w http.ResponseWriter, r *http.Request)
+- interceptPendingCount · method · L303-L314 — func (s *Server) interceptPendingCount(w http.ResponseWriter, r *http.Request)
+- interceptGetOne · method · L316-L322 — func (s *Server) interceptGetOne(w http.ResponseWriter, r *http.Request)
+- interceptListTaskItems · method · L324-L362 — func (s *Server) interceptListTaskItems(w http.ResponseWriter, r *http.Request)
+- interceptHistory · method · L364-L397 — func (s *Server) interceptHistory(w http.ResponseWriter, r *http.Request)
+- interceptFilterParams · function · L399-L417 — func interceptFilterParams(q url.Values) (db.InterceptApprovalFilter, error)
+- interceptPageParams · function · L419-L432 — func interceptPageParams(q url.Values) (int, int)
+- interceptDecide · method · L434-L496 — func (s *Server) interceptDecide(w http.ResponseWriter, r *http.Request)
+- batchDecideResult · struct · L504-L510 — batchDecideResult
+- interceptBatchDecide · method · L518-L584 — func (s *Server) interceptBatchDecide(w http.ResponseWriter, r *http.Request)
+- interceptAlwaysAllow · method · L593-L631 — func (s *Server) interceptAlwaysAllow(w http.ResponseWriter, r *http.Request)
+- taskPinScope · method · L636-L647 — func (s *Server) taskPinScope(w http.ResponseWriter, r *http.Request) (db.TargetScopeRef, bool)
+- taskListTargetPins · method · L649-L653 — func (s *Server) taskListTargetPins(w http.ResponseWriter, r *http.Request)
+- taskRevokeTargetPin · method · L655-L659 — func (s *Server) taskRevokeTargetPin(w http.ResponseWriter, r *http.Request)
+- convListTargetPins · method · L661-L665 — func (s *Server) convListTargetPins(w http.ResponseWriter, r *http.Request)
+- convRevokeTargetPin · method · L667-L671 — func (s *Server) convRevokeTargetPin(w http.ResponseWriter, r *http.Request)
+- listTargetPins · method · L674-L685 — func (s *Server) listTargetPins(w http.ResponseWriter, scope db.TargetScopeRef)
+- revokeTargetPin · method · L689-L709 — func (s *Server) revokeTargetPin(w http.ResponseWriter, r *http.Request, scope db.TargetScopeRef)
+- targetGateGetExemptions · method · L716-L726 — func (s *Server) targetGateGetExemptions(w http.ResponseWriter, r *http.Request)
+- targetGateSetExemptions · method · L731-L749 — func (s *Server) targetGateSetExemptions(w http.ResponseWriter, r *http.Request)
+- targetGateExemptionHistory · method · L753-L764 — func (s *Server) targetGateExemptionHistory(w http.ResponseWriter, r *http.Request)
+- interceptGetToolConfig · method · L770-L777 — func (s *Server) interceptGetToolConfig(w http.ResponseWriter, r *http.Request)
+- interceptSetToolConfig · method · L781-L797 — func (s *Server) interceptSetToolConfig(w http.ResponseWriter, r *http.Request)
+- interceptGetJudgeConfig · method · L803-L805 — func (s *Server) interceptGetJudgeConfig(w http.ResponseWriter, r *http.Request)
+- interceptSetJudgeConfig · method · L808-L837 — func (s *Server) interceptSetJudgeConfig(w http.ResponseWriter, r *http.Request)
+- interceptJudgeUsage · method · L841-L854 — func (s *Server) interceptJudgeUsage(w http.ResponseWriter, r *http.Request)
+- interceptRuleReq · struct · L858-L870 — interceptRuleReq
+- validateInterceptRuleReq · function · L872-L913 — func validateInterceptRuleReq(req interceptRuleReq) error
+- interceptDetail · method · L915-L950 — func (s *Server) interceptDetail(w http.ResponseWriter, r *http.Request)
+- interceptExecution · method · L953-L995 — func (s *Server) interceptExecution(w http.ResponseWriter, r *http.Request)
+- interceptPendingFromPath · method · L997-L1017 — func (s *Server) interceptPendingFromPath(w http.ResponseWriter, r *http.Request) (*db.DB, *db.InterceptPending, bool)

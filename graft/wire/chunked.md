@@ -1,0 +1,27 @@
+# wire/chunked.go
+
+- chunkParseState · type · L30-L30 — chunkParseState int
+- parseChunkSize · function · L59-L90 — func parseChunkSize(line string) (int64, error)
+- validChunkExt · function · L99-L136 — func validChunkExt(ext string) error
+- splitChunkExt · function · L141-L157 — func splitChunkExt(ext string) []string
+- trimLeadingBWS · function · L163-L165 — func trimLeadingBWS(s string) string
+- trimTrailingBWS · function · L167-L169 — func trimTrailingBWS(s string) string
+- isChunkExtToken · function · L172-L182 — func isChunkExtToken(s string) bool
+- isTChar · function · L185-L190 — func isTChar(c byte) bool
+- splitToken · function · L193-L199 — func splitToken(s string) (token, rest string)
+- isQuotedString · function · L203-L228 — func isQuotedString(s string) bool
+- scanChunked · function · L234-L305 — func scanChunked(body []byte, start int) (end int, state chunkParseState, err error)
+- chunkLinePrefixError · function · L311-L359 — func chunkLinePrefixError(partial []byte) error
+- chunkExtPrefixError · function · L367-L482 — func chunkExtPrefixError(rest []byte) error
+- prefixLineEnd · function · L486-L491 — func prefixLineEnd(rest []byte, at int) error
+- isHexDigit · function · L493-L495 — func isHexDigit(c byte) bool
+- hexValue · function · L497-L506 — func hexValue(c byte) uint64
+- trailerPrefixError · function · L511-L536 — func trailerPrefixError(partial []byte) error
+- validFieldValueBytes · function · L540-L550 — func validFieldValueBytes(b []byte) bool
+- validTrailerFieldLine · function · L556-L565 — func validTrailerFieldLine(line string) error
+- chunkedComplete · function · L569-L572 — func chunkedComplete(body []byte) bool
+- chunkedCompleteEnd · function · L577-L583 — func chunkedCompleteEnd(body []byte) (int, bool)
+- chunkedProgressAt · function · L587-L598 — func chunkedProgressAt(body []byte, start int) (complete bool, next int)
+- chunkResumeOffset · function · L601-L634 — func chunkResumeOffset(body []byte, start int) int
+- chunkedLenientEnd · function · L645-L685 — func chunkedLenientEnd(body []byte) (int, bool)
+- parseChunkSizeLenient · function · L691-L696 — func parseChunkSizeLenient(line string) (int64, error)

@@ -1,0 +1,18 @@
+# server/draft_promote_test.go
+
+- newStagedServer · function · L17-L21 — func newStagedServer(t *testing.T) (*Server, string)
+- sandboxModeForTest · function · L26-L30 — func sandboxModeForTest(t *testing.T)
+- TestPromoteStagedUploadsCopiesIntoTheRunDirectory · function · L36-L68 — func TestPromoteStagedUploadsCopiesIntoTheRunDirectory(t *testing.T)
+- TestPromoteStagedUploadsLeavesOrdinaryDescriptionsAlone · function · L72-L85 — func TestPromoteStagedUploadsLeavesOrdinaryDescriptionsAlone(t *testing.T)
+- TestPromoteStagedUploadsReportsWhatItCouldNotPromote · function · L90-L103 — func TestPromoteStagedUploadsReportsWhatItCouldNotPromote(t *testing.T)
+- TestPromoteStagedUploadsRefusesASymlinkOutOfTheWorkspace · function · L108-L131 — func TestPromoteStagedUploadsRefusesASymlinkOutOfTheWorkspace(t *testing.T)
+- TestPromoteTaskUploadsPersistsTheRewrittenDescriptionPG · function · L135-L185 — func TestPromoteTaskUploadsPersistsTheRewrittenDescriptionPG(t *testing.T)
+- TestPromoteStagedUploadsKeepsANameWithSpaces · function · L191-L218 — func TestPromoteStagedUploadsKeepsANameWithSpaces(t *testing.T)
+- TestPromoteStagedUploadsKeepsSameNamedSourcesApart · function · L223-L258 — func TestPromoteStagedUploadsKeepsSameNamedSourcesApart(t *testing.T)
+- TestPromoteStagedUploadsUsesTheHostPathWithoutSandbox · function · L262-L285 — func TestPromoteStagedUploadsUsesTheHostPathWithoutSandbox(t *testing.T)
+- TestCreateTaskPromotesBeforePublishingPG · function · L290-L340 — func TestCreateTaskPromotesBeforePublishingPG(t *testing.T)
+- TestPromoteStagedUploadsCopiesOnlyReferencedFiles · function · L345-L370 — func TestPromoteStagedUploadsCopiesOnlyReferencedFiles(t *testing.T)
+- TestPromoteStagedUploadsDoesNotRewriteInsideAMissingReference · function · L376-L401 — func TestPromoteStagedUploadsDoesNotRewriteInsideAMissingReference(t *testing.T)
+- TestPromoteStagedUploadsReportsAMissingNameWithLeadingPunctuation · function · L406-L421 — func TestPromoteStagedUploadsReportsAMissingNameWithLeadingPunctuation(t *testing.T)
+- TestCreateTaskHonorsContextWhileWaitingForTheCreationGate · function · L426-L435 — func TestCreateTaskHonorsContextWhileWaitingForTheCreationGate(t *testing.T)
+- TestPromoteStagedUploadsStopsALeftoverNameAtASlash · function · L440-L455 — func TestPromoteStagedUploadsStopsALeftoverNameAtASlash(t *testing.T)

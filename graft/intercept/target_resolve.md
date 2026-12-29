@@ -1,0 +1,22 @@
+# intercept/target_resolve.go
+
+- Resolver · interface · L16-L21 — Resolver
+- SetResolver · method · L25-L25 — func (i *Interceptor) SetResolver(r Resolver)
+- SetBaseDialer · method · L31-L35 — func (i *Interceptor) SetBaseDialer(f func(ctx context.Context, network, addr string) (net.Conn, error))
+- systemResolver · struct · L39-L39 — systemResolver
+- Name · method · L41-L41 — func (systemResolver) Name() string
+- LookupIPs · method · L43-L45 — func (systemResolver) LookupIPs(ctx context.Context, host string) ([]netip.Addr, error)
+- lookupBothFamilies · function · L53-L73 — func lookupBothFamilies(ctx context.Context, lookup func(context.Context, string, string) ([]netip.Addr, error), host string) ([]netip.Addr, error)
+- isNotFound · function · L75-L78 — func isNotFound(err error) bool
+- resolution · struct · L96-L99 — resolution
+- resolveFlight · struct · L101-L105 — resolveFlight
+- resolveCache · struct · L111-L118 — resolveCache
+- newResolveCache · function · L120-L122 — func newResolveCache(r Resolver) *resolveCache
+- use · method · L125-L129 — func (c *resolveCache) use(r Resolver)
+- name · method · L131-L135 — func (c *resolveCache) name() string
+- lookup · method · L139-L158 — func (c *resolveCache) lookup(ctx context.Context, host string, fresh bool) (resolution, error)
+- fly · method · L162-L188 — func (c *resolveCache) fly(r Resolver, host string, f *resolveFlight)
+- pruneLocked · method · L196-L212 — func (c *resolveCache) pruneLocked()
+- lookupError · function · L219-L231 — func lookupError(err error) error
+- canonicalIPs · function · L235-L242 — func canonicalIPs(addrs []netip.Addr) []string
+- subset · function · L246-L256 — func subset(resolved, pinned []string) bool

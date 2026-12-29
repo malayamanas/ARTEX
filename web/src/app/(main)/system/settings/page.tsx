@@ -662,7 +662,7 @@ export default function SystemSettingsPage() {
               >
                 {rich(
                   t(
-                    "Sandbox mode is required, and the runner does not have <code>ARTEX_EGRESS_UPSTREAM_PROXY</code> configured. Sandboxed workers ignore the Global proxy setting and need that runner variable to route through an upstream proxy.",
+                    "Sandbox mode is required, and the runner does not have <code>PURPLESPIDER_EGRESS_UPSTREAM_PROXY</code> configured. Sandboxed workers ignore the Global proxy setting and need that runner variable to route through an upstream proxy.",
                   ),
                 )}
               </p>

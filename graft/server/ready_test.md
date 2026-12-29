@@ -1,0 +1,23 @@
+# server/ready_test.go
+
+- readyTestConnector · struct · L20-L22 — readyTestConnector
+- Connect · method · L24-L26 — func (c readyTestConnector) Connect(context.Context) (driver.Conn, error)
+- Driver · method · L28-L28 — func (c readyTestConnector) Driver() driver.Driver
+- readyTestDriver · struct · L30-L30 — readyTestDriver
+- Open · method · L32-L34 — func (readyTestDriver) Open(string) (driver.Conn, error)
+- readyTestConn · struct · L36-L38 — readyTestConn
+- Prepare · method · L40-L42 — func (readyTestConn) Prepare(string) (driver.Stmt, error)
+- Close · method · L43-L43 — func (readyTestConn) Close() error
+- Begin · method · L44-L44 — func (readyTestConn) Begin() (driver.Tx, error)
+- Ping · method · L45-L47 — func (c readyTestConn) Ping(ctx context.Context) error
+- newReadyServer · function · L49-L54 — func newReadyServer(t *testing.T, ping func(context.Context) error) (*Server, *sql.DB)
+- readyRequest · function · L56-L60 — func readyRequest(h http.Handler, method, path string) *httptest.ResponseRecorder
+- assertReadyResponse · function · L62-L74 — func assertReadyResponse(t *testing.T, rec *httptest.ResponseRecorder, status int, ready bool)
+- TestReadyRouteAvailabilityAndCompatibility · function · L76-L94 — func TestReadyRouteAvailabilityAndCompatibility(t *testing.T)
+- TestReadyOutageRecoveryAndErrorRedaction · function · L96-L122 — func TestReadyOutageRecoveryAndErrorRedaction(t *testing.T)
+- TestReadyClosedDatabaseReturnsUnavailable · function · L124-L130 — func TestReadyClosedDatabaseReturnsUnavailable(t *testing.T)
+- TestReadyPingTimeout · function · L132-L148 — func TestReadyPingTimeout(t *testing.T)
+- readyWaitContext · struct · L150-L154 — readyWaitContext
+- Done · method · L156-L159 — func (c *readyWaitContext) Done() <-chan struct{}
+- TestReadyCanceledWaiterDoesNotCancelSharedPing · function · L161-L194 — func TestReadyCanceledWaiterDoesNotCancelSharedPing(t *testing.T)
+- TestReadyConcurrentRequestsShareOnePing · function · L196-L234 — func TestReadyConcurrentRequestsShareOnePing(t *testing.T)

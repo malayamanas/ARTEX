@@ -1,0 +1,29 @@
+# traffic/probe_compare.go
+
+- FindProbeValue · function · L47-L66 — func FindProbeValue(x AccessExchange, in, name string) (place, value string, err error)
+- WithProbeValue · function · L70-L73 — func WithProbeValue(x AccessExchange, in, name, value string) (AccessExchange, error)
+- probeSet · function · L75-L172 — func probeSet(x AccessExchange, in, name, value string) (out AccessExchange, old string, found bool, err error)
+- setProbePair · function · L176-L194 — func setProbePair(raw, name, value string) (out, old string, found bool)
+- probeQueryEscape · function · L196-L196 — func probeQueryEscape(s string) string
+- probeCookieValue · function · L200-L210 — func probeCookieValue(s string) string
+- setProbeJSON · function · L214-L261 — func setProbeJSON(root any, name, value string) (old string, found bool, err error)
+- ProbePage · struct · L264-L270 — ProbePage
+- Redact · method · L275-L298 — func (p ProbePage) Redact(secret, mask string) ProbePage
+- NewProbePage · function · L303-L356 — func NewProbePage(a AccessAnswer, sent, original string) ProbePage
+- walkProbeJSON · function · L361-L404 — func walkProbeJSON(v any, key string, used *int, visit func(key, value string, container bool) bool) bool
+- ProbeBaseline · struct · L408-L415 — ProbeBaseline
+- NewProbeBaseline · function · L417-L434 — func NewProbeBaseline(a, b ProbePage) ProbeBaseline
+- Same · method · L439-L458 — func (base ProbeBaseline) Same(p ProbePage) bool
+- Alike · method · L461-L477 — func (base ProbeBaseline) Alike(a, b ProbePage) bool
+- NewText · method · L480-L498 — func (base ProbeBaseline) NewText(p ProbePage, limit int) string
+- clipUTF8 · function · L500-L505 — func clipUTF8(s string, limit int) string
+- probeForms · function · L509-L525 — func probeForms(s string) []string
+- probeReplacePair · struct · L527-L527 — probeReplacePair
+- restoreProbeValue · function · L529-L550 — func restoreProbeValue(text, sent, original string) string
+- replaceProbePairs · function · L556-L590 — func replaceProbePairs(text string, pairs []probeReplacePair, wordBoundary bool) string
+- findNextProbeForm · function · L592-L609 — func findNextProbeForm(text string, at int, from string, wordBoundary bool) int
+- IsSensitiveProbeParam · function · L613-L633 — func IsSensitiveProbeParam(in, name, value string) bool
+- RedactProbeSecret · function · L637-L653 — func RedactProbeSecret(text, secret, placeholder string) string
+- ProbeReflection · function · L658-L672 — func ProbeReflection(a AccessAnswer, sent string) string
+- SQLErrorIn · function · L678-L689 — func SQLErrorIn(body []byte) string
+- ProbeBlocked · function · L694-L700 — func ProbeBlocked(baseline, a AccessAnswer) bool

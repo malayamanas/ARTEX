@@ -89,7 +89,7 @@ func TestLineSendsTextPayload(t *testing.T) {
 	if !strings.Contains(text, "SQL injection") {
 		t.Errorf("rendered text missing the finding title: %q", text)
 	}
-	if !strings.Contains(text, "View details: https://artex.local/function/findings/detail?id=42") {
+	if !strings.Contains(text, "View details: https://purplespider.local/function/findings/detail?id=42") {
 		t.Errorf("rendered text missing the detail link: %q", text)
 	}
 	// Plain text carries no markup: a newline in the summary must not survive

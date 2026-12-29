@@ -1,0 +1,24 @@
+# server/task_llm_usage_test.go
+
+- usageAttemptProvider · struct · L32-L39 — usageAttemptProvider
+- failing · method · L41-L48 — func (p *usageAttemptProvider) failing() bool
+- Complete · method · L50-L55 — func (p *usageAttemptProvider) Complete(context.Context, llm.CompletionRequest) (llm.Message, string, llm.Usage, error)
+- Stream · method · L57-L80 — func (p *usageAttemptProvider) Stream(context.Context, llm.CompletionRequest) iter.Seq2[llm.StreamEvent, error]
+- logicalResult · struct · L83-L88 — logicalResult
+- runLogicalCall · function · L90-L107 — func runLogicalCall(ctx context.Context, stream bool, taskID string, hooks taskLLMStreamHooks) logicalResult
+- singleProfileHooks · function · L109-L118 — func singleProfileHooks(p llm.Provider, retry agent.RetryConfig) taskLLMStreamHooks
+- sumUsage · function · L120-L126 — func sumUsage(us ...llm.Usage) llm.Usage
+- TestTaskLLMRetrySumsAttemptUsage · function · L133-L147 — func TestTaskLLMRetrySumsAttemptUsage(t *testing.T)
+- TestTaskLLMExhaustedRetriesReturnSummedUsage · function · L149-L163 — func TestTaskLLMExhaustedRetriesReturnSummedUsage(t *testing.T)
+- TestTaskLLMProfileFailoverSumsUsage · function · L165-L194 — func TestTaskLLMProfileFailoverSumsUsage(t *testing.T)
+- TestTaskLLMCancelDuringBackoffStops · function · L196-L213 — func TestTaskLLMCancelDuringBackoffStops(t *testing.T)
+- TestTaskLLMUncommittedStreamAttemptKeepsUsageWithoutReplay · function · L215-L241 — func TestTaskLLMUncommittedStreamAttemptKeepsUsageWithoutReplay(t *testing.T)
+- TestTaskLLMOpaqueThinkingCommitsStream · function · L243-L258 — func TestTaskLLMOpaqueThinkingCommitsStream(t *testing.T)
+- TestTaskLLMRetryKeepsOneLedgerRowPerPhysicalCall · function · L262-L289 — func TestTaskLLMRetryKeepsOneLedgerRowPerPhysicalCall(t *testing.T)
+- taskLLMStreamAdapter · struct · L291-L294 — taskLLMStreamAdapter
+- Stream · method · L296-L298 — func (a taskLLMStreamAdapter) Stream(ctx context.Context, req llm.CompletionRequest) iter.Seq2[llm.StreamEvent, error]
+- Complete · method · L300-L302 — func (a taskLLMStreamAdapter) Complete(ctx context.Context, req llm.CompletionRequest) (llm.Message, string, llm.Usage, error)
+- maxTokensUsageProvider · struct · L304-L309 — maxTokensUsageProvider
+- Stream · method · L311-L333 — func (p *maxTokensUsageProvider) Stream(_ context.Context, req llm.CompletionRequest) iter.Seq2[llm.StreamEvent, error]
+- Complete · method · L335-L337 — func (p *maxTokensUsageProvider) Complete(context.Context, llm.CompletionRequest) (llm.Message, string, llm.Usage, error)
+- TestTaskLLMStreamUsageBeforeMaxTokensRefusesCutCall · function · L343-L391 — func TestTaskLLMStreamUsageBeforeMaxTokensRefusesCutCall(t *testing.T)

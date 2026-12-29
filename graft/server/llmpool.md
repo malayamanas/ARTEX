@@ -1,0 +1,26 @@
+# server/llmpool.go
+
+- newLLMHealthRegistry · function · L26-L51 — func newLLMHealthRegistry(ctx context.Context, pg *db.DB) (*llmpool.Registry, *healthSync)
+- healthOp · struct · L55-L59 — healthOp
+- healthSync · struct · L67-L79 — healthSync
+- newHealthSync · function · L81-L83 — func newHealthSync(ctx context.Context, save func(db.LLMHealth) error, clear func(int64) error) *healthSync
+- newHealthSyncRetry · function · L88-L103 — func newHealthSyncRetry(ctx context.Context, save func(db.LLMHealth) error, clear func(int64) error, retryAfter time.Duration) *healthSync
+- FlushLLMHealth · method · L108-L117 — func (s *Server) FlushLLMHealth()
+- enqueue · method · L119-L140 — func (h *healthSync) enqueue(id int64, op healthOp)
+- take · method · L142-L151 — func (h *healthSync) take() map[int64]healthOp
+- restore · method · L153-L163 — func (h *healthSync) restore(id int64, op healthOp)
+- superseded · method · L167-L175 — func (h *healthSync) superseded(id int64, seq uint64) bool
+- apply · method · L177-L205 — func (h *healthSync) apply(id int64, op healthOp) error
+- write · method · L207-L216 — func (h *healthSync) write(batch map[int64]healthOp) (failed bool)
+- finish · method · L218-L229 — func (h *healthSync) finish()
+- loop · method · L231-L251 — func (h *healthSync) loop(ctx context.Context)
+- poolMember · method · L256-L286 — func (s *Server) poolMember(p *db.LLMProfile, rank int, retry db.LLMRetryPolicy, next map[int64]*provEntry) *llmpool.Member
+- poolChain · method · L296-L320 — func (s *Server) poolChain(headID int64, headProv llm.Provider, headCfg agent.Config) *llmpool.Pool
+- poolFromProfiles · method · L322-L347 — func (s *Server) poolFromProfiles(head *db.LLMProfile, headProv llm.Provider, headCfg agent.Config, profs []*db.LLMProfile, next map[int64]*provEntry) *llmpool.Pool
+- activePoolProfiles · method · L350-L369 — func (s *Server) activePoolProfiles(active *db.LLMProfile) ([]*db.LLMProfile, error)
+- poolForActive · method · L371-L386 — func (s *Server) poolForActive(active *db.LLMProfile, prov llm.Provider, cfg agent.Config, profs []*db.LLMProfile, next map[int64]*provEntry) llm.Provider
+- poolForBinding · method · L392-L400 — func (s *Server) poolForBinding(id int64, prov llm.Provider, cfg agent.Config) llm.Provider
+- LLMPoolMemberStatus · struct · L403-L418 — LLMPoolMemberStatus
+- llmPoolStatus · method · L423-L466 — func (s *Server) llmPoolStatus() map[string]any
+- sortPoolStatus · function · L471-L477 — func sortPoolStatus(in []LLMPoolMemberStatus)
+- poolLess · function · L479-L484 — func poolLess(a, b LLMPoolMemberStatus) bool

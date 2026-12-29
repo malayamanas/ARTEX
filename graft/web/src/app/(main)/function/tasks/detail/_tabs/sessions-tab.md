@@ -1,0 +1,33 @@
+# web/src/app/(main)/function/tasks/detail/_tabs/sessions-tab.tsx
+
+- resolutionLabel · function · L90-L92 — function resolutionLabel(r: TaskLLMResolution): string
+- newWorkerMessageRequestID · function · L111-L116 — function newWorkerMessageRequestID(): string
+- boldMarkup · function · L120-L125 — function boldMarkup(text: string): React.ReactNode
+- workerMessageCharCount · function · L127-L129 — function workerMessageCharCount(value: string): number
+- sessionKeyOf · function · L133-L139 — function sessionKeyOf(a: Activity): string
+- statusIcon · function · L144-L163 — function statusIcon(status: SessionStatus)
+- mainSessionId · function · L209-L209 — mainSessionId = (seg: number)
+- mainSessionKey · function · L210-L210 — mainSessionKey = (seg: number)
+- mainSessionTitle · function · L211-L211 — mainSessionTitle = (seg: number)
+- syntheticWorkerSession · function · L257-L268 — function syntheticWorkerSession(intentId: string): Session
+- keyForSession · function · L271-L276 — function keyForSession(s: Session): string
+- intentStatus · function · L279-L298 — function intentStatus(state: string): SessionStatus
+- intentToSession · function · L302-L316 — function intentToSession(n: TaskNode): Session
+- SessionItem · function · L318-L434 — function SessionItem({ s, active, displayTitle, hasPending, unread, onClick, onCancel, controlling, deleted, filesHref, }: { s: Session; active: boolean; displayTitle: string; hasPending?: boolean; unread?: number; onClick: () => void; onCancel?: () => void; controlling?: boolean; deleted?: boolean; /** Workspace link to the worker's folder, set once the folder exists. */ filesHref?: string; })
+- truncateWorkerAssetLabel · function · L436-L440 — function truncateWorkerAssetLabel(value: string, maxChars = 30): string
+- WorkerAssetBadge · function · L442-L475 — function WorkerAssetBadge({ assets }: { assets: IntentAsset[] })
+- SessionsTab · function · L477-L2208 — function SessionsTab({ taskId, taskPaused = false, pendingIntercepts, }: { taskId: string; taskPaused?: boolean; pendingIntercepts: InterceptPendingSummary["agents"]; })
+- pickFiles · function · L543-L555 — async function pickFiles(files: FileList | null)
+- createMainSession · function · L572-L598 — async function createMainSession()
+- current · function · L685-L685 — current = ()
+- load · function · L755-L764 — load = ()
+- load · function · L776-L788 — load = ()
+- load · function · L799-L807 — load = ()
+- load · function · L1000-L1008 — load = ()
+- load · function · L1022-L1038 — load = ()
+- load · function · L1093-L1102 — load = ()
+- workerFilesHref · function · L1110-L1113 — workerFilesHref = (s: Session)
+- stop · function · L1451-L1455 — function stop()
+- send · function · L1457-L1480 — function send()
+- sendWorkerChat · function · L1482-L1506 — function sendWorkerChat()
+- resolutionForSession · function · L1513-L1518 — resolutionForSession = (session: Session): TaskLLMResolution | undefined

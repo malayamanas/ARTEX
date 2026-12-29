@@ -1,0 +1,18 @@
+# web/src/components/ui/menubar.tsx
+
+- Menubar · function · L9-L23 — function Menubar({ className, ...props }: React.ComponentProps<typeof MenubarPrimitive.Root>)
+- MenubarMenu · function · L25-L29 — function MenubarMenu({ ...props }: React.ComponentProps<typeof MenubarPrimitive.Menu>)
+- MenubarGroup · function · L31-L35 — function MenubarGroup({ ...props }: React.ComponentProps<typeof MenubarPrimitive.Group>)
+- MenubarPortal · function · L37-L41 — function MenubarPortal({ ...props }: React.ComponentProps<typeof MenubarPrimitive.Portal>)
+- MenubarRadioGroup · function · L43-L49 — function MenubarRadioGroup({ ...props }: React.ComponentProps<typeof MenubarPrimitive.RadioGroup>)
+- MenubarTrigger · function · L51-L65 — function MenubarTrigger({ className, ...props }: React.ComponentProps<typeof MenubarPrimitive.Trigger>)
+- MenubarContent · function · L67-L86 — function MenubarContent({ className, align = "start", alignOffset = -4, sideOffset = 8, ...props }: React.ComponentProps<typeof MenubarPrimitive.Content>)
+- MenubarItem · function · L88-L109 — function MenubarItem({ className, inset, variant = "default", ...props }: React.ComponentProps<typeof MenubarPrimitive.Item> & { inset?: boolean variant?: "default" | "destructive" })
+- MenubarCheckboxItem · function · L111-L140 — function MenubarCheckboxItem({ className, children, checked, inset, ...props }: React.ComponentProps<typeof MenubarPrimitive.CheckboxItem> & { inset?: boolean })
+- MenubarRadioItem · function · L142-L169 — function MenubarRadioItem({ className, children, inset, ...props }: React.ComponentProps<typeof MenubarPrimitive.RadioItem> & { inset?: boolean })
+- MenubarLabel · function · L171-L189 — function MenubarLabel({ className, inset, ...props }: React.ComponentProps<typeof MenubarPrimitive.Label> & { inset?: boolean })
+- MenubarSeparator · function · L191-L202 — function MenubarSeparator({ className, ...props }: React.ComponentProps<typeof MenubarPrimitive.Separator>)
+- MenubarShortcut · function · L204-L218 — function MenubarShortcut({ className, ...props }: React.ComponentProps<"span">)
+- MenubarSub · function · L220-L224 — function MenubarSub({ ...props }: React.ComponentProps<typeof MenubarPrimitive.Sub>)
+- MenubarSubTrigger · function · L226-L248 — function MenubarSubTrigger({ className, inset, children, ...props }: React.ComponentProps<typeof MenubarPrimitive.SubTrigger> & { inset?: boolean })
+- MenubarSubContent · function · L250-L261 — function MenubarSubContent({ className, ...props }: React.ComponentProps<typeof MenubarPrimitive.SubContent>)

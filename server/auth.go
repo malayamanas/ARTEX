@@ -82,12 +82,12 @@ func validatePassword(pw string) string {
 }
 
 // jwtLegacyBaseDir is the second legacy key location (the executable's directory,
-// where releases before ARTEX_JWT_KEY_DIR wrote the key). A var so tests can point it
+// where releases before PURPLESPIDER_JWT_KEY_DIR wrote the key). A var so tests can point it
 // at a temp dir.
 var jwtLegacyBaseDir = config.BaseDir
 
 // loadOrCreateJWTKey reads the 32-byte signing key from keyDir/jwt.key. keyDir is
-// ARTEX_JWT_KEY_DIR (the /app/keys volume in Docker) or the project base dir, NOT
+// PURPLESPIDER_JWT_KEY_DIR (the /app/keys volume in Docker) or the project base dir, NOT
 // the browsable workspace root (dataDir) — the signing key must never be
 // listable/downloadable via the file manager. When keyDir/jwt.key is missing, a key
 // at dataDir/jwt.key, then at BaseDir()/jwt.key, is migrated (key preserved, so
@@ -206,8 +206,8 @@ func samePath(a, b string) bool {
 // jwtIssuer and jwtAudience go into every new session token. Tokens issued
 // before they were added carry neither claim and are still accepted.
 const (
-	jwtIssuer   = "artex"
-	jwtAudience = "artex-api"
+	jwtIssuer   = "purplespider"
+	jwtAudience = "purplespider-api"
 )
 
 // sessionClaims carries the password version the token was signed under.
@@ -292,7 +292,7 @@ func (s *Server) sessionOK(ctx context.Context, token string) bool {
 // principalForToken returns the principal of token when it is a live session:
 // a valid token for the password version this process has loaded, whose
 // session row is active and belongs to the user the token names (sub), or a
-// token from before session rows (legacyTokenOK) while ARTEX was enabled at
+// token from before session rows (legacyTokenOK) while PurpleSpider was enabled at
 // the last password state read. Every other token gets errInvalidSession. A
 // store error is returned as it is: the token is rejected then too, and the
 // caller answers 503 instead of 401 (writeAuthError).
@@ -496,7 +496,7 @@ type sessionCache struct {
 	gen     uint64
 	entries map[string]sessionCacheEntry
 	// legacyRefused: tokens without a session row are refused, because
-	// ARTEX was disabled or missing, or auth.legacy_tokens_refused was set
+	// PurpleSpider was disabled or missing, or auth.legacy_tokens_refused was set
 	// (fresh install, password rotation, or expired migration cutoff).
 	// legacyCutoff holds the immutable migration cutoff persisted in settings
 	// (zero when not loaded from the database).
@@ -505,7 +505,7 @@ type sessionCache struct {
 	legacyCutoff  time.Time
 }
 
-// setLegacyUser records the ARTEX user and the refusal setting read with the
+// setLegacyUser records the PurpleSpider user and the refusal setting read with the
 // password state: tokens without a session row are refused while the user is
 // missing or disabled, or when refused is set.
 func (c *sessionCache) setLegacyUser(artex *db.User, refused bool) {
@@ -714,8 +714,8 @@ func sessionUserAgent(r *http.Request) string {
 }
 
 // passwordHashKey is the setting where releases before the users table kept
-// the ARTEX password hash. loadPasswordVersion moves a hash found there onto
-// the ARTEX row.
+// the PurpleSpider password hash. loadPasswordVersion moves a hash found there onto
+// the PurpleSpider row.
 func (s *Server) passwordHashKey() string {
 	if s.authHashKey != "" {
 		return s.authHashKey
@@ -915,7 +915,7 @@ func (s *Server) initSetupToken() {
 	var err error
 	for attempt := 1; attempt <= 3; attempt++ {
 		// A hash still in the old setting counts: loadPasswordVersion
-		// moves it onto the ARTEX row after this.
+		// moves it onto the PurpleSpider row after this.
 		hash, _, err = s.m.pg.GetSetting(s.passwordHashKey())
 		if err == nil && hash == "" {
 			var u *db.User
@@ -951,8 +951,8 @@ func (s *Server) initSetupToken() {
 }
 
 // loadPasswordVersion reads the password state: it moves a password hash
-// left in the old setting (passwordHashKey) onto the ARTEX row, reads
-// auth.password_version, and reads whether ARTEX is enabled and whether
+// left in the old setting (passwordHashKey) onto the PurpleSpider row, reads
+// auth.password_version, and reads whether PurpleSpider is enabled and whether
 // auth.legacy_tokens_refused is set, which tokens from before session rows
 // need (legacyUser). A missing version key leaves the version at zero,
 // which accepts every valid token. A step that
@@ -974,8 +974,8 @@ func (s *Server) loadPasswordVersion() {
 			moved = true
 			log.Printf("[auth] the %s password moved from the setting %s to the users table", artexUsername, s.passwordHashKey())
 		} else if errors.Is(err, db.ErrUserInvalid) {
-			// No ARTEX row to move the hash onto: keep the setting and go on, so
-			// other users can still sign in. ARTEX itself cannot sign in then.
+			// No PurpleSpider row to move the hash onto: keep the setting and go on, so
+			// other users can still sign in. PurpleSpider itself cannot sign in then.
 			log.Printf("[auth] the setting %s holds a password but there is no local %s user; it is kept: %v", s.passwordHashKey(), artexUsername, err)
 			err = nil
 		}
@@ -1195,7 +1195,7 @@ func (s *Server) authChangePassword(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	// authenticate matched the token's subject to its session row, or, for a
-	// token from before session rows, to an enabled ARTEX. The row found by
+	// token from before session rows, to an enabled PurpleSpider. The row found by
 	// name must still be the principal's user: a session check trusted from
 	// the cache can be up to sessionRecheck old.
 	u, err := pg.GetUserByUsername(p.Username)

@@ -26,7 +26,7 @@ GO
 chmod +x "$tmp/bin/go"
 
 check_rebuild() (
-  name=artex-fixture-linux-amd64
+  name=purplespider-fixture-linux-amd64
   cp "packages/$name.zip" previous.zip
   cp packages/SHA256SUMS previous.sums
   # Users may have unpacked the previous archive alongside the ZIP.
@@ -49,7 +49,7 @@ exit 2
 ZIP
   chmod +x failing-bin/zip
   # The first target finishes, but the second only writes a partial ZIP.
-  if PATH="$PWD/failing-bin:$PATH" ARTEX_TARGETS=linux/amd64,windows/amd64 bash build.sh --release > rebuild.log 2>&1; then
+  if PATH="$PWD/failing-bin:$PATH" PURPLESPIDER_TARGETS=linux/amd64,windows/amd64 bash build.sh --release > rebuild.log 2>&1; then
     echo "expected packaging failure" >&2
     exit 1
   fi
@@ -85,13 +85,13 @@ fi
 exec "$REAL_MV" "$@"
 MV
   chmod +x publish-bin/mv
-  windows=artex-fixture-windows-amd64.zip
+  windows=purplespider-fixture-windows-amd64.zip
   for prior in absent present; do
     if [ "$prior" = present ]; then
       echo previous > "packages/$windows"
     fi
     for fail_move in "$windows" SHA256SUMS; do
-      if PATH="$PWD/publish-bin:$PATH" FAIL_MOVE="$fail_move" ARTEX_TARGETS=linux/amd64,windows/amd64 \
+      if PATH="$PWD/publish-bin:$PATH" FAIL_MOVE="$fail_move" PURPLESPIDER_TARGETS=linux/amd64,windows/amd64 \
           bash build.sh --release > rebuild.log 2>&1; then
         echo "expected failure moving $fail_move" >&2
         exit 1
@@ -106,7 +106,7 @@ MV
         [ ! -e "packages/$windows" ]
       fi
       grep -qx local "packages/$name/config.json"
-      [ ! -e packages/.artex-package.lock ]
+      [ ! -e packages/.purplespider-package.lock ]
     done
   done
   rm "packages/$windows"
@@ -123,24 +123,24 @@ MV
   cmp previous.zip "packages/$name.zip"
   cmp previous.sums packages/SHA256SUMS
 
-  mkdir packages/.artex-package.lock
+  mkdir packages/.purplespider-package.lock
   if bash build.sh > rebuild.log 2>&1; then
     echo "expected another publisher to be refused" >&2
     exit 1
   fi
-  rmdir packages/.artex-package.lock
+  rmdir packages/.purplespider-package.lock
 
-  if ARTEX_BUILD_VERSION=release/fixture bash build.sh > rebuild.log 2>&1; then
+  if PURPLESPIDER_BUILD_VERSION=release/fixture bash build.sh > rebuild.log 2>&1; then
     echo "accepted a nested package name" >&2
     exit 1
   fi
   grep -q 'path separators' rebuild.log
 
-  if ARTEX_TARGETS=,, bash build.sh > rebuild.log 2>&1; then
+  if PURPLESPIDER_TARGETS=,, bash build.sh > rebuild.log 2>&1; then
     echo "expected an empty target list to fail" >&2
     exit 1
   fi
-  grep -q 'ARTEX_TARGETS' rebuild.log
+  grep -q 'PURPLESPIDER_TARGETS' rebuild.log
 
   ln -s SHA256SUMS packages/manifest.zip
   if bash build.sh > rebuild.log 2>&1; then
@@ -188,12 +188,12 @@ run_case() (
   printf 'fixture\n' > "$fixture/wordlists/fixture.txt"
   cd "$fixture"
   export PATH="$tmp/bin:$PATH"
-  export ARTEX_SKIP_FRONTEND=1 ARTEX_PACKAGE=1 ARTEX_COMPRESS=off
-  export ARTEX_BUILD_VERSION=fixture ARTEX_REVISION=fixture
-  export ARTEX_TARGET_OS="$goos" ARTEX_TARGET_ARCH=amd64
-  export ARTEX_OUTPUT_DIR="$fixture/dist" ARTEX_PACKAGE_DIR="$fixture/packages"
-  unset ARTEX_TARGETS ARTEX_OUTPUT ARTEX_RELEASE
-  if [ -n "$custom_name" ]; then export ARTEX_OUTPUT="$fixture/custom output/$custom_name"; fi
+  export PURPLESPIDER_SKIP_FRONTEND=1 PURPLESPIDER_PACKAGE=1 PURPLESPIDER_COMPRESS=off
+  export PURPLESPIDER_BUILD_VERSION=fixture PURPLESPIDER_REVISION=fixture
+  export PURPLESPIDER_TARGET_OS="$goos" PURPLESPIDER_TARGET_ARCH=amd64
+  export PURPLESPIDER_OUTPUT_DIR="$fixture/dist" PURPLESPIDER_PACKAGE_DIR="$fixture/packages"
+  unset PURPLESPIDER_TARGETS PURPLESPIDER_OUTPUT PURPLESPIDER_RELEASE
+  if [ -n "$custom_name" ]; then export PURPLESPIDER_OUTPUT="$fixture/custom output/$custom_name"; fi
   bash build.sh > build.log 2>&1 || { cat build.log >&2; return 1; }
 
   # The launcher, rather than the caller's output path, defines the package's
@@ -205,8 +205,8 @@ import zipfile
 
 fixture = pathlib.Path(sys.argv[1])
 goos = sys.argv[2]
-name = f"artex-fixture-{goos}-amd64"
-binary = "artex.exe" if goos == "windows" else "artex"
+name = f"purplespider-fixture-{goos}-amd64"
+binary = "purplespider.exe" if goos == "windows" else "purplespider"
 launcher = "start.bat" if goos == "windows" else "start.sh"
 with zipfile.ZipFile(fixture / "packages" / f"{name}.zip") as archive:
     assert f"{name}/{binary}" in archive.namelist(), f"missing launcher executable: {binary}"
@@ -219,9 +219,9 @@ with zipfile.ZipFile(fixture / "packages" / f"{name}.zip") as archive:
             (fixture / "unpacked" / entry.filename).chmod(mode)
 PY
   if [ "$goos" != windows ]; then
-    sh "$fixture/unpacked/artex-fixture-$goos-amd64/start.sh" > launcher.log 2>&1 \
+    sh "$fixture/unpacked/purplespider-fixture-$goos-amd64/start.sh" > launcher.log 2>&1 \
       || { cat launcher.log >&2; return 1; }
-    grep -Fq '[artex] exited normally' launcher.log
+    grep -Fq '[purplespider] exited normally' launcher.log
   fi
   if [ "$label" = default-output ]; then check_rebuild; fi
   echo "ok: $label"

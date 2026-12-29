@@ -1,0 +1,28 @@
+# intercept/stateful_guard_exec_wrapper.go
+
+- parallelOperand · type · L38-L38 — parallelOperand int
+- isParallelNumber · function · L60-L62 — func isParallelNumber(word string) bool
+- parallelNextOperand · function · L68-L98 — func parallelNextOperand(opt string) parallelOperand
+- mutatingThroughExecWrapper · function · L112-L136 — func mutatingThroughExecWrapper(cmd string) bool
+- wrapperWords · function · L140-L150 — func wrapperWords(seg string) []callWord
+- findExecChildren · function · L157-L180 — func findExecChildren(rest []callWord) [][]callWord
+- findArgValue · function · L184-L186 — func findArgValue(w callWord) string
+- parallelChildren · function · L192-L223 — func parallelChildren(rest []callWord) [][]callWord
+- parallelWord · struct · L226-L231 — parallelWord
+- parallelWords · function · L236-L251 — func parallelWords(rest []callWord) []parallelWord
+- shellWordAt · function · L257-L313 — func shellWordAt(words []callWord, i int) (word string, expands bool, next int)
+- ansiCEscape · function · L317-L389 — func ansiCEscape(s string) (string, int)
+- dropSubstPlaceholders · function · L398-L407 — func dropSubstPlaceholders(words []callWord) []callWord
+- childMutatesHTTP · function · L413-L432 — func childMutatesHTTP(words []callWord) bool
+- childProgramMutatesHTTP · function · L436-L473 — func childProgramMutatesHTTP(prog string, words []callWord) bool
+- interpreterPayloads · function · L481-L515 — func interpreterPayloads(prog string, words []callWord) []string
+- interpreterPayloadFlag · function · L520-L533 — func interpreterPayloadFlag(prog string) (byte, bool)
+- inlinePayload · function · L540-L565 — func inlinePayload(prog, attached string, args []callWord) string
+- openQuote · function · L569-L583 — func openQuote(s string) byte
+- outerShellUnescapes · function · L587-L589 — func outerShellUnescapes(prog string) bool
+- shellRefersTo · function · L596-L615 — func shellRefersTo(prog, ref string, unescaped bool) bool
+- shellPayloadWithArgs · function · L620-L642 — func shellPayloadWithArgs(prog string, args []callWord) string
+- joinPayloadWords · function · L646-L652 — func joinPayloadWords(words []callWord, i int) string
+- shortBundleCarriesPayload · function · L658-L669 — func shortBundleCarriesPayload(v string, flag byte) bool
+- wrapperProgramBase · function · L673-L679 — func wrapperProgramBase(word string) string
+- shellSegments · function · L684-L724 — func shellSegments(cmd string) []string

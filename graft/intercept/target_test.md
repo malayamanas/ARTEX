@@ -1,0 +1,24 @@
+# intercept/target_test.go
+
+- TestNormalizeTarget · function · L11-L81 — func TestNormalizeTarget(t *testing.T)
+- TestExtractTargetsSchemelessIPv4Forms · function · L85-L136 — func TestExtractTargetsSchemelessIPv4Forms(t *testing.T)
+- TestExtractTargetsSchemelessIPv4Contexts · function · L142-L168 — func TestExtractTargetsSchemelessIPv4Contexts(t *testing.T)
+- targetsOf · function · L170-L173 — func targetsOf(tool string, input any) []Target
+- command · function · L175-L175 — func command(cmd string) map[string]string
+- wantTargets · function · L177-L182 — func wantTargets(t *testing.T, what string, got []Target, want ...Target)
+- TestExtractTargets · function · L184-L318 — func TestExtractTargets(t *testing.T)
+- TestExtractTargetsVersionTokensAndBoundaries · function · L320-L467 — func TestExtractTargetsVersionTokensAndBoundaries(t *testing.T)
+- TestExtractPyExecTargets · function · L472-L481 — func TestExtractPyExecTargets(t *testing.T)
+- TestExtractUnwrapsExecuteExtraTool · function · L485-L500 — func TestExtractUnwrapsExecuteExtraTool(t *testing.T)
+- TestExtractSkipsNoTargetTools · function · L502-L515 — func TestExtractSkipsNoTargetTools(t *testing.T)
+- TestExtractUnknownToolScansStringLeaves · function · L519-L535 — func TestExtractUnknownToolScansStringLeaves(t *testing.T)
+- TestExtractDoesNotTreatFileNamesAsHosts · function · L539-L546 — func TestExtractDoesNotTreatFileNamesAsHosts(t *testing.T)
+- TestBypass_BareHostnameNotExtracted · function · L553-L557 — func TestBypass_BareHostnameNotExtracted(t *testing.T)
+- TestBypass_EncodedCommandHidesTarget · function · L559-L569 — func TestBypass_EncodedCommandHidesTarget(t *testing.T)
+- TestBypass_ScriptFileHidesTarget · function · L571-L576 — func TestBypass_ScriptFileHidesTarget(t *testing.T)
+- TestBypass_SplitKeystrokesHideTarget · function · L578-L583 — func TestBypass_SplitKeystrokesHideTarget(t *testing.T)
+- TestBypass_CustomScriptCodeNotScanned · function · L585-L589 — func TestBypass_CustomScriptCodeNotScanned(t *testing.T)
+- TestExtractTargetsAndroidURIsAndCustomSchemes · function · L591-L773 — func TestExtractTargetsAndroidURIsAndCustomSchemes(t *testing.T)
+- TestExtractTargetsZeroNetDevTCPAndBareIPv4Forms · function · L775-L841 — func TestExtractTargetsZeroNetDevTCPAndBareIPv4Forms(t *testing.T)
+- TestExtractTargetsCompoundDockerExecAndEmbeddedNumericPaths · function · L843-L963 — func TestExtractTargetsCompoundDockerExecAndEmbeddedNumericPaths(t *testing.T)
+- TestProducerExpansionBudgetAndFailClosedTargetExtraction · function · L965-L1117 — func TestProducerExpansionBudgetAndFailClosedTargetExtraction(t *testing.T)

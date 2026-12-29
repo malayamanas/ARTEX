@@ -1,0 +1,56 @@
+# agent/fact_scope.go
+
+- FactObservationScope · struct · L34-L41 — FactObservationScope
+- factObservationScopeSchema · function · L43-L65 — func factObservationScopeSchema() map[string]any
+- exactObservationScopeFields · function · L69-L89 — func exactObservationScopeFields(raw json.RawMessage) error
+- foldScopeLine · function · L91-L103 — func foldScopeLine(s string, maxRunes int) string
+- normalizeFactObservationScope · function · L105-L149 — func normalizeFactObservationScope(in *FactObservationScope) (*FactObservationScope, error)
+- factScopeWarning · function · L151-L167 — func factScopeWarning(outcome string, scope *FactObservationScope) string
+- decodePayloadScope · function · L169-L182 — func decodePayloadScope(payload json.RawMessage) (outcome string, scope *FactObservationScope)
+- decodePayloadNegationAudit · function · L184-L204 — func decodePayloadNegationAudit(payload json.RawMessage) (negationScope, riskClass string, openCells int)
+- attachCompactFactScope · function · L210-L247 — func attachCompactFactScope(m map[string]any, n *db.Node)
+- validFactOutcome · function · L280-L287 — func validFactOutcome(raw string) string
+- sanitizeFactObservationScopeForDisplay · function · L293-L331 — func sanitizeFactObservationScopeForDisplay(in *FactObservationScope) *FactObservationScope
+- isValidURLScheme · function · L333-L349 — func isValidURLScheme(s string) bool
+- isValidScopePort · function · L351-L362 — func isValidScopePort(port string) bool
+- isValidScopeHostLabel · function · L364-L390 — func isValidScopeHostLabel(host string) bool
+- isSafeScopeHost · function · L392-L417 — func isSafeScopeHost(authority string) bool
+- sanitizeScopeHost · function · L419-L445 — func sanitizeScopeHost(raw string) string
+- sanitizeScopePath · function · L447-L490 — func sanitizeScopePath(raw string) string
+- decodeScopeSegmentForCheck · function · L516-L526 — func decodeScopeSegmentForCheck(seg string) string
+- redactScopePathSegments · function · L528-L545 — func redactScopePathSegments(p string) string
+- sanitizeScopeMethod · function · L547-L564 — func sanitizeScopeMethod(raw string) string
+- sanitizeScopeActor · function · L566-L585 — func sanitizeScopeActor(raw string) string
+- sanitizeScopeDimension · function · L587-L599 — func sanitizeScopeDimension(raw string) string
+- containsSensitiveScopeValue · function · L601-L619 — func containsSensitiveScopeValue(s string) bool
+- VerifiedScope · struct · L625-L632 — VerifiedScope
+- Label · method · L643-L661 — func (s VerifiedScope) Label() string
+- TaskTrafficScopeLookup · interface · L666-L668 — TaskTrafficScopeLookup
+- parseVerifiedScopeLabel · function · L672-L690 — func parseVerifiedScopeLabel(raw string) (VerifiedScope, bool)
+- verifiedAuthHeaderName · function · L692-L700 — func verifiedAuthHeaderName(name string) bool
+- normalizeAuthHeaderValue · function · L702-L716 — func normalizeAuthHeaderValue(name, value string) string
+- authMaterialsFromHeaders · function · L718-L729 — func authMaterialsFromHeaders(headers []wireCoverageHeader) []string
+- parseRawWireRequest · function · L731-L784 — func parseRawWireRequest(raw string) (method, path, host string, auth []string, ambiguous bool)
+- canonicalWireHost · function · L786-L803 — func canonicalWireHost(raw string) string
+- canonicalRouteTemplate · function · L805-L837 — func canonicalRouteTemplate(raw string) string
+- isDynamicRouteSegment · function · L839-L861 — func isDynamicRouteSegment(seg string) bool
+- principalFromMaterials · function · L863-L877 — func principalFromMaterials(materials []string) string
+- principalFromActor · function · L879-L892 — func principalFromActor(actor string) string
+- verifiedScopeFromObservation · function · L894-L907 — func verifiedScopeFromObservation(scope *FactObservationScope) VerifiedScope
+- sessionScopeObservation · struct · L909-L912 — sessionScopeObservation
+- scopeFromWirePart · function · L914-L975 — func scopeFromWirePart(part *wireCoveragePart, mode string, status int, baseURL, overrideHost string) VerifiedScope
+- parsedRawWireAmbiguous · function · L977-L980 — func parsedRawWireAmbiguous(raw string) bool
+- scopesFromWireCall · function · L982-L1149 — func scopesFromWireCall(tool, input, result string) []sessionScopeObservation
+- scopesFromGenericTool · function · L1154-L1195 — func scopesFromGenericTool(input, result string) []sessionScopeObservation
+- sessionScopesFromStore · function · L1197-L1207 — func sessionScopesFromStore(ts *db.ExplorationStore, limit int) map[string]VerifiedScope
+- sessionScopeObservationsForFact · function · L1209-L1214 — func sessionScopeObservationsForFact(ts *db.ExplorationStore, intent, activityID int64) []sessionScopeObservation
+- sessionScopeObservationsFromStore · function · L1216-L1218 — func sessionScopeObservationsFromStore(ts *db.ExplorationStore, limit int) []sessionScopeObservation
+- sessionScopeObservationsFiltered · function · L1220-L1290 — func sessionScopeObservationsFiltered(ts *db.ExplorationStore, limit int, intent, activityID int64) []sessionScopeObservation
+- pair · struct · L1240-L1242 — pair
+- isPositiveBypassOrSuccessText · function · L1294-L1306 — func isPositiveBypassOrSuccessText(text string) bool
+- isNegativeOrBlockingFact · function · L1308-L1329 — func isNegativeOrBlockingFact(outcome, summary, detail string, audit factNegationAudit, textAudit NegationAuditResult) bool
+- factVerifiedScope · function · L1331-L1374 — func factVerifiedScope(scope *FactObservationScope, sessionScopes []sessionScopeObservation) VerifiedScope
+- formatVerifiedScopes · function · L1376-L1391 — func formatVerifiedScopes(scopes []VerifiedScope) string
+- VerifiedScopeFromCapturedExchange · function · L1397-L1439 — func VerifiedScopeFromCapturedExchange(host, method, rawURL, reqHead string, status int, mode string) VerifiedScope
+- dedupeVerifiedScopes · function · L1441-L1468 — func dedupeVerifiedScopes(scopes []VerifiedScope, capMax int) []VerifiedScope
+- matchDebriefClaimScopes · function · L1475-L1520 — func matchDebriefClaimScopes(claim, evidence string, candidates []VerifiedScope, allowUnambiguousSingle bool) []VerifiedScope

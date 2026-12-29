@@ -1,0 +1,17 @@
+# traffic/signals_redact_compound_test.go
+
+- TestRedactSignalTextCompoundSecretLabels · function · L15-L35 — func TestRedactSignalTextCompoundSecretLabels(t *testing.T)
+- TestRedactSignalTextCompoundJSONLabels · function · L39-L50 — func TestRedactSignalTextCompoundJSONLabels(t *testing.T)
+- TestRedactSignalTextURLUserinfoPassword · function · L55-L74 — func TestRedactSignalTextURLUserinfoPassword(t *testing.T)
+- TestRedactSignalTextEncodedSeparator · function · L78-L90 — func TestRedactSignalTextEncodedSeparator(t *testing.T)
+- TestRedactSignalTextLabelWideningKeepsContext · function · L95-L108 — func TestRedactSignalTextLabelWideningKeepsContext(t *testing.T)
+- TestRedactSignalTextAuthorizationSchemes · function · L113-L129 — func TestRedactSignalTextAuthorizationSchemes(t *testing.T)
+- TestRedactSignalTextUserinfoAndAuthorizationEdges · function · L134-L207 — func TestRedactSignalTextUserinfoAndAuthorizationEdges(t *testing.T)
+- TestRedactSignalTextNestedAndCamelCase · function · L211-L255 — func TestRedactSignalTextNestedAndCamelCase(t *testing.T)
+- TestRedactSignalTextRejectedChainIsLinear · function · L260-L267 — func TestRedactSignalTextRejectedChainIsLinear(t *testing.T)
+- TestRedactSignalTextJSONAndTruncationEdges · function · L271-L322 — func TestRedactSignalTextJSONAndTruncationEdges(t *testing.T)
+- TestRedactSignalTextSchemeAndSplitEdges · function · L326-L356 — func TestRedactSignalTextSchemeAndSplitEdges(t *testing.T)
+- TestRedactSignalTextLabelShapes · function · L360-L385 — func TestRedactSignalTextLabelShapes(t *testing.T)
+- TestRedactSignalTextKeepsPublicMetadataLabels · function · L391-L409 — func TestRedactSignalTextKeepsPublicMetadataLabels(t *testing.T)
+- TestRedactSignalTextPublicMetadataDoesNotRelaxSecrets · function · L413-L438 — func TestRedactSignalTextPublicMetadataDoesNotRelaxSecrets(t *testing.T)
+- TestRedactSignalTextPresignedSignatureStaysRedacted · function · L443-L461 — func TestRedactSignalTextPresignedSignatureStaysRedacted(t *testing.T)

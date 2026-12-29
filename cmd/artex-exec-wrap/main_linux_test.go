@@ -20,11 +20,11 @@ import (
 
 // testMainEnv makes the test binary act as artex-exec-wrap instead of running
 // the test suite, so the real command can be exercised without a build step.
-const testMainEnv = "ARTEX_EXECWRAP_TEST_MAIN"
+const testMainEnv = "PURPLESPIDER_EXECWRAP_TEST_MAIN"
 
 // stopAtStartEnv makes that process receive a SIGTERM as soon as it has forked
 // its command (stopAtStart).
-const stopAtStartEnv = "ARTEX_EXECWRAP_TEST_STOP_AT_START"
+const stopAtStartEnv = "PURPLESPIDER_EXECWRAP_TEST_STOP_AT_START"
 
 func TestMain(m *testing.M) {
 	if os.Getenv(testMainEnv) == "1" {
@@ -144,7 +144,7 @@ func TestExecModePolicyIsInheritedByDetachedChild(t *testing.T) {
 }
 
 // requireLandlock skips where the kernel cannot enforce a policy and fails when
-// the check is explicitly requested with ARTEX_LANDLOCK_TEST=1.
+// the check is explicitly requested with PURPLESPIDER_LANDLOCK_TEST=1.
 func requireLandlock(t *testing.T) {
 	t.Helper()
 	if abi := landlock.ABI(); abi < 1 {
@@ -153,12 +153,12 @@ func requireLandlock(t *testing.T) {
 }
 
 // skipOrFail skips an unavailable fixture, but fails when the check was
-// requested explicitly: ARTEX_LANDLOCK_TEST=1 means "this host must be able to
+// requested explicitly: PURPLESPIDER_LANDLOCK_TEST=1 means "this host must be able to
 // run every Landlock check", not "run the ones that happen to work".
 func skipOrFail(t *testing.T, format string, args ...any) {
 	t.Helper()
-	if os.Getenv("ARTEX_LANDLOCK_TEST") == "1" {
-		t.Fatalf(format+"; ARTEX_LANDLOCK_TEST=1 requires it", args...)
+	if os.Getenv("PURPLESPIDER_LANDLOCK_TEST") == "1" {
+		t.Fatalf(format+"; PURPLESPIDER_LANDLOCK_TEST=1 requires it", args...)
 	}
 	t.Skipf(format, args...)
 }
@@ -168,7 +168,7 @@ func skipOrFail(t *testing.T, format string, args ...any) {
 // filesystem.
 func writableDevShmCanary(t *testing.T) string {
 	t.Helper()
-	dir, err := os.MkdirTemp("/dev/shm", "artex-exec-wrap-test")
+	dir, err := os.MkdirTemp("/dev/shm", "purplespider-exec-wrap-test")
 	if err != nil {
 		skipOrFail(t, "/dev/shm is not writable here: %v", err)
 	}
@@ -181,7 +181,7 @@ func writableDevShmCanary(t *testing.T) string {
 // the policy in CI, so the path is built explicitly.
 func writableTmpCanary(t *testing.T) string {
 	t.Helper()
-	dir, err := os.MkdirTemp("/tmp", "artex-exec-wrap-test")
+	dir, err := os.MkdirTemp("/tmp", "purplespider-exec-wrap-test")
 	if err != nil {
 		skipOrFail(t, "no writable /tmp: %v", err)
 	}
@@ -212,7 +212,7 @@ func copyWrapper(t *testing.T) string {
 			cachedWrapperErr = err
 			return
 		}
-		self, err := os.CreateTemp("/tmp", "artex-exec-wrap-test")
+		self, err := os.CreateTemp("/tmp", "purplespider-exec-wrap-test")
 		if err != nil {
 			cachedWrapperSkip = fmt.Sprintf("cannot place the wrapper under /tmp: %v", err)
 			return
@@ -283,7 +283,7 @@ func runWrappedPrepared(t *testing.T, args []string, env map[string]string) stri
 	cmd.Stderr = &stderr
 	out, err := cmd.Output()
 	if err != nil {
-		t.Fatalf("artex-exec-wrap %v failed: %v\nstdout:\n%s\nstderr:\n%s", args, err, out, stderr.String())
+		t.Fatalf("purplespider-exec-wrap %v failed: %v\nstdout:\n%s\nstderr:\n%s", args, err, out, stderr.String())
 	}
 	return string(out) + stderr.String()
 }
@@ -328,7 +328,7 @@ func runWrappedRaw(t *testing.T, args []string) (string, int) {
 func TestNoArgsPrintsUsage(t *testing.T) {
 	t.Parallel()
 	out, code := runWrappedRaw(t, nil)
-	if code != 2 || !strings.Contains(out, "usage: artex-exec-wrap") || strings.Contains(out, "panic:") {
+	if code != 2 || !strings.Contains(out, "usage: purplespider-exec-wrap") || strings.Contains(out, "panic:") {
 		t.Fatalf("no arguments: exit %d\n%s", code, out)
 	}
 }
@@ -337,7 +337,7 @@ func TestInvalidDirectoryGrantFailsClosed(t *testing.T) {
 	t.Parallel()
 	requireLandlock(t)
 	// TMPDIR can be under a reserved root, which fails argument parsing first.
-	dir, err := os.MkdirTemp("/tmp", "artex-grant-")
+	dir, err := os.MkdirTemp("/tmp", "purplespider-grant-")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -409,7 +409,7 @@ func TestExecModeGrantOpensAPath(t *testing.T) {
 	const script = `printf granted > "$FILE" || echo WRITE_DENIED`
 	newGrantDir := func(t *testing.T) (string, string, map[string]string) {
 		t.Helper()
-		dir, err := os.MkdirTemp("/var/tmp", "artex-grant-test-")
+		dir, err := os.MkdirTemp("/var/tmp", "purplespider-grant-test-")
 		if err != nil {
 			skipOrFail(t, "cannot create private grant fixture: %v", err)
 		}

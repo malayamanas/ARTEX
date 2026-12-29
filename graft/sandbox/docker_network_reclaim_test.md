@@ -1,0 +1,27 @@
+# sandbox/docker_network_reclaim_test.go
+
+- engineNetwork · struct · L19-L22 — engineNetwork
+- engineContainer · struct · L24-L28 — engineContainer
+- networkEngine · struct · L34-L48 — networkEngine
+- newNetworkEngine · function · L50-L54 — func newNetworkEngine(limit int) *networkEngine
+- addNetwork · method · L56-L61 — func (e *networkEngine) addNetwork(name string, labels map[string]string) *engineNetwork
+- addTaskNetwork · method · L63-L65 — func (e *networkEngine) addTaskNetwork(taskID string) *engineNetwork
+- network · method · L67-L74 — func (e *networkEngine) network(ref string) *engineNetwork
+- usedBy · method · L76-L83 — func (e *networkEngine) usedBy(n *engineNetwork) string
+- names · method · L85-L93 — func (e *networkEngine) names() []string
+- ServeHTTP · method · L95-L210 — func (e *networkEngine) ServeHTTP(w http.ResponseWriter, r *http.Request)
+- newNetworkEngineBackend · function · L212-L218 — func newNetworkEngineBackend(t *testing.T, e *networkEngine) *DockerBackend
+- assertNothingBroken · method · L220-L227 — func (e *networkEngine) assertNothingBroken(t *testing.T)
+- orphan · method · L230-L234 — func (e *networkEngine) orphan(b *DockerBackend, taskID string) *engineNetwork
+- TestFullAddressPoolsReclaimUnusedTaskNetworks · function · L236-L263 — func TestFullAddressPoolsReclaimUnusedTaskNetworks(t *testing.T)
+- TestFullAddressPoolsWithoutUnusedNetworksFailAfterOneRetry · function · L265-L275 — func TestFullAddressPoolsWithoutUnusedNetworksFailAfterOneRetry(t *testing.T)
+- TestOtherNetworkErrorsAreNotRetried · function · L277-L291 — func TestOtherNetworkErrorsAreNotRetried(t *testing.T)
+- TestReclaimRemovesOnlyUnusedNetworksOfTrackedTasks · function · L293-L339 — func TestReclaimRemovesOnlyUnusedNetworksOfTrackedTasks(t *testing.T)
+- TestReclaimKeepsNetworksWhenContainersAreUnknown · function · L341-L349 — func TestReclaimKeepsNetworksWhenContainersAreUnknown(t *testing.T)
+- TestReclaimSkipsNetworkBetweenCreateAndAttach · function · L352-L364 — func TestReclaimSkipsNetworkBetweenCreateAndAttach(t *testing.T)
+- waitsForTaskLock · function · L367-L375 — func waitsForTaskLock() bool
+- TestCommandDuringReclaimWaitsAndRecreatesTheNetwork · function · L379-L418 — func TestCommandDuringReclaimWaitsAndRecreatesTheNetwork(t *testing.T)
+- TestReclaimDoesNotLockTasksWithNetworksInUse · function · L422-L439 — func TestReclaimDoesNotLockTasksWithNetworksInUse(t *testing.T)
+- TestReclaimSkipsTaskStartedAfterTheFirstCheck · function · L443-L459 — func TestReclaimSkipsTaskStartedAfterTheFirstCheck(t *testing.T)
+- TestReclaimWaitEndsWithTheCaller · function · L461-L469 — func TestReclaimWaitEndsWithTheCaller(t *testing.T)
+- TestConcurrentTasksReclaimNetworks · function · L473-L503 — func TestConcurrentTasksReclaimNetworks(t *testing.T)

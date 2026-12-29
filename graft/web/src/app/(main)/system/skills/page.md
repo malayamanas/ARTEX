@@ -1,0 +1,22 @@
+# web/src/app/(main)/system/skills/page.tsx
+
+- TreeNode · interface · L62-L67 — interface TreeNode
+- buildTree · function · L70-L115 — function buildTree(entries: string[]): TreeNode[]
+- ensureDir · function · L74-L89 — function ensureDir(dirPath: string, parentNodes: TreeNode[]): TreeNode[]
+- sortNodes · function · L119-L127 — function sortNodes(nodes: TreeNode[]): void
+- SkillsOverview · function · L133-L297 — function SkillsOverview({ skills, missing, onSelect, }: { skills: SkillItem[]; missing: MissingSkill[]; onSelect: (name: string) => void; })
+- readPending · function · L302-L308 — function readPending(query: { isError: boolean; error: Error | null; refetch: () => Promise<unknown> })
+- SkillsPage · function · L310-L1422 — function SkillsPage()
+- canToggleVisibility · function · L394-L395 — canToggleVisibility = (skillName: string, on: boolean)
+- reload · function · L416-L420 — reload = ()
+- onUploadPick · function · L446-L450 — function onUploadPick(e: React.ChangeEvent<HTMLInputElement>)
+- startCreate · function · L488-L491 — function startCreate(skill: string, inDir: string, kind: "file" | "dir")
+- commitCreate · function · L504-L532 — async function commitCreate()
+- cancelCreate · function · L534-L539 — function cancelCreate()
+- runPendingDelete · function · L562-L564 — function runPendingDelete()
+- saveFile · function · L576-L579 — function saveFile()
+- toggleSkillMcp · function · L581-L594 — async function toggleSkillMcp(skillName: string, mcpName: string, mcpOn: boolean)
+- toggleVisibility · function · L596-L610 — async function toggleVisibility(skillName: string, agentId: string, agentName: string)
+- createNewSkill · function · L632-L652 — function createNewSkill()
+- inlineInputJSX · function · L656-L687 — function inlineInputJSX(indent: number)
+- renderTree · function · L690-L818 — function renderTree(nodes: TreeNode[], skill: string, depth: number): React.ReactNode

@@ -166,7 +166,7 @@ func TestIngestRejectsPanelOriginAndSessionToken(t *testing.T) {
 		{"method":"GET","url":"http://localhost:8787/api/settings","status":200,"requestHeaders":{},"responseBody":"settings"},
 		{"method":"GET","url":"http://[::1]:8787/api/users","status":200,"requestHeaders":{},"responseBody":"users"},
 		{"method":"GET","url":"https://target.example/leak-bearer","status":200,"requestHeaders":{"authorization":"bearer %s"},"responseBody":"ok"},
-		{"method":"GET","url":"https://target.example/leak-cookie","status":200,"requestHeaders":{"Cookie":"foo=1; artex_token=%s"},"responseBody":"ok"},
+		{"method":"GET","url":"https://target.example/leak-cookie","status":200,"requestHeaders":{"Cookie":"foo=1; purplespider_token=%s"},"responseBody":"ok"},
 		{"method":"GET","url":"chrome-extension://abcdef/popup.html","status":200,"requestHeaders":{},"responseBody":"ok"},
 		{"method":"GET","url":"http://127.0.0.1:3000/login","status":200,"requestHeaders":{"Authorization":"Bearer target-app-jwt"},"responseBody":"target-local-ok"},
 		{"method":"GET","url":"https://target.example/api/data","status":200,"requestHeaders":{"Authorization":"Bearer target-app-jwt"},"responseBody":"target-remote-ok"}
@@ -212,7 +212,7 @@ func TestIngestRejectsPanelOriginAndSessionToken(t *testing.T) {
 	code, counts = postWith("127.0.0.1:8787", false, fmt.Sprintf(`{"exchanges":[
 		{"method":"GET","url":"https://target.example/flag","status":200,"requestHeaders":{"x-enabled":"1","Cookie":"flag=1"},"responseBody":"ok"},
 		{"method":"GET","url":"https://target.example/still-leaks","status":200,"requestHeaders":{"Authorization":"Bearer %s"},"responseBody":"nope"}
-	]}`, callerJWT), &http.Cookie{Name: "artex_token", Value: "1"})
+	]}`, callerJWT), &http.Cookie{Name: "purplespider_token", Value: "1"})
 	if code != http.StatusOK || counts["ingested"] != 1 || counts["failed"] != 1 {
 		t.Fatalf("marker-cookie ingest counts = %d %+v, want ingested=1 failed=1", code, counts)
 	}

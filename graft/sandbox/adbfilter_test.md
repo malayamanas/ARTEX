@@ -1,0 +1,26 @@
+# sandbox/adbfilter_test.go
+
+- filterADBServer · struct · L20-L31 — filterADBServer
+- startFilterADB · function · L33-L51 — func startFilterADB(t *testing.T) *filterADBServer
+- record · method · L53-L57 — func (s *filterADBServer) record(req string)
+- snapshot · method · L59-L63 — func (s *filterADBServer) snapshot() []string
+- trailingSnapshot · method · L65-L69 — func (s *filterADBServer) trailingSnapshot() []byte
+- serveConn · method · L71-L123 — func (s *filterADBServer) serveConn(c net.Conn)
+- captureTrailing · method · L125-L133 — func (s *filterADBServer) captureTrailing(c net.Conn)
+- serveNext · method · L135-L142 — func (s *filterADBServer) serveNext(c net.Conn)
+- serveService · method · L144-L160 — func (s *filterADBServer) serveService(c net.Conn, svc string)
+- newFilterPair · function · L164-L200 — func newFilterPair(t *testing.T, serial string) (*filterADBServer, net.Conn, *bufio.Reader)
+- sendADB · function · L202-L207 — func sendADB(t *testing.T, w io.Writer, req string)
+- readStatus · function · L209-L216 — func readStatus(t *testing.T, r io.Reader) string
+- readFail · function · L218-L225 — func readFail(t *testing.T, r io.Reader) string
+- TestADBFilterDevicesAndVersion · function · L227-L249 — func TestADBFilterDevicesAndVersion(t *testing.T)
+- TestADBFilterDeniesHostKillAndOtherDevice · function · L251-L273 — func TestADBFilterDeniesHostKillAndOtherDevice(t *testing.T)
+- TestADBFilterAllowsPinnedTransportShell · function · L275-L296 — func TestADBFilterAllowsPinnedTransportShell(t *testing.T)
+- TestADBFilterDeniesUnsafeDeviceServices · function · L298-L314 — func TestADBFilterDeniesUnsafeDeviceServices(t *testing.T)
+- TestADBFilterDeniesForwardAndHostWithoutSerial · function · L316-L338 — func TestADBFilterDeniesForwardAndHostWithoutSerial(t *testing.T)
+- TestADBFilterAllowsDeviceTCPForwardService · function · L340-L358 — func TestADBFilterAllowsDeviceTCPForwardService(t *testing.T)
+- TestADBFilterDeniesReverseService · function · L360-L375 — func TestADBFilterDeniesReverseService(t *testing.T)
+- TestADBFilterStopsOnUpstreamTransportFail · function · L377-L443 — func TestADBFilterStopsOnUpstreamTransportFail(t *testing.T)
+- TestADBFilterSingleShotDoesNotForwardTrailingBytes · function · L445-L493 — func TestADBFilterSingleShotDoesNotForwardTrailingBytes(t *testing.T)
+- TestProxyRejectsHTTPConnectToADBEndpointInScopeCIDR · function · L495-L549 — func TestProxyRejectsHTTPConnectToADBEndpointInScopeCIDR(t *testing.T)
+- TestADBFilterWaitForDevice · function · L551-L703 — func TestADBFilterWaitForDevice(t *testing.T)

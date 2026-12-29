@@ -27,14 +27,14 @@ func envInt(name string, def int) int {
 }
 
 func main() {
-	taskID := strings.TrimSpace(os.Getenv("ARTEX_TASK_ID"))
-	domains := sandbox.ParseCSV(os.Getenv("ARTEX_SCOPE_DOMAINS"))
-	cidrs := sandbox.ParseCSV(os.Getenv("ARTEX_SCOPE_CIDRS"))
+	taskID := strings.TrimSpace(os.Getenv("PURPLESPIDER_TASK_ID"))
+	domains := sandbox.ParseCSV(os.Getenv("PURPLESPIDER_SCOPE_DOMAINS"))
+	cidrs := sandbox.ParseCSV(os.Getenv("PURPLESPIDER_SCOPE_CIDRS"))
 	needsUpstream := slices.Contains(cidrs, sandbox.EgressNeedsUpstream)
 	cidrs = slices.DeleteFunc(cidrs, func(c string) bool { return c == sandbox.EgressNeedsUpstream })
-	httpPort := envInt("ARTEX_PROXY_PORT", sandbox.DefaultProxyPort)
-	socksPort := envInt("ARTEX_SOCKS_PORT", sandbox.DefaultSocksPort)
-	logPath := strings.TrimSpace(os.Getenv("ARTEX_EGRESS_LOG_PATH"))
+	httpPort := envInt("PURPLESPIDER_PROXY_PORT", sandbox.DefaultProxyPort)
+	socksPort := envInt("PURPLESPIDER_SOCKS_PORT", sandbox.DefaultSocksPort)
+	logPath := strings.TrimSpace(os.Getenv("PURPLESPIDER_EGRESS_LOG_PATH"))
 	if logPath == "" && taskID != "" {
 		logPath = fmt.Sprintf("/app/data/tasks/%s/egress.jsonl", taskID)
 	}
@@ -48,10 +48,10 @@ func main() {
 	}
 	// Ranges no scope may open, set by both backends (loopback, link-local,
 	// metadata; cluster ranges, or the Docker networks and bridge gateways).
-	for _, c := range sandbox.ParseCSV(os.Getenv("ARTEX_NEVER_CIDRS")) {
+	for _, c := range sandbox.ParseCSV(os.Getenv("PURPLESPIDER_NEVER_CIDRS")) {
 		pfx, err := netip.ParsePrefix(c)
 		if err != nil {
-			log.Fatalf("[egress-proxy] invalid ARTEX_NEVER_CIDRS entry %q: %v", c, err)
+			log.Fatalf("[egress-proxy] invalid PURPLESPIDER_NEVER_CIDRS entry %q: %v", c, err)
 		}
 		policy.Never = append(policy.Never, pfx.Masked())
 	}
@@ -70,9 +70,9 @@ func main() {
 		log.Printf("[egress-proxy] %s is not set; ADB protocol streams on configured endpoints will be refused", sandbox.EnvADBSerial)
 	}
 	var deny []sandbox.DenyRule
-	if raw := strings.TrimSpace(os.Getenv("ARTEX_DENY_RULES")); raw != "" {
+	if raw := strings.TrimSpace(os.Getenv("PURPLESPIDER_DENY_RULES")); raw != "" {
 		if err := json.Unmarshal([]byte(raw), &deny); err != nil {
-			log.Fatalf("[egress-proxy] invalid ARTEX_DENY_RULES: %v", err)
+			log.Fatalf("[egress-proxy] invalid PURPLESPIDER_DENY_RULES: %v", err)
 		}
 	}
 	if err := policy.SetDeny(deny); err != nil {
@@ -82,7 +82,7 @@ func main() {
 	// the address of this host, so a value that cannot be used ends the process.
 	upstreamProxy := strings.TrimSpace(os.Getenv(sandbox.EnvEgressUpstreamProxy))
 	if needsUpstream && upstreamProxy == "" {
-		log.Fatalf("[egress-proxy] ARTEX_SCOPE_CIDRS has the entry %q, but %s is empty", sandbox.EgressNeedsUpstream, sandbox.EnvEgressUpstreamProxy)
+		log.Fatalf("[egress-proxy] PURPLESPIDER_SCOPE_CIDRS has the entry %q, but %s is empty", sandbox.EgressNeedsUpstream, sandbox.EnvEgressUpstreamProxy)
 	}
 	if upstreamProxy != "" {
 		ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
@@ -101,7 +101,7 @@ func main() {
 	// proxy, which sends them back through the direct leg. The direct leg is
 	// the same policy without the chain (sandbox.CaptureChain).
 	if upstream := strings.TrimSpace(os.Getenv(sandbox.EnvCaptureUpstream)); upstream != "" {
-		directPort := envInt("ARTEX_CAPTURE_DIRECT_PORT", sandbox.DefaultCaptureDirectPort)
+		directPort := envInt("PURPLESPIDER_CAPTURE_DIRECT_PORT", sandbox.DefaultCaptureDirectPort)
 		// The recording proxy opens the chain only for its capture token:
 		// without one every allowed request would be refused there.
 		token := strings.TrimSpace(os.Getenv(sandbox.EnvCaptureToken))

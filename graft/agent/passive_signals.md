@@ -1,0 +1,24 @@
+# agent/passive_signals.go
+
+- passiveSignalSeenState · struct · L17-L20 — passiveSignalSeenState
+- PassiveSignalSummary · struct · L24-L44 — PassiveSignalSummary
+- SetPassiveSignals · method · L48-L50 — func (p *Planner) SetPassiveSignals(fn func(taskID int64) []PassiveSignalSummary)
+- SetProxyStacks · method · L55-L57 — func (p *Planner) SetProxyStacks(fn func(taskID int64) []traffic.ProxyStack)
+- proxyStackAssetSignature · function · L59-L63 — func proxyStackAssetSignature(st traffic.ProxyStack) string
+- proxyStacksBlock · method · L70-L75 — func (p *Planner) proxyStacksBlock(taskID int64, env dataEnvelope) (string, map[string]string)
+- proxyStacksBlockFrom · method · L77-L118 — func (p *Planner) proxyStacksBlockFrom(taskID int64, stacks []traffic.ProxyStack, env dataEnvelope) (string, map[string]string)
+- markProxyStacksSeen · method · L120-L137 — func (p *Planner) markProxyStacksSeen(taskID int64, shown map[string]string)
+- passiveIsUnconsumedCausalDirty · function · L149-L156 — func passiveIsUnconsumedCausalDirty(s PassiveSignalSummary) bool
+- prioritizePassiveSignals · function · L160-L166 — func prioritizePassiveSignals(signals []PassiveSignalSummary) []PassiveSignalSummary
+- passiveSeverityRank · function · L168-L179 — func passiveSeverityRank(sev string) int
+- passiveSignalKey · function · L181-L186 — func passiveSignalKey(s PassiveSignalSummary) string
+- passiveSignalsBlock · method · L193-L198 — func (p *Planner) passiveSignalsBlock(taskID int64, env dataEnvelope) (string, []PassiveSignalSummary)
+- passiveSignalsBlockFrom · method · L200-L224 — func (p *Planner) passiveSignalsBlockFrom(taskID int64, all []PassiveSignalSummary, env dataEnvelope) (string, []PassiveSignalSummary)
+- markPassiveSignalsSeen · method · L227-L247 — func (p *Planner) markPassiveSignalsSeen(taskID int64, shown []PassiveSignalSummary)
+- cleanPassiveLine · function · L249-L290 — func cleanPassiveLine(s string, maxLen int) string
+- redactPassiveText · function · L310-L321 — func redactPassiveText(s string) string
+- RenderPassiveSignals · function · L325-L327 — func RenderPassiveSignals(signals []PassiveSignalSummary) string
+- RenderProxyStacks · function · L332-L334 — func RenderProxyStacks(stacks []traffic.ProxyStack) string
+- passiveVhostKey · function · L336-L338 — func passiveVhostKey(raw string) string
+- renderProxyStacksWithEnv · function · L340-L405 — func renderProxyStacksWithEnv(stacks []traffic.ProxyStack, env dataEnvelope) string
+- renderPassiveSignals · function · L410-L487 — func renderPassiveSignals(signals []PassiveSignalSummary, env dataEnvelope) string

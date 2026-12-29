@@ -1,0 +1,15 @@
+# skills/api-recon/scripts/preload.js
+
+- trunc · function · L43-L47 — function trunc(s, n)
+- extractApiUrlsFromText · function · L49-L63 — function extractApiUrlsFromText(text)
+- recordApi · function · L65-L70 — function recordApi(url, method)
+- recordApiDetail · function · L72-L77 — function recordApiDetail(entry)
+- blocked · function · L79-L81 — function blocked(url)
+- set · method · L114-L117 — set(url)
+- neutralizeVueRouter · function · L124-L149 — function neutralizeVueRouter()
+- wrapNav · function · L134-L140 — function wrapNav(fn)
+- runPostLoadHooks · function · L151-L165 — function runPostLoadHooks()
+- patchJsonBody · function · L196-L213 — function patchJsonBody(text)
+- lookupPrecise · function · L215-L222 — function lookupPrecise(url)
+- fallbackBody · function · L224-L233 — function fallbackBody(url)
+- matchMock · function · L235-L242 — function matchMock(url)

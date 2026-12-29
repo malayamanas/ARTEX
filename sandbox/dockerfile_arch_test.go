@@ -18,15 +18,15 @@ func TestSandboxImagesFailClosedOnArchitectureMismatch(t *testing.T) {
 		dockerfile string
 		binaries   []string
 	}{
-		{"Dockerfile.runner", []string{"/usr/local/bin/artex-runner"}},
-		{"Dockerfile.egress-proxy", []string{"/usr/local/bin/artex-egress-proxy"}},
+		{"Dockerfile.runner", []string{"/usr/local/bin/purplespider-runner"}},
+		{"Dockerfile.egress-proxy", []string{"/usr/local/bin/purplespider-egress-proxy"}},
 		{"Dockerfile.worker", []string{
-			"/usr/local/bin/artex-exec-wrap",
+			"/usr/local/bin/purplespider-exec-wrap",
 			"/usr/local/bin/nmap",
-			"/usr/local/bin/artex-adb-relay",
-			"/usr/local/bin/artex-adb-broker",
+			"/usr/local/bin/purplespider-adb-relay",
+			"/usr/local/bin/purplespider-adb-broker",
 			"/usr/local/bin/adb",
-			"/usr/local/bin/artex-android-surface",
+			"/usr/local/bin/purplespider-android-surface",
 			"/usr/local/bin/ffuf",
 		}},
 	}

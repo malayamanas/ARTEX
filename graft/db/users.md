@@ -1,0 +1,25 @@
+# db/users.go
+
+- validUsername · function · L54-L65 — func validUsername(username string) error
+- cutUTF8 · function · L69-L79 — func cutUTF8(s string, max int) string
+- User · struct · L83-L95 — User
+- NewUser · struct · L100-L106 — NewUser
+- scanUser · function · L110-L117 — func scanUser(row interface{ Scan(...any) error }) (*User, error)
+- getUser · method · L120-L126 — func (d *DB) getUser(query string, args ...any) (*User, error)
+- userUniqueViolation · function · L128-L131 — func userUniqueViolation(err error, constraint string) bool
+- userCheckViolation · function · L133-L136 — func userCheckViolation(err error, constraint string) bool
+- CreateUser · method · L143-L162 — func (d *DB) CreateUser(n NewUser) (*User, error)
+- GetUserByID · method · L165-L167 — func (d *DB) GetUserByID(id int64) (*User, error)
+- GetUserByUsername · method · L172-L174 — func (d *DB) GetUserByUsername(username string) (*User, error)
+- SetUserPassword · method · L181-L191 — func (d *DB) SetUserPassword(id int64, hash string) (ok bool, err error)
+- DisableUser · method · L199-L239 — func (d *DB) DisableUser(id int64) (ok bool, err error)
+- LinkIdentity · method · L246-L255 — func (d *DB) LinkIdentity(userID int64, providerID, subject string) error
+- GetUserByIdentity · method · L259-L262 — func (d *DB) GetUserByIdentity(providerID, subject string) (*User, error)
+- UserSession · struct · L265-L278 — UserSession
+- Active · method · L282-L284 — func (s *UserSession) Active(now time.Time) bool
+- CreateSession · method · L290-L307 — func (d *DB) CreateSession(id string, userID int64, expiresAt time.Time, userAgent, clientIP string) (*UserSession, error)
+- GetSession · method · L313-L327 — func (d *DB) GetSession(ctx context.Context, id string) (*UserSession, error)
+- TouchSession · method · L332-L342 — func (d *DB) TouchSession(ctx context.Context, id string) (ok bool, err error)
+- RevokeSession · method · L346-L353 — func (d *DB) RevokeSession(id string) (ok bool, err error)
+- RevokeUserSessions · method · L357-L363 — func (d *DB) RevokeUserSessions(userID int64) (int64, error)
+- DeleteExpiredSessions · method · L370-L376 — func (d *DB) DeleteExpiredSessions() (int64, error)

@@ -1,0 +1,21 @@
+# intercept/enrich_dns_test.go
+
+- dnsServer · struct · L24-L28 — dnsServer
+- startDNSServer · function · L32-L44 — func startDNSServer(t *testing.T) *dnsServer
+- serve · method · L46-L60 — func (s *dnsServer) serve(w dns.ResponseWriter, r *dns.Msg)
+- queries · method · L62-L66 — func (s *dnsServer) queries(name string) int
+- holdName · method · L70-L79 — func (s *dnsServer) holdName(t *testing.T, name string) (release func())
+- waitFor · method · L81-L90 — func (s *dnsServer) waitFor(t *testing.T, name string)
+- gateOff · function · L94-L96 — func gateOff() context.Context
+- resolve · function · L100-L102 — func resolve(e *enrich.Engine, ctx context.Context, id int64, host string)
+- drain · function · L107-L112 — func drain(t *testing.T, s *dnsServer, e *enrich.Engine, id int64)
+- newEngine · function · L114-L119 — func newEngine(t *testing.T) *enrich.Engine
+- TestEnrichDNSUnapprovedNameQueriesNoResolver · function · L126-L141 — func TestEnrichDNSUnapprovedNameQueriesNoResolver(t *testing.T)
+- TestEnrichDNSWithoutTargetScopeQueriesNoResolver · function · L145-L157 — func TestEnrichDNSWithoutTargetScopeQueriesNoResolver(t *testing.T)
+- TestEnrichDNSApprovedNameResolves · function · L162-L175 — func TestEnrichDNSApprovedNameResolves(t *testing.T)
+- TestEnrichDNSRevokedBeforeRunQueriesNoResolver · function · L180-L200 — func TestEnrichDNSRevokedBeforeRunQueriesNoResolver(t *testing.T)
+- TestEnrichDNSStoredExemptionOnAnyPortResolves · function · L206-L220 — func TestEnrichDNSStoredExemptionOnAnyPortResolves(t *testing.T)
+- TestLookupAllowedStoredExemptionOnAnyPort · function · L225-L259 — func TestLookupAllowedStoredExemptionOnAnyPort(t *testing.T)
+- TestEnrichDNSStoredExemptionOvermatchQueriesNoResolver · function · L264-L282 — func TestEnrichDNSStoredExemptionOvermatchQueriesNoResolver(t *testing.T)
+- TestSetExemptionsRefusesPortZero · function · L286-L291 — func TestSetExemptionsRefusesPortZero(t *testing.T)
+- TestEnrichDNSExemptionRemovedBeforeRunQueriesNoResolver · function · L295-L313 — func TestEnrichDNSExemptionRemovedBeforeRunQueriesNoResolver(t *testing.T)

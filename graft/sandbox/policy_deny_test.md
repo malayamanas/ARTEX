@@ -1,0 +1,22 @@
+# sandbox/policy_deny_test.go
+
+- fixedResolver · function · L11-L18 — func fixedResolver(hosts map[string]string) func(context.Context, string) ([]netip.Addr, error)
+- TestEgressDenyRulesNarrowAllowlists · function · L23-L89 — func TestEgressDenyRulesNarrowAllowlists(t *testing.T)
+- TestEgressDenyEmptyIsNoOp · function · L91-L103 — func TestEgressDenyEmptyIsNoOp(t *testing.T)
+- TestSetDenyRejectsInvalidRules · function · L107-L126 — func TestSetDenyRejectsInvalidRules(t *testing.T)
+- TestScopeFingerprintIncludesDenyRules · function · L131-L150 — func TestScopeFingerprintIncludesDenyRules(t *testing.T)
+- TestDenyDomainCanonicalizesIDNA · function · L155-L174 — func TestDenyDomainCanonicalizesIDNA(t *testing.T)
+- TestDenyAddrDropsZone · function · L178-L191 — func TestDenyAddrDropsZone(t *testing.T)
+- TestAllowsDomainHonorsDenyRules · function · L196-L213 — func TestAllowsDomainHonorsDenyRules(t *testing.T)
+- TestDenyCIDRIPv4MappedPrefix · function · L218-L234 — func TestDenyCIDRIPv4MappedPrefix(t *testing.T)
+- TestDenyAddrDecodesNAT64 · function · L238-L263 — func TestDenyAddrDecodesNAT64(t *testing.T)
+- TestResolveAndCheckMultiAddressPartialBlock · function · L267-L284 — func TestResolveAndCheckMultiAddressPartialBlock(t *testing.T)
+- TestSetDenyIsAtomic · function · L288-L308 — func TestSetDenyIsAtomic(t *testing.T)
+- TestDenyDomainRejectsNonHostPatterns · function · L312-L328 — func TestDenyDomainRejectsNonHostPatterns(t *testing.T)
+- TestScopeFingerprintIsUnambiguous · function · L332-L355 — func TestScopeFingerprintIsUnambiguous(t *testing.T)
+- fp · struct · L333-L337 — fp
+- TestRefreshCarriesDenyRules · function · L359-L386 — func TestRefreshCarriesDenyRules(t *testing.T)
+- TestCheckURLPinnedStopsBlockedPinnedAddrAfterDNSChange · function · L388-L453 — func TestCheckURLPinnedStopsBlockedPinnedAddrAfterDNSChange(t *testing.T)
+- TestDeniedAddrMatches6to4 · function · L458-L500 — func TestDeniedAddrMatches6to4(t *testing.T)
+- TestDenyDomainPerLabelIDNAFallback · function · L507-L630 — func TestDenyDomainPerLabelIDNAFallback(t *testing.T)
+- TestEgressPolicySetFailClosed · function · L632-L722 — func TestEgressPolicySetFailClosed(t *testing.T)

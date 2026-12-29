@@ -51,7 +51,7 @@ import (
 // Defaults to "dev" for local builds. Exposed to the frontend via GET /api/health.
 var BuildVersion = "dev"
 
-// Server exposes the ARTEX backend over a JSON HTTP API for the shadcn/ui
+// Server exposes the PurpleSpider backend over a JSON HTTP API for the shadcn/ui
 // frontend.
 type Server struct {
 	dreamer       *dreamerService
@@ -67,7 +67,7 @@ type Server struct {
 	skillDir string // root directory for skill subdirectories
 	jwtKey   []byte // HS256 signing key loaded from / generated into keyDir/jwt.key
 
-	scrubSecrets bool // drop ARTEX_PG_DSN and the API keys from the environment once read (binary only)
+	scrubSecrets bool // drop PURPLESPIDER_PG_DSN and the API keys from the environment once read (binary only)
 
 	execPriv      ExecPrivilege // identity agent processes run under; zero keeps the server's own
 	isolation     IsolationStatus
@@ -102,7 +102,7 @@ type Server struct {
 
 	// Test-only seams for the model URL guard (pgListModels, testLLM). All remain zero/nil in
 	// production (strict public-only default; only exact host:port entries in
-	// ARTEX_LLM_PRIVATE_ENDPOINTS may resolve to private addresses).
+	// PURPLESPIDER_LLM_PRIVATE_ENDPOINTS may resolve to private addresses).
 	allowLoopbackModels bool
 	modelLookupIP       func(ctx context.Context, host string) ([]netip.Addr, error)
 	modelDialContext    func(ctx context.Context, network, addr string) (net.Conn, error)
@@ -117,8 +117,8 @@ type Server struct {
 
 	loginLimit     *loginLimiter  // per-IP attempt limit on POST /api/auth/login
 	pwdLimit       *loginLimiter  // attempt limit on POST /api/auth/change-password (IP + session token)
-	trustedProxies []netip.Prefix // ARTEX_TRUSTED_PROXIES; see clientIP
-	frameAncestors string         // ARTEX_FRAME_ANCESTORS; empty keeps 'self' / SAMEORIGIN
+	trustedProxies []netip.Prefix // PURPLESPIDER_TRUSTED_PROXIES; see clientIP
+	frameAncestors string         // PURPLESPIDER_FRAME_ANCESTORS; empty keeps 'self' / SAMEORIGIN
 
 	// concMu serializes concurrency-cap decisions (admission + reconcile) so a
 	// scheduler tick and an HTTP settings change / task creation can't both count
@@ -423,7 +423,7 @@ func New(ctx context.Context, m *Manager, skillDir string, dataDir string, keyDi
 		// Vulnerability IM push delivery engine. Sits beside the Scheduler but independent: push latency demands (3s)
 		// differ from the triggers' business cadence, and neither's failures drag the other down — a stuck push must not affect agent triggers.
 		go newNotifier(s).Run(s.ctx)
-		// Inbound chat bridges: an operator drives ARTEX from a chat app. Off until a bridge is enabled,
+		// Inbound chat bridges: an operator drives PurpleSpider from a chat app. Off until a bridge is enabled,
 		// and only allowlisted chats are served; long polling only, so no inbound port is opened.
 		s.chatBridges = newChatBridgeRunner(m.pg)
 		s.chatBridges.handlers = s.chatBridgeHandlers
@@ -1579,7 +1579,7 @@ func (s *Server) apiRoutes() *apiMux {
 	s.handle(mux, "POST /api/proxy-pool/{id}/activate", perm.Authenticated, s.proxyPoolActivate)
 	s.handle(mux, "POST /api/proxy-pool/{id}/check", perm.Authenticated, s.proxyPoolCheck)
 
-	// capture-proxy constrained Go tampering hooks (P4.2, operator-only, opt-in via ARTEX_TAMPER_HOOKS_ENABLED)
+	// capture-proxy constrained Go tampering hooks (P4.2, operator-only, opt-in via PURPLESPIDER_TAMPER_HOOKS_ENABLED)
 	s.handle(mux, "GET /api/traffic/hooks", perm.Authenticated, s.tamperListHooks)
 	s.handle(mux, "POST /api/traffic/hooks", perm.Authenticated, s.tamperCreateHook)
 	s.handle(mux, "PUT /api/traffic/hooks/{id}", perm.Authenticated, s.tamperUpdateHook)
@@ -1662,12 +1662,12 @@ func (s *Server) health(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, 200, map[string]any{"ok": true})
 		return
 	}
-	out := map[string]any{"ok": true, "service": "artex", "version": BuildVersion, "build": currentBuildInfo(BuildVersion, BuildCommit)}
+	out := map[string]any{"ok": true, "service": "purplespider", "version": BuildVersion, "build": currentBuildInfo(BuildVersion, BuildCommit)}
 	// The web UI shows a banner on every page for a degraded isolation (isolation.go).
 	if s.isolation.Mode != "" {
 		out["isolation"] = s.isolation
 	}
-	// Opt-in only (ARTEX_UPDATE_CHECK); off, this returns "" without any request.
+	// Opt-in only (PURPLESPIDER_UPDATE_CHECK); off, this returns "" without any request.
 	if latest := updates.newerVersion(r.Context(), time.Now(), BuildVersion); latest != "" {
 		out["latest_version"] = latest
 	}
@@ -2348,7 +2348,7 @@ func (s *Server) testLLM(w http.ResponseWriter, r *http.Request) {
 	// The test sends a real request to the base URL and proxy the form names and
 	// returns the reply or the error text. Same guard as POST /api/llm/models:
 	// both URLs are validated before anything is sent (only public addresses,
-	// or an exact host:port listed in ARTEX_LLM_PRIVATE_ENDPOINTS), and every
+	// or an exact host:port listed in PURPLESPIDER_LLM_PRIVATE_ENDPOINTS), and every
 	// connection and redirect goes through it, so the button cannot reach
 	// loopback, private or instance-metadata addresses.
 	guard := newModelURLGuard(s)
@@ -2421,7 +2421,7 @@ type createTaskReq struct {
 	CompanyIDs           []int64  `json:"company_ids,omitempty"`     // links the company scope and snapshots its current assets; does not copy assets or force intent generation
 	TimeoutSeconds       int      `json:"timeout_seconds"`
 	LLMRotate            *bool    `json:"llm_rotate"`                      // distribute worker intents across the ordered profiles
-	PlanHeartbeatSeconds int      `json:"plan_heartbeat_seconds"`          // planner heartbeat interval (seconds); 0/omitted = default 600 (10min); lower values are raised to the floor, ARTEX_MIN_PLAN_HEARTBEAT_S (default 600, at least 60)
+	PlanHeartbeatSeconds int      `json:"plan_heartbeat_seconds"`          // planner heartbeat interval (seconds); 0/omitted = default 600 (10min); lower values are raised to the floor, PURPLESPIDER_MIN_PLAN_HEARTBEAT_S (default 600, at least 60)
 	PlanQuietMode        *bool    `json:"plan_quiet_mode,omitempty"`       // planner quiet-mode switch (#86); omitted = default on (off in ctf mode); false = edge rounds always plan
 	TargetGate           *bool    `json:"target_gate,omitempty"`           // approval gate for asset targets; omitted/null defaults ON for scoped tasks (company_ids or intercept_rules) and OFF otherwise; pass false to explicitly opt out
 	Turbo                *bool    `json:"turbo,omitempty"`                 // Turbo mode: approval requests of the task are accepted automatically and recorded as decided by turbo; omitted/null/true = on, false = off. It does not change target_gate, block rules or sandbox egress.
@@ -2433,10 +2433,10 @@ type createTaskReq struct {
 	// the model call that decomposes it. Omitted = false (true in ctf mode).
 	SkipGoalDecomposition *bool `json:"skip_goal_decomposition,omitempty"`
 	// EscalationLLMProfileID: the LLM profile that takes over the task's workers, and single
-	// planning rounds, after repeated dead ends (stall escalation). Omitted = ARTEX_ESCALATION_LLM_PROFILE, 0 = off.
+	// planning rounds, after repeated dead ends (stall escalation). Omitted = PURPLESPIDER_ESCALATION_LLM_PROFILE, 0 = off.
 	EscalationLLMProfileID *int64 `json:"escalation_llm_profile_id,omitempty"`
 	// HypothesisBranches: how many workers with different angles compete on a stuck
-	// objective, 2 or 3. Omitted = ARTEX_HYPOTHESIS_TOURNAMENT, 0 = off.
+	// objective, 2 or 3. Omitted = PURPLESPIDER_HYPOTHESIS_TOURNAMENT, 0 = off.
 	HypothesisBranches *int `json:"hypothesis_branches,omitempty"`
 	// BootstrapGraceSeconds: how long the seed intent works alone before its own writes
 	// wake the planner, 0 (default) to 600. It has no effect without seed_first_intent.
@@ -3610,7 +3610,7 @@ func (s *Server) findingsExport(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	stage, err := os.MkdirTemp("", "artex-finding-export-")
+	stage, err := os.MkdirTemp("", "purplespider-finding-export-")
 	if err != nil {
 		writeErr(w, 500, err.Error())
 		return
@@ -5191,7 +5191,7 @@ func (s *Server) settingsPayloadContext(ctx context.Context) map[string]any {
 		// Render limits of IM messages; 0 = no truncation.
 		"notify_summary_max_runes": limits.SummaryRunes,
 		"notify_assets_max_shown":  limits.AssetsShown,
-		// Effective target noise profile (off by default): the stored setting, else ARTEX_NOISE_PROFILE.
+		// Effective target noise profile (off by default): the stored setting, else PURPLESPIDER_NOISE_PROFILE.
 		"noise_profile": egress.CurrentProfile().Name,
 	}
 }

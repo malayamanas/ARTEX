@@ -1,0 +1,109 @@
+# server/engine.go
+
+- isFKViolation · function · L28-L31 — func isFKViolation(err error) bool
+- dropReason · function · L35-L48 — func dropReason(err error) string
+- bumpDrop · method · L54-L57 — func (e *Engine) bumpDrop(taskID string) int64
+- preview · function · L61-L69 — func preview(s string, n int) string
+- retryableWorkerModelError · function · L88-L90 — func retryableWorkerModelError(reason harness.TerminalReason, err error) bool
+- Engine · struct · L99-L225 — Engine
+- taskRuntime · struct · L227-L231 — taskRuntime
+- workExecution · struct · L233-L240 — workExecution
+- nextPlannerRound · method · L243-L248 — func (e *Engine) nextPlannerRound(taskID string) int
+- SetSandbox · method · L251-L255 — func (e *Engine) SetSandbox(client SandboxClient, mode, dataDir string)
+- killSandboxTask · method · L257-L266 — func (e *Engine) killSandboxTask(taskID string)
+- withBashLoopHooks · method · L268-L277 — func (e *Engine) withBashLoopHooks(ctx context.Context) context.Context
+- withTaskSandbox · method · L279-L300 — func (e *Engine) withTaskSandbox(ctx context.Context, taskID string) context.Context
+- SetKillSwitchConfig · method · L306-L309 — func (e *Engine) SetKillSwitchConfig(dataDir string, priv ExecPrivilege)
+- killLocalTask · method · L311-L325 — func (e *Engine) killLocalTask(taskID string) error
+- Pause · method · L327-L329 — func (e *Engine) Pause(taskID string, cause error)
+- pause · method · L331-L339 — func (e *Engine) pause(taskID string, cause error) error
+- BeginDelete · method · L345-L360 — func (e *Engine) BeginDelete(taskID string) bool
+- AbortDelete · method · L362-L378 — func (e *Engine) AbortDelete(taskID string, keepPaused bool)
+- IsDeleting · method · L380-L383 — func (e *Engine) IsDeleting(taskID string) bool
+- registerTaskRoutines · method · L387-L401 — func (e *Engine) registerTaskRoutines(parent context.Context, taskID string, count int) *taskRuntime
+- runTaskRoutine · function · L403-L408 — func runTaskRoutine(rt *taskRuntime, fn func(context.Context))
+- Wait · method · L417-L449 — func (e *Engine) Wait(ctx context.Context) error
+- waitGroup · function · L451-L463 — func waitGroup(ctx context.Context, wg *sync.WaitGroup) error
+- StopTask · method · L468-L520 — func (e *Engine) StopTask(taskID string)
+- cancelExec · method · L525-L531 — func (e *Engine) cancelExec(taskID string, cause error)
+- cancelExecIfCurrent · method · L539-L547 — func (e *Engine) cancelExecIfCurrent(taskID string, ctx context.Context, cause error)
+- Resume · method · L554-L568 — func (e *Engine) Resume(t *Task)
+- markBanResume · method · L573-L581 — func (e *Engine) markBanResume(t *Task)
+- ResumePlanning · method · L587-L608 — func (e *Engine) ResumePlanning(t *Task)
+- execContextFor · method · L612-L628 — func (e *Engine) execContextFor(parent context.Context, taskID string) context.Context
+- IsPaused · method · L631-L634 — func (e *Engine) IsPaused(taskID string) bool
+- Started · method · L637-L640 — func (e *Engine) Started(taskID string) bool
+- LastActivity · method · L644-L649 — func (e *Engine) LastActivity(taskID string) int64
+- BeginLLMCall · method · L654-L660 — func (e *Engine) BeginLLMCall(taskID string)
+- EndLLMCall · method · L662-L670 — func (e *Engine) EndLLMCall(taskID string)
+- ActiveLLMCalls · method · L672-L677 — func (e *Engine) ActiveLLMCalls(taskID string) int64
+- touch · method · L679-L682 — func (e *Engine) touch(taskID string)
+- lockTaskSandbox · method · L684-L689 — func (e *Engine) lockTaskSandbox(taskID string) func()
+- SetActivityHook · method · L692-L696 — func (e *Engine) SetActivityHook(fn func(string))
+- SetMirroredStopHook · method · L704-L709 — func (e *Engine) SetMirroredStopHook(fn func(ctx context.Context, t *Task, pause bool, chatTurn, token uint64), chatTurn func(t *Task) uint64)
+- notifyActivity · method · L711-L721 — func (e *Engine) notifyActivity(taskID string)
+- NewEngine · function · L723-L733 — func NewEngine(m *Manager) *Engine
+- registerWork · method · L736-L738 — func (e *Engine) registerWork(intentID int64, cancel context.CancelCauseFunc)
+- registerWorkForTask · method · L742-L755 — func (e *Engine) registerWorkForTask(taskID string, intentID int64, cancel context.CancelCauseFunc)
+- detachWork · method · L760-L780 — func (e *Engine) detachWork(intentID int64) (action string, complete func(error))
+- ControlWork · method · L785-L787 — func (e *Engine) ControlWork(ctx context.Context, intentID int64, action string) error
+- ControlWorkWithCause · method · L791-L832 — func (e *Engine) ControlWorkWithCause(ctx context.Context, intentID int64, action string, customCause error) error
+- releaseWorkControl · method · L838-L844 — func (e *Engine) releaseWorkControl(intentID int64, run *workExecution, action string)
+- SteerWork · method · L849-L863 — func (e *Engine) SteerWork(intentID int64, msg string) error
+- drainSteer · method · L866-L870 — func (e *Engine) drainSteer(intentID int64) (string, bool)
+- WarnWork · method · L874-L904 — func (e *Engine) WarnWork(intentID int64, msg string) error
+- WarnTask · method · L908-L923 — func (e *Engine) WarnTask(taskID string, msg string)
+- drainWarn · method · L925-L929 — func (e *Engine) drainWarn(intentID int64) (string, bool)
+- drainWarnForTool · method · L933-L949 — func (e *Engine) drainWarnForTool(intentID int64, name string, input []byte) (string, bool)
+- isWritebackTool · function · L954-L960 — func isWritebackTool(name string) bool
+- warningAppliesToTool · function · L969-L996 — func warningAppliesToTool(msg, name string, input []byte) bool
+- rawHTTPUsesStructuredCompiler · function · L1000-L1036 — func rawHTTPUsesStructuredCompiler(input []byte) bool
+- steerHooks · struct · L1043-L1059 — steerHooks
+- isThinkingOnlyTurn · function · L1084-L1092 — func isThinkingOnlyTurn(messages []llm.Message) bool
+- PreToolUse · method · L1094-L1123 — func (h steerHooks) PreToolUse(ctx context.Context, name string, input []byte) (bool, string, []byte)
+- PostToolUse · method · L1125-L1129 — func (h steerHooks) PostToolUse(ctx context.Context, name string, input, result []byte, isErr bool)
+- Stop · method · L1135-L1164 — func (h steerHooks) Stop(ctx context.Context, messages []llm.Message) (bool, []string, string)
+- KillWork · method · L1168-L1177 — func (e *Engine) KillWork(intentID int64) error
+- Broadcaster · method · L1180-L1180 — func (e *Engine) Broadcaster() *Broadcaster
+- emitActivity · method · L1184-L1235 — func (e *Engine) emitActivity(t *Task, r db.Activity) db.Activity
+- appendActivity · method · L1242-L1258 — func (e *Engine) appendActivity(t *Task, r db.Activity) (int64, error)
+- SetReadiness · method · L1262-L1262 — func (e *Engine) SetReadiness(fn func() bool)
+- SetAgentResolver · method · L1266-L1269 — func (e *Engine) SetAgentResolver(fn func(t *Task) (*agent.Planner, *agent.Worker))
+- SetAuthoritativeAgentResolver · method · L1274-L1277 — func (e *Engine) SetAuthoritativeAgentResolver(fn func(t *Task) (*agent.Planner, *agent.Worker))
+- SetFrontierGateResetter · method · L1281-L1283 — func (e *Engine) SetFrontierGateResetter(fn func(taskID string))
+- resetFrontierGate · method · L1285-L1302 — func (e *Engine) resetFrontierGate(taskID string)
+- snapshotFor · method · L1307-L1315 — func (e *Engine) snapshotFor(t *Task) (*agent.Planner, *agent.Worker)
+- Ready · method · L1319-L1321 — func (e *Engine) Ready() bool
+- ReadyFor · method · L1326-L1329 — func (e *Engine) ReadyFor(t *Task) bool
+- Run · method · L1334-L1409 — func (e *Engine) Run(ctx context.Context, t *Task)
+- plannerHeartbeatInterval · function · L1414-L1416 — func plannerHeartbeatInterval(t *Task) time.Duration
+- resetPlannerTimer · function · L1419-L1427 — func resetPlannerTimer(timer *time.Timer, d time.Duration)
+- queueCompletionRetry · method · L1434-L1437 — func (e *Engine) queueCompletionRetry(t *Task)
+- quietSkipEdge · method · L1443-L1453 — func (e *Engine) quietSkipEdge(t *Task) bool
+- finishedWorkNeedsPlan · method · L1459-L1471 — func (e *Engine) finishedWorkNeedsPlan(t *Task, finished []int64) bool
+- quietSkips · method · L1476-L1479 — func (e *Engine) quietSkips(t *Task) bool
+- plannerGateContext · method · L1485-L1498 — func (e *Engine) plannerGateContext(ctx context.Context, t *Task, wait time.Duration) context.Context
+- planningBlocked · method · L1522-L1549 — func (e *Engine) planningBlocked(ctx context.Context, t *Task) bool
+- mirroredPersistedState · struct · L1558-L1565 — mirroredPersistedState
+- mirrorPersistedTaskState · method · L1587-L1698 — func (e *Engine) mirrorPersistedTaskState(ctx context.Context, t *Task) (mirroredPersistedState, error)
+- cleanupMirroredStop · method · L1708-L1732 — func (e *Engine) cleanupMirroredStop(ctx context.Context, t *Task, pause bool, chatTurn, token uint64)
+- plannerLoop · method · L1734-L2003 — func (e *Engine) plannerLoop(ctx context.Context, t *Task)
+- staleHeartbeat · function · L2010-L2012 — func staleHeartbeat(tick, lastRoundEnd time.Time) bool
+- claimSweepLoop · method · L2021-L2044 — func (e *Engine) claimSweepLoop(ctx context.Context, t *Task, interval time.Duration)
+- startClaimHeartbeat · function · L2059-L2110 — func startClaimHeartbeat(store *db.ExplorationStore, interval time.Duration, label string, intentID int64, token string, claimedAt time.Time, cancel context.CancelCauseFunc) (stop func())
+- waitForWork · method · L2119-L2130 — func (e *Engine) waitForWork(ctx context.Context, store *db.ExplorationStore, began time.Time, wake <-chan struct{}) (done bool)
+- workerLoop · method · L2132-L2192 — func (e *Engine) workerLoop(ctx context.Context, t *Task, name string)
+- runWorkerStep · method · L2197-L2204 — func (e *Engine) runWorkerStep(ctx context.Context, t *Task, name string, worker *agent.Worker) bool
+- intentWorkContext · method · L2211-L2225 — func (e *Engine) intentWorkContext(ctx context.Context, t *Task) (ectx, workCtx context.Context, workCancel context.CancelCauseFunc, ok bool)
+- intentFrontierTargets · method · L2230-L2284 — func (e *Engine) intentFrontierTargets(intent *db.Node) ([]int64, []string)
+- runIntent · method · L2298-L2697 — func (e *Engine) runIntent(ctx context.Context, t *Task, name string, worker *agent.Worker, intent *db.Node, token string, claimedAt time.Time, requestID, message string) bool
+- checkpointUnfinished · method · L2702-L2712 — func (e *Engine) checkpointUnfinished(t *Task, worker *agent.Worker, name string, intentID int64, stop string)
+- runDetachedIntent · method · L2726-L2771 — func (e *Engine) runDetachedIntent(ctx context.Context, t *Task, intentID int64, requestID, message, agentMessage string) error
+- taskExecutionPaused · function · L2773-L2789 — func taskExecutionPaused(cause error) bool
+- sleepCtx · function · L2791-L2798 — func sleepCtx(ctx context.Context, d time.Duration) (done bool)
+- claimNext · method · L2809-L2904 — func (e *Engine) claimNext(t *Task, name string) (*db.Node, string, time.Time)
+- statefulGuardForTask · method · L2908-L2916 — func (e *Engine) statefulGuardForTask(t *Task) *intercept.StatefulTargetGuard
+- emitPollLoopOperatorHandoff · method · L2918-L2934 — func (e *Engine) emitPollLoopOperatorHandoff(t *Task, workerName string, intentID int64)
+- emitFailLoopOperatorHandoff · method · L2942-L2962 — func (e *Engine) emitFailLoopOperatorHandoff(t *Task, workerName string, intentID int64, ferr *agent.FailLoopError)
+- emitSweepLoopOperatorHandoff · method · L2964-L2980 — func (e *Engine) emitSweepLoopOperatorHandoff(t *Task, workerName string, intentID int64)
+- popQueued · function · L2982-L2993 — func popQueued(box map[int64][]string, id int64) (string, bool)

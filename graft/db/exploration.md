@@ -1,0 +1,164 @@
+# db/exploration.go
+
+- newUnclaimToken · function · L42-L48 — func newUnclaimToken() (string, error)
+- utf8Clean · function · L59-L64 — func utf8Clean(s string) string
+- jsonbClean · function · L74-L95 — func jsonbClean(b []byte) []byte
+- Node · struct · L98-L115 — Node
+- Activity · struct · L118-L140 — Activity
+- TokenUsage · struct · L143-L149 — TokenUsage
+- SessionTokenUsage · struct · L154-L160 — SessionTokenUsage
+- DailyTokenBucket · struct · L163-L168 — DailyTokenBucket
+- TokenDailyAll · method · L173-L200 — func (d *DB) TokenDailyAll(days int) ([]DailyTokenBucket, error)
+- ExplorationStore · struct · L203-L209 — ExplorationStore
+- CreateExploration · method · L212-L216 — func (d *DB) CreateExploration(description, goal string) (int64, error)
+- Exploration · method · L219-L219 — func (d *DB) Exploration(id int64) *ExplorationStore
+- ID · method · L221-L221 — func (s *ExplorationStore) ID() int64
+- Root · method · L224-L228 — func (s *ExplorationStore) Root() (description, goal string, err error)
+- AddNode · method · L231-L233 — func (s *ExplorationStore) AddNode(kind string, payload map[string]any, priority int, state, origin string, anchors []int64) (int64, error)
+- NodeLink · struct · L236-L239 — NodeLink
+- AddNodeContext · method · L243-L245 — func (s *ExplorationStore) AddNodeContext(ctx context.Context, kind string, payload map[string]any, priority int, state, origin string, anchors []int64) (int64, error)
+- AddNodeWithLinks · method · L249-L251 — func (s *ExplorationStore) AddNodeWithLinks(kind string, payload map[string]any, priority int, state, origin string, anchors []int64, links ...NodeLink) (int64, error)
+- AddNodeWithLinksContext · method · L254-L256 — func (s *ExplorationStore) AddNodeWithLinksContext(ctx context.Context, kind string, payload map[string]any, priority int, state, origin string, anchors []int64, links ...NodeLink) (int64, error)
+- addNodeContext · method · L258-L318 — func (s *ExplorationStore) addNodeContext(ctx context.Context, kind string, payload map[string]any, priority int, state, origin string, anchors []int64, links []NodeLink) (int64, error)
+- checkAnchorAssets · function · L320-L322 — func checkAnchorAssets(tx *sql.Tx, ids []int64) error
+- checkAnchorAssetsContext · function · L324-L350 — func checkAnchorAssetsContext(ctx context.Context, tx *sql.Tx, ids []int64) error
+- missingAnchorAssetIDs · function · L352-L363 — func missingAnchorAssetIDs(ids []int64, found map[int64]bool) []int64
+- AddIntent · method · L366-L375 — func (s *ExplorationStore) AddIntent(payload map[string]any, priority int, anchors []int64, origin string) (int64, error)
+- AddGoal · method · L378-L380 — func (s *ExplorationStore) AddGoal(payload map[string]any, origin string) (int64, error)
+- OriginFactID · method · L386-L393 — func (s *ExplorationStore) OriginFactID() (int64, error)
+- Anchor · method · L400-L406 — func (s *ExplorationStore) Anchor(nodeID, assetID int64) error
+- Link · method · L409-L414 — func (s *ExplorationStore) Link(from int64, rel string, to int64) error
+- SetNodeState · method · L418-L421 — func (s *ExplorationStore) SetNodeState(id int64, state string) error
+- UpdateGoalPayload · method · L428-L442 — func (s *ExplorationStore) UpdateGoalPayload(id int64, text, vulnclass string) error
+- WaiveGoal · method · L458-L480 — func (s *ExplorationStore) WaiveGoal(id int64, reason, actor string) (string, error)
+- CountAbandonedGoals · method · L485-L489 — func (s *ExplorationStore) CountAbandonedGoals() (int, error)
+- DeleteGoal · method · L495-L504 — func (s *ExplorationStore) DeleteGoal(id int64) error
+- ResetRunningIntents · method · L521-L535 — func (s *ExplorationStore) ResetRunningIntents() (int64, error)
+- ReopenIntent · method · L542-L552 — func (s *ExplorationStore) ReopenIntent(id int64) (bool, error)
+- ReopenBlockedIntents · method · L557-L565 — func (s *ExplorationStore) ReopenBlockedIntents() (int64, error)
+- SetIntentState · method · L567-L574 — func (s *ExplorationStore) SetIntentState(id int64, state string) error
+- CompareAndSetIntentState · method · L579-L589 — func (s *ExplorationStore) CompareAndSetIntentState(id int64, expected, state string) (bool, error)
+- IntentCleanup · struct · L594-L599 — IntentCleanup
+- SoftDeleteIntent · method · L608-L647 — func (s *ExplorationStore) SoftDeleteIntent(id int64, reason string) (string, error)
+- lockExplorationGraphMutation · function · L659-L662 — func lockExplorationGraphMutation(ctx context.Context, tx *sql.Tx, explorationID int64) error
+- CancelIntent · method · L677-L840 — func (s *ExplorationStore) CancelIntent(id int64) (IntentCleanup, error)
+- cancelIntentDeletionSet · function · L846-L884 — func cancelIntentDeletionSet( id int64, kind map[int64]string, protected, relation map[int64]bool, reReported map[[2]int64]bool, parentsOf, downOf map[int64][]int64, ) map[int64]bool
+- tokenUsageBucket · struct · L886-L889 — tokenUsageBucket
+- intentTokenRollup · function · L896-L979 — func intentTokenRollup(tx *sql.Tx, explorationID, intentID int64) ([]tokenUsageBucket, error)
+- add · method · L981-L986 — func (u *TokenUsage) add(other TokenUsage)
+- scanNode · function · L990-L1001 — func scanNode(sc interface{ Scan(...any) error }) (*Node, error)
+- scanNodes · function · L1003-L1013 — func scanNodes(rows *sql.Rows) ([]*Node, error)
+- ListByKind · method · L1016-L1027 — func (s *ExplorationStore) ListByKind(kind string, limit int) ([]*Node, error)
+- ListByKindPage · method · L1033-L1053 — func (s *ExplorationStore) ListByKindPage(kind string, before int64, limit int) ([]*Node, bool, error)
+- CollectKindPages · function · L1057-L1075 — func CollectKindPages(fetch func(before int64) ([]*Node, bool, error)) ([]*Node, error)
+- ListAllByKind · method · L1079-L1083 — func (s *ExplorationStore) ListAllByKind(kind string, pageSize int) ([]*Node, error)
+- listByKindPageFiltered · method · L1088-L1103 — func (s *ExplorationStore) listByKindPageFiltered(kind string, before int64, limit int, q string) ([]*Node, error)
+- countByKindFiltered · method · L1107-L1117 — func (s *ExplorationStore) countByKindFiltered(kind, q string) (int, error)
+- CountFinishedIntents · method · L1124-L1129 — func (s *ExplorationStore) CountFinishedIntents() (int, error)
+- CountOpenIntents · method · L1134-L1139 — func (s *ExplorationStore) CountOpenIntents() (int, error)
+- GetNode · method · L1142-L1144 — func (s *ExplorationStore) GetNode(id int64) (*Node, error)
+- GetNodeContext · method · L1146-L1152 — func (s *ExplorationStore) GetNodeContext(ctx context.Context, id int64) (*Node, error)
+- Nodes · method · L1155-L1165 — func (s *ExplorationStore) Nodes(limit int) ([]*Node, error)
+- NodeFilter · struct · L1168-L1173 — NodeFilter
+- NodesPage · method · L1180-L1246 — func (s *ExplorationStore) NodesPage(f NodeFilter, page, size int) ([]*Node, int, error)
+- NodesByIDs · method · L1251-L1263 — func (s *ExplorationStore) NodesByIDs(ids []int64) ([]*Node, error)
+- EdgesTouching · method · L1267-L1269 — func (s *ExplorationStore) EdgesTouching(ids []int64) ([]Edge, error)
+- EdgesTouchingContext · method · L1271-L1278 — func (s *ExplorationStore) EdgesTouchingContext(ctx context.Context, ids []int64) ([]Edge, error)
+- scanEdge · function · L1280-L1284 — func scanEdge(rows *sql.Rows) (Edge, error)
+- Edge · struct · L1287-L1291 — Edge
+- Edges · method · L1294-L1299 — func (s *ExplorationStore) Edges(limit int) ([]Edge, error)
+- FactsYielded · method · L1305-L1324 — func (s *ExplorationStore) FactsYielded(intentID int64) ([]int64, error)
+- FindingLineage · method · L1331-L1359 — func (s *ExplorationStore) FindingLineage(nodeID int64) ([]*Node, []Edge, error)
+- FindingIntents · method · L1375-L1381 — func (s *ExplorationStore) FindingIntents() (map[int64]int64, error)
+- FactOnlyIntent · struct · L1385-L1389 — FactOnlyIntent
+- FactOnlyIntents · method · L1404-L1413 — func (s *ExplorationStore) FactOnlyIntents(limit int) ([]FactOnlyIntent, error)
+- FindingIntentsTerminal · method · L1443-L1450 — func (s *ExplorationStore) FindingIntentsTerminal() (map[int64]int64, error)
+- Frontier · method · L1453-L1465 — func (s *ExplorationStore) Frontier(limit int) ([]*Node, error)
+- FrontierAfter · method · L1469-L1482 — func (s *ExplorationStore) FrontierAfter(afterPriority int, afterID int64, limit int) ([]*Node, error)
+- HasActiveIntent · method · L1488-L1493 — func (s *ExplorationStore) HasActiveIntent() (bool, error)
+- HasOpenGoal · method · L1500-L1505 — func (s *ExplorationStore) HasOpenGoal() (bool, error)
+- OpenGoalFingerprint · method · L1511-L1527 — func (s *ExplorationStore) OpenGoalFingerprint() (string, error)
+- ClaimIntent · method · L1530-L1533 — func (s *ExplorationStore) ClaimIntent(id int64, owner string) (bool, error)
+- ClaimIntentToken · method · L1539-L1553 — func (s *ExplorationStore) ClaimIntentToken(id int64, owner string) (string, error)
+- ClaimPausedIntentToken · method · L1559-L1574 — func (s *ExplorationStore) ClaimPausedIntentToken(id int64) (string, error)
+- HeartbeatIntentClaim · method · L1579-L1581 — func (s *ExplorationStore) HeartbeatIntentClaim(id int64, token string) error
+- HeartbeatIntentClaimContext · method · L1585-L1595 — func (s *ExplorationStore) HeartbeatIntentClaimContext(ctx context.Context, id int64, token string) error
+- SettleIntentClaim · method · L1602-L1608 — func (s *ExplorationStore) SettleIntentClaim(id int64, token, state string) error
+- SettleIntentClaimBlocked · method · L1613-L1618 — func (s *ExplorationStore) SettleIntentClaimBlocked(id int64, token, reason string) error
+- settleIntentClaimResult · method · L1622-L1638 — func (s *ExplorationStore) settleIntentClaimResult(id int64, token string, res sql.Result, err error) error
+- Stats · method · L1641-L1657 — func (s *ExplorationStore) Stats() (map[string]int, error)
+- queryRower · interface · L1663-L1665 — queryRower
+- AppendActivity · method · L1668-L1670 — func (s *ExplorationStore) AppendActivity(a Activity) (int64, error)
+- appendActivity · method · L1672-L1684 — func (s *ExplorationStore) appendActivity(q queryRower, a Activity) (int64, error)
+- appendActivityCtx · method · L1686-L1698 — func (s *ExplorationStore) appendActivityCtx(ctx context.Context, tx *sql.Tx, a Activity) (int64, error)
+- taskActiveForOOBTx · method · L1700-L1724 — func (s *ExplorationStore) taskActiveForOOBTx(ctx context.Context, tx *sql.Tx, taskID int64, forShare bool) (bool, error)
+- RecordDNSLogOOBTx · method · L1734-L1827 — func (s *ExplorationStore) RecordDNSLogOOBTx( ctx context.Context, taskID int64, act Activity, factPayload map[string]any, intentID int64, commitFn func(actID, factID int64, txCommit func() error) (bool, error), ) (actID int64, factID int64, committed bool, err error)
+- ExplorationDiag · method · L1838-L1844 — func (d *DB) ExplorationDiag(expID int64) (expExists bool, taskRefs int, maxExpID int64, err error)
+- TokenTotal · method · L1848-L1856 — func (s *ExplorationStore) TokenTotal() (TokenUsage, error)
+- TokenTotalsAll · method · L1861-L1880 — func (d *DB) TokenTotalsAll() (map[int64]TokenUsage, error)
+- LastActivityAll · method · L1887-L1912 — func (d *DB) LastActivityAll() (map[int64]int64, error)
+- GoalCounts · struct · L1915-L1915 — GoalCounts
+- FindingSeverityCounts · struct · L1920-L1920 — FindingSeverityCounts
+- TaskListMetrics · struct · L1923-L1929 — TaskListMetrics
+- scanTaskListMetrics · function · L1989-L2008 — func scanTaskListMetrics(row interface{ Scan(...any) error }) (int64, TaskListMetrics, error)
+- TaskListMetricsAll · method · L2011-L2026 — func (d *DB) TaskListMetricsAll() (map[int64]TaskListMetrics, error)
+- TaskListMetrics · method · L2031-L2037 — func (d *DB) TaskListMetrics(expID int64) (TaskListMetrics, error)
+- GoalCountsAll · method · L2041-L2063 — func (d *DB) GoalCountsAll() (map[int64]GoalCounts, error)
+- TokenStatsByWorker · method · L2067-L2077 — func (s *ExplorationStore) TokenStatsByWorker() ([]TokenUsage, error)
+- TokenStatsBySession · method · L2082-L2103 — func (s *ExplorationStore) TokenStatsBySession() ([]SessionTokenUsage, error)
+- ActivityList · method · L2107-L2109 — func (s *ExplorationStore) ActivityList(nodeID *int64, sinceID int64, limit int) ([]Activity, int64, error)
+- ActivityListContext · method · L2112-L2128 — func (s *ExplorationStore) ActivityListContext(ctx context.Context, nodeID *int64, sinceID int64, limit int) ([]Activity, int64, error)
+- scanActivity · function · L2130-L2135 — func scanActivity(rows *sql.Rows) (Activity, error)
+- scanTerminalActivity · function · L2137-L2142 — func scanTerminalActivity(rows *sql.Rows) (Activity, error)
+- scanTerminalActivityDebrief · function · L2144-L2149 — func scanTerminalActivityDebrief(rows *sql.Rows) (Activity, error)
+- activityCursor · function · L2151-L2157 — func activityCursor(items []Activity, sinceID int64) int64
+- LatestWorkerOutput · method · L2162-L2188 — func (s *ExplorationStore) LatestWorkerOutput(nodeID int64) (result, text *Activity, err error)
+- ActivityContainingEvidence · method · L2196-L2215 — func (s *ExplorationStore) ActivityContainingEvidence(nodeID int64, lines []string) (id int64, createdAt time.Time, ok bool, err error)
+- ToolResultActivityContainingEvidence · method · L2259-L2321 — func (s *ExplorationStore) ToolResultActivityContainingEvidence(nodeID int64, lines, quoted []string) (id int64, createdAt time.Time, ok, echoed, incomplete bool, err error)
+- result · struct · L2263-L2267 — result
+- EvidenceLinesIn · function · L2332-L2356 — func EvidenceLinesIn(output string, quoted []string) bool
+- ToolResultContainsQuotedLines · method · L2361-L2363 — func (s *ExplorationStore) ToolResultContainsQuotedLines(activityID int64, quoted []string) (bool, error)
+- ToolResultContainsQuotedLinesContext · method · L2365-L2376 — func (s *ExplorationStore) ToolResultContainsQuotedLinesContext(ctx context.Context, activityID int64, quoted []string) (bool, error)
+- toolInput · struct · L2379-L2382 — toolInput
+- toolInputsQuoting · method · L2390-L2419 — func (s *ExplorationStore) toolInputsQuoting(beforeID int64, lines []string) (inputs []toolInput, complete bool, err error)
+- linesInToolInputs · function · L2423-L2435 — func linesInToolInputs(lines []string, inputs []toolInput, beforeID int64) bool
+- jsonSafeRun · function · L2440-L2455 — func jsonSafeRun(s string) string
+- jsonStrings · function · L2459-L2483 — func jsonStrings(detail string) string
+- HookRefusals · method · L2494-L2517 — func (s *ExplorationStore) HookRefusals(nodeID int64, prefix string) ([]string, error)
+- WebFetchPlatformRefusals · method · L2524-L2551 — func (s *ExplorationStore) WebFetchPlatformRefusals(nodeID int64, marker string) ([]string, error)
+- ActivityMatchesProvenance · method · L2557-L2559 — func (s *ExplorationStore) ActivityMatchesProvenance(activityID int64, wantOperator bool) (bool, error)
+- ActivityMatchesProvenanceContext · method · L2561-L2575 — func (s *ExplorationStore) ActivityMatchesProvenanceContext(ctx context.Context, activityID int64, wantOperator bool) (bool, error)
+- OperatorActivityContainingQuote · method · L2579-L2591 — func (s *ExplorationStore) OperatorActivityContainingQuote(nodeID int64, quote string) (id int64, err error)
+- ActivityListForTerminalIntent · method · L2597-L2615 — func (s *ExplorationStore) ActivityListForTerminalIntent(nodeID, sinceID int64, limit int) ([]Activity, int64, error)
+- ActivitySessionFilter · struct · L2627-L2632 — ActivitySessionFilter
+- cond · method · L2634-L2652 — func (f ActivitySessionFilter) cond(argStart int) (string, []any)
+- ActivityPage · method · L2659-L2688 — func (s *ExplorationStore) ActivityPage(f ActivitySessionFilter, before int64, limit int) ([]Activity, bool, error)
+- ActivityPageForTerminalIntent · method · L2693-L2719 — func (s *ExplorationStore) ActivityPageForTerminalIntent(nodeID, before int64, limit int) ([]Activity, bool, error)
+- ActivityMaxID · method · L2725-L2732 — func (s *ExplorationStore) ActivityMaxID() (int64, error)
+- MainSession · struct · L2738-L2741 — MainSession
+- CurrentMainSeg · method · L2744-L2748 — func (s *ExplorationStore) CurrentMainSeg() (int, error)
+- ListMainSessions · method · L2752-L2771 — func (s *ExplorationStore) ListMainSessions() ([]MainSession, error)
+- NewMainSession · method · L2776-L2783 — func (s *ExplorationStore) NewMainSession() (MainSession, error)
+- ActivityDetail · method · L2786-L2793 — func (s *ExplorationStore) ActivityDetail(id int64) (string, error)
+- scanTrace · function · L2798-L2808 — func scanTrace(rows *sql.Rows) ([]Activity, error)
+- ActivityTrace · method · L2816-L2828 — func (s *ExplorationStore) ActivityTrace(nodeID int64, limit int) ([]Activity, error)
+- ActivityTraceForTerminalIntent · method · L2832-L2848 — func (s *ExplorationStore) ActivityTraceForTerminalIntent(nodeID int64, limit int) ([]Activity, error)
+- traceSearchWhere · function · L2853-L2858 — func traceSearchWhere(alias string, includeDetail bool, placeholder string) string
+- ActivityTraceSearch · method · L2864-L2866 — func (s *ExplorationStore) ActivityTraceSearch(nodeID *int64, q string, limit int) ([]Activity, error)
+- ActivityTraceSearchContext · method · L2870-L2872 — func (s *ExplorationStore) ActivityTraceSearchContext(ctx context.Context, nodeID *int64, q string, limit int) ([]Activity, error)
+- activityTraceSearch · method · L2874-L2895 — func (s *ExplorationStore) activityTraceSearch(ctx context.Context, nodeID *int64, q string, limit int, includeDetail bool) ([]Activity, error)
+- ActivityTraceSearchForTerminalIntent · method · L2899-L2901 — func (s *ExplorationStore) ActivityTraceSearchForTerminalIntent(nodeID int64, q string, limit int) ([]Activity, error)
+- ActivityTraceSearchForTerminalIntentContext · method · L2905-L2907 — func (s *ExplorationStore) ActivityTraceSearchForTerminalIntentContext(ctx context.Context, nodeID int64, q string, limit int) ([]Activity, error)
+- activityTraceSearchForTerminalIntent · method · L2909-L2927 — func (s *ExplorationStore) activityTraceSearchForTerminalIntent(ctx context.Context, nodeID int64, q string, limit int, includeDetail bool) ([]Activity, error)
+- ActivityTraceSearchTerminalIntents · method · L2931-L2933 — func (s *ExplorationStore) ActivityTraceSearchTerminalIntents(q string, limit int) ([]Activity, error)
+- ActivityTraceSearchTerminalIntentsContext · method · L2937-L2955 — func (s *ExplorationStore) ActivityTraceSearchTerminalIntentsContext(ctx context.Context, q string, limit int, includeDetail bool) ([]Activity, error)
+- AssetRef · struct · L2959-L2966 — AssetRef
+- AssetRefs · method · L2970-L3002 — func (s *ExplorationStore) AssetRefs(assetID int64) ([]AssetRef, error)
+- NodeIDsAnchoredToAssets · method · L3006-L3038 — func (s *ExplorationStore) NodeIDsAnchoredToAssets(assetIDs []int64) (map[int64]bool, error)
+- ActivityTraceSearchExcluding · method · L3044-L3046 — func (s *ExplorationStore) ActivityTraceSearchExcluding(excludeNodeID int64, q string, limit int) ([]Activity, error)
+- ActivityTraceSearchExcludingContext · method · L3050-L3067 — func (s *ExplorationStore) ActivityTraceSearchExcludingContext(ctx context.Context, excludeNodeID int64, q string, limit int, includeDetail bool) ([]Activity, error)
+- ActivityByIDs · method · L3072-L3079 — func (s *ExplorationStore) ActivityByIDs(ids []int64) ([]Activity, error)
+- scanActivityDetail · function · L3081-L3085 — func scanActivityDetail(rows *sql.Rows) (Activity, error)
+- ActivityByIDsForTerminalIntents · method · L3091-L3102 — func (s *ExplorationStore) ActivityByIDsForTerminalIntents(ids []int64) ([]Activity, error)
+- AddStandaloneFinding · method · L3107-L3109 — func (s *ExplorationStore) AddStandaloneFinding(taskID, nodeID int64, vulnclass, name, severity, summary, evidence, worker string, assetIDs []int64) (int64, error)
+- UpdateNodePayload · method · L3112-L3115 — func (s *ExplorationStore) UpdateNodePayload(id int64, raw json.RawMessage) error

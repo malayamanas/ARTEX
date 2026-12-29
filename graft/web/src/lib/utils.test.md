@@ -1,0 +1,15 @@
+# web/src/lib/utils.test.mjs
+
+- addEventListener · method · L11-L13 — addEventListener(type, fn, capture)
+- matchesAny · function · L21-L31 — function matchesAny(attrs, selectorList)
+- blocked · function · L35-L45 — function blocked(present, { onOverlay = true, slot = "sheet-overlay" } = {})
+- clipboardFallback · function · L90-L164 — function clipboardFallback(t, outcome, text = "copied fixture")
+- focus · method · L98-L100 — focus()
+- appendChild · method · L104-L106 — appendChild(node)
+- removeChild · method · L107-L110 — removeChild(node)
+- createElement · method · L115-L135 — createElement(tag)
+- addEventListener · method · L121-L123 — addEventListener(type, fn)
+- focus · method · L124-L126 — focus()
+- select · method · L127-L129 — select()
+- remove · method · L130-L132 — remove()
+- execCommand · method · L136-L149 — execCommand(command)

@@ -488,7 +488,7 @@ func causalResourceHash(rawURL, template string) string {
 		if u.RawQuery != "" {
 			raw += "?" + u.RawQuery
 		}
-		sum := sha256.Sum256([]byte("artex-causal-resource-v1\x00" + raw))
+		sum := sha256.Sum256([]byte("purplespider-causal-resource-v1\x00" + raw))
 		return hex.EncodeToString(sum[:16])
 	}
 	return template
@@ -722,7 +722,7 @@ func causalSessionHash(h http.Header) string {
 		return ""
 	}
 	sort.Strings(tokens)
-	sum := sha256.Sum256([]byte("artex-causal-session-v1\x00" + strings.Join(tokens, "\x00")))
+	sum := sha256.Sum256([]byte("purplespider-causal-session-v1\x00" + strings.Join(tokens, "\x00")))
 	return hex.EncodeToString(sum[:16])
 }
 

@@ -1,0 +1,27 @@
+# agent/worker_projection.go
+
+- workerFullOverviewEnabled · function · L24-L30 — func workerFullOverviewEnabled() bool
+- ProjectedDebriefClaim · struct · L47-L53 — ProjectedDebriefClaim
+- ProjectedDebriefDelta · struct · L57-L63 — ProjectedDebriefDelta
+- WorkerIntentProjection · struct · L69-L86 — WorkerIntentProjection
+- extractIntentHostsFromNode · method · L88-L116 — func (t *ToolSet) extractIntentHostsFromNode(intent *db.Node) []string
+- containsStr · function · L118-L125 — func containsStr(slice []string, want string) bool
+- hostMatchesText · function · L127-L138 — func hostMatchesText(hosts []string, text string) bool
+- assetIDsOverlap · function · L140-L150 — func assetIDsOverlap(anchors []int64, targetSet map[int64]struct{}) bool
+- hostsOverlap · function · L152-L162 — func hostsOverlap(a, b []string) bool
+- isHostTokenChar · function · L164-L166 — func isHostTokenChar(b byte) bool
+- startsWithHostRune · function · L170-L173 — func startsWithHostRune(s string) bool
+- isIPv6TokenChar · function · L175-L177 — func isIPv6TokenChar(b byte) bool
+- ipv6AddrMatchesText · function · L179-L198 — func ipv6AddrMatchesText(target netip.Addr, lower string) bool
+- hostMatchesBoundary · function · L204-L237 — func hostMatchesBoundary(hosts []string, text string) bool
+- payloadPositiveInt · function · L243-L260 — func payloadPositiveInt(v any) bool
+- isStateBearingFact · function · L268-L328 — func isStateBearingFact(f *db.Node) bool
+- sanitizeDebriefExchangeIDs · function · L330-L343 — func sanitizeDebriefExchangeIDs(ids []string) []string
+- collectPriorHostDebriefs · method · L345-L373 — func (t *ToolSet) collectPriorHostDebriefs(currentIntentID int64, targetHosts []string, targetAssetSet map[int64]struct{}, anchoredNodes map[int64]bool) ([]ProjectedDebriefClaim, []ProjectedDebriefDelta)
+- projectPriorHostDebriefs · function · L379-L480 — func projectPriorHostDebriefs( doneIntents []*db.Node, currentIntentID int64, targetHosts []string, targetAssetSet map[int64]struct{}, anchoredNodes map[int64]bool, extractHosts func(*db.Node) []string, loadDebrief func(int64) *Debrief, ) ([]ProjectedDebriefClaim, []ProjectedDebriefDelta)
+- selectWorkerProjectionFacts · function · L488-L624 — func selectWorkerProjectionFacts( facts []*db.Node, targetHosts []string, targetAssetSet map[int64]struct{}, refSet map[int64]bool, anchoredNodes map[int64]bool, ) (targetFacts, heldCapabilities []map[string]any, omitted int)
+- factEntry · struct · L498-L501 — factEntry
+- collectWorkerProjectionFacts · function · L631-L732 — func collectWorkerProjectionFacts( fetchPage func(before int64, limit int) ([]*db.Node, bool, error), countTotal func() (int, error), targetHosts []string, targetAssetSet map[int64]struct{}, refSet map[int64]bool, anchoredNodes map[int64]bool, pageSize int, maxPages int, keepCap func(*db.Node) bool, ) ([]*db.Node, int, error)
+- compactHeldCapability · function · L734-L750 — func compactHeldCapability(n *db.Node, cap capabilityPayload) map[string]any
+- buildWorkerIntentProjection · method · L752-L898 — func (t *ToolSet) buildWorkerIntentProjection(ctx context.Context, intent *db.Node) WorkerIntentProjection
+- renderWorkerIntentProjection · function · L904-L921 — func renderWorkerIntentProjection(proj WorkerIntentProjection, env dataEnvelope) string

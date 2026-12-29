@@ -1,0 +1,25 @@
+# egress/egress_test.go
+
+- task · function · L23-L25 — func task(id string) context.Context
+- server · struct · L28-L31 — server
+- newServer · function · L33-L49 — func newServer(t *testing.T, delay time.Duration, h func(n int64, w http.ResponseWriter, r *http.Request)) *server
+- do · function · L51-L61 — func do(t *testing.T, g *Governor, ctx context.Context, method, u string) (int, string)
+- parallel · function · L63-L69 — func parallel(n int, f func(i int))
+- TestOffIsStrictPassthrough · function · L71-L90 — func TestOffIsStrictPassthrough(t *testing.T)
+- TestProfilesRespectRateBurstConcurrency · function · L94-L116 — func TestProfilesRespectRateBurstConcurrency(t *testing.T)
+- TestBackoff · function · L118-L157 — func TestBackoff(t *testing.T)
+- TestRetryAfterBeyondMaxDelayStillPausesHost · function · L161-L186 — func TestRetryAfterBeyondMaxDelayStillPausesHost(t *testing.T)
+- TestRetryAfterPauseControls · function · L188-L235 — func TestRetryAfterPauseControls(t *testing.T)
+- TestAcquireRechecksPauseAfterGlobalSlot · function · L239-L301 — func TestAcquireRechecksPauseAfterGlobalSlot(t *testing.T)
+- TestCanceledRequestKeepsLaterReservations · function · L305-L335 — func TestCanceledRequestKeepsLaterReservations(t *testing.T)
+- TestPauseKeepsPaceOfWaitingRequests · function · L339-L370 — func TestPauseKeepsPaceOfWaitingRequests(t *testing.T)
+- TestPauseKeepsBurst · function · L373-L391 — func TestPauseKeepsBurst(t *testing.T)
+- endsAtGlobalSlot · struct · L395-L398 — endsAtGlobalSlot
+- Done · method · L400-L405 — func (c *endsAtGlobalSlot) Done() <-chan struct{}
+- Err · method · L407-L412 — func (c *endsAtGlobalSlot) Err() error
+- TestAcquireRefusesEndedContext · function · L416-L426 — func TestAcquireRefusesEndedContext(t *testing.T)
+- TestBotCheckpointStopsRetries · function · L428-L500 — func TestBotCheckpointStopsRetries(t *testing.T)
+- TestDedupeAndCache · function · L502-L555 — func TestDedupeAndCache(t *testing.T)
+- TestLargeResponseNotSharedReleasesSlots · function · L559-L575 — func TestLargeResponseNotSharedReleasesSlots(t *testing.T)
+- TestJitterBounded · function · L577-L595 — func TestJitterBounded(t *testing.T)
+- TestUserAgentAndEnv · function · L597-L627 — func TestUserAgentAndEnv(t *testing.T)

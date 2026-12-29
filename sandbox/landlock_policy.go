@@ -23,7 +23,7 @@ const (
 	LandlockOff = "off"
 )
 
-// ParseLandlockMode validates ARTEX_LANDLOCK. Empty means enforce.
+// ParseLandlockMode validates PURPLESPIDER_LANDLOCK. Empty means enforce.
 func ParseLandlockMode(raw string) (string, error) {
 	switch mode := strings.ToLower(strings.TrimSpace(raw)); mode {
 	case "", LandlockEnforce:

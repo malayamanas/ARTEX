@@ -1,0 +1,30 @@
+# server/sandbox_release.go
+
+- isTaskChatBusy · method · L29-L34 — func (s *Server) isTaskChatBusy(taskID string) bool
+- sandboxReapTarget · method · L38-L54 — func (s *Server) sandboxReapTarget(taskID string) (id string, n int64, ok bool)
+- taskPausedForReap · function · L56-L58 — func taskPausedForReap(status string, paused, queued bool) bool
+- canReapTaskSandbox · method · L64-L86 — func (s *Server) canReapTaskSandbox(taskID string) bool
+- pausedSandboxState · method · L92-L117 — func (s *Server) pausedSandboxState(taskID string) (paused, known bool)
+- canReapPausedTaskSandbox · method · L122-L128 — func (s *Server) canReapPausedTaskSandbox(taskID string) bool
+- pausedSandboxIdleWait · function · L132-L138 — func pausedSandboxIdleWait() time.Duration
+- sandboxIdleWindow · struct · L140-L143 — sandboxIdleWindow
+- pausedSandboxIdleEnough · method · L145-L153 — func (s *Server) pausedSandboxIdleEnough(taskID, generation string, now time.Time) bool
+- clearPausedSandboxSeen · method · L155-L157 — func (s *Server) clearPausedSandboxSeen(taskID string)
+- lockTaskSandbox · method · L165-L170 — func (s *Server) lockTaskSandbox(taskID string) func()
+- taskSandboxLock · struct · L172-L175 — taskSandboxLock
+- lockTaskSandbox · method · L177-L203 — func (m *Manager) lockTaskSandbox(taskID string) func()
+- releaseFinishedTask · method · L207-L210 — func (s *Server) releaseFinishedTask(taskID string)
+- releaseFinishedTaskSandbox · method · L216-L229 — func (s *Server) releaseFinishedTaskSandbox(taskID string)
+- releaseTaskSandboxWhenQuiet · method · L231-L242 — func (s *Server) releaseTaskSandboxWhenQuiet(ctx context.Context, taskID string)
+- reapSandboxIfEligible · method · L247-L255 — func (s *Server) reapSandboxIfEligible(ctx context.Context, taskID string, eligible func(string) bool) bool
+- idleSandboxClient · interface · L257-L259 — idleSandboxClient
+- reapPausedSandboxIfIdle · method · L261-L320 — func (s *Server) reapPausedSandboxIfIdle(ctx context.Context, taskID, generation string)
+- reapRejected · function · L324-L328 — func reapRejected(err error) bool
+- restorePendingReaps · method · L335-L367 — func (s *Server) restorePendingReaps(ctx context.Context) error
+- finishPendingReap · method · L370-L386 — func (s *Server) finishPendingReap(ctx context.Context, taskID string, token any) error
+- replacedSandbox · function · L389-L392 — func replacedSandbox(token any, current string) bool
+- checkSandboxCleanup · method · L396-L437 — func (s *Server) checkSandboxCleanup(taskID string) error
+- completeSandboxInventory · function · L440-L442 — func completeSandboxInventory(h sandbox.HealthResponse) bool
+- deleteReapableSandbox · method · L444-L462 — func (s *Server) deleteReapableSandbox(ctx context.Context, taskID string)
+- startStaleSandboxReap · method · L469-L499 — func (s *Server) startStaleSandboxReap()
+- reapStaleSandboxes · method · L501-L598 — func (s *Server) reapStaleSandboxes(ctx context.Context)

@@ -48,7 +48,7 @@
       "additionalProperties": false,
       "properties": {
         "tag": { "$ref": "#/definitions/tag" },
-        "artex": { "$ref": "#/definitions/image" },
+        "purplespider": { "$ref": "#/definitions/image" },
         "runner": { "$ref": "#/definitions/image" },
         "worker": { "$ref": "#/definitions/image" },
         "egressProxy": { "$ref": "#/definitions/image" },
@@ -69,13 +69,13 @@
             "not": {
               "anyOf": [
                 { "pattern": "_([kK][eE][yY]|[tT][oO][kK][eE][nN]|[pP][aA][sS][sS][wW][oO][rR][dD]|[sS][eE][cC][rR][eE][tT])$" },
-                { "pattern": "^(ARTEX_PG_|ARTEX_RUNNER_|ARTEX_KUBE_|PG)" },
-                { "enum": ["ARTEX_SANDBOX", "ARTEX_ALLOW_UNISOLATED", "ARTEX_JWT_KEY_DIR", "ARTEX_JEPA_MODE", "ARTEX_JEPA_URL", "ARTEX_JEPA_RECORD"] }
+                { "pattern": "^(PURPLESPIDER_PG_|PURPLESPIDER_RUNNER_|PURPLESPIDER_KUBE_|PG)" },
+                { "enum": ["PURPLESPIDER_SANDBOX", "PURPLESPIDER_ALLOW_UNISOLATED", "PURPLESPIDER_JWT_KEY_DIR", "PURPLESPIDER_JEPA_MODE", "PURPLESPIDER_JEPA_URL", "PURPLESPIDER_JEPA_RECORD"] }
               ]
             }
           },
           "properties": {
-            "ARTEX_HEAVY_TASK_CONCURRENCY": { "type": "string", "pattern": "^(0|[1-9][0-9]?|100)$" }
+            "PURPLESPIDER_HEAVY_TASK_CONCURRENCY": { "type": "string", "pattern": "^(0|[1-9][0-9]?|100)$" }
           },
           "additionalProperties": { "type": "string" }
         },

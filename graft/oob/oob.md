@@ -1,0 +1,27 @@
+# oob/oob.go
+
+- limitUTF8Bytes · function · L44-L53 — func limitUTF8Bytes(s string, maxBytes int) string
+- Config · struct · L56-L59 — Config
+- ConfigFromEnv · function · L64-L83 — func ConfigFromEnv() (Config, bool, error)
+- normalizePublicBaseURL · function · L85-L95 — func normalizePublicBaseURL(raw string) (string, error)
+- Probe · struct · L98-L110 — Probe
+- Interaction · struct · L113-L128 — Interaction
+- OriginSignal · struct · L131-L143 — OriginSignal
+- probeState · struct · L145-L148 — probeState
+- Store · struct · L151-L160 — Store
+- NewStore · function · L164-L170 — func NewStore(publicBaseURL string) (*Store, error)
+- NewStoreWithSecret · function · L174-L188 — func NewStoreWithSecret(publicBaseURL string, secret []byte) (*Store, error)
+- PublicBaseURL · method · L191-L196 — func (s *Store) PublicBaseURL() string
+- Generation · method · L200-L205 — func (s *Store) Generation() uint64
+- cleanLabel · function · L207-L219 — func cleanLabel(label string) string
+- validTaskID · function · L221-L240 — func validTaskID(taskID string) bool
+- Allocate · method · L244-L292 — func (s *Store) Allocate(taskID string, intentID int64, label string) (Probe, error)
+- ValidToken · method · L295-L303 — func (s *Store) ValidToken(token string) bool
+- IndexOutgoing · method · L307-L380 — func (s *Store) IndexOutgoing(taskID, exchangeID, method, rawURL, host, template string, headers http.Header, body []byte) bool
+- RecordCallback · method · L384-L423 — func (s *Store) RecordCallback(token, method, rawPath, remoteAddr string) (Interaction, bool)
+- Interactions · method · L426-L443 — func (s *Store) Interactions(taskID string) []Interaction
+- OriginSignals · method · L447-L524 — func (s *Store) OriginSignals(taskIDs []int64) []OriginSignal
+- group · struct · L458-L461 — group
+- RedactCallbackPath · function · L529-L565 — func RedactCallbackPath(rawPath, token string) string
+- safeCallbackSegment · function · L567-L575 — func safeCallbackSegment(seg string) bool
+- AnonymizeRemoteIP · function · L578-L593 — func AnonymizeRemoteIP(taskID, remoteAddr string) string

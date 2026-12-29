@@ -1,0 +1,26 @@
+# db/asset_intercept_match.go
+
+- CanonicalInterceptDomain · function · L32-L35 — func CanonicalInterceptDomain(s string) string
+- canonicalInterceptDomain · function · L39-L48 — func canonicalInterceptDomain(s string) (d string, mapped bool)
+- canonicalInterceptDomainPerLabel · function · L59-L78 — func canonicalInterceptDomainPerLabel(s string) string
+- domainSuffixPatternPerLabel · function · L80-L82 — func domainSuffixPatternPerLabel(s string) string
+- ValidInterceptDomain · function · L109-L150 — func ValidInterceptDomain(s string) (string, error)
+- ValidFuzzyDomainPattern · function · L156-L177 — func ValidFuzzyDomainPattern(s string) (string, error)
+- DomainSuffixPattern · function · L182-L184 — func DomainSuffixPattern(s string) string
+- ValidDomainSuffixPattern · function · L189-L191 — func ValidDomainSuffixPattern(s string) (string, error)
+- domainSuffixDomain · function · L194-L200 — func domainSuffixDomain(s string) string
+- CanonicalInterceptIP · function · L205-L211 — func CanonicalInterceptIP(s string) (string, bool)
+- AssetInterceptKindLabel · function · L215-L235 — func AssetInterceptKindLabel(kind string) string
+- Reason · method · L238-L244 — func (r AssetInterceptRule) Reason() string
+- matchOne · function · L260-L385 — func matchOne(r AssetInterceptRule, domains, ips, urls []string, allowPerLabel bool) (string, bool)
+- MatchAssetInterceptRules · function · L392-L394 — func MatchAssetInterceptRules(rules []AssetInterceptRule, domains, ips, urls []string) (AssetInterceptRule, string, bool)
+- matchAssetInterceptRules · function · L396-L406 — func matchAssetInterceptRules(rules []AssetInterceptRule, domains, ips, urls []string, allowPerLabel bool) (AssetInterceptRule, string, bool)
+- interceptCandidates · method · L411-L436 — func (a *Asset) interceptCandidates() (domains, ips, urls []string)
+- InterceptLabel · method · L440-L453 — func (a *Asset) InterceptLabel() string
+- hasEnabledRule · function · L456-L463 — func hasEnabledRule(rules []AssetInterceptRule) bool
+- AssetGateDecision · struct · L467-L470 — AssetGateDecision
+- EvaluateAssetGate · function · L480-L490 — func EvaluateAssetGate(blockRules, allowRules []AssetInterceptRule, domains, ips, urls []string) AssetGateDecision
+- AssetInterceptHit · struct · L494-L497 — AssetInterceptHit
+- Describe · method · L500-L502 — func (h AssetInterceptHit) Describe() string
+- ListAssetInterceptRules · method · L506-L508 — func (s *AssetStore) ListAssetInterceptRules() ([]AssetInterceptRule, error)
+- CheckAssetsIntercept · method · L515-L548 — func (s *AssetStore) CheckAssetsIntercept(taskID int64, ids []int64) ([]AssetInterceptHit, error)

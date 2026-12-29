@@ -1,0 +1,58 @@
+# sandbox/policy.go
+
+- mustParsePrefixes · function · L53-L59 — func mustParsePrefixes(raw []string) []netip.Prefix
+- EgressLogEntry · struct · L62-L71 — EgressLogEntry
+- EgressLogger · struct · L74-L79 — EgressLogger
+- NewEgressLogger · function · L82-L94 — func NewEgressLogger(taskID, logPath string, stdout io.Writer) *EgressLogger
+- Close · method · L97-L107 — func (l *EgressLogger) Close()
+- Log · method · L110-L133 — func (l *EgressLogger) Log(e EgressLogEntry)
+- EgressPolicy · struct · L142-L186 — EgressPolicy
+- SetFailClosed · method · L192-L202 — func (p *EgressPolicy) SetFailClosed(reason string)
+- IsNeverAllowedIP · function · L206-L223 — func IsNeverAllowedIP(addr netip.Addr) bool
+- IsNeverAllowedPrefix · function · L230-L265 — func IsNeverAllowedPrefix(pfx netip.Prefix) bool
+- ipv4PrefixIsDefaultDeniedOrNever · function · L267-L279 — func ipv4PrefixIsDefaultDeniedOrNever(v4 netip.Prefix) bool
+- HostInScope · method · L282-L303 — func (p *EgressPolicy) HostInScope(host string) bool
+- DenyRule · struct · L309-L312 — DenyRule
+- NewEgressPolicy · function · L315-L385 — func NewEgressPolicy(taskID string, domains, cidrs []string, logger *EgressLogger) (*EgressPolicy, error)
+- ParseCSV · function · L388-L397 — func ParseCSV(raw string) []string
+- toLowerFast · function · L399-L407 — func toLowerFast(s string) string
+- parsedDenyRule · struct · L411-L416 — parsedDenyRule
+- parseDenyRule · function · L421-L462 — func parseDenyRule(r DenyRule) (parsedDenyRule, error)
+- checkDenyDomainPattern · function · L466-L476 — func checkDenyDomainPattern(pat, kind string) error
+- unmapDenyPrefix · function · L483-L489 — func unmapDenyPrefix(pfx netip.Prefix) netip.Prefix
+- denyDomainRule · struct · L493-L496 — denyDomainRule
+- SetDeny · method · L502-L528 — func (p *EgressPolicy) SetDeny(rules []DenyRule) error
+- canonicalDenyDomain · function · L538-L552 — func canonicalDenyDomain(pattern, kind string) string
+- canonicalDenyDomainPerLabel · function · L561-L588 — func canonicalDenyDomainPerLabel(pattern, kind string) string
+- idnaASCII · function · L592-L597 — func idnaASCII(d string) string
+- ScopeDomainASCII · function · L604-L616 — func ScopeDomainASCII(d string) string
+- matchDenyDomain · function · L618-L632 — func matchDenyDomain(kind, pattern, host string) bool
+- deniedDomain · method · L637-L655 — func (p *EgressPolicy) deniedDomain(host string) (DenyRule, bool)
+- deniedAddr · method · L663-L674 — func (p *EgressPolicy) deniedAddr(addr netip.Addr) (DenyRule, bool)
+- deniedAddrExact · method · L676-L688 — func (p *EgressPolicy) deniedAddrExact(addr netip.Addr) (DenyRule, bool)
+- denyReason · function · L690-L692 — func denyReason(r DenyRule) string
+- domainAllowed · method · L694-L708 — func (p *EgressPolicy) domainAllowed(host string) bool
+- scopeCovers · method · L711-L733 — func (p *EgressPolicy) scopeCovers(h string) bool
+- AllowsDomain · method · L740-L752 — func (p *EgressPolicy) AllowsDomain(host string) bool
+- current · method · L755-L786 — func (p *EgressPolicy) current(ctx context.Context) (*EgressPolicy, error)
+- inNever · method · L794-L815 — func (p *EgressPolicy) inNever(addr netip.Addr) bool
+- ipInScopeCIDR · method · L823-L854 — func (p *EgressPolicy) ipInScopeCIDR(addr netip.Addr) bool
+- isExplicitLoopbackScope · function · L856-L862 — func isExplicitLoopbackScope(pfx netip.Prefix) bool
+- isDefaultDeniedAddr · function · L864-L902 — func isDefaultDeniedAddr(addr netip.Addr) bool
+- needsScopeCIDR · function · L912-L914 — func needsScopeCIDR(addr netip.Addr) bool
+- resolverCtxKey · struct · L916-L916 — resolverCtxKey
+- WithResolver · function · L922-L924 — func WithResolver(ctx context.Context, fn func(ctx context.Context, host string) ([]netip.Addr, error)) context.Context
+- egressDeniedError · struct · L948-L951 — egressDeniedError
+- Error · method · L953-L953 — func (e *egressDeniedError) Error() string
+- Unwrap · method · L955-L955 — func (e *egressDeniedError) Unwrap() error
+- Is · method · L957-L957 — func (e *egressDeniedError) Is(target error) bool
+- deniedf · function · L962-L965 — func deniedf(format string, args ...any) error
+- resolve · method · L994-L1017 — func (p *EgressPolicy) resolve(ctx context.Context, host string) ([]netip.Addr, error)
+- ResolveAndCheck · method · L1023-L1110 — func (p *EgressPolicy) ResolveAndCheck(ctx context.Context, host string) (netip.Addr, error)
+- Check · method · L1114-L1133 — func (p *EgressPolicy) Check(ctx context.Context, host string, port int, protocol string) (netip.Addr, error)
+- checkTarget · method · L1139-L1174 — func (p *EgressPolicy) checkTarget(ctx context.Context, host string, port int, protocol string) (netip.Addr, error)
+- DialPinned · method · L1177-L1187 — func (p *EgressPolicy) DialPinned(ctx context.Context, host string, port int, protocol string) (net.Conn, netip.Addr, error)
+- dialPinnedAddr · method · L1189-L1215 — func (p *EgressPolicy) dialPinnedAddr(ctx context.Context, host string, port int, addr netip.Addr, protocol string) (net.Conn, error)
+- logDecision · method · L1217-L1229 — func (p *EgressPolicy) logDecision(host string, port int, ip, protocol, decision string, n int64)
+- CheckURL · method · L1239-L1317 — func (p *EgressPolicy) CheckURL(ctx context.Context, rawURL string) error
+- CheckURLPinned · method · L1322-L1382 — func (p *EgressPolicy) CheckURLPinned(ctx context.Context, rawURL string, pinned netip.Addr) error

@@ -1,0 +1,23 @@
+# db/task_archives_restore_intercept_test.go
+
+- restoreInterceptFakeState · struct · L24-L30 — restoreInterceptFakeState
+- restoreInterceptFakeDriver · struct · L32-L32 — restoreInterceptFakeDriver
+- restoreInterceptFakeConn · struct · L33-L33 — restoreInterceptFakeConn
+- restoreInterceptFakeTx · struct · L34-L34 — restoreInterceptFakeTx
+- restoreInterceptFakeRows · struct · L35-L39 — restoreInterceptFakeRows
+- Open · method · L41-L43 — func (d *restoreInterceptFakeDriver) Open(string) (driver.Conn, error)
+- Prepare · method · L44-L46 — func (c *restoreInterceptFakeConn) Prepare(string) (driver.Stmt, error)
+- Close · method · L47-L47 — func (c *restoreInterceptFakeConn) Close() error
+- Begin · method · L48-L48 — func (c *restoreInterceptFakeConn) Begin() (driver.Tx, error)
+- Commit · method · L49-L49 — func (restoreInterceptFakeTx) Commit() error
+- Rollback · method · L50-L50 — func (restoreInterceptFakeTx) Rollback() error
+- QueryContext · method · L52-L70 — func (c *restoreInterceptFakeConn) QueryContext(_ context.Context, query string, args []driver.NamedValue) (driver.Rows, error)
+- ExecContext · method · L72-L82 — func (c *restoreInterceptFakeConn) ExecContext(_ context.Context, query string, args []driver.NamedValue) (driver.Result, error)
+- Columns · method · L84-L84 — func (r *restoreInterceptFakeRows) Columns() []string
+- Close · method · L85-L85 — func (r *restoreInterceptFakeRows) Close() error
+- Next · method · L86-L93 — func (r *restoreInterceptFakeRows) Next(dest []driver.Value) error
+- restoreInterceptRowsFakeErr · function · L102-L126 — func restoreInterceptRowsFakeErr(t *testing.T, state *restoreInterceptFakeState, archived string) ([]string, error)
+- runRestoreInterceptRowsFake · function · L130-L144 — func runRestoreInterceptRowsFake(t *testing.T, live map[string]bool, archived string) ([]string, []map[string]any, *restoreInterceptFakeState)
+- TestRestoreInterceptRowsNullsDeletedReferences · function · L151-L206 — func TestRestoreInterceptRowsNullsDeletedReferences(t *testing.T)
+- TestRestoreInterceptRowsPropagatesLookupError · function · L211-L235 — func TestRestoreInterceptRowsPropagatesLookupError(t *testing.T)
+- TestRestoreInterceptRowsNoRows · function · L237-L242 — func TestRestoreInterceptRowsNoRows(t *testing.T)

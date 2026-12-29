@@ -1,0 +1,38 @@
+# traffic/login_guard.go
+
+- TaskLogin · struct · L54-L57 — TaskLogin
+- loginSecret · type · L59-L59 — loginSecret [sha256.Size]byte
+- loginGuard · struct · L61-L67 — loginGuard
+- loginTask · struct · L69-L73 — loginTask
+- loginAccount · struct · L76-L82 — loginAccount
+- loginAttempt · struct · L85-L90 — loginAttempt
+- SetTaskLogins · method · L94-L96 — func (t *Traffic) SetTaskLogins(stored func(taskID int64) ([]TaskLogin, error))
+- task · method · L100-L134 — func (g *loginGuard) task(taskID string) *loginTask
+- hasPending · method · L136-L143 — func (t *loginTask) hasPending() bool
+- dropOldestTask · method · L145-L161 — func (g *loginGuard) dropOldestTask()
+- update · method · L166-L188 — func (t *loginTask) update(list []TaskLogin)
+- loginAccountName · function · L190-L190 — func loginAccountName(s string) string
+- attempt · method · L194-L234 — func (g *loginGuard) attempt(taskID string, u *url.URL, header http.Header, body []byte) *loginAttempt
+- loginSite · function · L238-L244 — func loginSite(host string) string
+- loginFields · function · L247-L291 — func loginFields(u *url.URL, header http.Header, body []byte) (out [][2]string)
+- loginWalk · function · L293-L312 — func loginWalk(name string, v any, depth int, add func(name, value string))
+- account · method · L316-L334 — func (g *loginGuard) account(a *loginAttempt) *loginAccount
+- loginVerdict · type · L336-L336 — loginVerdict int
+- wake · method · L346-L349 — func (acc *loginAccount) wake()
+- accepted · method · L351-L354 — func (acc *loginAccount) accepted(a *loginAttempt) bool
+- judge · method · L358-L379 — func (acc *loginAccount) judge(a *loginAttempt, n int, now time.Time) loginVerdict
+- currentAccount · method · L383-L392 — func (g *loginGuard) currentAccount(a *loginAttempt) *loginAccount
+- admit · method · L396-L425 — func (g *loginGuard) admit(ctx context.Context, a *loginAttempt) string
+- refusal · method · L427-L439 — func (g *loginGuard) refusal(a *loginAttempt, acc *loginAccount, n int, v loginVerdict) string
+- observe · method · L444-L489 — func (g *loginGuard) observe(a *loginAttempt, status int)
+- holdLogin · method · L493-L516 — func (t *Traffic) holdLogin(f *mproxy.Flow) *mproxy.Response
+- loginAnswered · method · L519-L523 — func (t *Traffic) loginAnswered(f *mproxy.Flow, status int)
+- WireLoginAdmission · struct · L530-L535 — WireLoginAdmission
+- Release · method · L539-L543 — func (a *WireLoginAdmission) Release()
+- observe · method · L545-L556 — func (a *WireLoginAdmission) observe(status int)
+- AdmitWireLogin · method · L562-L572 — func (t *Traffic) AdmitWireLogin(req WireExchange) (*WireLoginAdmission, error)
+- CheckWireLogins · method · L579-L582 — func (t *Traffic) CheckWireLogins(reqs []WireExchange, times int) (func(), error)
+- admitWireLogins · method · L584-L688 — func (t *Traffic) admitWireLogins(reqs []WireExchange, times int) (*loginGuard, []*loginAttempt, func(), error)
+- group · struct · L604-L608 — group
+- reservation · struct · L609-L612 — reservation
+- wireAttempt · method · L690-L697 — func (g *loginGuard) wireAttempt(w WireExchange) *loginAttempt

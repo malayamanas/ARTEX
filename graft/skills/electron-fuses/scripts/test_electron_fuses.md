@@ -1,0 +1,21 @@
+# skills/electron-fuses/scripts/test_electron_fuses.py
+
+- build_wire · function · L13-L15 — def build_wire(states: str, version: int = 1) -> bytes
+- build_asar · function · L18-L24 — def build_asar(header_obj: dict, body: bytes = b"") -> bytes
+- TestElectronFuses · class · L27-L339 — class TestElectronFuses(unittest.TestCase)
+- test_decode_wire_states_and_names · method · L28-L41 — def test_decode_wire_states_and_names(self)
+- test_decode_wire_rejects_bad_version_and_truncation · method · L43-L47 — def test_decode_wire_rejects_bad_version_and_truncation(self)
+- test_version_prefers_ua_and_rejects_prerelease · method · L49-L58 — def test_version_prefers_ua_and_rejects_prerelease(self)
+- test_version_crossing_chunk_boundary · method · L60-L70 — def test_version_crossing_chunk_boundary(self)
+- test_scan_binary_handles_chunk_boundary_sentinel · method · L72-L83 — def test_scan_binary_handles_chunk_boundary_sentinel(self)
+- test_invalid_state_decoy_does_not_mask_real_wire_and_retained_when_alone · method · L85-L105 — def test_invalid_state_decoy_does_not_mask_real_wire_and_retained_when_alone(self)
+- test_cve_2026_70597_boundaries_and_no_wire_check · method · L107-L130 — def test_cve_2026_70597_boundaries_and_no_wire_check(self)
+- test_inspect_asar_valid_symlink_sibling_and_bounds · method · L132-L151 — def test_inspect_asar_valid_symlink_sibling_and_bounds(self)
+- test_inspect_asar_rejects_overlap_recursion_and_overflow · method · L153-L196 — def test_inspect_asar_rejects_overlap_recursion_and_overflow(self)
+- test_sibling_warning_preserved_when_asar_invalid · method · L198-L209 — def test_sibling_warning_preserved_when_asar_invalid(self)
+- test_fifo_framework_path_skipped · method · L211-L227 — def test_fifo_framework_path_skipped(self)
+- test_multiple_app_bundles_all_scanned · method · L229-L250 — def test_multiple_app_bundles_all_scanned(self)
+- test_cli_json_output_and_max_bytes · method · L252-L279 — def test_cli_json_output_and_max_bytes(self)
+- test_unreadable_asar_preserves_binary_report_and_uses_regular_open · method · L281-L304 — def test_unreadable_asar_preserves_binary_report_and_uses_regular_open(self)
+- fake_open · function · L293-L296 — def fake_open(path)
+- test_discovery_cap_reports_truncated_and_omitted_binaries · method · L307-L339 — def test_discovery_cap_reports_truncated_and_omitted_binaries(self)

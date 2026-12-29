@@ -1,0 +1,41 @@
+# server/browser_proxy_test.go
+
+- TestBrowserMCPRowWithProxyScopedCopy · function · L36-L63 — func TestBrowserMCPRowWithProxyScopedCopy(t *testing.T)
+- TestBrowserMCPRowWithCaptureCAPin · function · L65-L131 — func TestBrowserMCPRowWithCaptureCAPin(t *testing.T)
+- TestSharedBrowserEnsureTaskSerializesWithStop · function · L133-L184 — func TestSharedBrowserEnsureTaskSerializesWithStop(t *testing.T)
+- stubNetConn · struct · L186-L186 — stubNetConn
+- TestBrowserTaskPinDialResolvesPinnedAddress · function · L188-L222 — func TestBrowserTaskPinDialResolvesPinnedAddress(t *testing.T)
+- TestBrowserTaskPinDialHardDeniesGatewayAliases · function · L224-L251 — func TestBrowserTaskPinDialHardDeniesGatewayAliases(t *testing.T)
+- TestBrowserTaskPinDialFailsClosedOnGatewayResolveFailure · function · L253-L276 — func TestBrowserTaskPinDialFailsClosedOnGatewayResolveFailure(t *testing.T)
+- TestSharedBrowserArgsKeepPasswordStoreAndDisableBackgroundNoise · function · L278-L295 — func TestSharedBrowserArgsKeepPasswordStoreAndDisableBackgroundNoise(t *testing.T)
+- TestBrowserGatewaySetMatchesTranslatedForms · function · L297-L358 — func TestBrowserGatewaySetMatchesTranslatedForms(t *testing.T)
+- TestBrowserHardDeniedHost · function · L360-L399 — func TestBrowserHardDeniedHost(t *testing.T)
+- TestSharedBrowserEnsureTaskFailsClosedOnProxyFactoryError · function · L401-L415 — func TestSharedBrowserEnsureTaskFailsClosedOnProxyFactoryError(t *testing.T)
+- TestBrowserTaskPinDialHardDeniesBeforeDialing · function · L417-L433 — func TestBrowserTaskPinDialHardDeniesBeforeDialing(t *testing.T)
+- TestBrowserTaskPinDialAppliesTargetGate · function · L435-L457 — func TestBrowserTaskPinDialAppliesTargetGate(t *testing.T)
+- waitTrafficProxy · function · L459-L475 — func waitTrafficProxy(t *testing.T, tr *traffic.Traffic)
+- TestScopedFindingRecorderSeesBrowserProxyTraffic · function · L477-L552 — func TestScopedFindingRecorderSeesBrowserProxyTraffic(t *testing.T)
+- TestBrowserProxyForTaskRequiredSandboxWithCaptureOff · function · L554-L742 — func TestBrowserProxyForTaskRequiredSandboxWithCaptureOff(t *testing.T)
+- startMockConnectProxy · function · L744-L797 — func startMockConnectProxy(t *testing.T, label, originAddr string) (*httptest.Server, func() []string)
+- TestBrowserProxyForTaskPolicyOnlyFollowsGlobalProxyChanges · function · L799-L928 — func TestBrowserProxyForTaskPolicyOnlyFollowsGlobalProxyChanges(t *testing.T)
+- TestSharedBrowserEnsureTaskInvalidatesPolicyOnlyProxyOnUpstreamChange · function · L930-L989 — func TestSharedBrowserEnsureTaskInvalidatesPolicyOnlyProxyOnUpstreamChange(t *testing.T)
+- fakePolicySQLConnector · struct · L991-L995 — fakePolicySQLConnector
+- Connect · method · L997-L999 — func (c *fakePolicySQLConnector) Connect(context.Context) (driver.Conn, error)
+- Driver · method · L1001-L1001 — func (c *fakePolicySQLConnector) Driver() driver.Driver
+- fakePolicySQLConn · struct · L1003-L1007 — fakePolicySQLConn
+- Prepare · method · L1009-L1011 — func (c *fakePolicySQLConn) Prepare(string) (driver.Stmt, error)
+- Close · method · L1012-L1012 — func (c *fakePolicySQLConn) Close() error
+- Begin · method · L1013-L1013 — func (c *fakePolicySQLConn) Begin() (driver.Tx, error)
+- BeginTx · method · L1014-L1019 — func (c *fakePolicySQLConn) BeginTx(ctx context.Context, _ driver.TxOptions) (driver.Tx, error)
+- ExecContext · method · L1020-L1025 — func (c *fakePolicySQLConn) ExecContext(ctx context.Context, query string, _ []driver.NamedValue) (driver.Result, error)
+- QueryContext · method · L1026-L1031 — func (c *fakePolicySQLConn) QueryContext(ctx context.Context, query string, _ []driver.NamedValue) (driver.Rows, error)
+- fakePolicySQLTx · struct · L1033-L1033 — fakePolicySQLTx
+- Commit · method · L1035-L1035 — func (fakePolicySQLTx) Commit() error
+- Rollback · method · L1036-L1036 — func (fakePolicySQLTx) Rollback() error
+- fakePolicySQLRows · struct · L1038-L1042 — fakePolicySQLRows
+- Columns · method · L1044-L1044 — func (r *fakePolicySQLRows) Columns() []string
+- Close · method · L1045-L1045 — func (r *fakePolicySQLRows) Close() error
+- Next · method · L1046-L1053 — func (r *fakePolicySQLRows) Next(dest []driver.Value) error
+- newFakePolicyDB · function · L1055-L1060 — func newFakePolicyDB(t *testing.T, onQuery func(ctx context.Context, query string) (driver.Rows, error)) (*db.DB, *sql.DB)
+- TestBrowserPolicyDBReadsHonorCancellationAndUnblockProxyClose · function · L1062-L1265 — func TestBrowserPolicyDBReadsHonorCancellationAndUnblockProxyClose(t *testing.T)
+- TestBrowserProxyTargetGateDBOpsHonorCancellationAndUnblockClose · function · L1267-L1588 — func TestBrowserProxyTargetGateDBOpsHonorCancellationAndUnblockClose(t *testing.T)

@@ -17,7 +17,7 @@ import (
 // DNSLogPollIntervalEnv configures the background OOB callback poll interval
 // for active task DNSLog allocations (Go duration, e.g. "15s"). Set to "0" or
 // "off" to disable background polling. Unset uses dnslogDefaultPollInterval.
-const DNSLogPollIntervalEnv = "ARTEX_DNSLOG_POLL_INTERVAL"
+const DNSLogPollIntervalEnv = "PURPLESPIDER_DNSLOG_POLL_INTERVAL"
 
 const (
 	dnslogDefaultPollInterval = 15 * time.Second

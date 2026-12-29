@@ -1,0 +1,28 @@
+# server/target_gate_scope_test.go
+
+- innerHooksProbe · struct · L26-L35 — innerHooksProbe
+- PreToolUse · method · L37-L42 — func (p *innerHooksProbe) PreToolUse(ctx context.Context, name string, input []byte) (bool, string, []byte)
+- PostToolUse · method · L44-L44 — func (p *innerHooksProbe) PostToolUse(context.Context, string, []byte, []byte, bool)
+- Stop · method · L46-L48 — func (p *innerHooksProbe) Stop(context.Context, []llm.Message) (bool, []string, string)
+- TestSteerHooksForwardInnerBlock · function · L53-L85 — func TestSteerHooksForwardInnerBlock(t *testing.T)
+- scopeProbe · struct · L88-L91 — scopeProbe
+- scopeProbeProvider · struct · L97-L101 — scopeProbeProvider
+- newScopeProbeProvider · function · L103-L105 — func newScopeProbeProvider() *scopeProbeProvider
+- newScopeProbeProviderFor · function · L107-L109 — func newScopeProbeProviderFor(tool string) *scopeProbeProvider
+- Stream · method · L111-L136 — func (p *scopeProbeProvider) Stream(ctx context.Context, _ llm.CompletionRequest) iter.Seq2[llm.StreamEvent, error]
+- Complete · method · L138-L140 — func (p *scopeProbeProvider) Complete(ctx context.Context, req llm.CompletionRequest) (llm.Message, string, llm.Usage, error)
+- first · method · L143-L152 — func (p *scopeProbeProvider) first(t *testing.T) scopeProbe
+- targetScopeFixture · struct · L155-L159 — targetScopeFixture
+- newTargetScopeFixture · function · L161-L177 — func newTargetScopeFixture(t *testing.T) *targetScopeFixture
+- newTask · method · L180-L195 — func (f *targetScopeFixture) newTask(t *testing.T) *Task
+- usePlanner · method · L198-L202 — func (f *targetScopeFixture) usePlanner(p llm.Provider)
+- waitUntil · function · L205-L214 — func waitUntil(t *testing.T, what string, cond func() bool)
+- plannerLoopRound · method · L218-L234 — func (f *targetScopeFixture) plannerLoopRound(t *testing.T, task *Task) scopeProbe
+- finalPlannerRound · method · L238-L244 — func (f *targetScopeFixture) finalPlannerRound(t *testing.T, task *Task) scopeProbe
+- mainAgentTurn · method · L246-L267 — func (f *targetScopeFixture) mainAgentTurn(t *testing.T, task *Task) scopeProbe
+- workerIntent · method · L269-L282 — func (f *targetScopeFixture) workerIntent(t *testing.T, task *Task) scopeProbe
+- conversationTurn · method · L284-L299 — func (f *targetScopeFixture) conversationTurn(t *testing.T) (scopeProbe, int64)
+- auditedTools · function · L302-L308 — func auditedTools(g *guard.Guard) []string
+- TestEveryAgentKindCarriesTargetScope · function · L316-L372 — func TestEveryAgentKindCarriesTargetScope(t *testing.T)
+- TestFinalPlannerRoundHasZeroWait · function · L377-L394 — func TestFinalPlannerRoundHasZeroWait(t *testing.T)
+- TestTargetGateSeamAllowsWithoutDBWrite · function · L400-L457 — func TestTargetGateSeamAllowsWithoutDBWrite(t *testing.T)

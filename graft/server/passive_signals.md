@@ -1,0 +1,21 @@
+# server/passive_signals.go
+
+- plannerRound · struct · L40-L44 — plannerRound
+- newPlannerRound · method · L46-L52 — func (s *Server) newPlannerRound(taskID int64) *plannerRound
+- plannerTraffic · method · L57-L78 — func (s *Server) plannerTraffic() (signals func(int64) []agent.PassiveSignalSummary, stacks func(int64) []traffic.ProxyStack)
+- taskPassiveTrafficSignals · method · L84-L86 — func (s *Server) taskPassiveTrafficSignals(taskID int64) []agent.PassiveSignalSummary
+- roundTrafficSignals · method · L88-L186 — func (s *Server) roundTrafficSignals(round *plannerRound) []agent.PassiveSignalSummary
+- oobSignalConsumed · method · L190-L207 — func (s *Server) oobSignalConsumed(ctx context.Context, taskID int64, originExchangeID string) bool
+- applyDirtyCoverageStatus · function · L212-L225 — func applyDirtyCoverageStatus(sig *agent.PassiveSignalSummary, calls []agent.WireCallCoverage, complete bool)
+- taskWireCallCoverage · method · L234-L282 — func (s *Server) taskWireCallCoverage(taskID int64) (calls []agent.WireCallCoverage, complete bool)
+- dirtySignalRouteTarget · struct · L284-L287 — dirtySignalRouteTarget
+- dirtySignalMutatorTargets · function · L292-L320 — func dirtySignalMutatorTargets(sig agent.PassiveSignalSummary) []dirtySignalRouteTarget
+- dirtySignalConsumed · function · L322-L342 — func dirtySignalConsumed(calls []agent.WireCallCoverage, sig agent.PassiveSignalSummary) bool
+- wireCoverageTestedVhosts · function · L344-L355 — func wireCoverageTestedVhosts(calls []agent.WireCallCoverage, candidates []string, asset string) []string
+- taskProxyStacks · method · L359-L361 — func (s *Server) taskProxyStacks(taskID int64) []traffic.ProxyStack
+- roundProxyStacks · method · L363-L391 — func (s *Server) roundProxyStacks(round *plannerRound) []traffic.ProxyStack
+- normalizeCausalScopeHost · function · L393-L411 — func normalizeCausalScopeHost(rawHost string) string
+- causalHostInDeclaredScope · function · L413-L428 — func causalHostInDeclaredScope(rawHost string, targets []declaredSignalTarget) bool
+- declaredScopeTargetsForSignals · method · L430-L440 — func (s *Server) declaredScopeTargetsForSignals(taskID int64) []declaredSignalTarget
+- extractDeclaredSignalTargets · function · L442-L491 — func extractDeclaredSignalTargets(grants []db.ScopeEgress, scopeRows []db.TaskScope) []declaredSignalTarget
+- addPassiveSignal · function · L493-L519 — func addPassiveSignal(byKey map[string]agent.PassiveSignalSummary, sig traffic.PassiveSignal)

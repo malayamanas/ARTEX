@@ -13,12 +13,12 @@ import (
 // itself is config.Redact's contract, covered by config/config_test.go;
 // cmd/artex only passes its result through to the log line.
 func TestConfigSnapshotSerializesRedactedDSN(t *testing.T) {
-	redacted := "postgres://artex:***@localhost:5432/artex?sslmode=disable"
+	redacted := "postgres://purplespider:***@localhost:5432/purplespider?sslmode=disable"
 	s := configSnapshot{
 		Version:         "test",
 		ConfigFileFound: true,
 		PGDSN:           redacted,
-		PGDSNSource:     "environment variable ARTEX_PG_DSN",
+		PGDSNSource:     "environment variable PURPLESPIDER_PG_DSN",
 		TrustedProxies:  []string{},
 	}
 	b, err := json.Marshal(s)

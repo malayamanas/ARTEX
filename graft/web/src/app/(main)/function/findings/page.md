@@ -1,0 +1,22 @@
+# web/src/app/(main)/function/findings/page.tsx
+
+- findingGroupKey · function · L103-L105 — function findingGroupKey(group: FindingGroup)
+- sameResultSet · function · L120-L122 — function sameResultSet(a: Partial<FindingQuery>, b: Partial<FindingQuery>)
+- filteredOut · function · L124-L128 — function filteredOut(filters: Partial<FindingQuery>, confirmed: Partial<FindingQuery>)
+- activeRetestsByFinding · function · L132-L134 — function activeRetestsByFinding(rows: ActiveFindingRetest[]): Record<string, ActiveFindingRetest>
+- FindingRowProps · type · L136-L136 — type FindingRowProps = Omit<React.ComponentProps<typeof FindingsTable>, "items" | "selectAllLabel">;
+- FindingGroupFindings · function · L138-L194 — function FindingGroupFindings({ groupKey, groupPage, filterQuery, onPageChange, rowProps, }: { groupKey: string; groupPage: GroupPage; filterQuery: Omit<FindingQuery, "page" | "pageSize">; onPageChange: (next: GroupPage) => void; rowProps: FindingRowProps; })
+- FindingsPage · function · L196-L1314 — function FindingsPage()
+- refreshStats · function · L284-L284 — refreshStats = ()
+- setFindings · function · L389-L400 — setFindings = (finding: Finding, update: (current: Finding[]) => Finding[])
+- removeFinding · function · L402-L418 — removeFinding = (finding: Finding, confirmed?: Partial<FindingQuery>)
+- refreshFindings · function · L444-L448 — refreshFindings = ()
+- updateStatus · function · L510-L512 — updateStatus = (f: Finding, next: FindingStatus)
+- updateReportState · function · L514-L517 — updateReportState = (f: Finding, next: FindingReportState)
+- applyBulkStatus · function · L542-L545 — applyBulkStatus = (next: FindingStatus)
+- applyBulkReportState · function · L546-L549 — applyBulkReportState = (next: FindingReportState)
+- toggleRow · function · L557-L566 — toggleRow = (f: Finding)
+- saveEdit · function · L589-L606 — saveEdit = (f: Finding)
+- deleteFinding · function · L609-L623 — deleteFinding = async (f: Finding)
+- submitDeepen · function · L652-L655 — submitDeepen = ()
+- markRetestStarted · function · L657-L663 — markRetestStarted = async (retest: ActiveFindingRetest)

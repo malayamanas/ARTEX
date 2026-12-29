@@ -1,0 +1,24 @@
+# agent/probe_contract.go
+
+- probeBodyContractInput · struct · L28-L33 — probeBodyContractInput
+- contractAnswer · struct · L36-L41 — contractAnswer
+- contractRow · struct · L43-L48 — contractRow
+- contractOutput · struct · L50-L59 — contractOutput
+- probeBodyContractTool · method · L61-L79 — func (t *ToolSet) probeBodyContractTool() actool.CoreTool
+- contractProbe · struct · L82-L89 — contractProbe
+- runProbeBodyContract · function · L91-L150 — func runProbeBodyContract(ctx context.Context, in probeBodyContractInput) (any, error)
+- baseline · method · L154-L182 — func (c *contractProbe) baseline() error
+- baseChanged · method · L186-L210 — func (c *contractProbe) baseChanged() bool
+- read · method · L212-L214 — func (c *contractProbe) read(a traffic.AccessAnswer, masks ...traffic.ProbeMask) traffic.ProbeSays
+- canSend · method · L218-L227 — func (c *contractProbe) canSend() bool
+- send · method · L231-L240 — func (c *contractProbe) send(what string, x traffic.AccessExchange) (traffic.AccessAnswer, authMatrixAnswer, bool)
+- judge · method · L243-L272 — func (c *contractProbe) judge(answer traffic.AccessAnswer, field string, masks ...traffic.ProbeMask) (result, said string)
+- checkRequired · method · L274-L298 — func (c *contractProbe) checkRequired(row *contractRow)
+- contractValue · function · L301-L313 — func contractValue(kind string) (value any, word string)
+- contractWord · function · L315-L321 — func contractWord() string
+- checkTypes · method · L323-L363 — func (c *contractProbe) checkTypes(row *contractRow)
+- contractSent · struct · L366-L370 — contractSent
+- add · method · L372-L385 — func (c *contractProbe) add(name, kind string) (contractSent, bool)
+- readBoth · method · L389-L392 — func (c *contractProbe) readBoth(a, b contractSent) (traffic.ProbeSays, traffic.ProbeSays)
+- checkCandidates · method · L394-L449 — func (c *contractProbe) checkCandidates(names []string)
+- compare · method · L452-L479 — func (c *contractProbe) compare(sent, control contractSent) (result, said string)

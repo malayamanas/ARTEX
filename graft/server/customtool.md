@@ -1,0 +1,82 @@
+# server/customtool.go
+
+- customToolReq · struct · L50-L59 — customToolReq
+- pgCreateCustomTool · method · L63-L107 — func (s *Server) pgCreateCustomTool(w http.ResponseWriter, r *http.Request)
+- pgUpdateCustomTool · method · L109-L153 — func (s *Server) pgUpdateCustomTool(w http.ResponseWriter, r *http.Request)
+- pgDeleteCustomTool · method · L155-L166 — func (s *Server) pgDeleteCustomTool(w http.ResponseWriter, r *http.Request)
+- testToolReq · struct · L172-L177 — testToolReq
+- pgTestCustomTool · method · L182-L250 — func (s *Server) pgTestCustomTool(w http.ResponseWriter, r *http.Request)
+- testToolRendered · function · L256-L308 — func testToolRendered(kind string, execRaw json.RawMessage, params map[string]any) json.RawMessage
+- testToolAuditExec · function · L313-L352 — func testToolAuditExec(kind string, rawInput, unmaskedExec json.RawMessage, hasStored bool) json.RawMessage
+- builtinToolForCustomKind · function · L354-L365 — func builtinToolForCustomKind(kind string) string
+- gateTestTool · method · L373-L412 — func (s *Server) gateTestTool(ctx context.Context, kind, toolName string, matchInput, auditInput json.RawMessage) (string, bool)
+- detectPython · function · L419-L426 — func detectPython() string
+- pythonInterpreter · method · L430-L435 — func (s *Server) pythonInterpreter() string
+- pyExecCommand · method · L439-L445 — func (s *Server) pyExecCommand(args []string) (string, []string, error)
+- seedPythonInterpreter · method · L449-L457 — func (s *Server) seedPythonInterpreter()
+- commandExec · struct · L461-L464 — commandExec
+- scriptExec · struct · L465-L468 — scriptExec
+- httpExec · struct · L469-L477 — httpExec
+- validateStrictExecKeys · function · L514-L570 — func validateStrictExecKeys(raw json.RawMessage, httpStrict bool) error
+- validateStrictHeadersJSON · function · L572-L610 — func validateStrictHeadersJSON(raw json.RawMessage) error
+- decodeStrictHTTPExec · function · L612-L634 — func decodeStrictHTTPExec(raw json.RawMessage) (httpExec, error)
+- maskToolExec · function · L643-L712 — func maskToolExec(raw json.RawMessage) json.RawMessage
+- unmaskToolExec · function · L721-L790 — func unmaskToolExec(storedKind string, stored json.RawMessage, kind string, in json.RawMessage) (json.RawMessage, error)
+- unmaskHTTPToolExec · function · L792-L850 — func unmaskHTTPToolExec(storedKind string, stored, in json.RawMessage) (json.RawMessage, error)
+- timeoutOr · function · L852-L857 — func timeoutOr(ms, def int) time.Duration
+- customTool · struct · L864-L870 — customTool
+- AcceptsRawInput · method · L873-L876 — func (c *customTool) AcceptsRawInput() bool
+- eligible · method · L878-L886 — func (c *customTool) eligible(agentKey string, noSandbox bool) bool
+- customTools · method · L891-L904 — func (s *Server) customTools() ([]actool.CoreTool, error)
+- buildCustomTool · method · L908-L946 — func (s *Server) buildCustomTool(t *db.Tool) actool.CoreTool
+- missingHTTPPropsOnUpdate · function · L951-L953 — func missingHTTPPropsOnUpdate(kind string, raw json.RawMessage) bool
+- hasSchemaProps · function · L958-L961 — func hasSchemaProps(raw json.RawMessage) bool
+- ensureSchema · function · L964-L979 — func ensureSchema(raw json.RawMessage) map[string]any
+- runCommandTool · method · L983-L1036 — func (s *Server) runCommandTool(ctx context.Context, key string, execRaw json.RawMessage, params map[string]any, tc *actool.ToolContext) (actool.Result, error)
+- commandToolBashInput · function · L1041-L1048 — func commandToolBashInput(cmd string, timeoutMs int) json.RawMessage
+- runScriptTool · method · L1052-L1107 — func (s *Server) runScriptTool(ctx context.Context, key string, execRaw json.RawMessage, params map[string]any, tc *actool.ToolContext) (actool.Result, error)
+- formatSandboxScriptOutput · function · L1113-L1115 — func formatSandboxScriptOutput(resp sandbox.ExecResponse) string
+- execPython · function · L1124-L1172 — func execPython(ctx context.Context, interp, key, code string, params map[string]any, workDir string, sessionEnv []string, timeout time.Duration, priv ExecPrivilege) (string, error)
+- runHTTPTool · method · L1181-L1387 — func (s *Server) runHTTPTool(ctx context.Context, key string, execRaw json.RawMessage, params map[string]any, tc *actool.ToolContext) (actool.Result, error)
+- isPureParamPlaceholder · function · L1392-L1398 — func isPureParamPlaceholder(raw string, params map[string]any) bool
+- httpToolRedaction · function · L1405-L1416 — func httpToolRedaction(spec httpExec, params map[string]any) (secretHeaders []string, redactBody bool)
+- httpToolHasSecrets · function · L1422-L1432 — func httpToolHasSecrets(spec httpExec) bool
+- urlCarriesUserinfo · function · L1439-L1449 — func urlCarriesUserinfo(raw string) bool
+- isURLScheme · function · L1456-L1485 — func isURLScheme(s string) bool
+- urlAuthoritySplit · function · L1490-L1501 — func urlAuthoritySplit(s string) (head, rest string, ok bool)
+- maskURLUserinfoPassword · function · L1511-L1532 — func maskURLUserinfoPassword(raw string) string
+- isPureTemplatePlaceholder · function · L1553-L1555 — func isPureTemplatePlaceholder(v string) bool
+- maskURLQuerySecrets · function · L1559-L1594 — func maskURLQuerySecrets(raw string) string
+- customToolProxyEffectivePort · function · L1604-L1622 — func customToolProxyEffectivePort(u *url.URL) (int, bool)
+- validateHTTPToolProxy · function · L1624-L1661 — func validateHTTPToolProxy(raw string) error
+- customToolProxyGuard · struct · L1663-L1669 — customToolProxyGuard
+- newCustomToolProxyGuard · function · L1671-L1677 — func newCustomToolProxyGuard(s *Server, allowScopedPrivate bool) *customToolProxyGuard
+- allowDialAddr · method · L1679-L1690 — func (g *customToolProxyGuard) allowDialAddr(addr netip.Addr, port int)
+- isAllowedDialAddr · method · L1692-L1698 — func (g *customToolProxyGuard) isAllowedDialAddr(addr netip.Addr, port string) bool
+- allowConfiguredLiteral · method · L1700-L1719 — func (g *customToolProxyGuard) allowConfiguredLiteral(u *url.URL)
+- blockDial · method · L1721-L1735 — func (g *customToolProxyGuard) blockDial(_, address string, _ syscall.RawConn) error
+- validateProxyURL · method · L1737-L1786 — func (g *customToolProxyGuard) validateProxyURL(ctx context.Context, rawProxy string) (*url.URL, error)
+- validateHTTPToolExec · function · L1790-L1800 — func validateHTTPToolExec(e map[string]any) error
+- validateHTTPToolExecSpec · function · L1802-L1820 — func validateHTTPToolExecSpec(spec httpExec) error
+- httpToolSecretOrigin · function · L1824-L1841 — func httpToolSecretOrigin(spec httpExec, rawURL string) (string, error)
+- fixedHTTPOrigin · function · L1846-L1860 — func fixedHTTPOrigin(template string) (string, bool)
+- canonicalOrigin · function · L1864-L1884 — func canonicalOrigin(u *url.URL) (string, error)
+- secretOriginRedirectCheck · function · L1888-L1896 — func secretOriginRedirectCheck(origin string, check func(*http.Request, []*http.Request) error) func(*http.Request, []*http.Request) error
+- assessmentRedirectCheck · function · L1901-L1909 — func assessmentRedirectCheck(check func(*http.Request, []*http.Request) error) func(*http.Request, []*http.Request) error
+- sandboxRedirectCheck · function · L1915-L1926 — func sandboxRedirectCheck(policy func(context.Context) *sandbox.EgressPolicy, check func(*http.Request, []*http.Request) error) func(*http.Request, []*http.Request) error
+- sandboxHTTPTransport · function · L1948-L1950 — func sandboxHTTPTransport(tr *http.Transport, policy func(context.Context) *sandbox.EgressPolicy, proxyDial func(ctx context.Context, network, addr, at string) (net.Conn, error)) *http.Transport
+- sandboxHTTPTransportVia · function · L1955-L1980 — func sandboxHTTPTransportVia(tr *http.Transport, policy func(context.Context) *sandbox.EgressPolicy, hop string, proxyDial func(ctx context.Context, network, addr, at string) (net.Conn, error)) *http.Transport
+- httpToolTransport · method · L1991-L1993 — func (s *Server) httpToolTransport(ctx context.Context, key string, proxy httpToolProxy) (*http.Transport, bool)
+- httpToolTransportWithGuard · method · L1995-L2036 — func (s *Server) httpToolTransportWithGuard(ctx context.Context, key string, proxy httpToolProxy, proxyGuard *customToolProxyGuard) (*http.Transport, bool)
+- httpToolProxy · struct · L2040-L2045 — httpToolProxy
+- customToolRecordingTaskID · function · L2051-L2072 — func customToolRecordingTaskID(ctx context.Context) string
+- chooseHTTPToolProxy · method · L2082-L2100 — func (s *Server) chooseHTTPToolProxy(spec httpExec) httpToolProxy
+- httpProxyTransport · method · L2104-L2135 — func (s *Server) httpProxyTransport(proxy httpToolProxy) (*http.Transport, bool)
+- gateProxyURL · function · L2140-L2149 — func gateProxyURL(proxy string) string
+- proxyURLString · function · L2154-L2160 — func proxyURLString(s string) string
+- identity · function · L2164-L2164 — func identity(s string) string
+- shellQuote · function · L2167-L2167 — func shellQuote(s string) string
+- renderTemplate · function · L2171-L2198 — func renderTemplate(tmpl string, params map[string]any, quote func(string) string) string
+- valToStr · function · L2201-L2207 — func valToStr(v any) string
+- scalarStr · function · L2210-L2234 — func scalarStr(v any) (string, bool)
+- execScriptInSandbox · function · L2239-L2287 — func execScriptInSandbox(ctx context.Context, key, code string, rawParams []byte, workDir string, timeoutMS int, sessionEnv []string) (sandbox.ExecResponse, error)

@@ -1,0 +1,38 @@
+# web/src/lib/chunked-upload.ts
+
+- UploadFileStatus · type · L9-L9 — type UploadFileStatus = "pending" | "uploading" | "paused" | "completed" | "failed" | "cancelled";
+- FileUploadProgress · interface · L11-L19 — interface FileUploadProgress
+- UploadProgress · interface · L21-L27 — interface UploadProgress
+- UploadOptions · interface · L29-L39 — interface UploadOptions
+- ChunkUploadTarget · type · L41-L43 — type ChunkUploadTarget = | { target: "chat"; scope: "task" | "session" | "staging"; id: string } | { target: "workspace"; path: string };
+- InitResponse · interface · L45-L50 — interface InitResponse
+- clampUploadConcurrency · function · L52-L57 — function clampUploadConcurrency(value?: number): number
+- shouldUseChunkedUpload · function · L59-L64 — function shouldUseChunkedUpload(files: readonly File[], threshold = DEFAULT_CHUNKED_UPLOAD_THRESHOLD): boolean
+- UploadCancelledError · class · L66-L71 — class UploadCancelledError extends Error
+- constructor · method · L67-L70 — constructor(message = "Upload cancelled")
+- UploadController · class · L76-L133 — class UploadController
+- paused · method · L82-L84 — get paused(): boolean
+- cancelled · method · L86-L88 — get cancelled(): boolean
+- signal · method · L90-L92 — get signal(): AbortSignal
+- pause · method · L94-L97 — pause(): void
+- resume · method · L99-L104 — resume(): void
+- cancel · method · L106-L113 — cancel(): void
+- waitIfPaused · method · L115-L132 — async waitIfPaused(signal?: AbortSignal): Promise<void>
+- onResume · function · L119-L122 — onResume = ()
+- onAbort · function · L123-L127 — onAbort = ()
+- isRetryableStatus · function · L135-L137 — function isRetryableStatus(status: number): boolean
+- sleep · function · L139-L156 — function sleep(ms: number, signal?: AbortSignal): Promise<void>
+- onAbort · function · L150-L153 — onAbort = ()
+- combineSignals · function · L158-L170 — function combineSignals(a?: AbortSignal, b?: AbortSignal): AbortSignal | undefined
+- forward · function · L162-L164 — forward = (src: AbortSignal)
+- initSession · function · L172-L205 — async function initSession( target: ChunkUploadTarget, file: File, chunkSize: number, signal?: AbortSignal, ): Promise<InitResponse>
+- cancelSessionBestEffort · function · L209-L219 — async function cancelSessionBestEffort(uploadId: string): Promise<void>
+- uploadFilesChunked · function · L225-L531 — async function uploadFilesChunked<T = Record<string, unknown>>( target: ChunkUploadTarget, files: File[], options: UploadOptions = {}, ): Promise<T[]>
+- emitProgress · function · L255-L266 — emitProgress = ()
+- scheduleRequest · function · L271-L289 — scheduleRequest = async <R>(fn: () => Promise<R>): Promise<R>
+- ChunkTask · interface · L313-L318 — interface ChunkTask
+- awaitDependency · function · L361-L383 — awaitDependency = async (depPromise: Promise<void>)
+- onAbort · function · L370-L370 — onAbort = ()
+- completeFile · function · L385-L410 — completeFile = async (fileIndex: number)
+- uploadChunkWithRetry · function · L416-L467 — uploadChunkWithRetry = async (task: ChunkTask)
+- runWorker · function · L469-L495 — runWorker = async ()

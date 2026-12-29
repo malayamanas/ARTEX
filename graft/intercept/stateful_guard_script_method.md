@@ -1,0 +1,29 @@
+# intercept/stateful_guard_script_method.go
+
+- scriptPositionalMethodMutating · function · L47-L64 — func scriptPositionalMethodMutating(text string) bool
+- scriptPositionalMethodMutatingShallow · function · L79-L84 — func scriptPositionalMethodMutatingShallow(text string) bool
+- shellUnescapedQuotes · function · L91-L110 — func shellUnescapedQuotes(text string) string
+- urlopenBodyMutating · function · L119-L143 — func urlopenBodyMutating(text string, idx *statementIndex) bool
+- requestConstructorBodyMutating · function · L151-L186 — func requestConstructorBodyMutating(text string, idx *statementIndex) bool
+- splitCallArgs · function · L198-L248 — func splitCallArgs(text string, open int) []string
+- stripArgComments · function · L261-L320 — func stripArgComments(arg string) string
+- positionalBodyMutating · function · L330-L352 — func positionalBodyMutating(text, blanked string, callStart int, first, second string, bindings []requestBinding) bool
+- callQualifier · function · L357-L371 — func callQualifier(text string, callStart int) string
+- constructorKind · function · L379-L441 — func constructorKind(blanked, qualifier string, callStart int, bindings []requestBinding) string
+- requestBinding · struct · L449-L455 — requestBinding
+- bareRequestBindings · function · L465-L497 — func bareRequestBindings(blanked string) []requestBinding
+- codeLine · struct · L501-L506 — codeLine
+- codeLines · function · L508-L531 — func codeLines(blanked string) []codeLine
+- bindingScope · function · L539-L569 — func bindingScope(blanked string, lines []codeLine, pos int) (scopeEnd int, uncertain bool)
+- sameLineSuiteHeader · function · L573-L581 — func sameLineSuiteHeader(prefix string) bool
+- isScopeHeader · function · L585-L589 — func isScopeHeader(trimmed string) bool
+- importIsModuleLevel · function · L600-L608 — func importIsModuleLevel(blanked string, pos int) bool
+- blankCommentsAndStrings · function · L615-L672 — func blankCommentsAndStrings(text string) string
+- aliasImported · function · L674-L683 — func aliasImported(text string, re *regexp.Regexp, name string) bool
+- isNoBodyValue · function · L690-L692 — func isNoBodyValue(value string) bool
+- isQuotedLiteral · function · L696-L702 — func isQuotedLiteral(arg string) bool
+- isQuotedURL · function · L704-L711 — func isQuotedURL(arg string) bool
+- isLiteralBody · function · L716-L721 — func isLiteralBody(arg string) bool
+- argName · function · L725-L734 — func argName(arg string) string
+- isURLLikeArg · function · L736-L745 — func isURLLikeArg(arg string) bool
+- isBodyLikeArg · function · L747-L756 — func isBodyLikeArg(arg string) bool

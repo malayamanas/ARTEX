@@ -1,0 +1,58 @@
+# server/stall_escalation_test.go
+
+- stallCall · struct · L27-L30 — stallCall
+- stallModel · struct · L33-L40 — stallModel
+- ServeHTTP · method · L42-L60 — func (m *stallModel) ServeHTTP(w http.ResponseWriter, r *http.Request)
+- failWith · method · L62-L66 — func (m *stallModel) failWith(fn func(w http.ResponseWriter, r *http.Request) bool)
+- take · method · L69-L75 — func (m *stallModel) take() []stallCall
+- stallHTTPError · function · L77-L84 — func stallHTTPError(status int, body string) func(http.ResponseWriter, *http.Request) bool
+- stallLab · struct · L88-L92 — stallLab
+- newStallLab · function · L96-L99 — func newStallLab(t *testing.T, edit func(l *stallLab, opts *db.TaskCreateOptions)) *stallLab
+- newStallLabWithManager · function · L104-L146 — func newStallLabWithManager(t *testing.T, beforeNew func(*Manager, *testing.T), edit func(l *stallLab, opts *db.TaskCreateOptions)) *stallLab
+- intent · method · L148-L159 — func (l *stallLab) intent(t *testing.T) *db.Node
+- ended · method · L162-L171 — func (l *stallLab) ended(t *testing.T, state string, n int) (last int64)
+- verifiedFact · method · L173-L182 — func (l *stallLab) verifiedFact(t *testing.T, intentID int64)
+- run · method · L185-L189 — func (l *stallLab) run(t *testing.T) (normal, esc int)
+- runIntent · method · L191-L202 — func (l *stallLab) runIntent(t *testing.T, id int64)
+- want · method · L204-L209 — func (l *stallLab) want(t *testing.T, step string, wantNormal, wantEsc int)
+- stallTrace · struct · L211-L214 — stallTrace
+- traces · method · L217-L242 — func (l *stallLab) traces(t *testing.T) []stallTrace
+- wantTraces · method · L244-L256 — func (l *stallLab) wantTraces(t *testing.T, want ...[2]int64) []stallTrace
+- TestStallEscalationAfterDeadEnds · function · L259-L278 — func TestStallEscalationAfterDeadEnds(t *testing.T)
+- on · method · L281-L297 — func (l *stallLab) on(t *testing.T, summary, state string, assets ...int64) *db.Node
+- TestStallEscalationPerHost · function · L300-L368 — func TestStallEscalationPerHost(t *testing.T)
+- next · struct · L303-L306 — next
+- TestStallEscalationHostOfAssets · function · L371-L395 — func TestStallEscalationHostOfAssets(t *testing.T)
+- TestStallEscalationReopenedOnHost · function · L398-L414 — func TestStallEscalationReopenedOnHost(t *testing.T)
+- TestStallEscalationThreshold · function · L416-L427 — func TestStallEscalationThreshold(t *testing.T)
+- TestStallEscalationSetting · function · L429-L463 — func TestStallEscalationSetting(t *testing.T)
+- TestStallEscalationTaskWithoutOrigin · function · L466-L476 — func TestStallEscalationTaskWithoutOrigin(t *testing.T)
+- TestStallEscalationNumericName · function · L479-L489 — func TestStallEscalationNumericName(t *testing.T)
+- TestStallEscalationCannotStart · function · L493-L549 — func TestStallEscalationCannotStart(t *testing.T)
+- TestStallEscalationFallsBack · function · L553-L601 — func TestStallEscalationFallsBack(t *testing.T)
+- TestStallEscalationRerunAfterFallback · function · L605-L630 — func TestStallEscalationRerunAfterFallback(t *testing.T)
+- escalated · method · L633-L641 — func (l *stallLab) escalated(t *testing.T) context.Context
+- worker · method · L643-L645 — func (l *stallLab) worker() *taskLLMRuntime
+- stallRequest · function · L647-L649 — func stallRequest() llm.CompletionRequest
+- drainStream · function · L651-L661 — func drainStream(r *taskLLMRuntime, ctx context.Context) (text string, err error)
+- TestStallEscalationStream · function · L666-L708 — func TestStallEscalationStream(t *testing.T)
+- TestStallEscalationStreamCommittedQuotaNoReplay · function · L713-L879 — func TestStallEscalationStreamCommittedQuotaNoReplay(t *testing.T)
+- TestStallEscalationKeepsProfileWhenCancelled · function · L882-L897 — func TestStallEscalationKeepsProfileWhenCancelled(t *testing.T)
+- TestStallEscalationSelection · function · L901-L907 — func TestStallEscalationSelection(t *testing.T)
+- TestStallEscalationProfileDeletedDuringRun · function · L909-L923 — func TestStallEscalationProfileDeletedDuringRun(t *testing.T)
+- TestStallEscalationConcurrentFailures · function · L926-L949 — func TestStallEscalationConcurrentFailures(t *testing.T)
+- TestStallEscalationExhaustedChainStops · function · L952-L969 — func TestStallEscalationExhaustedChainStops(t *testing.T)
+- TestStallEscalationBeatsBindingAndPin · function · L972-L992 — func TestStallEscalationBeatsBindingAndPin(t *testing.T)
+- TestStallEscalationLeavesPlanner · function · L995-L1007 — func TestStallEscalationLeavesPlanner(t *testing.T)
+- TestStallEscalationUsage · function · L1011-L1023 — func TestStallEscalationUsage(t *testing.T)
+- TestStallEscalationOutputCap · function · L1027-L1051 — func TestStallEscalationOutputCap(t *testing.T)
+- TestStallEscalationReopenedIntent · function · L1056-L1114 — func TestStallEscalationReopenedIntent(t *testing.T)
+- TestCreateTaskEscalationProfile · function · L1117-L1151 — func TestCreateTaskEscalationProfile(t *testing.T)
+- planner · method · L1153-L1153 — func (l *stallLab) planner() *agent.Planner
+- stalledRounds · method · L1156-L1168 — func (l *stallLab) stalledRounds(t *testing.T, n int)
+- TestPlannerEscalationInLoop · function · L1172-L1211 — func TestPlannerEscalationInLoop(t *testing.T)
+- TestPlannerEscalationState · function · L1213-L1277 — func TestPlannerEscalationState(t *testing.T)
+- TestPlannerEscalationBinding · function · L1280-L1296 — func TestPlannerEscalationBinding(t *testing.T)
+- TestStallEscalationOffReadsNothing · function · L1299-L1307 — func TestStallEscalationOffReadsNothing(t *testing.T)
+- TestPlannerEscalationReassessment · function · L1311-L1356 — func TestPlannerEscalationReassessment(t *testing.T)
+- TestPlannerEscalationLeavesCompaction · function · L1360-L1396 — func TestPlannerEscalationLeavesCompaction(t *testing.T)

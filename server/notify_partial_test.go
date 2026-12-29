@@ -66,7 +66,7 @@ func TestNotifyEmailWithRejectedRecipient(t *testing.T) {
 		"name": "mail",
 		"kind": notify.KindEmail,
 		"config": map[string]any{
-			"host": "127.0.0.1", "port": port, "from": "artex@example.com",
+			"host": "127.0.0.1", "port": port, "from": "purplespider@example.com",
 			"to": []string{"gone@example.com", "team@example.com"},
 		},
 	})
@@ -101,7 +101,7 @@ func TestNotifyRecordsUnstorableErrorText(t *testing.T) {
 	mail := f.createChannel(t, map[string]any{
 		"name": "NUL in an address", "kind": notify.KindEmail,
 		"config": map[string]any{
-			"host": "127.0.0.1", "port": port, "from": "artex@example.com",
+			"host": "127.0.0.1", "port": port, "from": "purplespider@example.com",
 			"to": []string{"gone\x00@example.com", "team@example.com"},
 		},
 	})

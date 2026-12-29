@@ -1,0 +1,21 @@
+# server/jepa_test.go
+
+- fakeWorldModel · struct · L32-L35 — fakeWorldModel
+- ServeHTTP · method · L37-L59 — func (f *fakeWorldModel) ServeHTTP(w http.ResponseWriter, r *http.Request)
+- testJepaLink · function · L63-L77 — func testJepaLink(t *testing.T, svc *fakeWorldModel) *jepaLink
+- remember · method · L79-L81 — func (l *jepaLink) remember(task int64, host string, asset int64)
+- TestJepaHost · function · L83-L103 — func TestJepaHost(t *testing.T)
+- TestJepaHintTextHoldsTypedValuesOnly · function · L107-L139 — func TestJepaHintTextHoldsTypedValuesOnly(t *testing.T)
+- TestJepaHoldMessage · function · L143-L159 — func TestJepaHoldMessage(t *testing.T)
+- TestOpenJepaDirIsOwnerOnly · function · L163-L210 — func TestOpenJepaDirIsOwnerOnly(t *testing.T)
+- TestOpenJepaDirRefusesAnotherOwner · function · L215-L256 — func TestOpenJepaDirRefusesAnotherOwner(t *testing.T)
+- TestJepaObservedFeedsTheEngine · function · L262-L336 — func TestJepaObservedFeedsTheEngine(t *testing.T)
+- TestJepaAdviceReadsWebFetchOnly · function · L341-L402 — func TestJepaAdviceReadsWebFetchOnly(t *testing.T)
+- TestNewManagerRefusesAnUnreadableJepaMode · function · L406-L416 — func TestNewManagerRefusesAnUnreadableJepaMode(t *testing.T)
+- jepaTestManager · function · L421-L460 — func jepaTestManager(t *testing.T, mode string) (*Manager, *Task, int64, int64)
+- jepaTestSignal · function · L462-L467 — func jepaTestSignal(task, asset int64, n int) jepa.Signal
+- jepaHintCount · function · L469-L477 — func jepaHintCount(t *testing.T, m *Manager, task *Task) int
+- getTaskJepa · function · L479-L492 — func getTaskJepa(t *testing.T, s *Server, id string) (int, taskJepaResponse, string)
+- TestJepaSignalBecomesAnAdvisoryHintPG · function · L497-L595 — func TestJepaSignalBecomesAnAdvisoryHintPG(t *testing.T)
+- TestJepaShadowModeOnlyKeepsTheLedgerPG · function · L599-L615 — func TestJepaShadowModeOnlyKeepsTheLedgerPG(t *testing.T)
+- TestJepaIsOffByDefaultPG · function · L618-L632 — func TestJepaIsOffByDefaultPG(t *testing.T)

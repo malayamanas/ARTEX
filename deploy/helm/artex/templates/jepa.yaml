@@ -1,11 +1,11 @@
 {{/* Pod of the Job that downloads jepa.weights. */}}
-{{- define "artex.jepaFetchPod" -}}
-{{- $full := include "artex.fullname" . -}}
+{{- define "purplespider.jepaFetchPod" -}}
+{{- $full := include "purplespider.fullname" . -}}
 metadata:
   labels:
-    {{- include "artex.labels" (list . "jepa-fetch") | nindent 4 }}
+    {{- include "purplespider.labels" (list . "jepa-fetch") | nindent 4 }}
 spec:
-  {{- with include "artex.pullSecrets" . }}{{ . | nindent 2 }}{{ end }}
+  {{- with include "purplespider.pullSecrets" . }}{{ . | nindent 2 }}{{ end }}
   restartPolicy: Never
   serviceAccountName: {{ $full }}-jepa
   automountServiceAccountToken: false
@@ -25,10 +25,10 @@ spec:
         - topologyKey: kubernetes.io/hostname
           labelSelector:
             matchLabels:
-              {{- include "artex.selector" (list . "panel") | nindent 14 }}
+              {{- include "purplespider.selector" (list . "panel") | nindent 14 }}
   containers:
     - name: fetch
-      image: {{ include "artex.image" (list . .Values.images.jepa) | quote }}
+      image: {{ include "purplespider.image" (list . .Values.images.jepa) | quote }}
       imagePullPolicy: {{ .Values.images.pullPolicy }}
       # https only, redirects included, at most 512 MiB, and the file is
       # installed only once its SHA-256 matches. A checkpoint that is already
@@ -63,8 +63,8 @@ spec:
 {{- end -}}
 
 {{- if .Values.jepa.enabled }}
-{{- $full := include "artex.fullname" . }}
-{{- $weights := include "artex.jepaWeights" . }}
+{{- $full := include "purplespider.fullname" . }}
+{{- $weights := include "purplespider.jepaWeights" . }}
 # Optional world model sidecar (docs/jepa.md). Only the panel calls it; it
 # calls nothing, the Kubernetes API included.
 apiVersion: v1
@@ -72,7 +72,7 @@ kind: ServiceAccount
 metadata:
   name: {{ $full }}-jepa
   labels:
-    {{- include "artex.labels" (list . "jepa") | nindent 4 }}
+    {{- include "purplespider.labels" (list . "jepa") | nindent 4 }}
 automountServiceAccountToken: false
 ---
 apiVersion: v1
@@ -80,11 +80,11 @@ kind: Service
 metadata:
   name: {{ $full }}-jepa
   labels:
-    {{- include "artex.labels" (list . "jepa") | nindent 4 }}
+    {{- include "purplespider.labels" (list . "jepa") | nindent 4 }}
 spec:
   type: ClusterIP
   selector:
-    {{- include "artex.selector" (list . "jepa") | nindent 4 }}
+    {{- include "purplespider.selector" (list . "jepa") | nindent 4 }}
   ports:
     - name: http
       port: 8790
@@ -95,7 +95,7 @@ kind: Deployment
 metadata:
   name: {{ $full }}-jepa
   labels:
-    {{- include "artex.labels" (list . "jepa") | nindent 4 }}
+    {{- include "purplespider.labels" (list . "jepa") | nindent 4 }}
 spec:
   # The checkpoint volume may be ReadWriteOnce: never two pods at once.
   replicas: 1
@@ -103,13 +103,13 @@ spec:
     type: Recreate
   selector:
     matchLabels:
-      {{- include "artex.selector" (list . "jepa") | nindent 6 }}
+      {{- include "purplespider.selector" (list . "jepa") | nindent 6 }}
   template:
     metadata:
       labels:
-        {{- include "artex.labels" (list . "jepa") | nindent 8 }}
+        {{- include "purplespider.labels" (list . "jepa") | nindent 8 }}
     spec:
-      {{- with include "artex.pullSecrets" . }}{{ . | nindent 6 }}{{ end }}
+      {{- with include "purplespider.pullSecrets" . }}{{ . | nindent 6 }}{{ end }}
       serviceAccountName: {{ $full }}-jepa
       automountServiceAccountToken: false
       enableServiceLinks: false
@@ -131,14 +131,14 @@ spec:
             - topologyKey: kubernetes.io/hostname
               labelSelector:
                 matchLabels:
-                  {{- include "artex.selector" (list . "panel") | nindent 18 }}
+                  {{- include "purplespider.selector" (list . "panel") | nindent 18 }}
       {{- if $weights }}
       # jepa.weights: the Job below installs the checkpoint. The sidecar never
       # downloads anything: this only waits for the file, so that the service
       # starts with the weights loaded.
       initContainers:
         - name: wait-for-weights
-          image: {{ include "artex.image" (list . .Values.images.jepa) | quote }}
+          image: {{ include "purplespider.image" (list . .Values.images.jepa) | quote }}
           imagePullPolicy: {{ .Values.images.pullPolicy }}
           command: ["sh", "-c", "until [ -f /data/jepa/model.safetensors ]; do sleep 2; done"]
           securityContext:
@@ -160,14 +160,14 @@ spec:
       {{- end }}
       containers:
         - name: jepa
-          image: {{ include "artex.image" (list . .Values.images.jepa) | quote }}
+          image: {{ include "purplespider.image" (list . .Values.images.jepa) | quote }}
           imagePullPolicy: {{ .Values.images.pullPolicy }}
           env:
-            - name: ARTEX_JEPA_TOKEN
+            - name: PURPLESPIDER_JEPA_TOKEN
               valueFrom:
                 secretKeyRef:
-                  name: {{ include "artex.secretName" . }}
-                  key: ARTEX_JEPA_TOKEN
+                  name: {{ include "purplespider.secretName" . }}
+                  key: PURPLESPIDER_JEPA_TOKEN
           ports:
             - name: http
               containerPort: 8790
@@ -203,7 +203,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: {{ $full }}-jepa
   labels:
-    {{- include "artex.labels" (list . "jepa") | nindent 4 }}
+    {{- include "purplespider.labels" (list . "jepa") | nindent 4 }}
   annotations:
     helm.sh/resource-policy: keep
 spec:
@@ -224,12 +224,12 @@ spec:
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: {{ $full }}-jepa-fetch-{{ include "artex.jepaFetchPod" . | sha256sum | trunc 8 }}
+  name: {{ $full }}-jepa-fetch-{{ include "purplespider.jepaFetchPod" . | sha256sum | trunc 8 }}
   labels:
-    {{- include "artex.labels" (list . "jepa-fetch") | nindent 4 }}
+    {{- include "purplespider.labels" (list . "jepa-fetch") | nindent 4 }}
 spec:
   backoffLimit: 3
   template:
-    {{- include "artex.jepaFetchPod" . | nindent 4 }}
+    {{- include "purplespider.jepaFetchPod" . | nindent 4 }}
 {{- end }}
 {{- end }}

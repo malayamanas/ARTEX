@@ -1,5 +1,22 @@
 const TOKEN_KEY = "purplespider_token";
+// Pre-rebrand token key. A session issued under the old brand no longer
+// validates (its JWT subject is the old break-glass name), so the stored value
+// is dead weight: clear it on load and on every logout so no stale credential
+// lingers in localStorage or the cookie jar.
+const LEGACY_TOKEN_KEY = "artex_token";
 const COOKIE_MAX_AGE = 7 * 24 * 60 * 60; // 7 days (seconds)
+
+// clearLegacyToken removes the pre-rebrand token and its route-guard cookie.
+function clearLegacyToken(): void {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.removeItem(LEGACY_TOKEN_KEY);
+  } catch {
+    // Storage can be blocked; the cookie is cleared regardless.
+  }
+  const secure = window.location.protocol === "https:" ? "; Secure" : "";
+  document.cookie = `${LEGACY_TOKEN_KEY}=; path=/; max-age=0; SameSite=Lax${secure}`;
+}
 
 export interface CurrentUser {
   id: string;
@@ -23,12 +40,14 @@ export function clearSession(): void {
   if (typeof window === "undefined") return;
   localStorage.removeItem(TOKEN_KEY);
   clearTokenCookie();
+  clearLegacyToken();
   window.location.href = "/login";
 }
 
 export const auth = {
   getToken(): string | null {
     if (typeof window === "undefined") return null;
+    clearLegacyToken();
     // Mock demo: no real login; return a fake token so the route guard allows going straight into the main UI.
     return localStorage.getItem(TOKEN_KEY) ?? (process.env.NEXT_PUBLIC_MOCK === "1" ? "mock-demo" : null);
   },
@@ -46,6 +65,7 @@ export const auth = {
   clearToken(): void {
     localStorage.removeItem(TOKEN_KEY);
     clearTokenCookie();
+    clearLegacyToken();
   },
 
   // Parse the current user from the JWT payload's sub field; display only, no signature verification.

@@ -1,0 +1,54 @@
+# db/findings.go
+
+- ResolveFindingName · function · L26-L34 — func ResolveFindingName(name, summary, vulnclass string) string
+- firstNonEmptyLine · function · L36-L43 — func firstNonEmptyLine(s string) string
+- cleanFindingTitle · function · L45-L68 — func cleanFindingTitle(s string, maxRunes int) string
+- DBFinding · struct · L72-L100 — DBFinding
+- FindingStatuses · function · L128-L130 — func FindingStatuses() []string
+- ValidFindingStatus · function · L133-L135 — func ValidFindingStatus(s string) bool
+- ValidFindingReportState · function · L149-L156 — func ValidFindingReportState(s string) bool
+- ValidSeverity · function · L167-L173 — func ValidSeverity(s string) bool
+- NormalizeSeverity · function · L178-L192 — func NormalizeSeverity(s string) string
+- normalizedSeveritySQL · function · L196-L199 — func normalizedSeveritySQL(column string) string
+- severityRankSQL · function · L201-L203 — func severityRankSQL(column string) string
+- AddFinding · method · L208-L229 — func (d *DB) AddFinding(taskID, nodeID int64, vulnclass, name, severity, summary, evidence, worker string, assetIDs []int64) (int64, error)
+- scanFindings · function · L241-L259 — func scanFindings(rows interface { Next() bool Scan(...any) error Err() error }) ([]*DBFinding, error)
+- ListFindings · method · L263-L278 — func (d *DB) ListFindings(limit int) ([]*DBFinding, error)
+- FindingFilter · struct · L283-L315 — FindingFilter
+- where · method · L325-L416 — func (f FindingFilter) where() (string, []any)
+- ListFindingsPage · method · L420-L458 — func (d *DB) ListFindingsPage(f FindingFilter, page, pageSize int) ([]*DBFinding, int, error)
+- ListFindingsFiltered · method · L462-L483 — func (d *DB) ListFindingsFiltered(f FindingFilter, limit int) ([]*DBFinding, error)
+- orderBy · method · L486-L492 — func (f FindingFilter) orderBy() string
+- FindingGroup · struct · L497-L508 — FindingGroup
+- ListFindingGroups · method · L513-L577 — func (d *DB) ListFindingGroups(f FindingFilter, page, pageSize int) ([]FindingGroup, int, int, error)
+- AddFindingFollowUpIntent · method · L588-L680 — func (s *ExplorationStore) AddFindingFollowUpIntent(findingID, findingNodeID int64, description string, audit Activity) (int64, Activity, error)
+- ListFindingsForExport · method · L688-L738 — func (d *DB) ListFindingsForExport(f FindingFilter, ids []int64) ([]*DBFinding, error)
+- FindingStats · struct · L743-L754 — FindingStats
+- FindingTaskOption · struct · L760-L765 — FindingTaskOption
+- FindingStats · method · L769-L771 — func (d *DB) FindingStats() (*FindingStats, error)
+- FindingStatsForCompany · method · L777-L785 — func (d *DB) FindingStatsForCompany(company string) (*FindingStats, error)
+- findingStats · function · L787-L884 — func findingStats(tx *sql.Tx, f FindingFilter) (*FindingStats, error)
+- archivedFindingTaskOptions · function · L888-L908 — func archivedFindingTaskOptions(tx *sql.Tx) ([]FindingTaskOption, error)
+- mergeArchivedFindingTaskOptions · function · L912-L929 — func mergeArchivedFindingTaskOptions(live, archived []FindingTaskOption) []FindingTaskOption
+- GetFinding · method · L934-L936 — func (d *DB) GetFinding(id int64) (*DBFinding, error)
+- GetFindingContext · method · L939-L961 — func (d *DB) GetFindingContext(ctx context.Context, id int64) (*DBFinding, error)
+- DeleteFinding · method · L968-L989 — func (d *DB) DeleteFinding(id int64) (n int64, err error)
+- DeleteFindingsByTask · method · L994-L1000 — func (d *DB) DeleteFindingsByTask(taskID int64) (int64, error)
+- SetFindingStatus · method · L1012-L1043 — func (d *DB) SetFindingStatus(id int64, status string) (int64, error)
+- SetFindingReportState · method · L1049-L1055 — func (d *DB) SetFindingReportState(id int64, state string) (int64, error)
+- FindingReportStateBatchResult · struct · L1058-L1063 — FindingReportStateBatchResult
+- SetFindingReportStates · method · L1069-L1085 — func (d *DB) SetFindingReportStates(ctx context.Context, ids []int64, state string) ([]FindingReportStateBatchResult, error)
+- setFindingReportStateTx · function · L1087-L1112 — func setFindingReportStateTx(ctx context.Context, tx *sql.Tx, id int64, state string) (from string, found bool, changed bool, err error)
+- SetFindingReportByNodeID · method · L1117-L1119 — func (d *DB) SetFindingReportByNodeID(nodeID int64, report string) (int64, error)
+- FindingPatch · struct · L1122-L1135 — FindingPatch
+- PatchFinding · method · L1144-L1232 — func (d *DB) PatchFinding(ctx context.Context, id int64, p FindingPatch) (from string, found bool, notified bool, err error)
+- withTx · method · L1234-L1244 — func (d *DB) withTx(ctx context.Context, fn func(*sql.Tx) error) error
+- setFindingColTx · function · L1251-L1262 — func setFindingColTx(ctx context.Context, tx *sql.Tx, id int64, nodeID sql.NullInt64, col, val string) error
+- setFindingCVSSVectorTx · function · L1266-L1277 — func setFindingCVSSVectorTx(ctx context.Context, tx *sql.Tx, id int64, nodeID sql.NullInt64, vector string) error
+- SetFindingSeverity · method · L1281-L1287 — func (d *DB) SetFindingSeverity(id int64, severity string) (int64, error)
+- FindingMeta · struct · L1296-L1303 — FindingMeta
+- FindingQuality · struct · L1312-L1323 — FindingQuality
+- ReportStale · method · L1328-L1330 — func (q FindingQuality) ReportStale() bool
+- FindingMetaByNodeID · method · L1335-L1337 — func (a *AssetStore) FindingMetaByNodeID(taskID int64) (map[int64]FindingMeta, error)
+- FindingMetaByNodeID · method · L1343-L1366 — func (d *DB) FindingMetaByNodeID(taskID int64) (map[int64]FindingMeta, error)
+- FindingQualityByNodeID · method · L1381-L1408 — func (d *DB) FindingQualityByNodeID(taskID int64) (map[int64]FindingQuality, error)

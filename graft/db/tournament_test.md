@@ -1,0 +1,59 @@
+# db/tournament_test.go
+
+- tournamentLab · struct · L19-L24 — tournamentLab
+- newTournamentLab · function · L26-L39 — func newTournamentLab(t *testing.T) *tournamentLab
+- intent · method · L41-L51 — func (l *tournamentLab) intent(t *testing.T, state, origin string, payload map[string]any) int64
+- node · method · L53-L65 — func (l *tournamentLab) node(t *testing.T, kind, state string, payload map[string]any, from int64, rel string) int64
+- get · method · L67-L74 — func (l *tournamentLab) get(t *testing.T, id int64) *Node
+- open · method · L77-L85 — func (l *tournamentLab) open(t *testing.T, n int) (objective int64, branches []int64)
+- finding · method · L88-L99 — func (l *tournamentLab) finding(t *testing.T, intent int64, role, counterevidence string) *RecordedFinding
+- bind · method · L101-L112 — func (l *tournamentLab) bind(t *testing.T, finding int64, role string)
+- states · method · L114-L120 — func (l *tournamentLab) states(t *testing.T, ids ...int64) (states []string)
+- end · method · L123-L129 — func (l *tournamentLab) end(t *testing.T, id int64) (at string)
+- keys · method · L131-L138 — func (l *tournamentLab) keys(t *testing.T, id int64) map[string]any
+- TestOpenTournament · function · L140-L307 — func TestOpenTournament(t *testing.T)
+- TestOneTournamentPerDirection · function · L311-L350 — func TestOneTournamentPerDirection(t *testing.T)
+- TestStalledObjective · function · L352-L418 — func TestStalledObjective(t *testing.T)
+- row · struct · L353-L359 — row
+- TestUntriedCapabilities · function · L420-L494 — func TestUntriedCapabilities(t *testing.T)
+- TestSettleTournamentsEvidence · function · L497-L572 — func TestSettleTournamentsEvidence(t *testing.T)
+- TestSettleTournamentsOldEvidence · function · L576-L607 — func TestSettleTournamentsOldEvidence(t *testing.T)
+- TestBranchReported · function · L611-L653 — func TestBranchReported(t *testing.T)
+- TestBranchReportedAnswersRemarks · function · L657-L696 — func TestBranchReportedAnswersRemarks(t *testing.T)
+- TestBranchReportedAnswersAnOldDoubt · function · L700-L721 — func TestBranchReportedAnswersAnOldDoubt(t *testing.T)
+- TestBranchReportedLeavesTheFindingOfTheWinner · function · L725-L745 — func TestBranchReportedLeavesTheFindingOfTheWinner(t *testing.T)
+- TestDeletedBranchKeepsAKnownFinding · function · L751-L803 — func TestDeletedBranchKeepsAKnownFinding(t *testing.T)
+- TestCancelIntentDeletionSetPreservesReReportedFindings · function · L805-L886 — func TestCancelIntentDeletionSetPreservesReReportedFindings(t *testing.T)
+- branchSQLStep · struct · L888-L893 — branchSQLStep
+- branchSQLState · struct · L895-L901 — branchSQLState
+- branchSQLDriver · struct · L903-L906 — branchSQLDriver
+- openBranchSQLDB · function · L913-L934 — func openBranchSQLDB(t *testing.T, steps []branchSQLStep) (*DB, *branchSQLState)
+- Open · method · L936-L944 — func (d *branchSQLDriver) Open(name string) (driver.Conn, error)
+- branchSQLConn · struct · L946-L946 — branchSQLConn
+- branchSQLTx · struct · L947-L947 — branchSQLTx
+- branchSQLRows · struct · L948-L952 — branchSQLRows
+- Commit · method · L954-L954 — func (*branchSQLTx) Commit() error
+- Rollback · method · L955-L955 — func (*branchSQLTx) Rollback() error
+- Prepare · method · L956-L956 — func (c *branchSQLConn) Prepare(string) (driver.Stmt, error)
+- Close · method · L957-L957 — func (c *branchSQLConn) Close() error
+- Begin · method · L958-L958 — func (c *branchSQLConn) Begin() (driver.Tx, error)
+- BeginTx · method · L959-L961 — func (c *branchSQLConn) BeginTx(context.Context, driver.TxOptions) (driver.Tx, error)
+- CheckNamedValue · method · L962-L962 — func (*branchSQLConn) CheckNamedValue(*driver.NamedValue) error
+- nextStep · method · L964-L982 — func (c *branchSQLConn) nextStep(query string, args []driver.NamedValue) (branchSQLStep, error)
+- QueryContext · method · L984-L990 — func (c *branchSQLConn) QueryContext(_ context.Context, query string, args []driver.NamedValue) (driver.Rows, error)
+- ExecContext · method · L992-L998 — func (c *branchSQLConn) ExecContext(_ context.Context, query string, args []driver.NamedValue) (driver.Result, error)
+- Columns · method · L1000-L1000 — func (r *branchSQLRows) Columns() []string
+- Close · method · L1001-L1001 — func (r *branchSQLRows) Close() error
+- Next · method · L1002-L1009 — func (r *branchSQLRows) Next(dest []driver.Value) error
+- TestBranchReportedTracksProofAttributionEdges · function · L1011-L1125 — func TestBranchReportedTracksProofAttributionEdges(t *testing.T)
+- waitForExplorationGraphLock · function · L1127-L1150 — func waitForExplorationGraphLock(t *testing.T, d *DB, explorationID int64, granted bool, within time.Duration)
+- branchHasReportedMarker · function · L1152-L1164 — func branchHasReportedMarker(payload map[string]any, nodeID int64) bool
+- TestBranchReportedAndCancelIntentConcurrency · function · L1170-L1378 — func TestBranchReportedAndCancelIntentConcurrency(t *testing.T)
+- cancelOutcome · struct · L1171-L1174 — cancelOutcome
+- reportOutcome · struct · L1175-L1178 — reportOutcome
+- TestTournamentQueriesOnANewTask · function · L1382-L1427 — func TestTournamentQueriesOnANewTask(t *testing.T)
+- TestSettleTournamentsGivesUpOnALock · function · L1430-L1463 — func TestSettleTournamentsGivesUpOnALock(t *testing.T)
+- TestSettleTournamentsBlockedBranches · function · L1466-L1508 — func TestSettleTournamentsBlockedBranches(t *testing.T)
+- TestSettleTournaments · function · L1510-L1651 — func TestSettleTournaments(t *testing.T)
+- TestSettleTournamentsTwoGroups · function · L1655-L1688 — func TestSettleTournamentsTwoGroups(t *testing.T)
+- TestSettleTournamentsConcurrently · function · L1692-L1761 — func TestSettleTournamentsConcurrently(t *testing.T)

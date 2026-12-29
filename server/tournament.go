@@ -23,8 +23,8 @@ import (
 // intents like any other (db/tournament.go), so worker slots, budget, scope, approvals
 // and leases apply to them unchanged. Off by default.
 const (
-	HypothesisTournamentEnv  = "ARTEX_HYPOTHESIS_TOURNAMENT"   // off, on (3 branches), 2 or 3
-	HypothesisLLMProfilesEnv = "ARTEX_HYPOTHESIS_LLM_PROFILES" // profile id or exact name per branch, comma separated
+	HypothesisTournamentEnv  = "PURPLESPIDER_HYPOTHESIS_TOURNAMENT"   // off, on (3 branches), 2 or 3
+	HypothesisLLMProfilesEnv = "PURPLESPIDER_HYPOTHESIS_LLM_PROFILES" // profile id or exact name per branch, comma separated
 
 	tournamentTimeout = 10 * time.Second
 )

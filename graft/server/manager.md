@@ -1,0 +1,159 @@
+# server/manager.go
+
+- Task · struct · L40-L138 — Task
+- taskLifecycleState · struct · L144-L160 — taskLifecycleState
+- installMirroredStopCleanup · method · L165-L169 — func (t *Task) installMirroredStopCleanup() uint64
+- mirroredStopCleanupOwed · method · L176-L178 — func (t *Task) mirroredStopCleanupOwed() bool
+- dischargeMirroredStopCleanup · method · L182-L186 — func (t *Task) dischargeMirroredStopCleanup(token uint64)
+- supersedeMirroredStopCleanup · method · L193-L195 — func (t *Task) supersedeMirroredStopCleanup()
+- lifecycleSnapshot · method · L197-L204 — func (t *Task) lifecycleSnapshot() taskLifecycleState
+- goalSnapshot · method · L208-L212 — func (t *Task) goalSnapshot() string
+- setGoal · method · L214-L218 — func (t *Task) setGoal(goal string)
+- lifecycleSnapshotLocked · method · L220-L238 — func (t *Task) lifecycleSnapshotLocked() taskLifecycleState
+- updateLifecycle · method · L240-L264 — func (t *Task) updateLifecycle(update func(*taskLifecycleState))
+- taskLLMState · struct · L266-L274 — taskLLMState
+- cloneInt64Ptr · function · L276-L282 — func cloneInt64Ptr(value *int64) *int64
+- llmStateSnapshot · method · L284-L296 — func (t *Task) llmStateSnapshot() taskLLMState
+- nextRotatedProfile · method · L302-L314 — func (t *Task) nextRotatedProfile() (int64, bool)
+- setLLMState · method · L316-L332 — func (t *Task) setLLMState(profileID, activeID *int64, profileIDs []int64, revision int64, state, reason string, rotate ...bool) bool
+- DeleteTaskOptions · struct · L336-L342 — DeleteTaskOptions
+- DeleteTaskResult · struct · L345-L354 — DeleteTaskResult
+- Manager · struct · L358-L443 — Manager
+- SetTerminalHook · method · L447-L451 — func (m *Manager) SetTerminalHook(fn func(taskID string))
+- notifyTerminal · method · L453-L460 — func (m *Manager) notifyTerminal(taskID string)
+- ConcurrencyLimit · method · L527-L539 — func (m *Manager) ConcurrencyLimit() (enabled bool, limit int)
+- SetConcurrency · method · L542-L545 — func (m *Manager) SetConcurrency(enabled bool, limit int) error
+- Workers · method · L549-L559 — func (m *Manager) Workers() int
+- SetWorkers · method · L562-L567 — func (m *Manager) SetWorkers(n int) error
+- Enrich · method · L570-L570 — func (m *Manager) Enrich() *enrich.Engine
+- NewManager · function · L574-L796 — func NewManager(dir, proxyAddr string) (*Manager, error)
+- TrafficEnabled · method · L801-L805 — func (m *Manager) TrafficEnabled() bool
+- constraintPolicyStart · method · L807-L812 — func (m *Manager) constraintPolicyStart(taskID string) pgdb.ConstraintPolicySnapshot
+- SetTrafficEnabled · method · L818-L820 — func (m *Manager) SetTrafficEnabled(on bool) (browserSync string, err error)
+- LLMRecordEnabled · method · L825-L829 — func (m *Manager) LLMRecordEnabled() bool
+- NoaCompactionEnabled · method · L834-L836 — func (m *Manager) NoaCompactionEnabled() bool
+- LLMPoolEnabled · method · L841-L846 — func (m *Manager) LLMPoolEnabled() bool
+- SetLLMPoolEnabled · method · L850-L850 — func (m *Manager) SetLLMPoolEnabled(on bool) error
+- LLMPoolBindFallback · method · L855-L860 — func (m *Manager) LLMPoolBindFallback() bool
+- WebSearch · method · L867-L875 — func (m *Manager) WebSearch() (on bool, backend, braveKey, tavilyKey, keenableKey, proxy string)
+- WebSearchOpts · method · L880-L893 — func (m *Manager) WebSearchOpts() agent.WebSearchOpts
+- deepSeekSearchCreds · method · L902-L908 — func (m *Manager) deepSeekSearchCreds() (baseURL, apiKey, model string)
+- SetWebSearch · method · L914-L920 — func (m *Manager) SetWebSearch(on bool, backend string, braveKey, tavilyKey, keenableKey, proxy *string) error
+- settingsUpdate · struct · L925-L939 — settingsUpdate
+- saveSettings · method · L949-L1029 — func (m *Manager) saveSettings(ctx context.Context, u settingsUpdate) (browserSync string, err error)
+- setIfPresent · function · L1031-L1035 — func setIfPresent[T any](dst, v *T)
+- syncBrowserMCPProxy · method · L1049-L1093 — func (m *Manager) syncBrowserMCPProxy() (synced bool, err error)
+- browserSyncResult · function · L1096-L1104 — func browserSyncResult(synced bool, err error) string
+- proxyWithoutCredentials · function · L1109-L1116 — func proxyWithoutCredentials(raw string) string
+- stripProxyArgs · function · L1121-L1135 — func stripProxyArgs(args []string) []string
+- decodeStrSlice · function · L1137-L1143 — func decodeStrSlice(raw json.RawMessage) []string
+- decodeStrMap · function · L1145-L1155 — func decodeStrMap(raw json.RawMessage) map[string]string
+- encodeJSON · function · L1157-L1163 — func encodeJSON(v any) json.RawMessage
+- HostTools · method · L1169-L1174 — func (m *Manager) HostTools() []actool.CoreTool
+- Assets · method · L1176-L1176 — func (m *Manager) Assets() *pgdb.AssetStore
+- PG · method · L1177-L1177 — func (m *Manager) PG() *pgdb.DB
+- Traffic · method · L1178-L1178 — func (m *Manager) Traffic() *traffic.Traffic
+- ProxyAddr · method · L1188-L1195 — func (m *Manager) ProxyAddr() string
+- PanelProxyAddr · method · L1202-L1209 — func (m *Manager) PanelProxyAddr() string
+- toolUsesProxy · method · L1216-L1239 — func (m *Manager) toolUsesProxy(key string) bool
+- ProxyCACert · method · L1246-L1251 — func (m *Manager) ProxyCACert() string
+- ProxyCaptureToken · method · L1256-L1261 — func (m *Manager) ProxyCaptureToken() string
+- globalProxyReader · interface · L1265-L1267 — globalProxyReader
+- loadGlobalProxy · method · L1272-L1288 — func (m *Manager) loadGlobalProxy(g globalProxyReader) error
+- GlobalProxy · method · L1291-L1295 — func (m *Manager) GlobalProxy() string
+- SetGlobalProxy · method · L1303-L1312 — func (m *Manager) SetGlobalProxy(raw string) error
+- globalProxyApply · struct · L1323-L1328 — globalProxyApply
+- applyGlobalProxy · method · L1334-L1347 — func (m *Manager) applyGlobalProxy(raw string) globalProxyApply
+- ActivateProxyPoolEntry · method · L1353-L1366 — func (m *Manager) ActivateProxyPoolEntry(id int64) (pgdb.ProxyPoolEntry, globalProxyApply, error)
+- UpdateProxyPoolEntry · method · L1371-L1380 — func (m *Manager) UpdateProxyPoolEntry(id int64, edit pgdb.ProxyPoolEdit) (pgdb.ProxyPoolEntry, *globalProxyApply, error)
+- Close · method · L1382-L1402 — func (m *Manager) Close() error
+- isTerminalStatus · function · L1406-L1406 — func isTerminalStatus(status string) bool
+- unixOrZero · function · L1409-L1414 — func unixOrZero(t *time.Time) int64
+- unixNanoOrZero · function · L1416-L1421 — func unixNanoOrZero(t *time.Time) int64
+- taskFromPG · function · L1423-L1451 — func taskFromPG(pt *pgdb.Task, store *pgdb.ExplorationStore, ic *intercept.Interceptor) *Task
+- taskFromPG · method · L1453-L1457 — func (m *Manager) taskFromPG(pt *pgdb.Task) *Task
+- targetScope · method · L1464-L1469 — func (t *Task) targetScope(wait time.Duration) intercept.TargetScope
+- targetGateEndpoints · method · L1485-L1487 — func (m *Manager) targetGateEndpoints() []string
+- targetGateEndpointsContext · method · L1489-L1502 — func (m *Manager) targetGateEndpointsContext(ctx context.Context) []string
+- workerCommandGateEndpoints · method · L1509-L1511 — func (m *Manager) workerCommandGateEndpoints() []string
+- UpdateTaskMetadata · method · L1515-L1550 — func (m *Manager) UpdateTaskMetadata(taskID string, patch pgdb.TaskPatch) (*Task, error)
+- CreateTask · method · L1554-L1562 — func (m *Manager) CreateTask(description, goal string, llmProfileID *int64, timeoutSeconds, planHeartbeatSeconds int) (*Task, error)
+- CreateTaskWithOptions · method · L1564-L1566 — func (m *Manager) CreateTaskWithOptions(description, goal string, opts pgdb.TaskCreateOptions) (*Task, error)
+- createGateChan · method · L1570-L1573 — func (m *Manager) createGateChan() chan struct{}
+- lockCreateCtx · method · L1577-L1588 — func (m *Manager) lockCreateCtx(ctx context.Context) error
+- lockCreate · method · L1592-L1592 — func (m *Manager) lockCreate()
+- unlockCreate · method · L1593-L1593 — func (m *Manager) unlockCreate()
+- companyGate · method · L1597-L1600 — func (m *Manager) companyGate() chan struct{}
+- lockCompanyCtx · method · L1604-L1612 — func (m *Manager) lockCompanyCtx(ctx context.Context) error
+- lockCompany · method · L1616-L1616 — func (m *Manager) lockCompany()
+- unlockCompany · method · L1617-L1617 — func (m *Manager) unlockCompany()
+- createTaskWithContext · method · L1623-L1647 — func (m *Manager) createTaskWithContext(ctx context.Context, description, goal string, opts pgdb.TaskCreateOptions, finalize func(*Task)) (*Task, error)
+- RenameTaskCategory · method · L1651-L1668 — func (m *Manager) RenameTaskCategory(id int64, name string) (*pgdb.TaskCategory, error)
+- DeleteTaskCategory · method · L1671-L1689 — func (m *Manager) DeleteTaskCategory(id int64) (bool, error)
+- SetTaskCategory · method · L1692-L1716 — func (m *Manager) SetTaskCategory(taskID string, categoryID *int64) (*pgdb.TaskCategory, error)
+- SetTasksCategory · method · L1722-L1759 — func (m *Manager) SetTasksCategory(taskIDs []string, categoryID *int64) (map[string]bool, *pgdb.TaskCategory, error)
+- DeleteCompanyWithAssets · method · L1765-L1786 — func (m *Manager) DeleteCompanyWithAssets(id int64, deleteAssets bool) (int64, error)
+- refreshTaskCompanies · method · L1793-L1814 — func (m *Manager) refreshTaskCompanies(task *Task) error
+- ReplaceTaskLLMProfiles · method · L1819-L1851 — func (m *Manager) ReplaceTaskLLMProfiles(id string, profileIDs []int64, activeProfileID int64, rotate ...*bool) (int64, error)
+- LoadExisting · method · L1854-L1892 — func (m *Manager) LoadExisting() []*Task
+- lockMutexCtx · function · L1899-L1915 — func lockMutexCtx(ctx context.Context, mu *sync.Mutex) (unlock func(), ok bool)
+- lockTaskStateCtx · method · L1921-L1923 — func (m *Manager) lockTaskStateCtx(ctx context.Context) (unlock func(), ok bool)
+- SetTaskPaused · method · L1926-L1944 — func (m *Manager) SetTaskPaused(id string, paused bool) error
+- taskHasUnresolvedArchive · method · L1948-L1958 — func (m *Manager) taskHasUnresolvedArchive(id int64) (bool, error)
+- ApplyTaskAdmission · method · L1978-L2110 — func (m *Manager) ApplyTaskAdmission(id, expectedStatus, status string, queued bool, mode string, preservePosition, requireOpenGoal, expectedPaused bool) error
+- ApplyTaskPause · method · L2118-L2148 — func (m *Manager) ApplyTaskPause(id string) error
+- EnqueueTask · method · L2151-L2188 — func (m *Manager) EnqueueTask(id, mode string) error
+- DequeueTask · method · L2192-L2214 — func (m *Manager) DequeueTask(id string, clearMode bool) error
+- TaskStatus · method · L2217-L2224 — func (m *Manager) TaskStatus(id string) string
+- StampTaskFirstRun · method · L2228-L2260 — func (m *Manager) StampTaskFirstRun(id string) (int64, error)
+- SetTaskStatusGuarded · method · L2266-L2290 — func (m *Manager) SetTaskStatusGuarded(id, status, endReason string) (won bool, err error)
+- SetTaskStatus · method · L2294-L2325 — func (m *Manager) SetTaskStatus(id, status string) error
+- CompleteTaskIfGoalsSettled · method · L2333-L2357 — func (m *Manager) CompleteTaskIfGoalsSettled(id string) (bool, error)
+- SettleTaskTerminal · method · L2364-L2388 — func (m *Manager) SettleTaskTerminal(id string, met bool, endReason string) (string, bool, error)
+- extractLessons · method · L2394-L2398 — func (m *Manager) extractLessons(taskID int64)
+- DeleteTask · method · L2405-L2476 — func (m *Manager) DeleteTask(id string, opts DeleteTaskOptions) (DeleteTaskResult, error)
+- taskDeleteCommittedError · struct · L2480-L2480 — taskDeleteCommittedError
+- Error · method · L2482-L2484 — func (e *taskDeleteCommittedError) Error() string
+- Unwrap · method · L2486-L2486 — func (e *taskDeleteCommittedError) Unwrap() error
+- rollbackTaskDelete · function · L2488-L2503 — func rollbackTaskDelete(cause error, trafficStage *traffic.HostDeleteStage, fileStage *taskFileDeleteStage) error
+- forgetTask · method · L2505-L2528 — func (m *Manager) forgetTask(id string, numericID int64)
+- stagedTaskPath · struct · L2530-L2533 — stagedTaskPath
+- taskFileDeleteStage · struct · L2535-L2540 — taskFileDeleteStage
+- stageTaskFiles · function · L2547-L2600 — func stageTaskFiles(dataDir, taskID string, explorationID int64) (*taskFileDeleteStage, error)
+- commit · method · L2602-L2608 — func (s *taskFileDeleteStage) commit() error
+- removeStageDirs · method · L2610-L2618 — func (s *taskFileDeleteStage) removeStageDirs() error
+- rollback · method · L2620-L2646 — func (s *taskFileDeleteStage) rollback() error
+- deleteTaskFiles · function · L2649-L2659 — func deleteTaskFiles(dataDir, taskID string, explorationID int64) (bool, error)
+- taskFileStageID · function · L2665-L2678 — func taskFileStageID(name string) (string, bool)
+- taskFileStageEntryValid · function · L2683-L2689 — func taskFileStageEntryValid(dataDir, parent, taskID, name string) bool
+- recoverTaskFileStages · function · L2698-L2750 — func recoverTaskFileStages(dataDir string, taskAlive func(int64) (bool, error)) error
+- restoreTaskFileStage · function · L2754-L2781 — func restoreTaskFileStage(dataDir, parent, stageDir, taskID string) error
+- Task · method · L2783-L2788 — func (m *Manager) Task(id string) (*Task, bool)
+- ActiveTask · method · L2791-L2798 — func (m *Manager) ActiveTask() *Task
+- SetActive · method · L2801-L2809 — func (m *Manager) SetActive(id string) bool
+- ResolveTask · method · L2811-L2817 — func (m *Manager) ResolveTask(id string) *Task
+- List · method · L2819-L2842 — func (m *Manager) List() []*Task
+- Notify · method · L2847-L2853 — func (t *Task) Notify()
+- NotifyDone · method · L2859-L2861 — func (t *Task) NotifyDone(intentID int64)
+- NotifyDoneWithResult · method · L2866-L2873 — func (t *Task) NotifyDoneWithResult(intentID, resultActivityID int64)
+- NotifyFinding · method · L2877-L2880 — func (t *Task) NotifyFinding(intentID int64, summary string)
+- queueFinding · method · L2884-L2888 — func (t *Task) queueFinding(intentID int64, summary string)
+- NotifyOOB · method · L2892-L2902 — func (t *Task) NotifyOOB(intentID int64, detail string)
+- hasPendingOOB · method · L2906-L2915 — func (t *Task) hasPendingOOB() bool
+- pendingDone · method · L2918-L2928 — func (t *Task) pendingDone() []int64
+- drainTriggersIfNoOOB · method · L2934-L2950 — func (t *Task) drainTriggersIfNoOOB(done int) bool
+- NotifyGoal · method · L2958-L2966 — func (t *Task) NotifyGoal(texts []string)
+- NotifyHint · method · L2974-L2979 — func (t *Task) NotifyHint(origin string, texts []string)
+- NotifyTransientHealthHint · method · L2985-L2996 — func (t *Task) NotifyTransientHealthHint(origin string, texts []string, taskID, host string, outage uint64)
+- notifyHint · method · L2998-L3006 — func (t *Task) notifyHint(origin string, texts []string, transient bool)
+- RequeueTransientHints · method · L3014-L3027 — func (t *Task) RequeueTransientHints(evs []agent.TriggerEvent)
+- NotifyGoalDeleted · method · L3032-L3041 — func (t *Task) NotifyGoalDeleted(text string)
+- NotifyGoalEdited · method · L3046-L3055 — func (t *Task) NotifyGoalEdited(oldText, newText string)
+- NotifyApproval · method · L3063-L3068 — func (t *Task) NotifyApproval(text string)
+- approvalEndsWait · method · L3074-L3087 — func (t *Task) approvalEndsWait(ctx context.Context) bool
+- hasPendingApproval · method · L3090-L3099 — func (t *Task) hasPendingApproval() bool
+- NotifyGoalWaived · method · L3106-L3118 — func (t *Task) NotifyGoalWaived(text, reason string)
+- NotifyCancelled · method · L3125-L3132 — func (t *Task) NotifyCancelled(intentID int64, summary, reason string)
+- drainTriggers · method · L3135-L3141 — func (t *Task) drainTriggers() []agent.TriggerEvent
+- ExtendTaskTimeout · method · L3145-L3184 — func (m *Manager) ExtendTaskTimeout(id string, addSeconds int) (int, int64, error)
+- ClearTaskTimeout · method · L3189-L3218 — func (m *Manager) ClearTaskTimeout(id string) (bool, error)

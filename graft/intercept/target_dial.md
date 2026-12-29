@@ -1,0 +1,29 @@
+# intercept/target_dial.go
+
+- PinnedDialer · function · L46-L50 — func PinnedDialer(toolName string, scoped bool) func(ctx context.Context, network, addr string) (net.Conn, error)
+- PinnedDialerVia · function · L56-L60 — func PinnedDialerVia(toolName string, scoped bool, open func(context.Context, string, string) (net.Conn, error)) func(context.Context, string, string) (net.Conn, error)
+- pinnedDial · function · L65-L91 — func pinnedDial(ctx context.Context, toolName string, scoped bool, network, addr, at string, dial func(context.Context, string, string) (net.Conn, error)) (net.Conn, error)
+- PinnedDialerDirect · function · L100-L105 — func PinnedDialerDirect(toolName string) func(ctx context.Context, network, addr string) (net.Conn, error)
+- PinnedDialerDirectAt · function · L117-L124 — func PinnedDialerDirectAt(toolName string) func(ctx context.Context, network, addr, at string) (net.Conn, error)
+- GateOn · function · L127-L130 — func GateOn(ctx context.Context) bool
+- baseDialer · method · L132-L136 — func (i *Interceptor) baseDialer() func(ctx context.Context, network, addr string) (net.Conn, error)
+- dialTarget · method · L154-L156 — func (i *Interceptor) dialTarget(ctx context.Context, scope TargetScope, toolName, network, addr, at string) (net.Conn, error)
+- dialTargetVia · method · L158-L257 — func (i *Interceptor) dialTargetVia(ctx context.Context, scope TargetScope, toolName, network, addr, at string, dial func(context.Context, string, string) (net.Conn, error)) (net.Conn, error)
+- comparedAddr · function · L261-L272 — func comparedAddr(at string, port int, ips []string) (string, bool)
+- addrTarget · function · L277-L284 — func addrTarget(network, addr string) (Target, error)
+- addrTargetUDP · function · L287-L294 — func addrTargetUDP(network, addr string) (Target, error)
+- parseTargetAddr · function · L296-L310 — func parseTargetAddr(addr string) (Target, error)
+- dialAddrs · method · L315-L317 — func (i *Interceptor) dialAddrs(ctx context.Context, network string, ips []string, port int) (net.Conn, error)
+- dialAddrs · function · L319-L333 — func dialAddrs(ctx context.Context, network string, ips []string, port int, dial func(context.Context, string, string) (net.Conn, error)) (net.Conn, error)
+- notCovered · function · L337-L346 — func notCovered(r TargetRequest, scope TargetScope) string
+- dialError · struct · L350-L353 — dialError
+- Unwrap · method · L355-L355 — func (e *dialError) Unwrap() error
+- Error · method · L357-L363 — func (e *dialError) Error() string
+- IsTargetBlocked · function · L368-L374 — func IsTargetBlocked(err error) (string, bool)
+- DialSOCKS5 · method · L383-L402 — func (i *Interceptor) DialSOCKS5(ctx context.Context, network, addr string) (net.Conn, error)
+- checkUnscopedTarget · method · L404-L427 — func (i *Interceptor) checkUnscopedTarget(ctx context.Context, tool string, t Target) (*checkedTarget, error)
+- PinnedUDP4Resolver · function · L433-L451 — func PinnedUDP4Resolver(toolName string, scoped bool) func(ctx context.Context, addr string) (*net.UDPAddr, error)
+- ResolveUDP4 · method · L457-L476 — func (i *Interceptor) ResolveUDP4(ctx context.Context, addr string) (*net.UDPAddr, error)
+- resolveTargetUDP4 · method · L478-L521 — func (i *Interceptor) resolveTargetUDP4(ctx context.Context, scope TargetScope, toolName, addr string) (*net.UDPAddr, error)
+- firstIPv4UDPAddr · function · L523-L531 — func firstIPv4UDPAddr(ips []string, port int) (*net.UDPAddr, error)
+- resolvePlainUDP4 · function · L533-L559 — func resolvePlainUDP4(ctx context.Context, addr string) (*net.UDPAddr, error)

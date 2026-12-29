@@ -64,15 +64,15 @@ func TestResolveHostKeysRootDerivesFromWorkspace(t *testing.T) {
 		AuditRoot:     "/app/data/egress-audit",
 		KeysRoot:      "/app/keys",
 	}, selfMountsHandlerFunc([]mountPair{
-		{Type: "bind", Source: "/opt/artex/data/tasks", Destination: "/app/data/tasks"},
+		{Type: "bind", Source: "/opt/purplespider/data/tasks", Destination: "/app/data/tasks"},
 	}))
-	if got := b.resolveHostKeysRoot(context.Background()); got != "/opt/artex/keys" {
-		t.Fatalf("derived host keys root = %q, want /opt/artex/keys", got)
+	if got := b.resolveHostKeysRoot(context.Background()); got != "/opt/purplespider/keys" {
+		t.Fatalf("derived host keys root = %q, want /opt/purplespider/keys", got)
 	}
 }
 
 func TestResolveHostKeysRootExplicitOverride(t *testing.T) {
-	// An absolute ARTEX_HOST_KEYS_ROOT (surfaced as cfg.HostKeysRoot) wins without
+	// An absolute PURPLESPIDER_HOST_KEYS_ROOT (surfaced as cfg.HostKeysRoot) wins without
 	// any Docker call.
 	b := newExtraBindsBackend(t, DockerConfig{
 		WorkspaceRoot: "/app/data/tasks",
@@ -120,7 +120,7 @@ func TestBuildExtraBindPolicyIdentityAndRefused(t *testing.T) {
 		AuditRoot:     "/app/data/egress-audit",
 		KeysRoot:      "/app/keys",
 	}, selfMountsHandlerFunc([]mountPair{
-		{Type: "bind", Source: "/opt/artex/data/tasks", Destination: "/app/data/tasks"},
+		{Type: "bind", Source: "/opt/purplespider/data/tasks", Destination: "/app/data/tasks"},
 		{Type: "bind", Source: "/srv/kb", Destination: "/srv/kb"},                             // identity bind => allowed
 		{Type: "volume", Source: "/var/lib/docker/volumes/x/_data", Destination: "/data/vol"}, // not a bind => ignored
 		// /srv/notmounted has no mount at all => refused
@@ -137,17 +137,17 @@ func TestBuildExtraBindPolicyIdentityAndRefused(t *testing.T) {
 	if _, ok := p.allowRootsInRunner["/srv/notmounted"]; ok {
 		t.Fatalf("an un-mounted allowlisted root must be refused, not in allowRootsInRunner")
 	}
-	// ARTEX's own dirs are refused, including the keys dir derived from the workspace.
-	if !pathInSlice(p.refusedHostRoots, "/opt/artex/data/tasks") {
+	// PurpleSpider's own dirs are refused, including the keys dir derived from the workspace.
+	if !pathInSlice(p.refusedHostRoots, "/opt/purplespider/data/tasks") {
 		t.Fatalf("refusedHostRoots missing the host workspace root: %v", p.refusedHostRoots)
 	}
-	if !pathInSlice(p.refusedHostRoots, "/opt/artex/keys") {
-		t.Fatalf("refusedHostRoots missing the derived keys dir /opt/artex/keys: %v", p.refusedHostRoots)
+	if !pathInSlice(p.refusedHostRoots, "/opt/purplespider/keys") {
+		t.Fatalf("refusedHostRoots missing the derived keys dir /opt/purplespider/keys: %v", p.refusedHostRoots)
 	}
 }
 
-func TestBuildExtraBindPolicyRefusesSymlinkResolvedArtexDir(t *testing.T) {
-	// When an ARTEX dir's host path is itself a symlink, refusedHostRoots must carry
+func TestBuildExtraBindPolicyRefusesSymlinkResolvedPurpleSpiderDir(t *testing.T) {
+	// When an PurpleSpider dir's host path is itself a symlink, refusedHostRoots must carry
 	// BOTH the lexical form and its EvalSymlinks-resolved target, so a resolved
 	// extra-bind source cannot slip past by reaching the dir through the symlink.
 	base := t.TempDir()
@@ -254,7 +254,7 @@ func TestWorkerExtraBindsUnsetIsNil(t *testing.T) {
 // ensureTaskBindsHandler fakes the Engine calls ensureTask makes for a fresh task
 // and records the worker container's HostConfig.Binds. The GET /networks case
 // feeds proxyNeverList (which lists networks to build the proxy's
-// ARTEX_NEVER_CIDRS); the egress net must resolve with a subnet or ensureTask
+// PURPLESPIDER_NEVER_CIDRS); the egress net must resolve with a subnet or ensureTask
 // aborts before the worker is created.
 func ensureTaskBindsHandler(mounts []mountPair, workerBinds *[]string) http.HandlerFunc {
 	var netMu sync.Mutex
@@ -294,7 +294,7 @@ func ensureTaskBindsHandler(mounts []mountPair, workerBinds *[]string) http.Hand
 			w.WriteHeader(http.StatusNotFound) // nothing to remove
 		case r.Method == http.MethodPost && r.URL.Path == "/containers/create":
 			name := r.URL.Query().Get("name")
-			if strings.HasPrefix(name, "artex-worker-") {
+			if strings.HasPrefix(name, "purplespider-worker-") {
 				var spec struct {
 					HostConfig struct{ Binds []string }
 				}

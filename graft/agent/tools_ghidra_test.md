@@ -1,0 +1,28 @@
+# agent/tools_ghidra_test.go
+
+- ghidraToolSet · function · L24-L29 — func ghidraToolSet(t *testing.T) *ToolSet
+- ghidraTool · function · L32-L41 — func ghidraTool(t *testing.T, ts *ToolSet, name string) actool.CoreTool
+- TestGhidraTools_ReportNotConfigured · function · L43-L60 — func TestGhidraTools_ReportNotConfigured(t *testing.T)
+- TestGhidraAnalyze_UploadsFileFromWorkingDir · function · L62-L111 — func TestGhidraAnalyze_UploadsFileFromWorkingDir(t *testing.T)
+- TestGhidraAnalyze_RequiresRunDirectory · function · L113-L119 — func TestGhidraAnalyze_RequiresRunDirectory(t *testing.T)
+- TestGhidraAnalyze_RefusesPathOutsideWorkingDir · function · L121-L152 — func TestGhidraAnalyze_RefusesPathOutsideWorkingDir(t *testing.T)
+- TestGhidraFunctions_ClampsPageSize · function · L154-L174 — func TestGhidraFunctions_ClampsPageSize(t *testing.T)
+- TestGhidraTools_ClipOversizedResult · function · L176-L192 — func TestGhidraTools_ClipOversizedResult(t *testing.T)
+- TestGhidraStatus_ReportsEndpointAndHealth · function · L194-L216 — func TestGhidraStatus_ReportsEndpointAndHealth(t *testing.T)
+- TestGhidraTools_ValidateFiltersAndRejectTraversalAddr · function · L218-L240 — func TestGhidraTools_ValidateFiltersAndRejectTraversalAddr(t *testing.T)
+- TestDropUnconfiguredGhidraTools · function · L242-L262 — func TestDropUnconfiguredGhidraTools(t *testing.T)
+- TestGhidraJob_WaitsServerSideUntilDone · function · L264-L305 — func TestGhidraJob_WaitsServerSideUntilDone(t *testing.T)
+- TestClipToolJSONRespectsUTF8RuneBoundary · function · L307-L315 — func TestClipToolJSONRespectsUTF8RuneBoundary(t *testing.T)
+- fakeGhidra · struct · L319-L325 — fakeGhidra
+- newFakeGhidra · function · L327-L352 — func newFakeGhidra(t *testing.T) *fakeGhidra
+- answer · method · L354-L358 — func (f *fakeGhidra) answer(key string, status int, body string)
+- sent · method · L361-L367 — func (f *fakeGhidra) sent() []string
+- ghidraTaskTools · function · L369-L374 — func ghidraTaskTools(t *testing.T, taskID int64) *ToolSet
+- upload · method · L377-L393 — func (f *fakeGhidra) upload(t *testing.T, taskID int64, body string)
+- TestGhidraReadTools_RequestAndResult · function · L395-L431 — func TestGhidraReadTools_RequestAndResult(t *testing.T)
+- TestGhidraTools_ShareOneConnection · function · L433-L449 — func TestGhidraTools_ShareOneConnection(t *testing.T)
+- TestGhidraCancel_OnlyTheTasksOwnJob · function · L451-L521 — func TestGhidraCancel_OnlyTheTasksOwnJob(t *testing.T)
+- TestGhidraJobs_ShowsOnlyTheTasksJobs · function · L523-L577 — func TestGhidraJobs_ShowsOnlyTheTasksJobs(t *testing.T)
+- TestGhidraOwners_AreBoundedWithoutEviction · function · L579-L602 — func TestGhidraOwners_AreBoundedWithoutEviction(t *testing.T)
+- TestGhidraOwners_ParallelRuns · function · L604-L629 — func TestGhidraOwners_ParallelRuns(t *testing.T)
+- resetGhidraOwners · function · L632-L637 — func resetGhidraOwners(t *testing.T)

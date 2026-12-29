@@ -48,7 +48,7 @@ func signLegacyJWT(key []byte, version int64, iat, exp *jwt.NumericDate) (string
 
 // memSessions is an in-memory sessionStore. err, when set, fails every call.
 // onGet, when set, runs inside GetSession after the row is read; onUser runs
-// inside GetUserByUsername. It starts with the user ARTEX (id 1, no password).
+// inside GetUserByUsername. It starts with the user PurpleSpider (id 1, no password).
 type memSessions struct {
 	mu      sync.Mutex
 	rows    map[string]*db.UserSession
@@ -62,7 +62,7 @@ type memSessions struct {
 
 func newMemSessions() *memSessions {
 	return &memSessions{rows: map[string]*db.UserSession{},
-		users: map[string]*db.User{"artex": {ID: 1, Username: artexUsername, Source: db.UserSourceLocal, IsBreakGlass: true}}}
+		users: map[string]*db.User{"purplespider": {ID: 1, Username: artexUsername, Source: db.UserSourceLocal, IsBreakGlass: true}}}
 }
 
 // addUser adds a local user with a bcrypt.MinCost hash of password, or no
@@ -203,7 +203,7 @@ func sessionTestServer(t *testing.T) (*Server, func() string) {
 	t.Cleanup(func() {
 		_, _ = m.pg.Exec(`DELETE FROM settings WHERE key IN ($1, $2, $3, $4)`, s.authHashKey, s.authVersionKey, s.legacyRefusedKey(), s.legacyCutoffKey())
 	})
-	t.Cleanup(clearArtexPassword(t, m))
+	t.Cleanup(clearPurpleSpiderPassword(t, m))
 	s.setupToken = "setup-ok"
 	w := httptest.NewRecorder()
 	s.authInit(w, httptest.NewRequest("POST", "/api/auth/init", strings.NewReader(`{"password":"correct-horse-1","setup_token":"setup-ok"}`)))
@@ -212,7 +212,7 @@ func sessionTestServer(t *testing.T) (*Server, func() string) {
 	}
 	login := func() string {
 		t.Helper()
-		r := httptest.NewRequest("POST", "/api/auth/login", strings.NewReader(`{"username":"ARTEX","password":"correct-horse-1"}`))
+		r := httptest.NewRequest("POST", "/api/auth/login", strings.NewReader(`{"username":"PurpleSpider","password":"correct-horse-1"}`))
 		r.Header.Set("User-Agent", "session-test")
 		r.RemoteAddr = "192.0.2.7:1234"
 		w := httptest.NewRecorder()
@@ -231,14 +231,14 @@ func sessionTestServer(t *testing.T) (*Server, func() string) {
 	return s, login
 }
 
-// clearArtexPassword removes the ARTEX account's password, so a test can run
+// clearPurpleSpiderPassword removes the PurpleSpider account's password, so a test can run
 // the first-time setup, and returns a function that puts the previous one
 // back. Tests in this package run one at a time against its own database.
-func clearArtexPassword(t *testing.T, m *Manager) func() {
+func clearPurpleSpiderPassword(t *testing.T, m *Manager) func() {
 	t.Helper()
 	var prev *string
 	if err := m.pg.QueryRow(`SELECT password_hash FROM users WHERE lower(username)=lower($1)`, artexUsername).Scan(&prev); err != nil {
-		t.Fatalf("ARTEX user: %v", err)
+		t.Fatalf("PurpleSpider user: %v", err)
 	}
 	if _, err := m.pg.Exec(`UPDATE users SET password_hash=NULL WHERE lower(username)=lower($1)`, artexUsername); err != nil {
 		t.Fatal(err)
@@ -248,12 +248,12 @@ func clearArtexPassword(t *testing.T, m *Manager) func() {
 	}
 }
 
-// artexUser returns the ARTEX user from s's session store.
+// artexUser returns the PurpleSpider user from s's session store.
 func artexUser(t *testing.T, s *Server) *db.User {
 	t.Helper()
 	u, err := s.sessionStore().GetUserByUsername(artexUsername)
 	if err != nil || u == nil {
-		t.Fatalf("ARTEX user: %v, %v", u, err)
+		t.Fatalf("PurpleSpider user: %v, %v", u, err)
 	}
 	return u
 }
@@ -295,7 +295,7 @@ func TestLoginCreatesSessionRow(t *testing.T) {
 		t.Errorf("row = %+v, want expiry %v, the user agent and the client IP", row, claims.ExpiresAt.Time)
 	}
 	if u, _ := s.m.pg.GetUserByUsername(artexUsername); u == nil || row.UserID != u.ID {
-		t.Errorf("row user = %d, want the ARTEX user", row.UserID)
+		t.Errorf("row user = %d, want the PurpleSpider user", row.UserID)
 	}
 	if got := protectedStatus(s, tok); got != 200 {
 		t.Fatalf("fresh session: status %d", got)
@@ -418,7 +418,7 @@ func TestLoginRacingPasswordChangeGetsOldVersion(t *testing.T) {
 		t.Fatal(err)
 	}
 	store := newMemSessions()
-	store.users["artex"].PasswordHash = string(hash)
+	store.users["purplespider"].PasswordHash = string(hash)
 	s := &Server{jwtKey: []byte("0123456789abcdef0123456789abcdef"), loginLimit: newLoginLimiter(time.Now), sessions: store}
 	s.applyPasswordVersion(1)
 	store.onUser = func(string) {
@@ -427,7 +427,7 @@ func TestLoginRacingPasswordChangeGetsOldVersion(t *testing.T) {
 		s.sessCache.revokedAll()
 	}
 	w := httptest.NewRecorder()
-	s.login(w, httptest.NewRequest("POST", "/api/auth/login", strings.NewReader(`{"username":"ARTEX","password":"correct-horse-1"}`)))
+	s.login(w, httptest.NewRequest("POST", "/api/auth/login", strings.NewReader(`{"username":"PurpleSpider","password":"correct-horse-1"}`)))
 	if w.Code != 200 {
 		t.Fatalf("login status=%d body=%s", w.Code, w.Body.String())
 	}
@@ -761,7 +761,7 @@ func TestInitCreatesSessionAndRevokesOldOnes(t *testing.T) {
 	t.Cleanup(func() { _ = m.Close() })
 	u, err := m.pg.GetUserByUsername(artexUsername)
 	if err != nil || u == nil {
-		t.Fatalf("ARTEX user: %v, %v", u, err)
+		t.Fatalf("PurpleSpider user: %v, %v", u, err)
 	}
 	old := fmt.Sprintf("old-session-%d", time.Now().UnixNano())
 	if _, err := m.pg.CreateSession(old, u.ID, time.Now().Add(time.Hour), "", ""); err != nil {
@@ -778,7 +778,7 @@ func TestInitCreatesSessionAndRevokesOldOnes(t *testing.T) {
 	t.Cleanup(func() {
 		_, _ = m.pg.Exec(`DELETE FROM settings WHERE key IN ($1, $2, $3, $4)`, s.authHashKey, s.authVersionKey, s.legacyRefusedKey(), s.legacyCutoffKey())
 	})
-	t.Cleanup(clearArtexPassword(t, m))
+	t.Cleanup(clearPurpleSpiderPassword(t, m))
 	w := httptest.NewRecorder()
 	s.authInit(w, httptest.NewRequest("POST", "/api/auth/init", strings.NewReader(`{"password":"correct-horse-1","setup_token":"setup-ok"}`)))
 	if w.Code != 200 {
@@ -864,9 +864,9 @@ func TestDisabledUserSessionRejected(t *testing.T) {
 	s, login := sessionTestServer(t)
 	artex, err := s.m.pg.GetUserByUsername(artexUsername)
 	if err != nil || artex == nil {
-		t.Fatalf("ARTEX user: %v, %v", artex, err)
+		t.Fatalf("PurpleSpider user: %v, %v", artex, err)
 	}
-	// ARTEX is the last break-glass user; a second one lets DisableUser run.
+	// PurpleSpider is the last break-glass user; a second one lets DisableUser run.
 	spare, err := s.m.pg.CreateUser(db.NewUser{Username: fmt.Sprintf("spare-break-glass-%d", time.Now().UnixNano())})
 	if err != nil {
 		t.Fatal(err)
@@ -908,7 +908,7 @@ func TestDisabledUserSessionRejected(t *testing.T) {
 		t.Errorf("disabled elsewhere, after sessionRecheck: status %d, want 401", got)
 	}
 
-	r := httptest.NewRequest("POST", "/api/auth/login", strings.NewReader(`{"username":"ARTEX","password":"correct-horse-1"}`))
+	r := httptest.NewRequest("POST", "/api/auth/login", strings.NewReader(`{"username":"PurpleSpider","password":"correct-horse-1"}`))
 	r.RemoteAddr = "192.0.2.8:1234"
 	w := httptest.NewRecorder()
 	s.authLogin(w, r)
@@ -1146,8 +1146,8 @@ func TestLoginChecksUsersRow(t *testing.T) {
 	if w := loginAs(s, "Émile", "emile-pass-1"); w.Code != 200 {
 		t.Errorf("name as stored: status=%d, want 200", w.Code)
 	}
-	if w := loginAs(s, "ARTEX", "anything-1"); w.Code != 403 {
-		t.Errorf("ARTEX before the first-time setup: status=%d, want 403", w.Code)
+	if w := loginAs(s, "PurpleSpider", "anything-1"); w.Code != 403 {
+		t.Errorf("PurpleSpider before the first-time setup: status=%d, want 403", w.Code)
 	}
 }
 
@@ -1202,9 +1202,9 @@ func TestSessionRowUserMustMatchSubject(t *testing.T) {
 	}
 }
 
-// A token from before session rows is refused when its subject is not ARTEX,
-// and while ARTEX was disabled or missing at the last password state read.
-func TestLegacyTokenNeedsEnabledArtex(t *testing.T) {
+// A token from before session rows is refused when its subject is not PurpleSpider,
+// and while PurpleSpider was disabled or missing at the last password state read.
+func TestLegacyTokenNeedsEnabledPurpleSpider(t *testing.T) {
 	m, err := NewManager(t.TempDir(), "")
 	if err != nil {
 		db.SkipPGUnavailable(t, err)
@@ -1212,7 +1212,7 @@ func TestLegacyTokenNeedsEnabledArtex(t *testing.T) {
 	t.Cleanup(func() { _ = m.Close() })
 	artex, err := m.pg.GetUserByUsername(artexUsername)
 	if err != nil || artex == nil {
-		t.Fatalf("ARTEX user: %v, %v", artex, err)
+		t.Fatalf("PurpleSpider user: %v, %v", artex, err)
 	}
 	stamp := time.Now().UnixNano()
 	s := &Server{m: m, jwtKey: []byte("0123456789abcdef0123456789abcdef"),
@@ -1236,22 +1236,22 @@ func TestLegacyTokenNeedsEnabledArtex(t *testing.T) {
 	}
 	s.loadPasswordVersion()
 	if got := protectedStatus(s, tok); got != 401 {
-		t.Errorf("legacy token while ARTEX is disabled: status %d, want 401", got)
+		t.Errorf("legacy token while PurpleSpider is disabled: status %d, want 401", got)
 	}
 	if _, err := m.pg.Exec(`UPDATE users SET disabled_at=NULL WHERE lower(username)=lower($1)`, artexUsername); err != nil {
 		t.Fatal(err)
 	}
 	s.loadPasswordVersion()
 	if got := protectedStatus(s, tok); got != 200 {
-		t.Errorf("legacy token after ARTEX is enabled again: status %d, want 200", got)
+		t.Errorf("legacy token after PurpleSpider is enabled again: status %d, want 200", got)
 	}
-	// No ARTEX row (renamed here instead of deleted, to keep its sessions).
+	// No PurpleSpider row (renamed here instead of deleted, to keep its sessions).
 	if _, err := m.pg.Exec(`UPDATE users SET username=$2 WHERE id=$1`, artex.ID, fmt.Sprintf("renamed-%d", stamp)); err != nil {
 		t.Fatal(err)
 	}
 	s.loadPasswordVersion()
 	if got := protectedStatus(s, tok); got != 401 {
-		t.Errorf("legacy token without an ARTEX row: status %d, want 401", got)
+		t.Errorf("legacy token without an PurpleSpider row: status %d, want 401", got)
 	}
 
 	iat := legacyIssuedBefore.Add(-time.Minute)
@@ -1268,8 +1268,8 @@ func TestLegacyTokenNeedsEnabledArtex(t *testing.T) {
 }
 
 // An install from before the users table keeps its password in the setting
-// auth.password_hash, and migration 0029 seeds ARTEX without it. At startup
-// the hash moves onto the ARTEX row: the old password signs in, a token from
+// auth.password_hash, and migration 0029 seeds PurpleSpider without it. At startup
+// the hash moves onto the PurpleSpider row: the old password signs in, a token from
 // before the upgrade stays valid, and the setup is not offered. A hash an
 // older reset-password.sh writes there later moves at the next start.
 func TestUpgradeMovesPasswordFromSetting(t *testing.T) {
@@ -1278,7 +1278,7 @@ func TestUpgradeMovesPasswordFromSetting(t *testing.T) {
 		db.SkipPGUnavailable(t, err)
 	}
 	t.Cleanup(func() { _ = m.Close() })
-	t.Cleanup(clearArtexPassword(t, m))
+	t.Cleanup(clearPurpleSpiderPassword(t, m))
 	stamp := time.Now().UnixNano()
 	s := &Server{
 		m:              m,
@@ -1333,7 +1333,7 @@ func TestUpgradeMovesPasswordFromSetting(t *testing.T) {
 	if w := loginAs(s, artexUsername, "old-password-1"); w.Code != 200 {
 		t.Errorf("old password after the upgrade: status=%d body=%s", w.Code, w.Body.String())
 	}
-	for _, name := range []string{"x' OR lower(username)='artex' --", "AR\x00TEX", strings.Repeat("A", db.UsernameMaxChars+1)} {
+	for _, name := range []string{"x' OR lower(username)='purplespider' --", "AR\x00TEX", strings.Repeat("A", db.UsernameMaxChars+1)} {
 		if w := loginAs(s, name, "old-password-1"); w.Code != 401 {
 			t.Errorf("user name %.30q: status=%d, want 401", name, w.Code)
 		}
@@ -1357,7 +1357,7 @@ func TestUpgradeMovesPasswordFromSetting(t *testing.T) {
 }
 
 // change-password changes the password of the user the token belongs to,
-// not ARTEX's.
+// not PurpleSpider's.
 func TestChangePasswordChangesOwnUser(t *testing.T) {
 	s, _ := sessionTestServer(t)
 	name := fmt.Sprintf("alice-%d", time.Now().UnixNano())
@@ -1388,20 +1388,20 @@ func TestChangePasswordChangesOwnUser(t *testing.T) {
 		t.Errorf("alice with the new password: status=%d", w.Code)
 	}
 	if w := loginAs(s, artexUsername, "correct-horse-1"); w.Code != 200 {
-		t.Errorf("ARTEX with its unchanged password: status=%d", w.Code)
+		t.Errorf("PurpleSpider with its unchanged password: status=%d", w.Code)
 	}
 }
 
-// A token without a jti is accepted only for ARTEX, also while ARTEX is
+// A token without a jti is accepted only for PurpleSpider, also while PurpleSpider is
 // enabled.
-func TestLegacyTokenOnlyForArtex(t *testing.T) {
+func TestLegacyTokenOnlyForPurpleSpider(t *testing.T) {
 	s := &Server{jwtKey: []byte("0123456789abcdef0123456789abcdef"), sessions: newMemSessions()}
 	artexTok, err := signJWT(s.jwtKey)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if got := protectedStatus(s, artexTok); got != 200 {
-		t.Fatalf("legacy ARTEX token: status %d, want 200", got)
+		t.Fatalf("legacy PurpleSpider token: status %d, want 200", got)
 	}
 	iat := legacyIssuedBefore.Add(-time.Minute)
 	other, err := jwt.NewWithClaims(jwt.SigningMethodHS256, sessionClaims{RegisteredClaims: jwt.RegisteredClaims{
@@ -1412,7 +1412,7 @@ func TestLegacyTokenOnlyForArtex(t *testing.T) {
 		t.Fatal(err)
 	}
 	if got := protectedStatus(s, other); got != 401 {
-		t.Errorf("legacy token for another user while ARTEX is enabled: status %d, want 401", got)
+		t.Errorf("legacy token for another user while PurpleSpider is enabled: status %d, want 401", got)
 	}
 }
 
@@ -1421,7 +1421,7 @@ func TestLegacyTokenOnlyForArtex(t *testing.T) {
 // setting's hash replaces the row's at the restart, and the sessions of the
 // replaced password are revoked with a new version.
 func TestMoveOverNewerPasswordRevokesItsSessions(t *testing.T) {
-	s, _ := sessionTestServer(t) // ARTEX password correct-horse-1, version 1
+	s, _ := sessionTestServer(t) // PurpleSpider password correct-horse-1, version 1
 	scriptHash, err := bcrypt.GenerateFromPassword([]byte("script-pass-12"), bcrypt.MinCost)
 	if err != nil {
 		t.Fatal(err)
@@ -1436,7 +1436,7 @@ func TestMoveOverNewerPasswordRevokesItsSessions(t *testing.T) {
 	}{
 		{`INSERT INTO settings(key, value) VALUES ($1, $2) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()`, []any{s.authHashKey, string(scriptHash)}},
 		{`INSERT INTO settings(key, value) VALUES ($1, '1') ON CONFLICT (key) DO UPDATE SET value = (settings.value::bigint + 1)::text, updated_at = now()`, []any{s.authVersionKey}},
-		{`UPDATE user_sessions SET revoked_at = now() WHERE revoked_at IS NULL AND user_id IN (SELECT id FROM users WHERE lower(username) = 'artex')`, nil},
+		{`UPDATE user_sessions SET revoked_at = now() WHERE revoked_at IS NULL AND user_id IN (SELECT id FROM users WHERE lower(username) = 'purplespider')`, nil},
 	} {
 		if _, err := tx.Exec(q.sql, q.args...); err != nil {
 			_ = tx.Rollback()
@@ -1477,7 +1477,7 @@ func TestMoveOverNewerPasswordRevokesItsSessions(t *testing.T) {
 	}
 }
 
-// An empty hash on the ARTEX row (cleared by hand to run the first-time setup
+// An empty hash on the PurpleSpider row (cleared by hand to run the first-time setup
 // again) reads as no password for status, setup and login alike.
 func TestEmptyHashCountsAsNoPassword(t *testing.T) {
 	m, err := NewManager(t.TempDir(), "")
@@ -1485,7 +1485,7 @@ func TestEmptyHashCountsAsNoPassword(t *testing.T) {
 		db.SkipPGUnavailable(t, err)
 	}
 	t.Cleanup(func() { _ = m.Close() })
-	t.Cleanup(clearArtexPassword(t, m))
+	t.Cleanup(clearPurpleSpiderPassword(t, m))
 	stamp := time.Now().UnixNano()
 	s := &Server{m: m, jwtKey: []byte("0123456789abcdef0123456789abcdef"), loginLimit: newLoginLimiter(time.Now),
 		authHashKey:    fmt.Sprintf("test.password_hash.%d", stamp),
@@ -1516,9 +1516,9 @@ func TestEmptyHashCountsAsNoPassword(t *testing.T) {
 	}
 }
 
-// A hash left in the old setting while there is no ARTEX row does not make
+// A hash left in the old setting while there is no PurpleSpider row does not make
 // the password state unreadable: other users still sign in.
-func TestLeftoverSettingWithoutArtexKeepsOtherLogins(t *testing.T) {
+func TestLeftoverSettingWithoutPurpleSpiderKeepsOtherLogins(t *testing.T) {
 	m, err := NewManager(t.TempDir(), "")
 	if err != nil {
 		db.SkipPGUnavailable(t, err)
@@ -1526,7 +1526,7 @@ func TestLeftoverSettingWithoutArtexKeepsOtherLogins(t *testing.T) {
 	t.Cleanup(func() { _ = m.Close() })
 	artex, err := m.pg.GetUserByUsername(artexUsername)
 	if err != nil || artex == nil {
-		t.Fatalf("ARTEX user: %v, %v", artex, err)
+		t.Fatalf("PurpleSpider user: %v, %v", artex, err)
 	}
 	stamp := time.Now().UnixNano()
 	s := &Server{m: m, jwtKey: []byte("0123456789abcdef0123456789abcdef"), loginLimit: newLoginLimiter(time.Now),
@@ -1554,7 +1554,7 @@ func TestLeftoverSettingWithoutArtexKeepsOtherLogins(t *testing.T) {
 	s.loadPasswordVersion()
 	w := loginAs(s, alice.Username, "alice-pass-1")
 	if w.Code != 200 {
-		t.Errorf("a user unrelated to the leftover ARTEX setting cannot sign in: %d %s", w.Code, w.Body.String())
+		t.Errorf("a user unrelated to the leftover PurpleSpider setting cannot sign in: %d %s", w.Code, w.Body.String())
 	}
 }
 

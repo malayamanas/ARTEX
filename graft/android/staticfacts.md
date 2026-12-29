@@ -1,0 +1,38 @@
+# android/staticfacts.go
+
+- metaDataBudget · struct · L46-L49 — metaDataBudget
+- newMetaDataBudget · function · L51-L53 — func newMetaDataBudget() *metaDataBudget
+- take · method · L57-L67 — func (b *metaDataBudget) take(n int) bool
+- factString · function · L71-L76 — func factString(v string) string
+- factAttr · function · L79-L79 — func factAttr(n *xmlNode, name string) string
+- factPresent · function · L82-L89 — func factPresent(n *xmlNode, name string) *string
+- componentBudget · struct · L92-L95 — componentBudget
+- CustomPermission · struct · L100-L104 — CustomPermission
+- PathSpec · struct · L107-L111 — PathSpec
+- PathPermission · struct · L114-L121 — PathPermission
+- MetaData · struct · L127-L133 — MetaData
+- ProviderPath · struct · L137-L142 — ProviderPath
+- ProviderPathsFile · struct · L145-L149 — ProviderPathsFile
+- BackupRule · struct · L154-L160 — BackupRule
+- BackupRulesFile · struct · L164-L170 — BackupRulesFile
+- Framework · struct · L175-L179 — Framework
+- applyManifestFacts · method · L183-L214 — func (s *Surface) applyManifestFacts(root *xmlNode)
+- applyApplicationFacts · method · L219-L230 — func (s *Surface) applyApplicationFacts(appNode *xmlNode, metaBudget *metaDataBudget)
+- noteTruncated · method · L234-L242 — func (s *Surface) noteTruncated(list string)
+- applyComponentFacts · function · L249-L305 — func applyComponentFacts(c *Component, kind string, node *xmlNode, budget *componentBudget, metaBudget *metaDataBudget) (shared bool)
+- applyIntentFilterFacts · function · L308-L311 — func applyIntentFilterFacts(f *IntentFilter, node *xmlNode)
+- isWebLinkFilter · function · L316-L335 — func isWebLinkFilter(f IntentFilter) bool
+- attrPresent · function · L339-L349 — func attrPresent(n *xmlNode, name string) *string
+- protectionLevelName · function · L374-L419 — func protectionLevelName(raw string) string
+- renderProtectionLevel · function · L421-L441 — func renderProtectionLevel(value uint64, unknown []string) string
+- parseManifestInt · function · L445-L452 — func parseManifestInt(raw string) (uint64, bool)
+- launchModeName · function · L458-L471 — func launchModeName(raw string) string
+- metaDataRelevant · function · L485-L493 — func metaDataRelevant(name string) bool
+- urlHasUserinfo · function · L502-L508 — func urlHasUserinfo(value string) bool
+- metaDataSecret · function · L515-L540 — func metaDataSecret(name, value string) bool
+- collectMetaData · function · L546-L601 — func collectMetaData(node *xmlNode, limit int, budget *metaDataBudget) ([]MetaData, bool)
+- sortMetaData · function · L603-L619 — func sortMetaData(list []MetaData)
+- applyResourceXML · method · L625-L681 — func (s *Surface) applyResourceXML(name string, data []byte)
+- addRules · method · L683-L701 — func (f *BackupRulesFile) addRules(section string, parent *xmlNode)
+- detectFrameworks · function · L737-L782 — func detectFrameworks(files map[string]*zip.File, fileNames []string) []Framework
+- sortStaticFacts · method · L785-L789 — func (s *Surface) sortStaticFacts()

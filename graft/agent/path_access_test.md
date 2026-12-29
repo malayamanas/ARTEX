@@ -1,0 +1,22 @@
+# agent/path_access_test.go
+
+- fakePathScopeStore · struct · L16-L22 — fakePathScopeStore
+- pathScopeKey · function · L24-L24 — func pathScopeKey(path, access string) string
+- newFakePathScopeStore · function · L26-L28 — func newFakePathScopeStore(rows ...db.TaskPathScope) *fakePathScopeStore
+- ListTaskPathScopeContext · method · L30-L37 — func (f *fakePathScopeStore) ListTaskPathScopeContext(ctx context.Context, _ int64) ([]db.TaskPathScope, error)
+- ClaimAgentPathScopeReview · method · L39-L61 — func (f *fakePathScopeStore) ClaimAgentPathScopeReview(ctx context.Context, taskID int64, path, access, reason, token string) (db.TaskPathScope, bool, error)
+- FinishAgentPathScopeReview · method · L63-L98 — func (f *fakePathScopeStore) FinishAgentPathScopeReview(_ context.Context, taskID int64, path, access, token string, allow bool, decisionReason string, audit *db.PathDecisionAudit, allowCheck func(*sql.Tx) (bool, error)) (db.TaskPathScope, error)
+- ReleaseAgentPathScopeReview · method · L100-L108 — func (f *fakePathScopeStore) ReleaseAgentPathScopeReview(_ context.Context, _ int64, path, access, token string) error
+- rowsCopy · method · L110-L114 — func (f *fakePathScopeStore) rowsCopy() []db.TaskPathScope
+- pathAccessContext · function · L116-L119 — func pathAccessContext(t *testing.T, reviewer func(context.Context, string, json.RawMessage) (intercept.Decision, bool)) context.Context
+- pathAccessContextWith · function · L121-L131 — func pathAccessContextWith(t *testing.T, ctx context.Context, reviewer func(context.Context, string, json.RawMessage) (intercept.Decision, bool)) context.Context
+- runPathAccess · function · L133-L147 — func runPathAccess(t *testing.T, ctx context.Context, store pathScopeStore, body string) map[string]any
+- TestPathAccessToolStatuses · function · L149-L197 — func TestPathAccessToolStatuses(t *testing.T)
+- TestPathAccessProtectedRootIsNotReviewed · function · L199-L213 — func TestPathAccessProtectedRootIsNotReviewed(t *testing.T)
+- TestPathAccessAutoApproval · function · L215-L268 — func TestPathAccessAutoApproval(t *testing.T)
+- TestPathAccessFallsBackToHuman · function · L270-L322 — func TestPathAccessFallsBackToHuman(t *testing.T)
+- TestPathAccessPendingRequestIsNotReviewedAgain · function · L324-L340 — func TestPathAccessPendingRequestIsNotReviewedAgain(t *testing.T)
+- TestPathAccessDescriptionListsTheAllowlist · function · L344-L358 — func TestPathAccessDescriptionListsTheAllowlist(t *testing.T)
+- TestPathAccessCancelledReviewDoesNotPersistApproval · function · L360-L385 — func TestPathAccessCancelledReviewDoesNotPersistApproval(t *testing.T)
+- TestPathAccessRejectsDuplicateFieldsAndReviewsCanonicalArgs · function · L387-L426 — func TestPathAccessRejectsDuplicateFieldsAndReviewsCanonicalArgs(t *testing.T)
+- TestPathAccessStaleJudgeConfigEscalatesToHuman · function · L428-L452 — func TestPathAccessStaleJudgeConfigEscalatesToHuman(t *testing.T)

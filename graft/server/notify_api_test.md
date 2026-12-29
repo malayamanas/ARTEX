@@ -1,0 +1,44 @@
+# server/notify_api_test.go
+
+- notifyFixture · struct · L41-L52 — notifyFixture
+- newNotifyFixture · function · L54-L111 — func newNotifyFixture(t *testing.T) *notifyFixture
+- record · method · L116-L132 — func (f *notifyFixture) record(t *testing.T, vulnclass, severity string) int64
+- channel · method · L135-L142 — func (f *notifyFixture) channel(t *testing.T, id int64) *db.NotificationChannel
+- deliver · method · L146-L153 — func (f *notifyFixture) deliver(t *testing.T, chID int64, baseURL string)
+- createChannel · method · L157-L172 — func (f *notifyFixture) createChannel(t *testing.T, payload map[string]any) int64
+- fakeWebhook · struct · L175-L179 — fakeWebhook
+- newFakeWebhook · function · L181-L196 — func newFakeWebhook(t *testing.T) *fakeWebhook
+- count · method · L198-L202 — func (f *fakeWebhook) count() int
+- body · method · L204-L212 — func (f *fakeWebhook) body(t *testing.T, i int) map[string]any
+- last · method · L214-L220 — func (f *fakeWebhook) last(t *testing.T) map[string]any
+- markdownText · function · L225-L240 — func markdownText(t *testing.T, body map[string]any) string
+- agePendingBatch · method · L244-L250 — func (f *notifyFixture) agePendingBatch(t *testing.T, chID int64)
+- TestNotifyEndToEndRealtimeDelivery · function · L252-L281 — func TestNotifyEndToEndRealtimeDelivery(t *testing.T)
+- TestNotifyChannelAPIMasksSecretsAndPreservesOnUpdate · function · L283-L357 — func TestNotifyChannelAPIMasksSecretsAndPreservesOnUpdate(t *testing.T)
+- channelConfig · method · L359-L366 — func (f *notifyFixture) channelConfig(t *testing.T, id int64) map[string]any
+- TestNotifyChannelAPICreateValidation · function · L368-L396 — func TestNotifyChannelAPICreateValidation(t *testing.T)
+- TestNotifyChannelAPICreateRejectsInvalidFilterIDs · function · L407-L434 — func TestNotifyChannelAPICreateRejectsInvalidFilterIDs(t *testing.T)
+- TestNotifyChannelAPIUpdateRejectsInvalidFilterIDs · function · L436-L459 — func TestNotifyChannelAPIUpdateRejectsInvalidFilterIDs(t *testing.T)
+- TestNotifyFilterBlocksBelowThreshold · function · L461-L485 — func TestNotifyFilterBlocksBelowThreshold(t *testing.T)
+- TestNotifyDigestWaitsForClaimableOldDelivery · function · L487-L532 — func TestNotifyDigestWaitsForClaimableOldDelivery(t *testing.T)
+- TestNotifyDigestBatchesMultipleFindingsIntoOneMessage · function · L534-L581 — func TestNotifyDigestBatchesMultipleFindingsIntoOneMessage(t *testing.T)
+- TestNotifyDisabledChannelDoesNotSend · function · L583-L603 — func TestNotifyDisabledChannelDoesNotSend(t *testing.T)
+- TestNotifyStatusChangeDelivery · function · L605-L634 — func TestNotifyStatusChangeDelivery(t *testing.T)
+- TestNotifyStatusChangeSuppressedByDefault · function · L636-L660 — func TestNotifyStatusChangeSuppressedByDefault(t *testing.T)
+- TestNotifyTestMessageEndpoint · function · L662-L691 — func TestNotifyTestMessageEndpoint(t *testing.T)
+- TestNotifyDeliveriesHistoryAndRetry · function · L693-L763 — func TestNotifyDeliveriesHistoryAndRetry(t *testing.T)
+- TestNotifyMetaAndSettingsRoundTrip · function · L765-L815 — func TestNotifyMetaAndSettingsRoundTrip(t *testing.T)
+- TestNotifyLimitSettingsRoundTrip · function · L821-L865 — func TestNotifyLimitSettingsRoundTrip(t *testing.T)
+- TestNotifySummaryLimitReachesDelivery · function · L871-L917 — func TestNotifySummaryLimitReachesDelivery(t *testing.T)
+- TestNotifyDeepLinkUsesPublicBaseURL · function · L922-L942 — func TestNotifyDeepLinkUsesPublicBaseURL(t *testing.T)
+- TestNotifyNoDeepLinkWithoutBaseURL · function · L947-L965 — func TestNotifyNoDeepLinkWithoutBaseURL(t *testing.T)
+- TestNotifyDigestSegmentsAndDefersRemainder · function · L981-L1082 — func TestNotifyDigestSegmentsAndDefersRemainder(t *testing.T)
+- TestNotifyBackoffTableMatchesAttemptBudget · function · L1094-L1107 — func TestNotifyBackoffTableMatchesAttemptBudget(t *testing.T)
+- TestNotifyRateLimitDoesNotConsumeRetryBudget · function · L1113-L1140 — func TestNotifyRateLimitDoesNotConsumeRetryBudget(t *testing.T)
+- TestNotifyTakeTokensKeepsUnusedTokens · function · L1150-L1174 — func TestNotifyTakeTokensKeepsUnusedTokens(t *testing.T)
+- TestNotifyIdleTicksKeepBurstForNextFinding · function · L1189-L1259 — func TestNotifyIdleTicksKeepBurstForNextFinding(t *testing.T)
+- TestDigestTickPlanDecouplesBatchSizeFromSendBudget · function · L1272-L1292 — func TestDigestTickPlanDecouplesBatchSizeFromSendBudget(t *testing.T)
+- TestNotifyTickBudgetFitsWithinLease · function · L1303-L1311 — func TestNotifyTickBudgetFitsWithinLease(t *testing.T)
+- TestNotifyLimitValue · function · L1317-L1338 — func TestNotifyLimitValue(t *testing.T)
+- TestNotifyRenderFailureKeepsToken · function · L1344-L1393 — func TestNotifyRenderFailureKeepsToken(t *testing.T)
+- TestNotifyDigestIdleTicksKeepToken · function · L1398-L1432 — func TestNotifyDigestIdleTicksKeepToken(t *testing.T)

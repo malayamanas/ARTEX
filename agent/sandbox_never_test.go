@@ -902,7 +902,7 @@ func TestSandboxEgressPolicyDockerBackendNeverCIDRsDiscoveryFailureAndRecovery(t
 	}
 
 	// Keep the Unix socket path short so sun_path stays well below 108 bytes.
-	sockDir, err := os.MkdirTemp("", "artex-dkr-*")
+	sockDir, err := os.MkdirTemp("", "purplespider-dkr-*")
 	if err != nil {
 		t.Fatal(err)
 	}

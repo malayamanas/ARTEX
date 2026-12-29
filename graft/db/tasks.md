@@ -1,0 +1,45 @@
+# db/tasks.go
+
+- Task · struct · L16-L78 — Task
+- TaskDeleteResult · struct · L82-L87 — TaskDeleteResult
+- TaskDeletePreparation · struct · L92-L95 — TaskDeletePreparation
+- IsTerminal · function · L99-L101 — func IsTerminal(status string) bool
+- MinPlanHeartbeatSeconds · function · L120-L126 — func MinPlanHeartbeatSeconds() int
+- NormalizeTaskCompanyIDs · function · L148-L168 — func NormalizeTaskCompanyIDs(ids []int64) ([]int64, error)
+- NormalizePlanHeartbeat · function · L172-L177 — func NormalizePlanHeartbeat(sec int) int
+- CreateTask · method · L179-L187 — func (d *DB) CreateTask(description, goal string, llmProfileID *int64, timeoutSeconds, planHeartbeatSeconds int) (*Task, error)
+- TaskCreateOptions · struct · L191-L246 — TaskCreateOptions
+- CreateTaskWithOptions · method · L250-L252 — func (d *DB) CreateTaskWithOptions(description, goal string, opts TaskCreateOptions) (*Task, error)
+- CreateTaskWithContext · method · L254-L418 — func (d *DB) CreateTaskWithContext(ctx context.Context, description, goal string, opts TaskCreateOptions) (*Task, error)
+- taskCreationTx · struct · L422-L425 — taskCreationTx
+- Exec · method · L427-L429 — func (q taskCreationTx) Exec(query string, args ...any) (sql.Result, error)
+- Query · method · L431-L433 — func (q taskCreationTx) Query(query string, args ...any) (*sql.Rows, error)
+- QueryRow · method · L435-L437 — func (q taskCreationTx) QueryRow(query string, args ...any) *sql.Row
+- insertTaskCompanies · function · L439-L539 — func insertTaskCompanies(tx scopeQuerier, taskID int64, companyIDs []int64, approvedByOperator bool, callerTaskID int64) error
+- companiesInheritableByCallerTx · function · L553-L584 — func companiesInheritableByCallerTx(tx scopeQuerier, companyIDs []int64, callerTaskID int64) ([]int64, error)
+- insertTaskRelations · function · L586-L603 — func insertTaskRelations(tx scopeQuerier, taskID int64, sourceIDs []int64) error
+- insertTaskLLMProfiles · function · L605-L617 — func insertTaskLLMProfiles(tx scopeQuerier, taskID int64, profileIDs []int64) error
+- scanTask · function · L623-L637 — func scanTask(sc interface{ Scan(...any) error }) (*Task, error)
+- SetParentRef · method · L640-L643 — func (d *DB) SetParentRef(id int64, parentRef string) error
+- ListTasks · method · L646-L670 — func (d *DB) ListTasks() ([]*Task, error)
+- TaskPatch · struct · L673-L684 — TaskPatch
+- UpdateTaskDescription · method · L695-L708 — func (d *DB) UpdateTaskDescription(id int64, description string) error
+- UpdateTask · method · L713-L777 — func (d *DB) UpdateTask(id int64, patch TaskPatch) (*Task, error)
+- recordTurboChange · function · L781-L795 — func recordTurboChange(d *DB, tx queryRower, explorationID, taskID int64, before, after bool, changedBy, clientIP string) error
+- updateTask · function · L797-L818 — func updateTask(q queryRower, id int64, patch TaskPatch) (*Task, error)
+- GetTask · method · L821-L833 — func (d *DB) GetTask(id int64) (*Task, error)
+- SetPaused · method · L836-L839 — func (d *DB) SetPaused(id int64, paused bool) error
+- Enqueue · method · L843-L856 — func (d *DB) Enqueue(id int64, mode string) error
+- Dequeue · method · L860-L867 — func (d *DB) Dequeue(id int64, clearMode bool) error
+- SetQueued · method · L871-L876 — func (d *DB) SetQueued(id int64, queued bool) error
+- SetStatus · method · L882-L890 — func (d *DB) SetStatus(id int64, status string) error
+- SetTerminalStatusGuarded · method · L898-L910 — func (d *DB) SetTerminalStatusGuarded(id int64, status, endReason string) (won bool, err error)
+- CompleteTaskIfGoalsSettled · method · L924-L980 — func (d *DB) CompleteTaskIfGoalsSettled(ctx context.Context, id int64) (bool, error)
+- SettleTaskTerminal · method · L991-L1047 — func (d *DB) SettleTaskTerminal(ctx context.Context, id int64, met bool, endReason string) (status string, won bool, err error)
+- ClearRunEndReason · method · L1051-L1054 — func (d *DB) ClearRunEndReason(id int64) error
+- StampFirstRun · method · L1060-L1072 — func (d *DB) StampFirstRun(id int64, timeoutSeconds int) (*time.Time, error)
+- DeleteTask · method · L1076-L1079 — func (d *DB) DeleteTask(id int64) error
+- DeleteTaskCascade · method · L1086-L1089 — func (d *DB) DeleteTaskCascade(id int64, deleteAssets, deleteFindings bool, deleteLLMRecords ...bool) (TaskDeleteResult, error)
+- DeleteTaskCascadePrepared · method · L1100-L1215 — func (d *DB) DeleteTaskCascadePrepared( id int64, deleteAssets, deleteFindings, deleteLLMRecords bool, prepare func(TaskDeletePreparation) error, ) (TaskDeleteResult, error)
+- ExtendTaskTimeout · method · L1226-L1263 — func (d *DB) ExtendTaskTimeout(id int64, addSeconds int) (int, *time.Time, error)
+- ClearTaskTimeout · method · L1270-L1300 — func (d *DB) ClearTaskTimeout(id int64) (bool, error)

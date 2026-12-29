@@ -51,37 +51,37 @@ type forward struct {
 func main() {
 	listen := flag.String("listen", "127.0.0.1:5037", "loopback address to listen on")
 	endpointArg := flag.String("endpoint", os.Getenv(sandbox.EnvADBEndpoint), "ADB server endpoint ip:port")
-	proxyArg := flag.String("proxy", "", "SOCKS5 proxy URL (default: ARTEX_ADB_PROXY, ALL_PROXY)")
+	proxyArg := flag.String("proxy", "", "SOCKS5 proxy URL (default: PURPLESPIDER_ADB_PROXY, ALL_PROXY)")
 	serialArg := flag.String("serial", os.Getenv(sandbox.EnvADBSerial), "single ADB device serial exposed to this task")
 	flag.Parse()
 
 	if err := validateListen(*listen); err != nil {
-		fmt.Fprintln(os.Stderr, "artex-adb-broker:", err)
+		fmt.Fprintln(os.Stderr, "purplespider-adb-broker:", err)
 		os.Exit(2)
 	}
 	endpoint, err := sandbox.ParseADBEndpoint(*endpointArg)
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "artex-adb-broker:", err)
+		fmt.Fprintln(os.Stderr, "purplespider-adb-broker:", err)
 		os.Exit(2)
 	}
 	proxyRaw := strings.TrimSpace(*proxyArg)
 	if proxyRaw == "" {
-		proxyRaw = firstEnv("ARTEX_ADB_PROXY", "ALL_PROXY", "all_proxy")
+		proxyRaw = firstEnv("PURPLESPIDER_ADB_PROXY", "ALL_PROXY", "all_proxy")
 	}
 	proxyAddr, err := sandbox.ADBSOCKS5ProxyAddr(proxyRaw)
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "artex-adb-broker:", err)
+		fmt.Fprintln(os.Stderr, "purplespider-adb-broker:", err)
 		os.Exit(2)
 	}
 	serial := strings.TrimSpace(*serialArg)
 	if !sandbox.ValidADBSerial(serial) {
-		fmt.Fprintln(os.Stderr, "artex-adb-broker: ARTEX_ADB_SERIAL must name one device serial")
+		fmt.Fprintln(os.Stderr, "purplespider-adb-broker: PURPLESPIDER_ADB_SERIAL must name one device serial")
 		os.Exit(2)
 	}
 
 	ln, err := net.Listen("tcp", *listen)
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "artex-adb-broker: listen:", err)
+		fmt.Fprintln(os.Stderr, "purplespider-adb-broker: listen:", err)
 		os.Exit(1)
 	}
 	defer ln.Close()
@@ -98,7 +98,7 @@ func main() {
 		<-ctx.Done()
 		_ = ln.Close()
 	}()
-	fmt.Fprintf(os.Stderr, "artex-adb-broker: listening on %s -> %s via %s serial=%s\n", ln.Addr(), endpoint, proxyAddr, serial)
+	fmt.Fprintf(os.Stderr, "purplespider-adb-broker: listening on %s -> %s via %s serial=%s\n", ln.Addr(), endpoint, proxyAddr, serial)
 	b.serve(ln)
 }
 
@@ -148,12 +148,12 @@ func (b *broker) handle(client net.Conn) {
 
 	if reqSerial, tport, ok := sandbox.ADBTransportSerial(s); ok {
 		if reqSerial != b.serial {
-			_ = sandbox.ADBWriteFail(client, "artex-adb-broker: device is not allowed for this task")
+			_ = sandbox.ADBWriteFail(client, "purplespider-adb-broker: device is not allowed for this task")
 			return
 		}
 		up, err := b.dialUpstream()
 		if err != nil {
-			_ = sandbox.ADBWriteFail(client, "artex-adb-broker: ADB endpoint is unavailable")
+			_ = sandbox.ADBWriteFail(client, "purplespider-adb-broker: ADB endpoint is unavailable")
 			return
 		}
 		defer up.Close()
@@ -185,7 +185,7 @@ func (b *broker) handle(client net.Conn) {
 	case s == "host:devices" || s == "host:devices-l":
 		b.filteredDevices(client, req)
 	default:
-		_ = sandbox.ADBWriteFail(client, "artex-adb-broker: host request is not allowed for this task")
+		_ = sandbox.ADBWriteFail(client, "purplespider-adb-broker: host request is not allowed for this task")
 	}
 }
 
@@ -217,13 +217,13 @@ func (b *broker) handleForwardCmd(client net.Conn, cmd string) {
 	case strings.HasPrefix(cmd, "forward:"):
 		port, err := b.addForward(strings.TrimPrefix(cmd, "forward:"))
 		if err != nil {
-			_ = sandbox.ADBWriteFail(client, "artex-adb-broker: "+err.Error())
+			_ = sandbox.ADBWriteFail(client, "purplespider-adb-broker: "+err.Error())
 			return
 		}
 		writeForwardReply(client, port)
 	case strings.HasPrefix(cmd, "killforward:"):
 		if err := b.removeForwardSpec(strings.TrimPrefix(cmd, "killforward:")); err != nil {
-			_ = sandbox.ADBWriteFail(client, "artex-adb-broker: "+err.Error())
+			_ = sandbox.ADBWriteFail(client, "purplespider-adb-broker: "+err.Error())
 			return
 		}
 		_, _ = io.WriteString(client, "OKAYOKAY")
@@ -238,7 +238,7 @@ func (b *broker) handleForwardCmd(client net.Conn, cmd string) {
 func (b *broker) singleShotQuery(client net.Conn, req []byte) {
 	up, err := b.dialUpstream()
 	if err != nil {
-		_ = sandbox.ADBWriteFail(client, "artex-adb-broker: ADB endpoint is unavailable")
+		_ = sandbox.ADBWriteFail(client, "purplespider-adb-broker: ADB endpoint is unavailable")
 		return
 	}
 	defer up.Close()
@@ -252,7 +252,7 @@ func (b *broker) singleShotQuery(client net.Conn, req []byte) {
 func (b *broker) waitForDevice(client net.Conn, req []byte) {
 	up, err := b.dialUpstream()
 	if err != nil {
-		_ = sandbox.ADBWriteFail(client, "artex-adb-broker: ADB endpoint is unavailable")
+		_ = sandbox.ADBWriteFail(client, "purplespider-adb-broker: ADB endpoint is unavailable")
 		return
 	}
 	defer up.Close()
@@ -266,7 +266,7 @@ func (b *broker) waitForDevice(client net.Conn, req []byte) {
 func (b *broker) filteredDevices(client net.Conn, req []byte) {
 	up, err := b.dialUpstream()
 	if err != nil {
-		_ = sandbox.ADBWriteFail(client, "artex-adb-broker: ADB endpoint is unavailable")
+		_ = sandbox.ADBWriteFail(client, "purplespider-adb-broker: ADB endpoint is unavailable")
 		return
 	}
 	defer up.Close()
@@ -324,7 +324,7 @@ func (b *broker) serveTransport(client, up net.Conn) {
 		_ = up.SetDeadline(time.Time{})
 		pipeBoth(client, up)
 	default:
-		_ = sandbox.ADBWriteFail(client, "artex-adb-broker: device service is not allowed for this task")
+		_ = sandbox.ADBWriteFail(client, "purplespider-adb-broker: device service is not allowed for this task")
 	}
 }
 

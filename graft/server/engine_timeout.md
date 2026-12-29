@@ -1,0 +1,33 @@
+# server/engine_timeout.go
+
+- taskTimeoutMu · method · L33-L36 — func (e *Engine) taskTimeoutMu(taskID string) *sync.Mutex
+- isSettling · method · L38-L47 — func (e *Engine) isSettling(taskID string) bool
+- markSettling · method · L52-L59 — func (e *Engine) markSettling(taskID string) (any, bool)
+- clearSettling · method · L62-L69 — func (e *Engine) clearSettling(taskID string, owner any)
+- ownsSettling · method · L72-L78 — func (e *Engine) ownsSettling(taskID string, owner any) bool
+- inflightCounter · method · L82-L85 — func (e *Engine) inflightCounter(taskID string) *int64
+- beginTaskOperation · method · L91-L106 — func (e *Engine) beginTaskOperation(taskID string) bool
+- decInflight · method · L108-L108 — func (e *Engine) decInflight(taskID string)
+- inflightCount · method · L109-L111 — func (e *Engine) inflightCount(taskID string) int64
+- inflightTotal · method · L115-L122 — func (e *Engine) inflightTotal() int64
+- taskDeadlineLocked · method · L126-L136 — func (e *Engine) taskDeadlineLocked(t *Task) int64
+- taskDeadline · method · L141-L153 — func (e *Engine) taskDeadline(t *Task) int64
+- resetTimeoutRevival · method · L160-L168 — func (e *Engine) resetTimeoutRevival(taskID string)
+- resetSettledRun · method · L176-L206 — func (e *Engine) resetSettledRun(taskID string)
+- stampFirstRun · method · L210-L236 — func (e *Engine) stampFirstRun(t *Task)
+- clockCtx · method · L241-L247 — func (e *Engine) clockCtx(base context.Context, t *Task, final bool) context.Context
+- startDeadlineCoordinator · method · L254-L278 — func (e *Engine) startDeadlineCoordinator(ctx context.Context, t *Task)
+- clearCoordStarted · method · L282-L289 — func (e *Engine) clearCoordStarted(taskID string, owner any)
+- ownsCoordStarted · method · L291-L294 — func (e *Engine) ownsCoordStarted(taskID string, owner any) bool
+- deadlineCoordinator · method · L299-L306 — func (e *Engine) deadlineCoordinator(ctx context.Context, t *Task)
+- deadlineCoordinatorOwned · method · L315-L364 — func (e *Engine) deadlineCoordinatorOwned(ctx context.Context, t *Task, owner any)
+- tryBeginDeadlineSettle · method · L370-L400 — func (e *Engine) tryBeginDeadlineSettle(t *Task) (owner any, start bool, retry bool)
+- settleTask · method · L405-L414 — func (e *Engine) settleTask(ctx context.Context, t *Task, budget bool)
+- settleTaskMarked · method · L416-L516 — func (e *Engine) settleTaskMarked(ctx context.Context, t *Task, budget bool, owner any)
+- finalPlannerRoundCtx · method · L518-L524 — func (e *Engine) finalPlannerRoundCtx(ctx context.Context, t *Task, budget bool, ledger *agent.BudgetLedger) context.Context
+- runFinalPlannerRound · method · L529-L576 — func (e *Engine) runFinalPlannerRound(ctx context.Context, t *Task, budget bool, ledger *agent.BudgetLedger) (met bool)
+- refreshTaskDeadline · method · L580-L590 — func (e *Engine) refreshTaskDeadline(t *Task)
+- extendTaskTimeout · method · L595-L613 — func (e *Engine) extendTaskTimeout(ctx context.Context, t *Task, addSeconds int) (int, int64, error)
+- clearTaskTimeout · method · L619-L632 — func (e *Engine) clearTaskTimeout(t *Task) (bool, error)
+- ExtendTaskDeadline · method · L636-L647 — func (e *Engine) ExtendTaskDeadline(ctx context.Context, t *Task, deadlineAt int64)
+- ClearTaskDeadline · method · L652-L660 — func (e *Engine) ClearTaskDeadline(t *Task)

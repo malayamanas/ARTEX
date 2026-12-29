@@ -1,0 +1,21 @@
+# server/scheduler_backlog_test.go
+
+- fakeSchedStore · struct · L21-L28 — fakeSchedStore
+- fakeSchedTask · struct · L30-L33 — fakeSchedTask
+- Connect · method · L35-L37 — func (f *fakeSchedStore) Connect(context.Context) (driver.Conn, error)
+- Driver · method · L39-L39 — func (f *fakeSchedStore) Driver() driver.Driver
+- fakeSchedDriver · struct · L41-L41 — fakeSchedDriver
+- Open · method · L43-L45 — func (fakeSchedDriver) Open(string) (driver.Conn, error)
+- fakeSchedConn · struct · L47-L49 — fakeSchedConn
+- Prepare · method · L51-L53 — func (c *fakeSchedConn) Prepare(string) (driver.Stmt, error)
+- Close · method · L54-L54 — func (c *fakeSchedConn) Close() error
+- Begin · method · L55-L55 — func (c *fakeSchedConn) Begin() (driver.Tx, error)
+- QueryContext · method · L57-L104 — func (c *fakeSchedConn) QueryContext(_ context.Context, query string, args []driver.NamedValue) (driver.Rows, error)
+- ExecContext · method · L106-L118 — func (c *fakeSchedConn) ExecContext(_ context.Context, query string, args []driver.NamedValue) (driver.Result, error)
+- fakeSchedRows · struct · L120-L124 — fakeSchedRows
+- Columns · method · L126-L126 — func (r *fakeSchedRows) Columns() []string
+- Close · method · L127-L127 — func (r *fakeSchedRows) Close() error
+- Next · method · L128-L135 — func (r *fakeSchedRows) Next(dest []driver.Value) error
+- TestSchedulerStepConsumesFindingsWithNoTriggersEnabled · function · L143-L172 — func TestSchedulerStepConsumesFindingsWithNoTriggersEnabled(t *testing.T)
+- TestSchedulerTaskCreateExcludesPreActivationTask · function · L178-L200 — func TestSchedulerTaskCreateExcludesPreActivationTask(t *testing.T)
+- TestActivatedTriggersBound · function · L205-L234 — func TestActivatedTriggersBound(t *testing.T)

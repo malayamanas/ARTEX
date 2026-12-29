@@ -1,0 +1,26 @@
+# cmd/artex-adb-broker/main.go
+
+- broker · struct · L37-L44 — broker
+- forward · struct · L46-L49 — forward
+- main · function · L51-L103 — func main()
+- firstEnv · function · L105-L112 — func firstEnv(keys ...string) string
+- validateListen · function · L114-L124 — func validateListen(addr string) error
+- dialUpstream · method · L126-L128 — func (b *broker) dialUpstream() (net.Conn, error)
+- serve · method · L130-L138 — func (b *broker) serve(ln net.Listener)
+- handle · method · L140-L190 — func (b *broker) handle(client net.Conn)
+- extractHostForwardCmd · method · L192-L206 — func (b *broker) extractHostForwardCmd(s string) (string, bool)
+- isForwardSubcmd · function · L208-L213 — func isForwardSubcmd(cmd string) bool
+- handleForwardCmd · method · L215-L236 — func (b *broker) handleForwardCmd(client net.Conn, cmd string)
+- singleShotQuery · method · L238-L250 — func (b *broker) singleShotQuery(client net.Conn, req []byte)
+- waitForDevice · method · L252-L264 — func (b *broker) waitForDevice(client net.Conn, req []byte)
+- filteredDevices · method · L266-L286 — func (b *broker) filteredDevices(client net.Conn, req []byte)
+- listForwards · method · L288-L301 — func (b *broker) listForwards(client net.Conn)
+- serveTransport · method · L303-L329 — func (b *broker) serveTransport(client, up net.Conn)
+- writeForwardReply · function · L331-L334 — func writeForwardReply(w io.Writer, port int)
+- addForward · method · L336-L372 — func (b *broker) addForward(spec string) (int, error)
+- removeForwardSpec · method · L374-L381 — func (b *broker) removeForwardSpec(spec string) error
+- removeForwardPort · method · L383-L391 — func (b *broker) removeForwardPort(port int)
+- removeAllForwards · method · L393-L401 — func (b *broker) removeAllForwards()
+- acceptForward · method · L403-L411 — func (b *broker) acceptForward(ln net.Listener, remote string)
+- tunnelForward · method · L416-L443 — func (b *broker) tunnelForward(client net.Conn, remote string)
+- pipeBoth · function · L445-L458 — func pipeBoth(a, b net.Conn)

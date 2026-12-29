@@ -1,0 +1,7 @@
+# web/src/app/(main)/function/tasks/_state/task-archives-panel.reducer.ts
+
+- TaskArchivesFilters · type · L14-L18 — type TaskArchivesFilters = { query: string; /** "all" or a TaskArchiveState. */ state: string; };
+- TaskArchivesPanelState · type · L20-L32 — type TaskArchivesPanelState = { filters: TaskArchivesFilters; /** One-based, matching the archives API. */ pagination: Pagination; /** * The spinner shows only until the first load settles (`!loaded`); polling never * dispatches `list/loadStarted`, so it does not show the spinner again. */ list: ListState<TaskArchive>; /** Selected archive IDs, always a subset of the current page. */ selected: Set<number>; overview: { id: number; taskID: number } | null; };
+- TaskArchivesPanelAction · type · L34-L42 — type TaskArchivesPanelAction = | PaginationAction | ListAction<TaskArchive> | SelectionAction<number> | { type: "queryChanged"; query: string } | { type: "stateFilterChanged"; state: string } | { type: "archiveSelectionToggled"; id: number; checked: boolean } | { type: "overviewOpened"; id: number; taskID: number } | { type: "overviewClosed" };
+- withSelection · function · L52-L54 — function withSelection(state: TaskArchivesPanelState, action: SelectionAction<number>): TaskArchivesPanelState
+- taskArchivesPanelReducer · function · L56-L97 — function taskArchivesPanelReducer( state: TaskArchivesPanelState, action: TaskArchivesPanelAction, ): TaskArchivesPanelState

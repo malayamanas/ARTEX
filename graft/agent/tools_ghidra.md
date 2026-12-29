@@ -1,0 +1,29 @@
+# agent/tools_ghidra.go
+
+- validateGhidraFilter · function · L32-L43 — func validateGhidraFilter(name, v string) (string, error)
+- clampNonNegative · function · L45-L50 — func clampNonNegative(n int) int
+- ghidraClient · method · L52-L52 — func (t *ToolSet) ghidraClient() *ghidra.Client
+- DropUnconfiguredGhidraTools · method · L57-L69 — func (t *ToolSet) DropUnconfiguredGhidraTools(tools []actool.CoreTool) []actool.CoreTool
+- ghidraJobOwner · struct · L80-L83 — ghidraJobOwner
+- recordGhidraUpload · function · L86-L117 — func recordGhidraUpload(taskID int64, res json.RawMessage)
+- ghidraCancelRefusal · function · L120-L131 — func ghidraCancelRefusal(taskID int64, jobID string) string
+- ghidraUploadedBy · function · L133-L138 — func ghidraUploadedBy(taskID int64, jobID string) bool
+- ghidraUnavailable · function · L140-L145 — func ghidraUnavailable(err error) (actool.Result, error)
+- clipToolJSON · function · L150-L155 — func clipToolJSON(raw json.RawMessage) string
+- ghidraStatus · method · L157-L182 — func (t *ToolSet) ghidraStatus() actool.CoreTool
+- writeToolTC · function · L187-L193 — func writeToolTC(name, desc string, schema map[string]any, run func(context.Context, json.RawMessage, *actool.ToolContext) (actool.Result, error)) actool.CoreTool
+- ghidraAnalyze · method · L195-L234 — func (t *ToolSet) ghidraAnalyze() actool.CoreTool
+- baseName · function · L237-L246 — func baseName(p string) string
+- ghidraJobRunning · function · L250-L259 — func ghidraJobRunning(raw json.RawMessage) bool
+- ghidraJob · method · L261-L314 — func (t *ToolSet) ghidraJob() actool.CoreTool
+- ghidraFunctions · method · L316-L346 — func (t *ToolSet) ghidraFunctions() actool.CoreTool
+- ghidraDecompile · method · L348-L372 — func (t *ToolSet) ghidraDecompile() actool.CoreTool
+- ghidraStrings · method · L374-L400 — func (t *ToolSet) ghidraStrings() actool.CoreTool
+- ghidraAttackSurface · method · L402-L440 — func (t *ToolSet) ghidraAttackSurface() actool.CoreTool
+- ghidraSummary · method · L442-L464 — func (t *ToolSet) ghidraSummary() actool.CoreTool
+- ghidraImports · method · L466-L492 — func (t *ToolSet) ghidraImports() actool.CoreTool
+- ghidraXrefs · method · L494-L518 — func (t *ToolSet) ghidraXrefs() actool.CoreTool
+- ghidraJobs · method · L520-L553 — func (t *ToolSet) ghidraJobs() actool.CoreTool
+- ownGhidraJobs · function · L557-L587 — func ownGhidraJobs(taskID int64, res json.RawMessage) (own []json.RawMessage, leftOut int, ok bool)
+- ghidraCancel · method · L589-L622 — func (t *ToolSet) ghidraCancel() actool.CoreTool
+- clampPage · function · L624-L632 — func clampPage(limit, maxLimit int) int

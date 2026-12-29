@@ -1,0 +1,35 @@
+# agent/probe_tools.go
+
+- probeRequest · struct · L42-L53 — probeRequest
+- probeSchema · function · L55-L82 — func probeSchema(extra map[string]any, required ...any) map[string]any
+- probeTool · function · L85-L113 — func probeTool[In any](name, description string, schema map[string]any, note string, run func(context.Context, In) (any, error)) actool.CoreTool
+- prober · struct · L116-L122 — prober
+- probeSafetyCheck · function · L126-L145 — func probeSafetyCheck(x traffic.AccessExchange, allowMutations bool) (mutation bool, err error)
+- newProber · function · L149-L184 — func newProber(ctx context.Context, tool string, in probeRequest) (*prober, error)
+- request · method · L186-L191 — func (p *prober) request(x traffic.AccessExchange) wire.RawHTTPRequest
+- displayValue · method · L195-L206 — func (p *prober) displayValue(in, name, value string) string
+- probeStep · struct · L209-L215 — probeStep
+- send · method · L217-L224 — func (p *prober) send(step, in, name, value string) (traffic.AccessAnswer, probeStep, error)
+- deliver · method · L227-L243 — func (p *prober) deliver(step, shownVal string, x traffic.AccessExchange) (traffic.AccessAnswer, probeStep, error)
+- probeVerdict · struct · L245-L257 — probeVerdict
+- verifySQLiTool · method · L265-L290 — func (t *ToolSet) verifySQLiTool() actool.CoreTool
+- sqliFamily · struct · L294-L297 — sqliFamily
+- sqliRepair · struct · L299-L302 — sqliRepair
+- sqliFamilies · function · L304-L312 — func sqliFamilies(v string) []sqliFamily
+- sqliCheck · struct · L314-L323 — sqliCheck
+- showValue · method · L325-L333 — func (v *sqliCheck) showValue(value string) string
+- send · method · L335-L345 — func (v *sqliCheck) send(step, value string) (traffic.AccessAnswer, probeStep)
+- same · method · L349-L373 — func (v *sqliCheck) same(a traffic.AccessAnswer, sent string) bool
+- decide · method · L375-L456 — func (v *sqliCheck) decide() (verdict, technique, reason string)
+- verifyTimingInput · struct · L464-L468 — verifyTimingInput
+- verifyTimingTool · method · L470-L548 — func (t *ToolSet) verifyTimingTool() actool.CoreTool
+- timingResult · struct · L557-L562 — timingResult
+- verifyTiming · function · L567-L655 — func verifyTiming(delay int64, send func(step string, delayMS int64) (ms int64, problem string)) timingResult
+- timingGain · function · L660-L663 — func timingGain(controls, delayed []int64, i int) int64
+- timingDetectable · function · L668-L678 — func timingDetectable(controls []int64) int64
+- median · function · L681-L687 — func median(values []int64) int64
+- batchProbeInput · struct · L694-L701 — batchProbeInput
+- batchProbeRow · struct · L703-L718 — batchProbeRow
+- batchProbeOutput · struct · L720-L728 — batchProbeOutput
+- batchProbeTool · method · L730-L744 — func (t *ToolSet) batchProbeTool() actool.CoreTool
+- runBatchProbe · function · L746-L865 — func runBatchProbe(ctx context.Context, in batchProbeInput) (any, error)

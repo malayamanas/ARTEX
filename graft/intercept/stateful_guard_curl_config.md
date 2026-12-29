@@ -1,0 +1,23 @@
+# intercept/stateful_guard_curl_config.go
+
+- configFileOrAbbreviatedOptionMutating · function · L40-L48 — func configFileOrAbbreviatedOptionMutating(prog string, rest []callWord) bool
+- abbreviatedOption · function · L53-L55 — func abbreviatedOption(name, full string, min int) bool
+- optionValue · function · L66-L80 — func optionValue(rest []callWord, i int, val string, hasVal bool) (value string, known, consumed bool)
+- methodValueMutating · function · L86-L91 — func methodValueMutating(value string, known bool) bool
+- longOptionTakesValue · function · L102-L138 — func longOptionTakesValue(opts commandOptionSet, name string) bool
+- abbreviatedLongOptionTakesValue · function · L142-L155 — func abbreviatedLongOptionTakesValue(opts commandOptionSet, name string) bool
+- wordPrefix · function · L167-L175 — func wordPrefix(w callWord) string
+- attachedExpansionMayBeEmpty · function · L185-L215 — func attachedExpansionMayBeEmpty(w callWord) bool
+- valueOptionNext · function · L227-L237 — func valueOptionNext(rest []callWord, i int) []int
+- curlConfigOrAbbreviatedOptionMutating · function · L239-L311 — func curlConfigOrAbbreviatedOptionMutating(rest []callWord) bool
+- wgetConfigOrAbbreviatedOptionMutating · function · L318-L335 — func wgetConfigOrAbbreviatedOptionMutating(rest []callWord) bool
+- wgetOptionStep · function · L343-L423 — func wgetOptionStep(rest []callWord, i int) (bool, []int)
+- wgetrcCommandMutating · function · L428-L444 — func wgetrcCommandMutating(command string, known bool) bool
+- configFileTextMutating · function · L452-L454 — func configFileTextMutating(text string) bool
+- wgetConfigTextMutating · function · L484-L486 — func wgetConfigTextMutating(text string) bool
+- wgetConfigTextMutatingDepth · function · L488-L574 — func wgetConfigTextMutatingDepth(text string, depth int) bool
+- assignmentTextValue · function · L576-L588 — func assignmentTextValue(token string) (string, bool)
+- commandTextToken · struct · L590-L594 — commandTextToken
+- commandTextFrame · struct · L596-L599 — commandTextFrame
+- isValueOptionWord · function · L606-L626 — func isValueOptionWord(word string, attached bool) bool
+- tokenizeCommandText · function · L639-L793 — func tokenizeCommandText(text string) []commandTextToken

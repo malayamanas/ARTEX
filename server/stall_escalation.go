@@ -26,8 +26,8 @@ import (
 // move, and nothing is stored, so the first intent that brings a result also brings the
 // normal profile back.
 const (
-	EscalationLLMProfileEnv  = "ARTEX_ESCALATION_LLM_PROFILE"  // profile id, else exact name; empty or 0 = off
-	EscalationAfterStallsEnv = "ARTEX_ESCALATION_AFTER_STALLS" // 1 to 20
+	EscalationLLMProfileEnv  = "PURPLESPIDER_ESCALATION_LLM_PROFILE"  // profile id, else exact name; empty or 0 = off
+	EscalationAfterStallsEnv = "PURPLESPIDER_ESCALATION_AFTER_STALLS" // 1 to 20
 
 	defaultEscalationAfterStalls = 2
 	maxEscalationAfterStalls     = 20

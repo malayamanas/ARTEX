@@ -1,0 +1,23 @@
+# server/finding_claim_test.go
+
+- classifyBody · function · L13-L17 — func classifyBody(snap db.TrafficEvidenceSnapshot, body boundBody) boundBody
+- TestCallbackReceiptIsScopedToItsEvidence · function · L19-L39 — func TestCallbackReceiptIsScopedToItsEvidence(t *testing.T)
+- TestCallbackBeaconDoesNotVerifyAndGenericJSONDoes · function · L41-L55 — func TestCallbackBeaconDoesNotVerifyAndGenericJSONDoes(t *testing.T)
+- TestBeaconRequiresHostIdentityAndWorkspace · function · L57-L79 — func TestBeaconRequiresHostIdentityAndWorkspace(t *testing.T)
+- TestSystemInfoJSONWithoutBeaconSignalVerifies · function · L81-L100 — func TestSystemInfoJSONWithoutBeaconSignalVerifies(t *testing.T)
+- TestCallbackClaimDoesNotRejectNonReceiptStatusesOrOtherPaths · function · L102-L112 — func TestCallbackClaimDoesNotRejectNonReceiptStatusesOrOtherPaths(t *testing.T)
+- TestResponseStatusFallsBackToCapturedHeaders · function · L114-L121 — func TestResponseStatusFallsBackToCapturedHeaders(t *testing.T)
+- TestClaimReceiptRequiresCallbackPath · function · L123-L130 — func TestClaimReceiptRequiresCallbackPath(t *testing.T)
+- TestFindingVerificationKeepsUnrelatedArtifactFromPromotingCallback · function · L132-L141 — func TestFindingVerificationKeepsUnrelatedArtifactFromPromotingCallback(t *testing.T)
+- TestTruncatedCallbackReceiptDoesNotVerify · function · L143-L151 — func TestTruncatedCallbackReceiptDoesNotVerify(t *testing.T)
+- TestMalformedCallbackJSONDoesNotVerify · function · L157-L194 — func TestMalformedCallbackJSONDoesNotVerify(t *testing.T)
+- TestBeaconOnAnyPathDoesNotVerify · function · L196-L209 — func TestBeaconOnAnyPathDoesNotVerify(t *testing.T)
+- TestCallbackAcknowledgementWithOutputStillVerifies · function · L211-L250 — func TestCallbackAcknowledgementWithOutputStillVerifies(t *testing.T)
+- TestCallbackAcknowledgementKeysAreCaseInsensitive · function · L252-L268 — func TestCallbackAcknowledgementKeysAreCaseInsensitive(t *testing.T)
+- TestCallbackOutputMembersKeepSyntaxAndBoundaries · function · L270-L299 — func TestCallbackOutputMembersKeepSyntaxAndBoundaries(t *testing.T)
+- TestTruncatedCompleteBeaconDoesNotVerify · function · L301-L310 — func TestTruncatedCompleteBeaconDoesNotVerify(t *testing.T)
+- TestTruncatedEvidenceVerifiesFromItsPrefix · function · L313-L331 — func TestTruncatedEvidenceVerifiesFromItsPrefix(t *testing.T)
+- TestCutBeaconDoesNotVerify · function · L335-L370 — func TestCutBeaconDoesNotVerify(t *testing.T)
+- TestTruncatedBodyDoesNotVetoCompleteProofs · function · L372-L379 — func TestTruncatedBodyDoesNotVetoCompleteProofs(t *testing.T)
+- TestUnmatchedQuoteStaysNotAssessedBesideTruncatedEvidence · function · L381-L388 — func TestUnmatchedQuoteStaysNotAssessedBesideTruncatedEvidence(t *testing.T)
+- TestVerificationBindingRequiresAdmissibleTrafficProvenance · function · L390-L434 — func TestVerificationBindingRequiresAdmissibleTrafficProvenance(t *testing.T)

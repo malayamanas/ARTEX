@@ -22,7 +22,7 @@ import (
 )
 
 // With runMainEnv set, the test binary is the runner.
-const runMainEnv = "ARTEX_RUNNER_TEST_RUN_MAIN"
+const runMainEnv = "PURPLESPIDER_RUNNER_TEST_RUN_MAIN"
 
 func TestMain(m *testing.M) {
 	if os.Getenv(runMainEnv) != "" {
@@ -35,7 +35,7 @@ func TestMain(m *testing.M) {
 // serveDocker is a Docker API on a unix socket. It returns the path of the socket.
 func serveDocker(t *testing.T, handle http.HandlerFunc) string {
 	t.Helper()
-	dir, err := os.MkdirTemp("", "artex") // the path of a socket has to be short
+	dir, err := os.MkdirTemp("", "purplespider") // the path of a socket has to be short
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -167,7 +167,7 @@ func TestParseExtraHosts(t *testing.T) {
 		{name: "mixed separators", input: "one.test:192.0.2.1, two.test:192.0.2.2\nthree.test:host-gateway", want: []string{"one.test:192.0.2.1", "two.test:192.0.2.2", "three.test:host-gateway"}},
 		{name: "invalid addresses dropped", input: "missing-colon,empty:,bad.test:not-ip,zone.test:2001:db8::1%eth0,good.test:192.0.2.20", want: []string{"good.test:192.0.2.20"}},
 		{name: "invalid hostnames dropped", input: "bad#fragment.test:192.0.2.1,bad/path.test:192.0.2.1,bad_under.test:192.0.2.1,-leading.test:192.0.2.1,trailing-.test:192.0.2.1,double..dot.test:192.0.2.1,trailing.dot.:192.0.2.1,bad\x00.test:192.0.2.1,good.test:192.0.2.20", want: []string{"good.test:192.0.2.20"}},
-		{name: "reserved infrastructure names dropped", input: "artex:192.0.2.1,ARTEX:192.0.2.1,artex-runner:192.0.2.1,artex-proxy-t1:192.0.2.1,artex-egress-t1:192.0.2.1,artex-worker-t1:192.0.2.1,artex-mcp-t1:192.0.2.1,good.test:192.0.2.20", want: []string{"good.test:192.0.2.20"}},
+		{name: "reserved infrastructure names dropped", input: "purplespider:192.0.2.1,PurpleSpider:192.0.2.1,purplespider-runner:192.0.2.1,purplespider-proxy-t1:192.0.2.1,purplespider-egress-t1:192.0.2.1,purplespider-worker-t1:192.0.2.1,purplespider-mcp-t1:192.0.2.1,good.test:192.0.2.20", want: []string{"good.test:192.0.2.20"}},
 		{name: "localhost names dropped", input: "localhost:192.0.2.1,LOCALHOST:192.0.2.1,api.localhost:192.0.2.1,good.test:192.0.2.20", want: []string{"good.test:192.0.2.20"}},
 		{name: "configured capture hostname dropped", input: "capture.internal:192.0.2.1,CAPTURE.INTERNAL:192.0.2.2,good.test:192.0.2.20", captureUpstream: "capture.internal:8788", want: []string{"good.test:192.0.2.20"}},
 		{name: "absolute capture hostname dropped", input: "capture.internal:192.0.2.1,good.test:192.0.2.20", captureUpstream: "capture.internal.:8788", want: []string{"good.test:192.0.2.20"}},
@@ -195,7 +195,7 @@ func TestRunnerTokenRefusesAMissingOrUnexpandedToken(t *testing.T) {
 		" \t\n",
 		"$(openssl rand -hex 32)",
 		"  $(openssl rand -hex 32)\n",
-		"${ARTEX_RUNNER_TOKEN_FROM_A_VAULT}",
+		"${PURPLESPIDER_RUNNER_TOKEN_FROM_A_VAULT}",
 		"hunter2-$(openssl rand -hex 32)",
 	} {
 		t.Setenv(sandbox.EnvRunnerToken, bad)
@@ -265,7 +265,7 @@ func TestRunnerHandsTheUpstreamProxyToTheTaskProxy(t *testing.T) {
 			_, _ = io.WriteString(w, `[{"Name":"egress-net","Driver":"bridge","IPAM":{"Config":[{"Subnet":"172.18.0.0/16"}]}}]`)
 		case "GET /networks/egress-net":
 			_, _ = io.WriteString(w, `{}`)
-		case "GET /networks/artex-task-n1":
+		case "GET /networks/purplespider-task-n1":
 			if taskNet == nil {
 				w.WriteHeader(http.StatusNotFound)
 				return
@@ -276,7 +276,7 @@ func TestRunnerHandsTheUpstreamProxyToTheTaskProxy(t *testing.T) {
 			w.WriteHeader(http.StatusCreated)
 			_, _ = io.WriteString(w, `{"Id":"net"}`)
 		case "POST /containers/create":
-			if r.URL.Query().Get("name") == "artex-egress-n1" {
+			if r.URL.Query().Get("name") == "purplespider-egress-n1" {
 				var spec struct{ Env []string }
 				_ = json.NewDecoder(r.Body).Decode(&spec)
 				envs <- spec.Env
@@ -341,7 +341,7 @@ func TestRunnerStartAndTheOldEgressProxies(t *testing.T) {
 		defer cancel()
 		dir := t.TempDir()
 		cmd := exec.CommandContext(ctx, os.Args[0])
-		cmd.Env = append(os.Environ(), runMainEnv+"=1", "DOCKER_HOST=", "DOCKER_SOCK="+sock, "ARTEX_RUNNER_ADDR=127.0.0.1:0",
+		cmd.Env = append(os.Environ(), runMainEnv+"=1", "DOCKER_HOST=", "DOCKER_SOCK="+sock, "PURPLESPIDER_RUNNER_ADDR=127.0.0.1:0",
 			sandbox.EnvRunnerToken+"=testtoken", sandbox.EnvRunnerBackend+"=docker", sandbox.EnvWorkspaceRoot+"="+dir,
 			sandbox.EnvAuditRoot+"="+dir, sandbox.EnvEgressUpstreamProxy+"="+c.value)
 		stderr, err := cmd.StderrPipe()

@@ -1,0 +1,76 @@
+# intercept/argv_compound.go
+
+- callWord · struct · L35-L41 — callWord
+- argvMatch · type · L44-L44 — argvMatch int
+- argvWalk · struct · L57-L66 — argvWalk
+- argvCallKey · struct · L70-L73 — argvCallKey
+- argvFeed · struct · L78-L81 — argvFeed
+- step · method · L84-L91 — func (w *argvWalk) step() bool
+- parseBashString · function · L107-L142 — func parseBashString(command string) (f *syntax.File, hasCmd bool, parseErr bool)
+- argvCompoundMatchFile · function · L156-L168 — func argvCompoundMatchFile(tokens []string, f *syntax.File) argvMatch
+- cloneSyntaxWord · function · L172-L194 — func cloneSyntaxWord(w *syntax.Word) *syntax.Word
+- wordHasBraceExp · function · L199-L245 — func wordHasBraceExp(w *syntax.Word) bool
+- unescapeBareLitRaw · function · L249-L262 — func unescapeBareLitRaw(s string) string
+- renderWordQuoteFree · function · L269-L297 — func renderWordQuoteFree(w *syntax.Word, printer *syntax.Printer) string
+- expandWordQuoteFree · function · L301-L324 — func expandWordQuoteFree(w *syntax.Word, printer *syntax.Printer) (expanded []string, hadBrace bool)
+- decodedCommandsFromAST · function · L332-L378 — func decodedCommandsFromAST(f *syntax.File) []string
+- wrapDecodedCommandJSON · function · L383-L415 — func wrapDecodedCommandJSON(input []byte, cmd string) (string, bool)
+- bashDecodedInputsFromAST · function · L419-L431 — func bashDecodedInputsFromAST(input []byte, f *syntax.File) []string
+- bashCommandMatchesArgv · function · L438-L450 — func bashCommandMatchesArgv(w *argvWalk, command string, depth int) bool
+- bashFileMatchesArgv · function · L452-L511 — func bashFileMatchesArgv(w *argvWalk, f *syntax.File, depth int) bool
+- nestedMatches · function · L515-L524 — func nestedMatches(w *argvWalk, text string, depth int) bool
+- nestedWordMatches · function · L528-L534 — func nestedWordMatches(w *argvWalk, payload callWord, depth int) bool
+- feedMatches · function · L537-L546 — func feedMatches(w *argvWalk, feed *argvFeed, depth int) bool
+- callMatchesArgv · function · L552-L671 — func callMatchesArgv(w *argvWalk, argv []callWord, depth int) bool
+- programBase · function · L679-L722 — func programBase(word *syntax.Word) (string, bool)
+- argvMatchesRulePrefix · function · L729-L756 — func argvMatchesRulePrefix(w *argvWalk, argv []callWord) bool
+- callWordOf · function · L762-L817 — func callWordOf(w *syntax.Word) callWord
+- unescapeBareLit · function · L819-L851 — func unescapeBareLit(s string) (string, bool)
+- unescapeDblQuotedLit · function · L853-L871 — func unescapeDblQuotedLit(s string) string
+- unescapeANSIC · function · L876-L943 — func unescapeANSIC(s string) string
+- hasAssignPrefix · function · L945-L962 — func hasAssignPrefix(s string) bool
+- isShellWrapper · function · L964-L970 — func isShellWrapper(prog string) bool
+- shellMatchesArgv · function · L994-L1107 — func shellMatchesArgv(w *argvWalk, args []callWord, depth int) bool
+- rcFileMatches · function · L1113-L1121 — func rcFileMatches(w *argvWalk, file callWord, depth int) bool
+- isRCFileAssign · function · L1125-L1131 — func isRCFileAssign(word *syntax.Word) bool
+- runnerMatchesArgv · function · L1139-L1208 — func runnerMatchesArgv(w *argvWalk, prog string, args []callWord, depth int) bool
+- sgMatchesArgv · function · L1213-L1257 — func sgMatchesArgv(w *argvWalk, args []callWord, depth int) bool
+- tmuxMatchesArgv · function · L1262-L1348 — func tmuxMatchesArgv(w *argvWalk, args []callWord, depth int) bool
+- tmuxStripSubcmdOpts · function · L1350-L1394 — func tmuxStripSubcmdOpts(w *argvWalk, args []callWord, shortNoArg, shortArg string) (pos []callWord, flagsSeen map[byte]bool, ok bool)
+- tmuxShellOrExecMatches · function · L1396-L1406 — func tmuxShellOrExecMatches(w *argvWalk, cmd []callWord, depth int) bool
+- tmuxCommandStringMatches · function · L1415-L1429 — func tmuxCommandStringMatches(w *argvWalk, cmd string, depth int) bool
+- splitTmuxCommandString · function · L1436-L1464 — func splitTmuxCommandString(cmd string) []string
+- tmuxSubcmdMatchesArgv · function · L1466-L1613 — func tmuxSubcmdMatchesArgv(w *argvWalk, sub []callWord, depth int) bool
+- tmuxConfigMatches · function · L1618-L1639 — func tmuxConfigMatches(w *argvWalk, file callWord, depth int) bool
+- scriptFeed · function · L1644-L1653 — func scriptFeed(operand callWord, stdin *argvFeed) *argvFeed
+- redirectFeed · function · L1660-L1678 — func redirectFeed(redirs []*syntax.Redirect) (feed *argvFeed, own bool)
+- heredocFeed · function · L1684-L1718 — func heredocFeed(r *syntax.Redirect) *argvFeed
+- procSubstFeed · function · L1722-L1734 — func procSubstFeed(word *syntax.Word) *argvFeed
+- producerFeed · function · L1740-L1807 — func producerFeed(s *syntax.Stmt) *argvFeed
+- evalPayload · function · L1814-L1828 — func evalPayload(args []callWord) (payload string, opaque bool)
+- codeMatches · function · L1833-L1841 — func codeMatches(w *argvWalk, code callWord, depth int) bool
+- trapMatchesArgv · function · L1847-L1862 — func trapMatchesArgv(w *argvWalk, args []callWord, depth int) bool
+- aliasMatchesArgv · function · L1869-L1880 — func aliasMatchesArgv(w *argvWalk, args []callWord, depth int) bool
+- xargsReplaced · function · L1889-L1953 — func xargsReplaced(w *argvWalk, opts, cmd []callWord) []callWord
+- envMatchesArgv · function · L1961-L2112 — func envMatchesArgv(w *argvWalk, args []callWord, depth int) bool
+- findExecMatches · function · L2117-L2143 — func findExecMatches(w *argvWalk, args []callWord, depth int) bool
+- flockMatchesArgv · function · L2147-L2283 — func flockMatchesArgv(w *argvWalk, args []callWord, depth int) bool
+- parallelMatchesArgv · function · L2296-L2337 — func parallelMatchesArgv(w *argvWalk, args []callWord, depth int) bool
+- wrapperSpec · struct · L2344-L2358 — wrapperSpec
+- strSet · function · L2360-L2366 — func strSet(names ...string) map[string]bool
+- stripOneWrapperCandidates · function · L2659-L2970 — func stripOneWrapperCandidates(prog string, args []callWord) (out [][]callWord, truncated bool)
+- walkKey · struct · L2671-L2675 — walkKey
+- screenModeToken · function · L2978-L2997 — func screenModeToken(spec wrapperSpec, tok string, modes ...string) bool
+- screenExecCandidates · function · L3009-L3043 — func screenExecCandidates(operands []callWord, start int, add func(cand []callWord, key int))
+- screenInternalCandidates · function · L3058-L3101 — func screenInternalCandidates(operands []callWord, start int, add func(cand []callWord, key int))
+- screenWindowOperand · function · L3110-L3116 — func screenWindowOperand(s string) (processed string, isWindow bool)
+- optAmbMayConsume · function · L3118-L3130 — func optAmbMayConsume(prog string, next callWord) bool
+- isAllDigits · function · L3132-L3142 — func isAllDigits(s string) bool
+- watchUsesExec · function · L3147-L3192 — func watchUsesExec(opts []callWord) bool
+- bwrapMatchesArgv · function · L3221-L3279 — func bwrapMatchesArgv(w *argvWalk, args []callWord, depth int) bool
+- sshOptionMatches · function · L3283-L3306 — func sshOptionMatches(w *argvWalk, opt string, depth int) bool
+- sshMatchesArgv · function · L3312-L3423 — func sshMatchesArgv(w *argvWalk, args []callWord, depth int) bool
+- gdbEvalMatches · function · L3428-L3464 — func gdbEvalMatches(w *argvWalk, expr string, depth int) bool
+- gdbMatchesArgv · function · L3471-L3580 — func gdbMatchesArgv(w *argvWalk, args []callWord, depth int) bool
+- extractMakeShellExprs · function · L3592-L3695 — func extractMakeShellExprs(s string, maxExprs, maxBytes int) (out []string, truncated bool)
+- makeMatchesArgv · function · L3700-L3751 — func makeMatchesArgv(w *argvWalk, args []callWord, depth int) bool

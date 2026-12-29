@@ -1,0 +1,56 @@
+# agent/bedrock_gateway.go
+
+- ParseBedrockGatewayHeaders · function · L23-L59 — func ParseBedrockGatewayHeaders(raw string) (http.Header, error)
+- validHeaderValue · function · L61-L71 — func validHeaderValue(s string) bool
+- validateBedrockGateway · function · L73-L85 — func validateBedrockGateway(baseURL, token, model, headers string) (http.Header, error)
+- bedrockGatewayTransport · struct · L89-L98 — bedrockGatewayTransport
+- RoundTrip · method · L100-L290 — func (t *bedrockGatewayTransport) RoundTrip(req *http.Request) (*http.Response, error)
+- jsonResponse · function · L292-L299 — func jsonResponse(resp *http.Response, body []byte) *http.Response
+- sseResponse · function · L301-L309 — func sseResponse(resp *http.Response, sse string) *http.Response
+- cloneHeader · function · L311-L317 — func cloneHeader(h http.Header) http.Header
+- invoke · method · L319-L340 — func (t *bedrockGatewayTransport) invoke(req *http.Request, u *url.URL, raw []byte, streaming bool) (*http.Response, error)
+- anthInMessage · struct · L342-L345 — anthInMessage
+- anthInBlock · struct · L347-L356 — anthInBlock
+- oaOutMessage · struct · L358-L364 — oaOutMessage
+- oaOutCall · struct · L366-L373 — oaOutCall
+- oaOutTool · struct · L375-L382 — oaOutTool
+- chatInvokeRequest · struct · L384-L390 — chatInvokeRequest
+- anthropicRequestToChatCompletion · function · L394-L446 — func anthropicRequestToChatCompletion(raw []byte) ([]byte, bool)
+- jsonStarts · function · L448-L451 — func jsonStarts(raw json.RawMessage, c byte) bool
+- openAIMessages · function · L453-L512 — func openAIMessages(m anthInMessage) []oaOutMessage
+- toolArguments · function · L514-L523 — func toolArguments(raw json.RawMessage) string
+- rewriteBedrockModelJSON · function · L528-L537 — func rewriteBedrockModelJSON(raw []byte) ([]byte, error)
+- isAnthropicModelJSON · function · L539-L551 — func isAnthropicModelJSON(raw []byte) bool
+- bedrockGatewayError · struct · L555-L555 — bedrockGatewayError
+- Error · method · L557-L557 — func (e *bedrockGatewayError) Error() string
+- bedrockShapeError · function · L559-L586 — func bedrockShapeError(raw []byte) error
+- jsonStringField · function · L588-L594 — func jsonStringField(raw json.RawMessage) string
+- chatDoc · struct · L596-L600 — chatDoc
+- chatChoice · struct · L602-L606 — chatChoice
+- chatMessage · struct · L608-L614 — chatMessage
+- chatToolCall · struct · L616-L623 — chatToolCall
+- chatUsageBlock · struct · L625-L628 — chatUsageBlock
+- anthBlock · struct · L630-L637 — anthBlock
+- anthMessage · struct · L639-L645 — anthMessage
+- anthUsage · struct · L647-L650 — anthUsage
+- anthropicFromChatCompletion · function · L652-L671 — func anthropicFromChatCompletion(raw []byte) ([]byte, bool)
+- blocksFromMessage · function · L673-L696 — func blocksFromMessage(m chatMessage) []anthBlock
+- pickReasoningText · function · L698-L705 — func pickReasoningText(fields ...string) string
+- jsonText · function · L707-L729 — func jsonText(raw json.RawMessage) string
+- toolInput · function · L731-L737 — func toolInput(arguments string) json.RawMessage
+- mapFinishReason · function · L739-L750 — func mapFinishReason(s string) string
+- chatCompletionToSSE · function · L754-L768 — func chatCompletionToSSE(raw []byte) (string, bool, error)
+- writeSSE · function · L770-L777 — func writeSSE(w io.Writer, event string, payload any) error
+- bedrockPayloadKind · function · L779-L795 — func bedrockPayloadKind(payload []byte) string
+- chatChunkWriter · struct · L799-L810 — chatChunkWriter
+- chatToolState · struct · L812-L817 — chatToolState
+- write · method · L819-L848 — func (c *chatChunkWriter) write(payload []byte) error
+- emitMessage · method · L850-L881 — func (c *chatChunkWriter) emitMessage(m chatMessage) error
+- emitTool · method · L883-L932 — func (c *chatChunkWriter) emitTool(tc chatToolCall) error
+- ensureStart · method · L934-L943 — func (c *chatChunkWriter) ensureStart() error
+- finish · method · L945-L964 — func (c *chatChunkWriter) finish(stop string) error
+- close · method · L969-L974 — func (c *chatChunkWriter) close() error
+- mustURLPath · function · L976-L976 — func mustURLPath(raw string) string
+- validEventType · function · L978-L988 — func validEventType(s string) bool
+- bedrockStreamBody · struct · L990-L993 — bedrockStreamBody
+- Close · method · L995-L998 — func (b *bedrockStreamBody) Close() error

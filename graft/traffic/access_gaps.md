@@ -1,0 +1,33 @@
+# traffic/access_gaps.go
+
+- isAccountIdentity · function · L57-L59 — func isAccountIdentity(ident string) bool
+- shortHash · function · L61-L64 — func shortHash(s string) string
+- hasAccessWord · function · L66-L73 — func hasAccessWord(s string, words []string) bool
+- singleTokenKey · function · L77-L82 — func singleTokenKey(v string) string
+- uniqueTokenKeys · function · L84-L94 — func uniqueTokenKeys(raw []string) []string
+- extractAuthToken · function · L99-L130 — func extractAuthToken(val string) string
+- jwtSubject · function · L135-L157 — func jwtSubject(token string) string
+- jwtCookies · function · L161-L169 — func jwtCookies(cookies []string) []string
+- loginName · function · L173-L197 — func loginName(reqCT string, body []byte) string
+- loginNameIn · function · L199-L227 — func loginNameIn(v any, depth int) string
+- loginLabel · function · L231-L240 — func loginLabel(name string) string
+- issuedTokens · function · L245-L268 — func issuedTokens(body string) []string
+- parseCookieTime · function · L281-L291 — func parseCookieTime(v string) (time.Time, bool)
+- isClearedSetCookie · function · L295-L335 — func isClearedSetCookie(raw string, respDate time.Time) bool
+- appendSessionCookie · function · L337-L344 — func appendSessionCookie(dst []string, pair string) []string
+- accessExchange · struct · L348-L365 — accessExchange
+- accessKey · struct · L368-L371 — accessKey
+- accessSeen · struct · L374-L377 — accessSeen
+- accessRoute · struct · L379-L384 — accessRoute
+- accessObserver · struct · L388-L400 — accessObserver
+- newAccessObserver · function · L402-L404 — func newAccessObserver() *accessObserver
+- newAccessExchange · function · L406-L505 — func newAccessExchange(method, tmpl, id, rawURL string, status int, mime, reqCT string, reqHeaders, respHeaders []HARHeader, reqBody []byte, respText string) accessExchange
+- sessionOwner · function · L509-L524 — func sessionOwner(owner map[accessKey]string, x accessExchange) string
+- resolveTokenIdentity · method · L526-L543 — func (o *accessObserver) resolveTokenIdentity(x accessExchange, revoked map[accessKey]bool) string
+- replay · method · L549-L619 — func (o *accessObserver) replay()
+- file · method · L621-L650 — func (o *accessObserver) file(x accessExchange, ident string)
+- gaps · method · L654-L699 — func (o *accessObserver) gaps() []PassiveSignal
+- listIdentities · function · L702-L707 — func listIdentities(idents []string, max int) string
+- otherAccountTried · function · L711-L718 — func otherAccountTried(r *accessRoute, owner string) bool
+- isObjectTemplate · function · L722-L729 — func isObjectTemplate(tmpl string) bool
+- capAccessGaps · function · L731-L748 — func capAccessGaps(gaps []PassiveSignal) []PassiveSignal

@@ -23,7 +23,7 @@ import (
 	"github.com/Autumn-27/artex/server/perm"
 )
 
-// principalFixture is a server with two users, ARTEX and alice, on the
+// principalFixture is a server with two users, PurpleSpider and alice, on the
 // in-memory store or on PostgreSQL, and the store changes the table tests
 // need.
 type principalFixture struct {
@@ -67,7 +67,7 @@ func pgPrincipalFixture(t *testing.T) *principalFixture {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { _, _ = pg.Exec(`DELETE FROM users WHERE id=$1`, alice.ID) })
-	// The startup read of the password state, which also records the ARTEX
+	// The startup read of the password state, which also records the PurpleSpider
 	// user that tokens from before session rows act for.
 	s.loadPasswordVersion()
 	f := &principalFixture{s: s, artex: artexUser(t, s), alice: alice}
@@ -83,7 +83,7 @@ func pgPrincipalFixture(t *testing.T) *principalFixture {
 	}
 	// A closed pool: every session read fails with a real driver error.
 	f.breakStore = func(t *testing.T) func() {
-		closed, err := db.Open(strings.TrimSpace(os.Getenv("ARTEX_PG_DSN")))
+		closed, err := db.Open(strings.TrimSpace(os.Getenv("PURPLESPIDER_PG_DSN")))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -210,8 +210,8 @@ func runPrincipalTable(t *testing.T, f *principalFixture) {
 		{"row expired, token not", "Bearer " + signed(t, key, claimsFor(artexUsername, expiredRow, v, now, later))},
 		{"revoked", "Bearer " + revoked},
 		{"no row", "Bearer " + signed(t, key, claimsFor(artexUsername, "no-such-session", v, now, later))},
-		{"ARTEX name on alice's row", "Bearer " + signed(t, key, claimsFor(artexUsername, aliceRow, v, now, later))},
-		{"alice's name on ARTEX's row", "Bearer " + signed(t, key, claimsFor(f.alice.Username, artexRow, v, now, later))},
+		{"PurpleSpider name on alice's row", "Bearer " + signed(t, key, claimsFor(artexUsername, aliceRow, v, now, later))},
+		{"alice's name on PurpleSpider's row", "Bearer " + signed(t, key, claimsFor(f.alice.Username, artexRow, v, now, later))},
 		{"name in other letter case", "Bearer " + signed(t, key, claimsFor(strings.ToLower(artexUsername), artexRow, v, now, later))},
 		{"old password version", "Bearer " + signed(t, key, claimsFor(artexUsername, artexRow, v+1, now, later))},
 		{"no iat", "Bearer " + signed(t, key, noIat)},
@@ -238,7 +238,7 @@ func runPrincipalTable(t *testing.T, f *principalFixture) {
 		user      *db.User
 		method    AuthMethod
 	}{
-		{"ARTEX", artexTok, f.artex, AuthPassword},
+		{"PurpleSpider", artexTok, f.artex, AuthPassword},
 		{"alice", aliceTok, f.alice, AuthPassword},
 		{"legacy token", legacy, f.artex, AuthLegacyToken},
 	} {
@@ -262,7 +262,7 @@ func runPrincipalTable(t *testing.T, f *principalFixture) {
 	}
 
 	// auth.legacy_tokens_refused read with the password state refuses the
-	// legacy token while ARTEX is enabled; a token with a row still works.
+	// legacy token while PurpleSpider is enabled; a token with a row still works.
 	s.sessCache.setLegacyUser(f.artex, true)
 	if w := getMe(s, "Bearer "+legacy); w.Code != 401 {
 		t.Errorf("legacy token after refusal: status %d, want 401", w.Code)
@@ -321,11 +321,11 @@ func TestPrincipalNotSetByRequest(t *testing.T) {
 			"Remote-User", "X-Auth-Request-User", "X-Auth-Request-Email", "X-Principal", "X-Webauth-User", "X-Forwarded-Email"} {
 			r.Header.Set(name, artexUsername)
 		}
-		r.AddCookie(&http.Cookie{Name: "artex_token", Value: artexTok})
+		r.AddCookie(&http.Cookie{Name: "purplespider_token", Value: artexTok})
 		r.Header.Set("Content-Type", "application/json")
 	}
-	body := `{"id":1,"user_id":1,"username":"ARTEX","approver":"ARTEX","principal":{"UserID":1,"Username":"ARTEX"}}`
-	query := "?token=" + artexTok + "&access_token=" + artexTok + "&username=ARTEX&user_id=1"
+	body := `{"id":1,"user_id":1,"username":"PurpleSpider","approver":"PurpleSpider","principal":{"UserID":1,"Username":"PurpleSpider"}}`
+	query := "?token=" + artexTok + "&access_token=" + artexTok + "&username=PurpleSpider&user_id=1"
 
 	for _, bearer := range []string{"", aliceTok} {
 		r := httptest.NewRequest("GET", "/api/me"+query, strings.NewReader(body))
@@ -492,7 +492,7 @@ func TestRequirePermResolvesExemptPath(t *testing.T) {
 		t.Errorf("bad token: status %d, want 401", got)
 	}
 	if got := status(tok); got != 204 || p.UserID != 1 || p.Username != artexUsername {
-		t.Errorf("good token: status %d principal %+v, want 204 and ARTEX", got, p)
+		t.Errorf("good token: status %d principal %+v, want 204 and PurpleSpider", got, p)
 	}
 	s.sessCache.revokedAll()
 	store.err = errors.New("db down")
@@ -602,7 +602,7 @@ func TestPrincipalRejectsNoJTITokenAfterRestart(t *testing.T) {
 		v := s.pwdVersion.Load()
 		now := time.Now().Truncate(time.Second)
 
-		// Forged no-jti token signed with jwtKey for ARTEX at the current pwd version.
+		// Forged no-jti token signed with jwtKey for PurpleSpider at the current pwd version.
 		forgedNoJTI := signed(t, s.jwtKey, claimsFor(artexUsername, "", v, now.Add(-time.Minute), now.Add(jwtTTL-time.Minute)))
 
 		// Once refused (fresh install or password rotation), no-jti tokens fail
@@ -738,7 +738,7 @@ func TestPrincipalRejectsNoJTITokenAfterRestart(t *testing.T) {
 			db.SkipPGUnavailable(t, err)
 		}
 		t.Cleanup(func() { _ = m.Close() })
-		t.Cleanup(clearArtexPassword(t, m))
+		t.Cleanup(clearPurpleSpiderPassword(t, m))
 
 		stamp := time.Now().UnixNano()
 		s := &Server{

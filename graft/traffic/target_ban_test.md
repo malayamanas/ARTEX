@@ -1,0 +1,25 @@
+# traffic/target_ban_test.go
+
+- banRig · struct · L19-L23 — banRig
+- newBanRig · function · L25-L29 — func newBanRig(t *testing.T) *banRig
+- banAnswer · struct · L31-L38 — banAnswer
+- send · method · L41-L56 — func (r *banRig) send(a banAnswer) (TargetHealthEvent, bool)
+- quiet · method · L58-L63 — func (r *banRig) quiet(a banAnswer)
+- open · method · L65-L70 — func (r *banRig) open(routes ...string)
+- bans · method · L72-L75 — func (r *banRig) bans() []TargetBan
+- mustBan · method · L77-L87 — func (r *banRig) mustBan(a banAnswer) TargetHealthEvent
+- stated · method · L92-L97 — func (r *banRig) stated(retry string) TargetHealthEvent
+- refuse · method · L100-L109 — func (r *banRig) refuse(n int, body string) (ev TargetHealthEvent, ok bool)
+- TestBanStatedByTheHost · function · L111-L156 — func TestBanStatedByTheHost(t *testing.T)
+- TestBanRetryAfterForms · function · L158-L192 — func TestBanRetryAfterForms(t *testing.T)
+- TestNoBanOnOrdinaryRefusals · function · L195-L338 — func TestNoBanOnOrdinaryRefusals(t *testing.T)
+- TestBanWithoutRetryAfter · function · L340-L369 — func TestBanWithoutRetryAfter(t *testing.T)
+- TestBanStatedByAHostThatNeverAnswered · function · L372-L384 — func TestBanStatedByAHostThatNeverAnswered(t *testing.T)
+- TestBanEndsOnANormalAnswer · function · L386-L411 — func TestBanEndsOnANormalAnswer(t *testing.T)
+- TestBanCheckAtTheEnd · function · L413-L466 — func TestBanCheckAtTheEnd(t *testing.T)
+- TestBanCheckVerdict · function · L468-L507 — func TestBanCheckVerdict(t *testing.T)
+- TestRefusalThatWasNoBanIsDismissed · function · L511-L547 — func TestRefusalThatWasNoBanIsDismissed(t *testing.T)
+- TestRecheckBansAfterAResume · function · L549-L565 — func TestRecheckBansAfterAResume(t *testing.T)
+- TestBansPerHost · function · L568-L593 — func TestBansPerHost(t *testing.T)
+- TestCancelBanCheckKeepsBanDue · function · L595-L624 — func TestCancelBanCheckKeepsBanDue(t *testing.T)
+- TestBanNilTracker · function · L626-L634 — func TestBanNilTracker(t *testing.T)

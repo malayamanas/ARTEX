@@ -1,0 +1,22 @@
+# db/notification_delivery.go
+
+- NotificationDelivery · struct · L46-L66 — NotificationDelivery
+- scanNotificationDelivery · function · L81-L117 — func scanNotificationDelivery(sc interface{ Scan(...any) error }) (*NotificationDelivery, error)
+- claimQuery · struct · L120-L123 — claimQuery
+- ClaimRealtimeDeliveries · method · L140-L154 — func (d *DB) ClaimRealtimeDeliveries(ctx context.Context, channelID int64, limit int, lease time.Duration) ([]*NotificationDelivery, error)
+- DigestBatchDue · method · L159-L169 — func (d *DB) DigestBatchDue(ctx context.Context, channelID int64, minAge time.Duration) (bool, error)
+- ClaimDigestBatch · method · L172-L174 — func (d *DB) ClaimDigestBatch(ctx context.Context, channelID int64, limit int, lease time.Duration) ([]*NotificationDelivery, error)
+- ClaimDueDigestBatch · method · L186-L234 — func (d *DB) ClaimDueDigestBatch(ctx context.Context, channelID int64, limit int, lease, minAge time.Duration) ([]*NotificationDelivery, error)
+- claimDeliveries · method · L238-L281 — func (d *DB) claimDeliveries(ctx context.Context, lease time.Duration, cq claimQuery, postClaim func(*sql.Tx, []int64) error) ([]*NotificationDelivery, error)
+- selectForClaim · function · L283-L302 — func selectForClaim(ctx context.Context, tx *sql.Tx, query string, args ...any) (ids, exhausted []int64, err error)
+- loadDeliveriesTx · function · L304-L320 — func loadDeliveriesTx(ctx context.Context, tx *sql.Tx, ids []int64) ([]*NotificationDelivery, error)
+- CompleteDeliveries · method · L328-L346 — func (d *DB) CompleteDeliveries(ctx context.Context, ids []int64, leaseUntil time.Time, delivered int) error
+- RescheduleDeliveries · method · L349-L355 — func (d *DB) RescheduleDeliveries(ctx context.Context, ids []int64, leaseUntil time.Time, delay time.Duration, errMsg string) error
+- FailDeliveries · method · L358-L363 — func (d *DB) FailDeliveries(ctx context.Context, ids []int64, leaseUntil time.Time, errMsg string) error
+- RetryNotificationDelivery · method · L369-L380 — func (d *DB) RetryNotificationDelivery(ctx context.Context, id int64) error
+- NotificationDeliveryFilter · struct · L383-L387 — NotificationDeliveryFilter
+- where · method · L389-L408 — func (f NotificationDeliveryFilter) where() (string, []any)
+- ListNotificationDeliveries · method · L411-L442 — func (d *DB) ListNotificationDeliveries(ctx context.Context, f NotificationDeliveryFilter, page, pageSize int) ([]*NotificationDelivery, int, error)
+- truncateNotifyError · function · L447-L458 — func truncateNotifyError(msg string) string
+- isUTF8Start · function · L460-L460 — func isUTF8Start(b byte) bool
+- placeholders · function · L464-L472 — func placeholders(start int, ids []int64) (string, []any)

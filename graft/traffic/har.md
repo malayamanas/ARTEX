@@ -1,0 +1,50 @@
+# traffic/har.go
+
+- HAR · struct · L60-L62 — HAR
+- HARLog · struct · L64-L71 — HARLog
+- HARCreator · struct · L73-L76 — HARCreator
+- HARCache · struct · L78-L78 — HARCache
+- HARTimings · struct · L80-L84 — HARTimings
+- HAREntry · struct · L86-L94 — HAREntry
+- HARRequest · struct · L96-L106 — HARRequest
+- HARPostData · struct · L108-L113 — HARPostData
+- HARParam · struct · L115-L120 — HARParam
+- HARCookie · struct · L122-L130 — HARCookie
+- HARResponse · struct · L132-L142 — HARResponse
+- HARContent · struct · L144-L149 — HARContent
+- HARHeader · struct · L151-L154 — HARHeader
+- HARImportOptions · struct · L158-L161 — HARImportOptions
+- HARImportError · struct · L164-L168 — HARImportError
+- HARImportResult · struct · L171-L177 — HARImportResult
+- HARExportOptions · struct · L180-L185 — HARExportOptions
+- HARExportMeta · struct · L188-L194 — HARExportMeta
+- ImportHAR · method · L204-L265 — func (t *Traffic) ImportHAR(raw []byte, opts HARImportOptions) (HARImportResult, error)
+- decodeHARDocument · function · L267-L290 — func decodeHARDocument(raw []byte) (HAR, error)
+- parsedHARExchange · struct · L292-L306 — parsedHARExchange
+- parseHAREntry · function · L308-L425 — func parseHAREntry(entry HAREntry) (parsedHARExchange, error)
+- harExchangeID · function · L431-L437 — func harExchangeID(ts int64, method, rawURL string, status int, reqBody, respBody []byte) string
+- validArtexExchangeID · function · L439-L452 — func validArtexExchangeID(id string) bool
+- redactURLUserinfo · function · L456-L500 — func redactURLUserinfo(raw string) string
+- formatHARHeaders · function · L502-L533 — func formatHARHeaders(headers []HARHeader, checkHeader string) (formatted string, contentType string, hasChecked bool, err error)
+- formatHARRequestCookies · function · L535-L551 — func formatHARRequestCookies(cookies []HARCookie) (string, error)
+- formatHARResponseCookies · function · L553-L592 — func formatHARResponseCookies(cookies []HARCookie) (string, error)
+- encodeHARFormParams · function · L594-L600 — func encodeHARFormParams(params []HARParam) []byte
+- decodeHARBody · function · L602-L622 — func decodeHARBody(text, encoding string) ([]byte, error)
+- sanitizeHARProto · function · L624-L630 — func sanitizeHARProto(v string) string
+- insertHARExchange · method · L635-L692 — func (t *Traffic) insertHARExchange(ex parsedHARExchange) (bool, error)
+- ExportHAR · method · L699-L872 — func (t *Traffic) ExportHAR(f PageQuery, opts HARExportOptions) (HAR, HARExportMeta, error)
+- exRow · struct · L723-L732 — exRow
+- loadFullExchange · method · L874-L877 — func (t *Traffic) loadFullExchange(id, legacyPath string) (reqHead string, reqBody []byte, respHead string, respBody []byte, err error)
+- fileSizeIfPresent · function · L879-L888 — func fileSizeIfPresent(path string) (int64, error)
+- exceedsLimit · function · L890-L892 — func exceedsLimit(limit, a, b int64) bool
+- addCapOverflowSafe · function · L894-L902 — func addCapOverflowSafe(a, b int64) int64
+- readFileBounded · function · L906-L928 — func readFileBounded(path string, maxBytes int64) ([]byte, bool, error)
+- loadFullExchangeWithin · method · L933-L1073 — func (t *Traffic) loadFullExchangeWithin(id, legacyPath string, maxBytes int64) (reqHead string, reqBody []byte, respHead string, respBody []byte, tooLarge bool, err error)
+- splitLegacyHTTP · function · L1075-L1083 — func splitLegacyHTTP(raw []byte) (string, []byte)
+- encodeHARBody · function · L1087-L1092 — func encodeHARBody(body []byte) (text, encoding string)
+- parseStoredRequestHead · function · L1094-L1106 — func parseStoredRequestHead(raw string) (httpVersion string, headers []HARHeader)
+- parseStoredResponseHead · function · L1108-L1125 — func parseStoredResponseHead(raw string) (httpVersion, statusText string, headers []HARHeader)
+- appendParsedHeaders · function · L1127-L1145 — func appendParsedHeaders(dst []HARHeader, lines []string) []HARHeader
+- findHeaderValue · function · L1147-L1154 — func findHeaderValue(headers []HARHeader, name string) string
+- stripUserinfo · function · L1160-L1174 — func stripUserinfo(rest string) string
+- isPortColon · function · L1178-L1192 — func isPortColon(rest string) bool

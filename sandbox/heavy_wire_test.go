@@ -102,9 +102,9 @@ func TestWorkerMemoryProfileRecovery(t *testing.T) {
 		switch r.URL.Path {
 		case "/containers/json":
 			io.WriteString(w, `[
-				{"Id":"one","Labels":{"artex.managed_by":"artex-runner","artex.component":"worker","artex.task":"legacy"}},
-				{"Id":"two","Labels":{"artex.managed_by":"artex-runner","artex.component":"worker","artex.task":"large","artex.worker_memory_profile":"heavy"}},
-				{"Id":"three","Labels":{"artex.managed_by":"artex-runner","artex.component":"worker","artex.task":"unknown","artex.worker_memory_profile":"invalid"}}
+				{"Id":"one","Labels":{"purplespider.managed_by":"purplespider-runner","purplespider.component":"worker","purplespider.task":"legacy"}},
+				{"Id":"two","Labels":{"purplespider.managed_by":"purplespider-runner","purplespider.component":"worker","purplespider.task":"large","purplespider.worker_memory_profile":"heavy"}},
+				{"Id":"three","Labels":{"purplespider.managed_by":"purplespider-runner","purplespider.component":"worker","purplespider.task":"unknown","purplespider.worker_memory_profile":"invalid"}}
 			]`)
 		case "/networks":
 			io.WriteString(w, "[]")

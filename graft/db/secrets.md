@@ -1,0 +1,31 @@
+# db/secrets.go
+
+- secretColumn · struct · L37-L41 — secretColumn
+- aad · method · L43-L48 — func (c secretColumn) aad() string
+- rowFilter · method · L53-L61 — func (c secretColumn) rowFilter() string
+- idCol · method · L64-L69 — func (c secretColumn) idCol() string
+- valueExpr · method · L72-L77 — func (c secretColumn) valueExpr() string
+- secretSettingColumns · function · L108-L114 — func secretSettingColumns() []secretColumn
+- secretSetting · function · L118-L125 — func secretSetting(key string) (secretColumn, bool)
+- secretBox · struct · L129-L133 — secretBox
+- TrafficTraceKey · function · L147-L152 — func TrafficTraceKey() []byte
+- deriveSubKey · function · L154-L158 — func deriveSubKey(key []byte, domain string) []byte
+- newSecretBox · function · L160-L167 — func newSecretBox(key []byte) (*secretBox, error)
+- isEncrypted · function · L169-L169 — func isEncrypted(v string) bool
+- encrypt · method · L171-L180 — func (b *secretBox) encrypt(aad, plain string) (string, error)
+- decrypt · method · L182-L193 — func (b *secretBox) decrypt(aad, v string) (string, error)
+- sealedJSON · function · L196-L206 — func sealedJSON(raw string) (string, bool)
+- isSealed · function · L208-L214 — func isSealed(c secretColumn, v string) bool
+- seal · method · L218-L245 — func (b *secretBox) seal(c secretColumn, v string) (string, error)
+- open · method · L247-L252 — func (b *secretBox) open(c secretColumn, v string) (string, error)
+- sealSecret · function · L257-L262 — func sealSecret(c secretColumn, v string) (string, error)
+- openSecret · function · L266-L274 — func openSecret(c secretColumn, v string) (string, error)
+- parseSecretKey · function · L277-L286 — func parseSecretKey(s string) ([]byte, error)
+- InitSecrets · method · L291-L316 — func (d *DB) InitSecrets(keyDir string) error
+- checkSecretKey · function · L322-L329 — func checkSecretKey(ctx context.Context, conn *sql.Conn, box *secretBox) error
+- checkSecretColumn · function · L331-L347 — func checkSecretColumn(ctx context.Context, conn *sql.Conn, box *secretBox, c secretColumn) error
+- loadSecretKey · function · L349-L414 — func loadSecretKey(ctx context.Context, conn *sql.Conn, keyDir string) ([]byte, error)
+- backfillSecrets · function · L419-L468 — func backfillSecrets(ctx context.Context, conn *sql.Conn, box *secretBox) (int, error)
+- ParseSecretKey · function · L471-L473 — func ParseSecretKey(s string) ([]byte, error)
+- RotateSecretKey · method · L479-L607 — func (d *DB) RotateSecretKey(ctx context.Context, oldKey, newKey []byte, invalidateSessions bool) (rotated int, newPwdVersion int64, err error)
+- rowUpdate · struct · L514-L518 — rowUpdate

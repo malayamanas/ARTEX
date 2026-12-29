@@ -1,0 +1,26 @@
+# server/finding_verification_decode_test.go
+
+- compressBody · function · L32-L43 — func compressBody(t *testing.T, newWriter func(io.Writer) io.WriteCloser, data []byte) []byte
+- gzipBody · function · L45-L47 — func gzipBody(t *testing.T, data []byte) []byte
+- decodeSnapshot · function · L51-L64 — func decodeSnapshot(t *testing.T, respHead string, raw []byte) (*evidence.Store, db.TrafficEvidenceSnapshot)
+- TestDecodeEvidenceBodyGzipQuoteFound · function · L66-L92 — func TestDecodeEvidenceBodyGzipQuoteFound(t *testing.T)
+- TestDecodeEvidenceBodyFoldedContentEncoding · function · L94-L139 — func TestDecodeEvidenceBodyFoldedContentEncoding(t *testing.T)
+- TestDecodeEvidenceBodyTruncatedGzipFails · function · L141-L154 — func TestDecodeEvidenceBodyTruncatedGzipFails(t *testing.T)
+- TestDecodeEvidenceBodyIdentityAndNoHeaderUnchanged · function · L156-L169 — func TestDecodeEvidenceBodyIdentityAndNoHeaderUnchanged(t *testing.T)
+- TestDecodeEvidenceBodyUnknownEncodingFails · function · L171-L183 — func TestDecodeEvidenceBodyUnknownEncodingFails(t *testing.T)
+- TestDecodeEvidenceBodyTwoLayersFails · function · L185-L196 — func TestDecodeEvidenceBodyTwoLayersFails(t *testing.T)
+- TestDecodeEvidenceBodyOverLimitTruncated · function · L198-L210 — func TestDecodeEvidenceBodyOverLimitTruncated(t *testing.T)
+- TestDecodeEvidenceBodyUppercaseHeader · function · L212-L223 — func TestDecodeEvidenceBodyUppercaseHeader(t *testing.T)
+- TestDecodeEvidenceBodyDeflate · function · L225-L246 — func TestDecodeEvidenceBodyDeflate(t *testing.T)
+- TestDecodeBoundResponseGzipTextIsSearchable · function · L248-L260 — func TestDecodeBoundResponseGzipTextIsSearchable(t *testing.T)
+- TestDecodeBoundResponseGzipBinaryStaysNonText · function · L262-L275 — func TestDecodeBoundResponseGzipBinaryStaysNonText(t *testing.T)
+- TestDecodeBoundResponseBadGzipIsAnError · function · L277-L287 — func TestDecodeBoundResponseBadGzipIsAnError(t *testing.T)
+- brotliBody · function · L289-L291 — func brotliBody(t *testing.T, data []byte) []byte
+- TestDecodeEvidenceBodyBrotli · function · L293-L342 — func TestDecodeEvidenceBodyBrotli(t *testing.T)
+- TestDecodeEvidenceBodyEmptyBodyWithEncodingStaysEmpty · function · L346-L359 — func TestDecodeEvidenceBodyEmptyBodyWithEncodingStaysEmpty(t *testing.T)
+- TestDecodeBoundResponseEmptyBodyNeverMatchesQuote · function · L365-L403 — func TestDecodeBoundResponseEmptyBodyNeverMatchesQuote(t *testing.T)
+- storedGzip · function · L407-L415 — func storedGzip(t *testing.T, data []byte) []byte
+- storedBrotli · function · L417-L427 — func storedBrotli(data []byte) []byte
+- TestCompressedBodyAboveReadCapIsReadToTheCap · function · L429-L460 — func TestCompressedBodyAboveReadCapIsReadToTheCap(t *testing.T)
+- TestDecodeEvidenceBodyReadsNoFurtherThanTheLimit · function · L462-L482 — func TestDecodeEvidenceBodyReadsNoFurtherThanTheLimit(t *testing.T)
+- TestDecodeEvidenceBodyShortOrUnreadable · function · L484-L496 — func TestDecodeEvidenceBodyShortOrUnreadable(t *testing.T)

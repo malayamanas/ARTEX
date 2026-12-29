@@ -1,0 +1,59 @@
+# intercept/target_gate_test.go
+
+- fakeStore · struct · L19-L32 — fakeStore
+- read · method · L34-L39 — func (s *fakeStore) read(method string) error
+- BlockRules · method · L41-L43 — func (s *fakeStore) BlockRules(db.TargetScopeRef) ([]db.AssetInterceptRule, error)
+- TaskAllowRules · method · L45-L47 — func (s *fakeStore) TaskAllowRules(db.TargetScopeRef) ([]db.AssetInterceptRule, error)
+- ScopePins · method · L49-L62 — func (s *fakeStore) ScopePins(db.TargetScopeRef) ([]*db.TargetPin, error)
+- Exemptions · method · L64-L66 — func (s *fakeStore) Exemptions() ([]db.TargetExemption, string, error)
+- EgressGrants · method · L68-L70 — func (s *fakeStore) EgressGrants(db.TargetScopeRef) ([]db.ScopeEgress, error)
+- LogDecision · method · L72-L77 — func (s *fakeStore) LogDecision(r db.TargetDecision) error
+- approve · method · L81-L104 — func (s *fakeStore) approve(r TargetRequest) *db.TargetPin
+- revoke · method · L106-L114 — func (s *fakeStore) revoke(host string, port int)
+- active · method · L116-L126 — func (s *fakeStore) active(host string, port int) *db.TargetPin
+- outcomes · method · L129-L137 — func (s *fakeStore) outcomes() []string
+- fakeResolver · struct · L140-L146 — fakeResolver
+- newFakeResolver · function · L148-L150 — func newFakeResolver() *fakeResolver
+- Name · method · L152-L152 — func (r *fakeResolver) Name() string
+- LookupIPs · method · L154-L175 — func (r *fakeResolver) LookupIPs(ctx context.Context, host string) ([]netip.Addr, error)
+- set · method · L177-L182 — func (r *fakeResolver) set(host string, ips ...string)
+- lookups · method · L184-L188 — func (r *fakeResolver) lookups(host string) int
+- total · method · L190-L198 — func (r *fakeResolver) total() int
+- gateFixture · struct · L201-L208 — gateFixture
+- newGate · function · L210-L222 — func newGate(t *testing.T) *gateFixture
+- expire · method · L225-L225 — func (g *gateFixture) expire()
+- verdict · struct · L228-L231 — verdict
+- check · method · L233-L236 — func (g *gateFixture) check(tool, input string) verdict
+- fetch · method · L238-L240 — func (g *gateFixture) fetch(url string) verdict
+- passes · method · L243-L249 — func (g *gateFixture) passes(what string, v verdict)
+- requests · method · L252-L259 — func (g *gateFixture) requests(what string, v verdict) TargetRequest
+- blocked · method · L262-L269 — func (g *gateFixture) blocked(what, code string, v verdict) TargetResult
+- TestGateOffTouchesNothing · function · L275-L299 — func TestGateOffTouchesNothing(t *testing.T)
+- TestGateStateMachine · function · L301-L364 — func TestGateStateMachine(t *testing.T)
+- TestSubset · function · L366-L387 — func TestSubset(t *testing.T)
+- TestResolveFailureBlocksWithoutRequest · function · L393-L444 — func TestResolveFailureBlocksWithoutRequest(t *testing.T)
+- TestResolverCacheTTLAndCollapse · function · L446-L492 — func TestResolverCacheTTLAndCollapse(t *testing.T)
+- TestResolverNeverCachesFailure · function · L494-L523 — func TestResolverNeverCachesFailure(t *testing.T)
+- TestRequestCreationResolvesFresh · function · L527-L555 — func TestRequestCreationResolvesFresh(t *testing.T)
+- TestExemptHostNeedsNoPin · function · L557-L579 — func TestExemptHostNeedsNoPin(t *testing.T)
+- TestBlockRuleBeatsExemptionAndPin · function · L583-L625 — func TestBlockRuleBeatsExemptionAndPin(t *testing.T)
+- TestPinPortPrecedence · function · L630-L700 — func TestPinPortPrecedence(t *testing.T)
+- TestTooManyTargetsBlocked · function · L702-L730 — func TestTooManyTargetsBlocked(t *testing.T)
+- TestStoreFailureBlocks · function · L733-L747 — func TestStoreFailureBlocks(t *testing.T)
+- TestDerivedExemptionsFollowConfig · function · L751-L778 — func TestDerivedExemptionsFollowConfig(t *testing.T)
+- TestStoredExemptionVoidOnPrivateOrLoopback · function · L783-L840 — func TestStoredExemptionVoidOnPrivateOrLoopback(t *testing.T)
+- TestStoredExemptionOnIPLiteral · function · L845-L884 — func TestStoredExemptionOnIPLiteral(t *testing.T)
+- TestGateRequestsSchemelessIPv4Form · function · L888-L896 — func TestGateRequestsSchemelessIPv4Form(t *testing.T)
+- TestDerivedExemptionNotVoidedByPrivateAddress · function · L900-L919 — func TestDerivedExemptionNotVoidedByPrivateAddress(t *testing.T)
+- TestVoidExemptionFallsThroughToRequest · function · L923-L943 — func TestVoidExemptionFallsThroughToRequest(t *testing.T)
+- TestEntryInBothOriginsIsDerived · function · L947-L959 — func TestEntryInBothOriginsIsDerived(t *testing.T)
+- TestIPPinDoesNotCoverNameOnSameIP · function · L963-L975 — func TestIPPinDoesNotCoverNameOnSameIP(t *testing.T)
+- TestUpstreamProxyMakesPinsNameOnlyAtCallTime · function · L981-L1024 — func TestUpstreamProxyMakesPinsNameOnlyAtCallTime(t *testing.T)
+- TestToolProxyMakesPinsNameOnlyAtCallTime · function · L1028-L1049 — func TestToolProxyMakesPinsNameOnlyAtCallTime(t *testing.T)
+- TestPinFirstUseLoggedOncePerVersion · function · L1052-L1079 — func TestPinFirstUseLoggedOncePerVersion(t *testing.T)
+- TestSystemResolverAndLimits · function · L1083-L1116 — func TestSystemResolverAndLimits(t *testing.T)
+- TestTargetGateScopeGrants · function · L1123-L1159 — func TestTargetGateScopeGrants(t *testing.T)
+- TestTargetGateGrantDoesNotMaskResolveFailure · function · L1165-L1176 — func TestTargetGateGrantDoesNotMaskResolveFailure(t *testing.T)
+- TestTargetGateGrantChangeReaudits · function · L1182-L1199 — func TestTargetGateGrantChangeReaudits(t *testing.T)
+- TestTargetGateNoGrantsKeepsPinBehaviour · function · L1203-L1206 — func TestTargetGateNoGrantsKeepsPinBehaviour(t *testing.T)
+- TestCheckPinnedURLStopsBlockedPinnedAddrAfterDNSChange · function · L1208-L1229 — func TestCheckPinnedURLStopsBlockedPinnedAddrAfterDNSChange(t *testing.T)

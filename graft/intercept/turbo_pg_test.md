@@ -1,0 +1,34 @@
+# intercept/turbo_pg_test.go
+
+- turboScope · function · L22-L38 — func turboScope(t *testing.T, d *db.DB, ic *Interceptor, wait time.Duration, turbo bool) (TargetScope, *atomic.Bool, int64)
+- switchTurbo · function · L42-L48 — func switchTurbo(t *testing.T, d *db.DB, taskID int64, flag *atomic.Bool, on bool)
+- turboCounts · function · L52-L63 — func turboCounts(t *testing.T, d *db.DB) string
+- detailOf · function · L65-L72 — func detailOf(t *testing.T, d *db.DB, id int64) *db.InterceptDetail
+- classicRow · function · L75-L82 — func classicRow(t *testing.T, d *db.DB, taskID string) int64
+- handleAsk · function · L84-L88 — func handleAsk(ctx context.Context, ic *Interceptor, dec Decision, tool string, input []byte) <-chan bool
+- boolResult · function · L90-L99 — func boolResult(t *testing.T, ch <-chan bool, within time.Duration) bool
+- askStillWaiting · function · L101-L108 — func askStillWaiting(t *testing.T, ch <-chan bool)
+- assertTurboRow · function · L110-L117 — func assertTurboRow(t *testing.T, row *db.InterceptDetail, taskID string)
+- TestTurboOffTargetWaitsForOperator · function · L120-L135 — func TestTurboOffTargetWaitsForOperator(t *testing.T)
+- TestTurboAcceptsTargetAndPins · function · L139-L176 — func TestTurboAcceptsTargetAndPins(t *testing.T)
+- TestTurboBlockRuleRefusesAtCheck · function · L180-L199 — func TestTurboBlockRuleRefusesAtCheck(t *testing.T)
+- TestTurboNameResolvingToBlockedAddressIsDenied · function · L204-L231 — func TestTurboNameResolvingToBlockedAddressIsDenied(t *testing.T)
+- TestTurboNameThatDoesNotExistFailsToResolve · function · L237-L277 — func TestTurboNameThatDoesNotExistFailsToResolve(t *testing.T)
+- TestTurboLookupTimeoutMidWaitKeepsWaiting · function · L282-L309 — func TestTurboLookupTimeoutMidWaitKeepsWaiting(t *testing.T)
+- TestTurboSwitchedOnAcceptsWaitingCalls · function · L313-L337 — func TestTurboSwitchedOnAcceptsWaitingCalls(t *testing.T)
+- TestTurboSwitchedOffStopsDecisions · function · L340-L371 — func TestTurboSwitchedOffStopsDecisions(t *testing.T)
+- TestTurboDatabaseIsTheAuthority · function · L376-L421 — func TestTurboDatabaseIsTheAuthority(t *testing.T)
+- TestTurboAppliesToConversation · function · L427-L498 — func TestTurboAppliesToConversation(t *testing.T)
+- TestTurboHandleAsk · function · L502-L564 — func TestTurboHandleAsk(t *testing.T)
+- TestTurboLeavesHumanOnlyAsksToOperator · function · L569-L677 — func TestTurboLeavesHumanOnlyAsksToOperator(t *testing.T)
+- rankedRules · function · L681-L689 — func rankedRules(rules ...db.InterceptRule) *Interceptor
+- turboRule · function · L692-L701 — func turboRule(t *testing.T, d *db.DB, ic *Interceptor, matchType, pattern, action string, priority int, timeout bool) db.InterceptRule
+- TestTurboAskOutrankingMatchingDenyIsHumanOnly · function · L705-L734 — func TestTurboAskOutrankingMatchingDenyIsHumanOnly(t *testing.T)
+- TestTurboAskOutrankingPossibleDenyIsHumanOnly · function · L737-L751 — func TestTurboAskOutrankingPossibleDenyIsHumanOnly(t *testing.T)
+- TestTurboPlainAskWithoutDenyIsAccepted · function · L754-L782 — func TestTurboPlainAskWithoutDenyIsAccepted(t *testing.T)
+- TestTurboAllowOutrankingDenyUnchanged · function · L786-L795 — func TestTurboAllowOutrankingDenyUnchanged(t *testing.T)
+- TestTurboMidRunBlockedNameEndsRuleBlocked · function · L800-L828 — func TestTurboMidRunBlockedNameEndsRuleBlocked(t *testing.T)
+- TestTurboDecidesEveryRequestOfACall · function · L833-L891 — func TestTurboDecidesEveryRequestOfACall(t *testing.T)
+- failingBlockRules · struct · L894-L897 — failingBlockRules
+- BlockRules · method · L899-L902 — func (s failingBlockRules) BlockRules(db.TargetScopeRef) ([]db.AssetInterceptRule, error)
+- TestTurboKeepsTheFirstRefusalOverALaterError · function · L906-L931 — func TestTurboKeepsTheFirstRefusalOverALaterError(t *testing.T)

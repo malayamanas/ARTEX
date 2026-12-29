@@ -1,0 +1,29 @@
+# agent/debrief.go
+
+- Debrief · struct · L27-L33 — Debrief
+- DebriefClaim · struct · L36-L43 — DebriefClaim
+- DebriefDelta · struct · L46-L52 — DebriefDelta
+- DebriefPivot · struct · L55-L60 — DebriefPivot
+- workerDebriefBlock · function · L65-L78 — func workerDebriefBlock() string
+- isDebriefEmptyMarker · function · L107-L117 — func isDebriefEmptyMarker(s string) bool
+- normalizeDebriefHeader · function · L119-L124 — func normalizeDebriefHeader(line string) string
+- debriefSection · function · L126-L132 — func debriefSection(line string) (section, inline string, ok bool)
+- cleanDebriefText · function · L134-L146 — func cleanDebriefText(s string, max int) string
+- redactJSONHeaderFields · function · L153-L174 — func redactJSONHeaderFields(s string) string
+- debriefJSONValueEnd · function · L176-L247 — func debriefJSONValueEnd(s string, i int) int
+- debriefQuotedEnd · function · L249-L261 — func debriefQuotedEnd(s string, i int) int
+- debriefParamFollows · function · L263-L278 — func debriefParamFollows(s string, i int) bool
+- redactDebriefText · function · L280-L300 — func redactDebriefText(s string) string
+- parseDebriefIDs · function · L302-L330 — func parseDebriefIDs(value string) (ids []string, invalid bool)
+- appendDebriefUnique · function · L332-L346 — func appendDebriefUnique(dst []string, values ...string) []string
+- parseDebriefItem · function · L348-L454 — func parseDebriefItem(section, raw string) (text, field, evidence, reason string, ids []string, invalid bool)
+- parseDebriefLine · function · L456-L490 — func parseDebriefLine(d *Debrief, section, raw string)
+- ParseDebrief · function · L496-L546 — func ParseDebrief(text string) (Debrief, bool)
+- attachDebriefMetadata · function · L548-L572 — func attachDebriefMetadata(ctx context.Context, taskID int64, recorder FindingRecorder, a db.Activity, session ...*db.ExplorationStore) db.Activity
+- verifyDebriefTraffic · function · L574-L576 — func verifyDebriefTraffic(ctx context.Context, taskID int64, recorder FindingRecorder, d Debrief, session ...*db.ExplorationStore) Debrief
+- verifyDebriefTrafficForIntent · function · L578-L711 — func verifyDebriefTrafficForIntent(ctx context.Context, taskID, intentID int64, recorder FindingRecorder, d Debrief, session ...*db.ExplorationStore) Debrief
+- mergeDebriefMetadata · function · L713-L729 — func mergeDebriefMetadata(existing json.RawMessage, d Debrief) json.RawMessage
+- debriefFromMetadata · function · L731-L742 — func debriefFromMetadata(raw json.RawMessage) *Debrief
+- formatDebriefSummary · function · L744-L814 — func formatDebriefSummary(d *Debrief) string
+- latestWorkerOutputActivity · function · L819-L843 — func latestWorkerOutputActivity(ts *db.ExplorationStore, id int64, withSources bool) (result, text *db.Activity, err error)
+- workerOutputMap · function · L848-L862 — func workerOutputMap(id int64, intentNode *db.Node, pick *db.Activity, detail string) map[string]any

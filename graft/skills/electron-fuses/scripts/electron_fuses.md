@@ -1,0 +1,21 @@
+# skills/electron-fuses/scripts/electron_fuses.py
+
+- parse_semver · function · L68-L78 — def parse_semver(version: str) -> tuple[int, int, int] | None
+- detect_electron_version · function · L81-L95 — def detect_electron_version(buf: bytes, *, is_eof: bool = True) -> tuple[str, bool]
+- decode_wire · function · L98-L131 — def decode_wire(after: bytes) -> dict[str, Any] | None
+- _detect_binary_format · function · L134-L153 — def _detect_binary_format(head: bytes, path: str) -> str
+- _open_regular_file · function · L156-L170 — def _open_regular_file(path: str) -> tuple[Any, os.stat_result]
+- scan_binary · function · L173-L268 — def scan_binary( path: str, *, chunk_size: int = CHUNK_SIZE, max_bytes: int = DEFAULT_MAX_BYTES, ) -> dict[str, Any]
+- read_bounded · function · L197-L205 — def read_bounded(n: int) -> bytes
+- is_cve_2026_70597_affected · function · L271-L282 — def is_cve_2026_70597_affected(version: str, bin_format: str) -> bool | None
+- _walk_asar_files · function · L285-L320 — def _walk_asar_files( node: dict[str, Any], prefix: str, depth: int, counter: list[int], traversal_paths: list[str], sample_entries: list[str], ) -> dict[str, Any] | None
+- _safe_nonneg_int · function · L323-L332 — def _safe_nonneg_int(val: Any) -> int | None
+- inspect_asar · function · L335-L451 — def inspect_asar(path: str) -> dict[str, Any]
+- _is_candidate_binary · function · L454-L497 — def _is_candidate_binary(path: str, size: int) -> bool
+- _bundle_root · function · L500-L506 — def _bundle_root(path: str) -> str | None
+- discover_targets_with_meta · function · L509-L573 — def discover_targets_with_meta( root: str, ) -> tuple[list[str], list[str], dict[str, Any]]
+- discover_targets · function · L576-L578 — def discover_targets(root: str) -> tuple[list[str], list[str]]
+- _append_cve_check · function · L581-L609 — def _append_cve_check(checks: list[dict[str, str]], rep: dict[str, Any]) -> None
+- evaluate_checks · function · L612-L739 — def evaluate_checks( binary_reports: list[dict[str, Any]], asar_reports: list[dict[str, Any]] ) -> list[dict[str, str]]
+- scan_target · function · L742-L803 — def scan_target(target: str, *, max_bytes: int = DEFAULT_MAX_BYTES) -> dict[str, Any]
+- main · function · L806-L829 — def main(argv: list[str] | None = None) -> int

@@ -1,4 +1,4 @@
-{{- $full := include "artex.fullname" . }}
+{{- $full := include "purplespider.fullname" . }}
 {{- /* The task pods' default-deny and the runner's policy do not depend on
        networkPolicy.enabled: they hold a compromised runner, which could
        otherwise start a task pod without its per-task policies. */}}
@@ -11,11 +11,11 @@ kind: NetworkPolicy
 metadata:
   name: {{ $full }}-tasks-default-deny
   labels:
-    {{- include "artex.labels" (list . "network") | nindent 4 }}
+    {{- include "purplespider.labels" (list . "network") | nindent 4 }}
 spec:
   podSelector:
     matchLabels:
-      artex.managed_by: artex-runner
+      purplespider.managed_by: purplespider-runner
   policyTypes: ["Ingress", "Egress"]
 ---
 # Only the panel calls the runner. The runner talks only to the API server, by
@@ -25,17 +25,17 @@ kind: NetworkPolicy
 metadata:
   name: {{ $full }}-runner
   labels:
-    {{- include "artex.labels" (list . "runner") | nindent 4 }}
+    {{- include "purplespider.labels" (list . "runner") | nindent 4 }}
 spec:
   podSelector:
     matchLabels:
-      {{- include "artex.selector" (list . "runner") | nindent 6 }}
+      {{- include "purplespider.selector" (list . "runner") | nindent 6 }}
   policyTypes: ["Ingress", "Egress"]
   ingress:
     - from:
         - podSelector:
             matchLabels:
-              {{- include "artex.selector" (list . "panel") | nindent 14 }}
+              {{- include "purplespider.selector" (list . "panel") | nindent 14 }}
       ports:
         - protocol: TCP
           port: 8789
@@ -58,7 +58,7 @@ kind: NetworkPolicy
 metadata:
   name: {{ $full }}-default-deny
   labels:
-    {{- include "artex.labels" (list . "network") | nindent 4 }}
+    {{- include "purplespider.labels" (list . "network") | nindent 4 }}
 spec:
   podSelector:
     matchLabels:
@@ -73,17 +73,17 @@ kind: NetworkPolicy
 metadata:
   name: {{ $full }}-postgres
   labels:
-    {{- include "artex.labels" (list . "postgres") | nindent 4 }}
+    {{- include "purplespider.labels" (list . "postgres") | nindent 4 }}
 spec:
   podSelector:
     matchLabels:
-      {{- include "artex.selector" (list . "postgres") | nindent 6 }}
+      {{- include "purplespider.selector" (list . "postgres") | nindent 6 }}
   policyTypes: ["Ingress", "Egress"]
   ingress:
     - from:
         - podSelector:
             matchLabels:
-              {{- include "artex.selector" (list . "panel") | nindent 14 }}
+              {{- include "purplespider.selector" (list . "panel") | nindent 14 }}
       ports:
         - protocol: TCP
           port: 5432
@@ -96,21 +96,21 @@ kind: NetworkPolicy
 metadata:
   name: {{ $full }}-jepa
   labels:
-    {{- include "artex.labels" (list . "jepa") | nindent 4 }}
+    {{- include "purplespider.labels" (list . "jepa") | nindent 4 }}
 spec:
   podSelector:
     matchLabels:
-      {{- include "artex.selector" (list . "jepa") | nindent 6 }}
+      {{- include "purplespider.selector" (list . "jepa") | nindent 6 }}
   policyTypes: ["Ingress", "Egress"]
   ingress:
     - from:
         - podSelector:
             matchLabels:
-              {{- include "artex.selector" (list . "panel") | nindent 14 }}
+              {{- include "purplespider.selector" (list . "panel") | nindent 14 }}
       ports:
         - protocol: TCP
           port: 8790
-{{- if include "artex.jepaWeights" . }}
+{{- if include "purplespider.jepaWeights" . }}
 ---
 # The Job that downloads jepa.weights: cluster DNS, then TCP 443 on public
 # addresses only. Its address blocks are not the panel's below: they also
@@ -124,19 +124,19 @@ kind: NetworkPolicy
 metadata:
   name: {{ $full }}-jepa-fetch
   labels:
-    {{- include "artex.labels" (list . "jepa-fetch") | nindent 4 }}
+    {{- include "purplespider.labels" (list . "jepa-fetch") | nindent 4 }}
 spec:
   podSelector:
     matchLabels:
-      {{- include "artex.selector" (list . "jepa-fetch") | nindent 6 }}
+      {{- include "purplespider.selector" (list . "jepa-fetch") | nindent 6 }}
   policyTypes: ["Ingress", "Egress"]
   egress:
-    {{- include "artex.dnsEgress" . | nindent 4 }}
+    {{- include "purplespider.dnsEgress" . | nindent 4 }}
     - ports:
         - protocol: TCP
           port: 443
       to:
-        {{- include "artex.jepaFetchBlocks" . | nindent 8 }}
+        {{- include "purplespider.jepaFetchBlocks" . | nindent 8 }}
 {{- end }}
 {{- end }}
 ---
@@ -150,11 +150,11 @@ kind: NetworkPolicy
 metadata:
   name: {{ $full }}-panel
   labels:
-    {{- include "artex.labels" (list . "panel") | nindent 4 }}
+    {{- include "purplespider.labels" (list . "panel") | nindent 4 }}
 spec:
   podSelector:
     matchLabels:
-      {{- include "artex.selector" (list . "panel") | nindent 6 }}
+      {{- include "purplespider.selector" (list . "panel") | nindent 6 }}
   policyTypes: ["Ingress", "Egress"]
   ingress:
     - ports:
@@ -179,16 +179,16 @@ spec:
       from:
         - podSelector:
             matchLabels:
-              artex.managed_by: artex-runner
-              artex.component: egress-proxy
+              purplespider.managed_by: purplespider-runner
+              purplespider.component: egress-proxy
     {{- end }}
   egress:
-    {{- include "artex.dnsEgress" . | nindent 4 }}
+    {{- include "purplespider.dnsEgress" . | nindent 4 }}
     {{- if .Values.postgres.enabled }}
     - to:
         - podSelector:
             matchLabels:
-              {{- include "artex.selector" (list . "postgres") | nindent 14 }}
+              {{- include "purplespider.selector" (list . "postgres") | nindent 14 }}
       ports:
         - protocol: TCP
           port: 5432
@@ -196,7 +196,7 @@ spec:
     - to:
         - podSelector:
             matchLabels:
-              {{- include "artex.selector" (list . "runner") | nindent 14 }}
+              {{- include "purplespider.selector" (list . "runner") | nindent 14 }}
       ports:
         - protocol: TCP
           port: 8789
@@ -204,8 +204,8 @@ spec:
     - to:
         - podSelector:
             matchLabels:
-              artex.managed_by: artex-runner
-              artex.component: egress-proxy
+              purplespider.managed_by: purplespider-runner
+              purplespider.component: egress-proxy
       ports:
         - protocol: TCP
           port: 3129
@@ -214,7 +214,7 @@ spec:
     - to:
         - podSelector:
             matchLabels:
-              {{- include "artex.selector" (list . "jepa") | nindent 14 }}
+              {{- include "purplespider.selector" (list . "jepa") | nindent 14 }}
       ports:
         - protocol: TCP
           port: 8790
@@ -224,5 +224,5 @@ spec:
         {{- toYaml . | nindent 8 }}
     {{- end }}
     - to:
-        {{- include "artex.publicBlocks" . | nindent 8 }}
+        {{- include "purplespider.publicBlocks" . | nindent 8 }}
 {{- end }}

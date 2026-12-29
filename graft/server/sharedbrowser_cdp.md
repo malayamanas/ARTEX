@@ -1,0 +1,27 @@
+# server/sharedbrowser_cdp.go
+
+- cdpTransport · interface · L19-L23 — cdpTransport
+- wsCDPTransport · struct · L25-L27 — wsCDPTransport
+- ReadMessage · method · L29-L32 — func (t *wsCDPTransport) ReadMessage() ([]byte, error)
+- WriteMessage · method · L34-L36 — func (t *wsCDPTransport) WriteMessage(b []byte) error
+- Close · method · L38-L38 — func (t *wsCDPTransport) Close() error
+- pipeCDPTransport · struct · L42-L46 — pipeCDPTransport
+- newPipeCDPTransport · function · L48-L50 — func newPipeCDPTransport(w io.WriteCloser, r io.ReadCloser) *pipeCDPTransport
+- ReadMessage · method · L52-L61 — func (t *pipeCDPTransport) ReadMessage() ([]byte, error)
+- WriteMessage · method · L63-L69 — func (t *pipeCDPTransport) WriteMessage(b []byte) error
+- Close · method · L71-L78 — func (t *pipeCDPTransport) Close() error
+- cdpConn · struct · L84-L99 — cdpConn
+- cdpReply · struct · L101-L104 — cdpReply
+- cdpMessage · struct · L106-L116 — cdpMessage
+- newCDPConn · function · L121-L132 — func newCDPConn(tr cdpTransport, onEvent func(method, sessionID string, params json.RawMessage)) *cdpConn
+- dialCDP · function · L135-L144 — func dialCDP(ctx context.Context, wsURL string, onEvent func(method, sessionID string, params json.RawMessage)) (*cdpConn, error)
+- newPipeCDP · function · L147-L149 — func newPipeCDP(w io.WriteCloser, r io.ReadCloser, onEvent func(method, sessionID string, params json.RawMessage)) *cdpConn
+- readLoop · method · L151-L195 — func (c *cdpConn) readLoop()
+- broadcastRawEvent · method · L197-L212 — func (c *cdpConn) broadcastRawEvent(raw []byte)
+- SubscribeRawEvents · method · L215-L227 — func (c *cdpConn) SubscribeRawEvents() (<-chan json.RawMessage, func())
+- ForwardRaw · method · L232-L289 — func (c *cdpConn) ForwardRaw(ctx context.Context, clientFrame []byte) ([]byte, error)
+- shutdown · method · L291-L318 — func (c *cdpConn) shutdown()
+- Close · method · L321-L321 — func (c *cdpConn) Close()
+- Done · method · L324-L324 — func (c *cdpConn) Done() <-chan struct{}
+- Call · method · L328-L371 — func (c *cdpConn) Call(ctx context.Context, sessionID, method string, params any) (json.RawMessage, error)
+- Send · method · L374-L390 — func (c *cdpConn) Send(sessionID, method string, params any)

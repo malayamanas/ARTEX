@@ -1,0 +1,55 @@
+# traffic/rewrite_flow_test.go
+
+- rules · function · L36-L49 — func rules(t *testing.T, key []byte, errs *rewrite.ErrorLog, rs ...rewrite.Rule) *rewrite.Set
+- traceRow · struct · L51-L58 — traceRow
+- traceRows · function · L60-L77 — func traceRows(t *testing.T, tr *Traffic, id string) []traceRow
+- countRows · function · L79-L86 — func countRows(t *testing.T, tr *Traffic, table string) int
+- exchangeIDByPath · function · L88-L95 — func exchangeIDByPath(t *testing.T, tr *Traffic, suffix string) string
+- logBuf · struct · L98-L101 — logBuf
+- Write · method · L103-L107 — func (l *logBuf) Write(p []byte) (int, error)
+- String · method · L109-L113 — func (l *logBuf) String() string
+- captureLog · function · L115-L121 — func captureLog(t *testing.T) *logBuf
+- setTestHook · function · L123-L126 — func setTestHook(t *testing.T, h func(stage string))
+- limits · method · L129-L136 — func (t *snapTable) limits(maxEntries int, maxBytes int64, maxTombs int, now func() time.Time)
+- slot · method · L138-L146 — func (t *snapTable) slot(k flowKey) *reqSnap
+- key · function · L148-L152 — func key(n int) flowKey
+- withID · function · L155-L158 — func withID(f *mproxy.Flow, n int) *mproxy.Flow
+- received · struct · L160-L163 — received
+- add · method · L165-L165 — func (r *received) add(s string)
+- all · method · L166-L170 — func (r *received) all() []string
+- sendThrough · function · L172-L189 — func sendThrough(t *testing.T, tr *Traffic, proxyURL, method, target, body string, header http.Header) (*http.Response, []byte)
+- TestRewriteAppliedRecordsOriginals · function · L198-L303 — func TestRewriteAppliedRecordsOriginals(t *testing.T)
+- toolText · function · L306-L320 — func toolText(t *testing.T, tr *Traffic, name, input string) string
+- recordedRow · struct · L324-L326 — recordedRow
+- dumpOnly · function · L328-L343 — func dumpOnly(t *testing.T, tr *Traffic) recordedRow
+- TestRewriteNoRuleRecordsUnchanged · function · L347-L377 — func TestRewriteNoRuleRecordsUnchanged(t *testing.T)
+- TestRewriteNoMatchThroughProxy · function · L381-L419 — func TestRewriteNoMatchThroughProxy(t *testing.T)
+- TestRewriteTraceFailureRollsBack · function · L426-L454 — func TestRewriteTraceFailureRollsBack(t *testing.T)
+- TestRewriteRequestErrorRedactedAndCleared · function · L458-L492 — func TestRewriteRequestErrorRedactedAndCleared(t *testing.T)
+- TestRewriteRequestErrorKeepsInterception · function · L497-L526 — func TestRewriteRequestErrorKeepsInterception(t *testing.T)
+- liveEntry · function · L530-L533 — func liveEntry(cost int64) (*reqSnap, chan struct{})
+- fakeClock · struct · L535-L535 — fakeClock
+- now · method · L537-L537 — func (c *fakeClock) now() time.Time
+- add · method · L538-L538 — func (c *fakeClock) add(d time.Duration)
+- newFakeClock · function · L540-L544 — func newFakeClock() *fakeClock
+- TestSnapshotClearedOnDisconnectSweep · function · L548-L562 — func TestSnapshotClearedOnDisconnectSweep(t *testing.T)
+- TestSnapshotSweepDebounce · function · L566-L603 — func TestSnapshotSweepDebounce(t *testing.T)
+- TestSnapshotSweeperStopsOnClose · function · L606-L618 — func TestSnapshotSweeperStopsOnClose(t *testing.T)
+- TestSnapshotCapacityTombstone · function · L622-L655 — func TestSnapshotCapacityTombstone(t *testing.T)
+- TestSnapshotCapacityRecordsGlobalLine · function · L659-L677 — func TestSnapshotCapacityRecordsGlobalLine(t *testing.T)
+- TestSnapshotConversionInPlace · function · L681-L705 — func TestSnapshotConversionInPlace(t *testing.T)
+- TestSnapshotConversionRefusedWithoutTombstoneRoom · function · L710-L745 — func TestSnapshotConversionRefusedWithoutTombstoneRoom(t *testing.T)
+- TestSnapshotConversionFreedBudgetInsufficient · function · L750-L777 — func TestSnapshotConversionFreedBudgetInsufficient(t *testing.T)
+- TestSnapshotReservationDebounced · function · L781-L795 — func TestSnapshotReservationDebounced(t *testing.T)
+- TestRewriteOriginalUnavailable · function · L800-L866 — func TestRewriteOriginalUnavailable(t *testing.T)
+- TestRewriteOriginalUnavailableWithoutRaw · function · L869-L885 — func TestRewriteOriginalUnavailableWithoutRaw(t *testing.T)
+- TestRewriteRulePanicKeepsFlow · function · L891-L916 — func TestRewriteRulePanicKeepsFlow(t *testing.T)
+- TestRewriteSinkRecoverKeepsFlow · function · L920-L946 — func TestRewriteSinkRecoverKeepsFlow(t *testing.T)
+- TestStreamResponseModifierPassThrough · function · L952-L975 — func TestStreamResponseModifierPassThrough(t *testing.T)
+- TestRewriteLargeResponsePassedThrough · function · L979-L999 — func TestRewriteLargeResponsePassedThrough(t *testing.T)
+- TestRewriteDeleteHostTakesTrace · function · L1004-L1035 — func TestRewriteDeleteHostTakesTrace(t *testing.T)
+- TestRewriteIDCollisionClearsTrace · function · L1039-L1080 — func TestRewriteIDCollisionClearsTrace(t *testing.T)
+- TestRewriteSensitiveValueNotInTrace · function · L1084-L1130 — func TestRewriteSensitiveValueNotInTrace(t *testing.T)
+- TestRewriteBodySkipReasons · function · L1134-L1170 — func TestRewriteBodySkipReasons(t *testing.T)
+- TestRewriteSSEHeadersAndStatus · function · L1178-L1245 — func TestRewriteSSEHeadersAndStatus(t *testing.T)
+- TestRewriteWebSocketTracedNotRewritten · function · L1251-L1321 — func TestRewriteWebSocketTracedNotRewritten(t *testing.T)

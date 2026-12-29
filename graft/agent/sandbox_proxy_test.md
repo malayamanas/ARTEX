@@ -1,0 +1,22 @@
+# agent/sandbox_proxy_test.go
+
+- proxyHostsRunner · struct · L18-L18 — proxyHostsRunner
+- Exec · method · L20-L22 — func (r proxyHostsRunner) Exec(context.Context, string, sandbox.ExecRequest) (sandbox.ExecResponse, error)
+- CancelExec · method · L24-L24 — func (r proxyHostsRunner) CancelExec(context.Context, string, string) error
+- execReportingProxy · function · L28-L36 — func execReportingProxy(t *testing.T, taskID string, hosts ...string)
+- TestSandboxRunRecordsProxy · function · L40-L61 — func TestSandboxRunRecordsProxy(t *testing.T)
+- TestSandboxProxyRotationReplacesOldAddress · function · L63-L81 — func TestSandboxProxyRotationReplacesOldAddress(t *testing.T)
+- revisionRunner · struct · L86-L86 — revisionRunner
+- Exec · method · L88-L94 — func (r revisionRunner) Exec(_ context.Context, _ string, req sandbox.ExecRequest) (sandbox.ExecResponse, error)
+- CancelExec · method · L96-L96 — func (revisionRunner) CancelExec(context.Context, string, string) error
+- forgetSandboxProxy · function · L98-L104 — func forgetSandboxProxy(t *testing.T, taskID string)
+- reportProxy · function · L106-L109 — func reportProxy(ctx context.Context, revision int64, addr string) error
+- TestSandboxProxyIgnoresStaleRevision · function · L113-L156 — func TestSandboxProxyIgnoresStaleRevision(t *testing.T)
+- TestSandboxProxyUnnumberedReports · function · L160-L201 — func TestSandboxProxyUnnumberedReports(t *testing.T)
+- step · struct · L163-L166 — step
+- TestSandboxProxyReplacementDropsLateOldAddress · function · L206-L226 — func TestSandboxProxyReplacementDropsLateOldAddress(t *testing.T)
+- TestSandboxProxyConcurrentReportsKeepNewestRevision · function · L229-L256 — func TestSandboxProxyConcurrentReportsKeepNewestRevision(t *testing.T)
+- TestSandboxRunExemptsReportedProxyAddressPG · function · L260-L296 — func TestSandboxRunExemptsReportedProxyAddressPG(t *testing.T)
+- TestNetworkAccessOwnProxyIsNotRequested · function · L298-L313 — func TestNetworkAccessOwnProxyIsNotRequested(t *testing.T)
+- TestSandboxProxyNeverTaskScopePG · function · L317-L380 — func TestSandboxProxyNeverTaskScopePG(t *testing.T)
+- TestADBEndpointNotWrittenByAutoScopeFilter · function · L382-L405 — func TestADBEndpointNotWrittenByAutoScopeFilter(t *testing.T)

@@ -27,8 +27,8 @@ func (s *Server) listTrafficSessions(w http.ResponseWriter, r *http.Request) {
 }
 
 // upsertTrafficSession validates and stores a RAM-only live browser session
-// jar. Requests targeting the ARTEX panel host or carrying the caller's own
-// ARTEX bearer token are rejected with 400.
+// jar. Requests targeting the PurpleSpider panel host or carrying the caller's own
+// PurpleSpider bearer token are rejected with 400.
 func (s *Server) upsertTrafficSession(w http.ResponseWriter, r *http.Request) {
 	tr := s.m.Traffic()
 	if tr == nil {
@@ -63,7 +63,7 @@ func (s *Server) upsertTrafficSession(w http.ResponseWriter, r *http.Request) {
 				return
 			}
 			if sessionSiteCoversPanelHost(norm, panelHost) {
-				writeErr(w, http.StatusBadRequest, "session sites must not equal or cover the ARTEX panel host")
+				writeErr(w, http.StatusBadRequest, "session sites must not equal or cover the PurpleSpider panel host")
 				return
 			}
 		}
@@ -74,7 +74,7 @@ func (s *Server) upsertTrafficSession(w http.ResponseWriter, r *http.Request) {
 				return
 			}
 			if sessionSiteCoversPanelHost(normHost, panelHost) {
-				writeErr(w, http.StatusBadRequest, "session token host must not target the ARTEX panel host")
+				writeErr(w, http.StatusBadRequest, "session token host must not target the PurpleSpider panel host")
 				return
 			}
 		}

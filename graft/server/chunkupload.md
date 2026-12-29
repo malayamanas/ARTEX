@@ -1,0 +1,30 @@
+# server/chunkupload.go
+
+- uploadReceipt · struct · L45-L50 — uploadReceipt
+- chunkUploadManager · struct · L55-L71 — chunkUploadManager
+- chunkUploadSession · struct · L73-L98 — chunkUploadSession
+- chunkPartMeta · struct · L100-L103 — chunkPartMeta
+- newChunkUploadManager · function · L105-L114 — func newChunkUploadManager() *chunkUploadManager
+- uploadMgr · method · L116-L125 — func (s *Server) uploadMgr() *chunkUploadManager
+- acquireSlot · method · L129-L156 — func (m *chunkUploadManager) acquireSlot(ctx context.Context, sess *chunkUploadSession) error
+- releaseSlot · method · L158-L163 — func (m *chunkUploadManager) releaseSlot(sess *chunkUploadSession)
+- chunkUploadInitRequest · struct · L165-L174 — chunkUploadInitRequest
+- chunkUploadInit · method · L177-L381 — func (s *Server) chunkUploadInit(w http.ResponseWriter, r *http.Request)
+- chunkUploadPut · method · L385-L530 — func (s *Server) chunkUploadPut(w http.ResponseWriter, r *http.Request)
+- chunkUploadStatus · method · L533-L575 — func (s *Server) chunkUploadStatus(w http.ResponseWriter, r *http.Request)
+- chunkUploadComplete · method · L578-L860 — func (s *Server) chunkUploadComplete(w http.ResponseWriter, r *http.Request)
+- chunkUploadCancel · method · L863-L896 — func (s *Server) chunkUploadCancel(w http.ResponseWriter, r *http.Request)
+- createExclusiveTempFile · function · L898-L924 — func createExclusiveTempFile(parentRoot *os.Root, perm os.FileMode) (string, *os.File, os.FileInfo, error)
+- copyAssembledToWorkspace · function · L926-L1055 — func copyAssembledToWorkspace(stageRoot *os.Root, assembledName string, parentRoot *os.Root, destName string) error
+- exclusiveCopyBetweenRoots · function · L1057-L1090 — func exclusiveCopyBetweenRoots(srcRoot *os.Root, srcName string, dstRoot *os.Root, dstName string, perm os.FileMode) error
+- resolveChatUploadDir · method · L1092-L1125 — func (s *Server) resolveChatUploadDir(scope, id string) (relBase string, errCode int, errMsg string)
+- removeUploadTempDir · method · L1127-L1134 — func (s *Server) removeUploadTempDir(uploadID string)
+- getSession · method · L1136-L1141 — func (m *chunkUploadManager) getSession(id string) (*chunkUploadSession, bool)
+- deleteSession · method · L1143-L1147 — func (m *chunkUploadManager) deleteSession(id string)
+- saveReceipt · method · L1149-L1167 — func (m *chunkUploadManager) saveReceipt(id string, rc uploadReceipt)
+- getReceipt · method · L1169-L1174 — func (m *chunkUploadManager) getReceipt(id string) (uploadReceipt, bool)
+- reapIntervalLocked · method · L1176-L1185 — func (m *chunkUploadManager) reapIntervalLocked() time.Duration
+- startChunkUploadReaper · method · L1190-L1208 — func (s *Server) startChunkUploadReaper()
+- stopReaper · method · L1210-L1217 — func (m *chunkUploadManager) stopReaper()
+- scheduleReapLocked · method · L1222-L1246 — func (m *chunkUploadManager) scheduleReapLocked(workDir string, ctx context.Context)
+- reapExpired · method · L1248-L1314 — func (m *chunkUploadManager) reapExpired(workDir string) bool

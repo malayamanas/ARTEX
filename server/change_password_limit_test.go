@@ -83,7 +83,7 @@ func changePasswordServer(t *testing.T, clk *fakeClock) (*Server, string, func(r
 	if err != nil {
 		t.Fatal(err)
 	}
-	t.Cleanup(clearArtexPassword(t, m))
+	t.Cleanup(clearPurpleSpiderPassword(t, m))
 	if _, err := m.pg.Exec(`UPDATE users SET password_hash=$2 WHERE lower(username)=lower($1)`, artexUsername, string(hash)); err != nil {
 		t.Fatal(err)
 	}
@@ -160,7 +160,7 @@ func TestChangePasswordSuccessResetsCounter(t *testing.T) {
 	}
 
 	w := httptest.NewRecorder()
-	login := httptest.NewRequest("POST", "/api/auth/login", strings.NewReader(`{"username":"ARTEX","password":"correct-horse-2"}`))
+	login := httptest.NewRequest("POST", "/api/auth/login", strings.NewReader(`{"username":"PurpleSpider","password":"correct-horse-2"}`))
 	login.RemoteAddr = ip
 	s.authLogin(w, login)
 	if w.Code != 200 {

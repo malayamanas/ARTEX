@@ -1,1 +1,1 @@
-"""artex-jepa: optional world model scorer of the ARTEX panel."""
+"""purplespider-jepa: optional world model scorer of the PurpleSpider panel."""

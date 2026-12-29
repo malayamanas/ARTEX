@@ -6,7 +6,7 @@ import (
 )
 
 // Attribute keys from the OTel GenAI semantic conventions
-// (github.com/open-telemetry/semantic-conventions-genai), plus ARTEX's own
+// (github.com/open-telemetry/semantic-conventions-genai), plus PurpleSpider's own
 // identifiers under the artex.* namespace.
 const (
 	AttrOperationName         = "gen_ai.operation.name"
@@ -28,9 +28,9 @@ const (
 	AttrErrorType             = "error.type"
 	AttrExceptionType         = "exception.type"
 
-	AttrTaskID     = "artex.task.id"
-	AttrIntentID   = "artex.intent.id"
-	AttrLLMProfile = "artex.llm.profile"
+	AttrTaskID     = "purplespider.task.id"
+	AttrIntentID   = "purplespider.intent.id"
+	AttrLLMProfile = "purplespider.llm.profile"
 
 	// OperationChat is gen_ai.operation.name for a chat completion.
 	OperationChat = "chat"

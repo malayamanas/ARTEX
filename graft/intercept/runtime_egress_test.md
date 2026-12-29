@@ -1,0 +1,20 @@
+# intercept/runtime_egress_test.go
+
+- TestRuntimeEgressDoesNotInterpretScriptData · function · L17-L54 — func TestRuntimeEgressDoesNotInterpretScriptData(t *testing.T)
+- TestScriptCannotOptIntoRuntimeEgress · function · L56-L62 — func TestScriptCannotOptIntoRuntimeEgress(t *testing.T)
+- TestRuntimeEgressRetainsBlockRulesAndReadFailures · function · L64-L100 — func TestRuntimeEgressRetainsBlockRulesAndReadFailures(t *testing.T)
+- TestRuntimeEgressTaskAllowRulesAndReadFailures · function · L102-L124 — func TestRuntimeEgressTaskAllowRulesAndReadFailures(t *testing.T)
+- TestRuntimeEgressConversationUsesClassicScan · function · L126-L140 — func TestRuntimeEgressConversationUsesClassicScan(t *testing.T)
+- TestRuntimeEgressExemptsOwnProxyPorts · function · L144-L192 — func TestRuntimeEgressExemptsOwnProxyPorts(t *testing.T)
+- TestRuntimeEgressOwnProxyNotExemptOutsideWorkerCommands · function · L197-L217 — func TestRuntimeEgressOwnProxyNotExemptOutsideWorkerCommands(t *testing.T)
+- TestRuntimeEgressOwnProxyDialOpensRequest · function · L219-L237 — func TestRuntimeEgressOwnProxyDialOpensRequest(t *testing.T)
+- TestRuntimeEgressExemptsOwnProxyForShellAndRenderedCommands · function · L241-L268 — func TestRuntimeEgressExemptsOwnProxyForShellAndRenderedCommands(t *testing.T)
+- TestParseADBEndpointsValidation · function · L270-L303 — func TestParseADBEndpointsValidation(t *testing.T)
+- TestWorkerCommandExemptsConfiguredADBEndpoints · function · L309-L442 — func TestWorkerCommandExemptsConfiguredADBEndpoints(t *testing.T)
+- TestADBEndpointDirectPanelDialOpensRequest · function · L444-L475 — func TestADBEndpointDirectPanelDialOpensRequest(t *testing.T)
+- TestIntentURLBlockRulesEnforced · function · L477-L513 — func TestIntentURLBlockRulesEnforced(t *testing.T)
+- ownProxyAddrs · function · L517-L524 — func ownProxyAddrs(addrs map[int64]string) func(int64) []string
+- TestRuntimeEgressExemptsOwnProxyAddress · function · L529-L593 — func TestRuntimeEgressExemptsOwnProxyAddress(t *testing.T)
+- TestRuntimeEgressOwnProxyAddressNotExemptOutsideWorkerCommands · function · L597-L617 — func TestRuntimeEgressOwnProxyAddressNotExemptOutsideWorkerCommands(t *testing.T)
+- TestRuntimeEgressOwnProxyAddressDialOpensRequest · function · L619-L640 — func TestRuntimeEgressOwnProxyAddressDialOpensRequest(t *testing.T)
+- TestRuntimeEgressOwnProxyAddressFollowsRestart · function · L644-L667 — func TestRuntimeEgressOwnProxyAddressFollowsRestart(t *testing.T)

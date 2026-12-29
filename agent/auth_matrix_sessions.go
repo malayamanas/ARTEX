@@ -355,7 +355,7 @@ func rewriteHeadHeaders(rawHead []byte, stripEncoding bool, bodyLen int) []byte 
 func (t *ToolSet) browserSessionsTool() actool.CoreTool {
 	return actool.Build(actool.Spec{
 		Name: browserSessionsToolName,
-		Description: "List live RAM-only browser sessions synced from the ARTEX browser extension (labels, jar type normal or incognito, allowed sites, cookie counts, token header names, and updated_at). " +
+		Description: "List live RAM-only browser sessions synced from the PurpleSpider browser extension (labels, jar type normal or incognito, allowed sites, cookie counts, token header names, and updated_at). " +
 			"Never returns cookie or token values. Pass a session label via AuthMatrix owner.session or identities[].session to test access control blindly without exposing live credentials.",
 		Schema: map[string]any{
 			"type":       "object",

@@ -21,7 +21,7 @@ func TestMain(m *testing.M) {
 	// directory of their own, so a session they start never writes the host's
 	// <temp>/norma. It is world-writable and sticky like /tmp: MkdirTemp makes it
 	// 0700, which the executor of the root tests could not traverse.
-	tmp, err := os.MkdirTemp("", "artex-test-tmp-")
+	tmp, err := os.MkdirTemp("", "purplespider-test-tmp-")
 	if err != nil {
 		log.Fatalf("test temp directory: %v", err)
 	}
@@ -42,9 +42,9 @@ func TestMain(m *testing.M) {
 	db.SuffixTestDatabase("server")
 	// Fixed test key via env: NewManager's InitSecrets then writes no key file.
 	// Not in the sealed-environment helper process (envseal_linux_test.go): it must see
-	// the empty ARTEX_SECRET_KEY the parent test set.
-	if os.Getenv("ARTEX_SEAL_TEST_HELPER") != "1" {
-		os.Setenv("ARTEX_SECRET_KEY", "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=")
+	// the empty PURPLESPIDER_SECRET_KEY the parent test set.
+	if os.Getenv("PURPLESPIDER_SEAL_TEST_HELPER") != "1" {
+		os.Setenv("PURPLESPIDER_SECRET_KEY", "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=")
 	}
 	dsn, _, err := db.DSN()
 	if err != nil {
@@ -62,7 +62,7 @@ func TestMain(m *testing.M) {
 	os.Exit(run())
 }
 
-// skipWithoutDSN skips the test when neither ARTEX_PG_DSN nor a config file
+// skipWithoutDSN skips the test when neither PURPLESPIDER_PG_DSN nor a config file
 // supplies a database, so fixtures that t.Fatal on a NewManager error skip
 // instead of failing. A configured database that cannot be reached still fails.
 func skipWithoutDSN(t *testing.T) {

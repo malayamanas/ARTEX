@@ -1,0 +1,29 @@
+# report/fence.go
+
+- newReportBlockParser · function · L19-L30 — func newReportBlockParser() parser.Parser
+- unclosedFence · function · L34-L66 — func unclosedFence(s string) string
+- frontendHTMLBlockParser · struct · L78-L78 — frontendHTMLBlockParser
+- Trigger · method · L109-L111 — func (frontendHTMLBlockParser) Trigger() []byte
+- Open · method · L113-L130 — func (frontendHTMLBlockParser) Open(_ ast.Node, reader text.Reader, pc parser.Context) (ast.Node, parser.State)
+- Continue · method · L132-L207 — func (frontendHTMLBlockParser) Continue(node ast.Node, reader text.Reader, _ parser.Context) parser.State
+- Close · method · L209-L209 — func (frontendHTMLBlockParser) Close(_ ast.Node, _ text.Reader, _ parser.Context)
+- CanInterruptParagraph · method · L211-L211 — func (frontendHTMLBlockParser) CanInterruptParagraph() bool
+- CanAcceptIndentedLine · method · L213-L213 — func (frontendHTMLBlockParser) CanAcceptIndentedLine() bool
+- classifyHTMLBlockOpen · function · L215-L280 — func classifyHTMLBlockOpen(content []byte, canInterrupt bool) (ast.HTMLBlockType, bool)
+- isType6Boundary · function · L282-L294 — func isType6Boundary(rest []byte) bool
+- isCompleteCloseTagTail · function · L296-L302 — func isCompleteCloseTagTail(rest []byte) bool
+- isCompleteOpenTagTail · function · L306-L413 — func isCompleteOpenTagTail(rest []byte) bool
+- htmlBlockType1Closed · function · L415-L437 — func htmlBlockType1Closed(line []byte, openLine bool) bool
+- htmlBlockType2ClosedOnOpen · function · L439-L454 — func htmlBlockType2ClosedOnOpen(line []byte) bool
+- htmlBlockType3ClosedOnOpen · function · L456-L463 — func htmlBlockType3ClosedOnOpen(line []byte) bool
+- htmlBlockType4ClosedOnOpen · function · L465-L472 — func htmlBlockType4ClosedOnOpen(line []byte) bool
+- htmlBlockType5ClosedOnOpen · function · L474-L481 — func htmlBlockType5ClosedOnOpen(line []byte) bool
+- trimLineEnding · function · L483-L491 — func trimLineEnding(line []byte) []byte
+- scanTagName · function · L493-L499 — func scanTagName(s []byte, start int) int
+- skipSpacesAndTabs · function · L501-L506 — func skipSpacesAndTabs(s []byte, i int) int
+- isASCIIAlpha · function · L508-L510 — func isASCIIAlpha(b byte) bool
+- isASCIIAlnum · function · L512-L514 — func isASCIIAlnum(b byte) bool
+- isAttrNameStart · function · L516-L518 — func isAttrNameStart(b byte) bool
+- isAttrNameChar · function · L520-L522 — func isAttrNameChar(b byte) bool
+- isUnquotedAttrStop · function · L524-L531 — func isUnquotedAttrStop(b byte) bool
+- asciiLower · function · L533-L545 — func asciiLower(b []byte) string

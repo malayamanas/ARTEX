@@ -1,0 +1,23 @@
+# server/goals.go
+
+- goalSpec · struct · L18-L21 — goalSpec
+- launchTask · method · L31-L47 — func (s *Server) launchTask(t *Task, seedText string, seedFirstIntent, skipGoals bool)
+- startTaskEngine · method · L49-L89 — func (s *Server) startTaskEngine(t *Task)
+- occupiesConcurrencySlot · method · L91-L133 — func (s *Server) occupiesConcurrencySlot(t *Task) bool
+- dischargePendingMirroredCleanup · method · L145-L155 — func (s *Server) dischargePendingMirroredCleanup(t *Task) error
+- runningTaskCount · method · L157-L165 — func (s *Server) runningTaskCount(excludeID string) int
+- admitTask · method · L170-L172 — func (s *Server) admitTask(t *Task, mode string) (queued bool, err error)
+- admitDoneTaskWithOpenGoal · method · L179-L181 — func (s *Server) admitDoneTaskWithOpenGoal(t *Task) (queued bool, err error)
+- admitPausedTask · method · L186-L188 — func (s *Server) admitPausedTask(t *Task) (queued bool, err error)
+- admitTaskWhen · method · L190-L389 — func (s *Server) admitTaskWhen(t *Task, mode string, requirePaused, blockTimeoutRevive, requireOpenGoal bool) (queued bool, err error)
+- hasReadyQueuedTask · method · L391-L403 — func (s *Server) hasReadyQueuedTask(excludeID string) bool
+- startAdmittedTask · method · L405-L429 — func (s *Server) startAdmittedTask(t *Task, mode string)
+- reconcileConcurrency · method · L431-L446 — func (s *Server) reconcileConcurrency()
+- reconcileConcurrencyLocked · method · L451-L596 — func (s *Server) reconcileConcurrencyLocked() []*Task
+- queuedTask · struct · L486-L489 — queuedTask
+- reviveTask · method · L604-L611 — func (s *Server) reviveTask(t *Task)
+- reviveTaskFromAgent · method · L617-L624 — func (s *Server) reviveTaskFromAgent(t *Task)
+- seedRawGoal · function · L633-L646 — func seedRawGoal(t *Task, extra map[string]any) ([]goalSpec, error)
+- skipGoalDecomposition · method · L651-L658 — func (s *Server) skipGoalDecomposition(t *Task)
+- skippedGoals · function · L661-L676 — func skippedGoals(t *Task) ([]goalSpec, error)
+- createGoals · method · L684-L726 — func (s *Server) createGoals(ctx context.Context, t *Task, emit func(db.Activity)) ([]goalSpec, error)

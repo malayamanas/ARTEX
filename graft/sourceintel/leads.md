@@ -1,0 +1,28 @@
+# sourceintel/leads.go
+
+- Lead · struct · L24-L40 — Lead
+- CompareLeads · function · L44-L64 — func CompareLeads(a, b Lead) int
+- Leads · method · L69-L107 — func (s *Surface) Leads() []Lead
+- takesBody · function · L109-L111 — func takesBody(r leadRoute) bool
+- Paths · method · L115-L133 — func (s *Surface) Paths(keep func(file string) bool) []string
+- joinMethods · function · L135-L146 — func joinMethods(a, b string) string
+- methodOf · function · L150-L159 — func methodOf(r leadRoute, sk SourceSink) string
+- inBrowser · function · L164-L170 — func inBrowser(sk SourceSink) bool
+- handler · struct · L173-L176 — handler
+- handlerOf · function · L186-L203 — func handlerOf(r SourceRoute) handler
+- leadRoute · struct · L206-L210 — leadRoute
+- routerOf · function · L228-L244 — func routerOf(r SourceRoute) string
+- leadIndex · struct · L247-L253 — leadIndex
+- newLeadIndex · function · L255-L290 — func newLeadIndex(s *Surface) *leadIndex
+- splitFunction · function · L294-L299 — func splitFunction(function string) (owner, name string)
+- routesOf · method · L302-L328 — func (x *leadIndex) routesOf(sk SourceSink) (routes []leadRoute, unsure bool)
+- keepRoutes · function · L330-L338 — func keepRoutes(routes []leadRoute, keep func(r leadRoute) bool) []leadRoute
+- fewPaths · function · L344-L353 — func fewPaths(routes []leadRoute) []leadRoute
+- countPaths · function · L355-L361 — func countPaths(routes []leadRoute) int
+- elsewhere · method · L373-L386 — func (x *leadIndex) elsewhere(owner, name, file string) (routes []leadRoute, sure bool)
+- named · function · L390-L408 — func named(routes []leadRoute, owner, file string) ([]leadRoute, bool)
+- refersTo · function · L412-L414 — func refersTo(ref string, names ...string) bool
+- plainName · function · L419-L429 — func plainName(s string) string
+- routesAbove · function · L433-L442 — func routesAbove(local []leadRoute, sk SourceSink) []leadRoute
+- unguarded · method · L446-L459 — func (x *leadIndex) unguarded() []leadRoute
+- pagePath · function · L467-L476 — func pagePath(file string) string

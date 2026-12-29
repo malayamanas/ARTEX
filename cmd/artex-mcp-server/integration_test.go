@@ -24,30 +24,30 @@ func TestMain(m *testing.M) {
 	db.SuffixTestDatabase("mcpserver")
 	// Fixed test key via env so server.NewManager's InitSecrets never writes a
 	// keys/secret.key file into the package working directory.
-	if strings.TrimSpace(os.Getenv("ARTEX_SECRET_KEY")) == "" {
-		_ = os.Setenv("ARTEX_SECRET_KEY", "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=")
+	if strings.TrimSpace(os.Getenv("PURPLESPIDER_SECRET_KEY")) == "" {
+		_ = os.Setenv("PURPLESPIDER_SECRET_KEY", "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=")
 	}
 	os.Exit(m.Run())
 }
 
 // End-to-end API + PostgreSQL test exercising artex_list_finding_retests and
-// artex_list_active_retests against the real ARTEX HTTP handlers and database.
-// Skipped when ARTEX_PG_DSN is unset.
+// artex_list_active_retests against the real PurpleSpider HTTP handlers and database.
+// Skipped when PURPLESPIDER_PG_DSN is unset.
 func TestMCPFindingRetestListingPG(t *testing.T) {
-	if strings.TrimSpace(os.Getenv("ARTEX_PG_DSN")) == "" {
-		t.Skip("ARTEX_PG_DSN not set")
+	if strings.TrimSpace(os.Getenv("PURPLESPIDER_PG_DSN")) == "" {
+		t.Skip("PURPLESPIDER_PG_DSN not set")
 	}
-	t.Setenv("ARTEX_SANDBOX", "")
+	t.Setenv("PURPLESPIDER_SANDBOX", "")
 
 	mgr, err := server.NewManager(t.TempDir(), "")
 	if err != nil {
-		t.Fatalf("NewManager with ARTEX_PG_DSN set: %v", err)
+		t.Fatalf("NewManager with PURPLESPIDER_PG_DSN set: %v", err)
 	}
 	t.Cleanup(func() { _ = mgr.Close() })
 
 	pg := mgr.PG()
 	if pg == nil {
-		t.Fatal("PG store is nil with ARTEX_PG_DSN set")
+		t.Fatal("PG store is nil with PURPLESPIDER_PG_DSN set")
 	}
 
 	sfx := strconv.FormatInt(time.Now().UnixNano(), 36)
@@ -144,12 +144,12 @@ func TestMCPFindingRetestListingPG(t *testing.T) {
 	otherIDStr := strconv.FormatInt(otherRec.FindingID, 10)
 
 	// 1. Before any retest exists: history is empty [] and neither finding appears in active retests.
-	raw := callMCPToolOK(t, mcpSrv, "artex_list_finding_retests", map[string]any{"finding_id": targetIDStr})
+	raw := callMCPToolOK(t, mcpSrv, "purplespider_list_finding_retests", map[string]any{"finding_id": targetIDStr})
 	assertFindingRetestsShape(t, raw)
 	if got := decodeFindingRetests(t, raw); len(got) != 0 {
 		t.Fatalf("initial retests = %+v, want empty", got)
 	}
-	rawActive := callMCPToolOK(t, mcpSrv, "artex_list_active_retests", map[string]any{})
+	rawActive := callMCPToolOK(t, mcpSrv, "purplespider_list_active_retests", map[string]any{})
 	assertActiveRetestsCompactShape(t, rawActive)
 	if got := filterActiveRetests(decodeActiveRetests(t, rawActive), targetRec.FindingID, otherRec.FindingID); len(got) != 0 {
 		t.Fatalf("initial active retests = %+v, want empty", got)
@@ -160,13 +160,13 @@ func TestMCPFindingRetestListingPG(t *testing.T) {
 	if err != nil || !created || r1 == nil || c1 == nil {
 		t.Fatalf("CreateFindingRetest r1: r=%v c=%v created=%v err=%v", r1, c1, created, err)
 	}
-	rawActive = callMCPToolOK(t, mcpSrv, "artex_list_active_retests", map[string]any{})
+	rawActive = callMCPToolOK(t, mcpSrv, "purplespider_list_active_retests", map[string]any{})
 	assertActiveRetestsCompactShape(t, rawActive)
 	active := filterActiveRetests(decodeActiveRetests(t, rawActive), targetRec.FindingID, otherRec.FindingID)
 	if len(active) != 1 || active[0].ID != r1.ID || active[0].FindingID != targetRec.FindingID || active[0].ConversationID != c1.ID || active[0].Status != "pending" {
 		t.Fatalf("pending active retests = %+v, want [{ID:%d FindingID:%d Conv:%d Status:pending}]", active, r1.ID, targetRec.FindingID, c1.ID)
 	}
-	raw = callMCPToolOK(t, mcpSrv, "artex_list_finding_retests", map[string]any{"finding_id": targetIDStr})
+	raw = callMCPToolOK(t, mcpSrv, "purplespider_list_finding_retests", map[string]any{"finding_id": targetIDStr})
 	assertFindingRetestsShape(t, raw)
 	retests := decodeFindingRetests(t, raw)
 	if len(retests) != 1 || retests[0].ID != r1.ID || retests[0].Status != "pending" || retests[0].Notes != "check server header" || retests[0].ConversationID == nil || *retests[0].ConversationID != c1.ID {
@@ -180,7 +180,7 @@ func TestMCPFindingRetestListingPG(t *testing.T) {
 	if err := pg.RecordFindingRetestResult(bgCtx, c1.ID, "fixed", "header removed", "curl -I showed no version", "baseline route returned 200"); err != nil {
 		t.Fatalf("RecordFindingRetestResult r1: %v", err)
 	}
-	rawActive = callMCPToolOK(t, mcpSrv, "artex_list_active_retests", map[string]any{})
+	rawActive = callMCPToolOK(t, mcpSrv, "purplespider_list_active_retests", map[string]any{})
 	assertActiveRetestsCompactShape(t, rawActive)
 	active = filterActiveRetests(decodeActiveRetests(t, rawActive), targetRec.FindingID, otherRec.FindingID)
 	if len(active) != 1 || active[0].ID != r1.ID || active[0].Status != "running" {
@@ -191,12 +191,12 @@ func TestMCPFindingRetestListingPG(t *testing.T) {
 	if err := pg.FinishFindingRetest(r1.ID, "completed", ""); err != nil {
 		t.Fatalf("FinishFindingRetest r1: %v", err)
 	}
-	rawActive = callMCPToolOK(t, mcpSrv, "artex_list_active_retests", map[string]any{})
+	rawActive = callMCPToolOK(t, mcpSrv, "purplespider_list_active_retests", map[string]any{})
 	assertActiveRetestsCompactShape(t, rawActive)
 	if got := filterActiveRetests(decodeActiveRetests(t, rawActive), targetRec.FindingID, otherRec.FindingID); len(got) != 0 {
 		t.Fatalf("active retests after completion = %+v, want empty", got)
 	}
-	raw = callMCPToolOK(t, mcpSrv, "artex_list_finding_retests", map[string]any{"finding_id": targetIDStr})
+	raw = callMCPToolOK(t, mcpSrv, "purplespider_list_finding_retests", map[string]any{"finding_id": targetIDStr})
 	assertFindingRetestsShape(t, raw)
 	retests = decodeFindingRetests(t, raw)
 	if len(retests) != 1 || retests[0].ID != r1.ID || retests[0].Status != "completed" || retests[0].Verdict != "fixed" || retests[0].Summary != "header removed" {
@@ -228,7 +228,7 @@ func TestMCPFindingRetestListingPG(t *testing.T) {
 		t.Fatalf("CreateFindingRetest r3: r=%v c=%v created=%v err=%v", r3, c3, created, err)
 	}
 
-	raw = callMCPToolOK(t, mcpSrv, "artex_list_finding_retests", map[string]any{"finding_id": targetIDStr})
+	raw = callMCPToolOK(t, mcpSrv, "purplespider_list_finding_retests", map[string]any{"finding_id": targetIDStr})
 	assertFindingRetestsShape(t, raw)
 	retests = decodeFindingRetests(t, raw)
 	if len(retests) != 3 || retests[0].ID != r3.ID || retests[1].ID != r2.ID || retests[2].ID != r1.ID {
@@ -243,7 +243,7 @@ func TestMCPFindingRetestListingPG(t *testing.T) {
 		}
 	}
 
-	rawActive = callMCPToolOK(t, mcpSrv, "artex_list_active_retests", map[string]any{})
+	rawActive = callMCPToolOK(t, mcpSrv, "purplespider_list_active_retests", map[string]any{})
 	assertActiveRetestsCompactShape(t, rawActive)
 	active = filterActiveRetests(decodeActiveRetests(t, rawActive), targetRec.FindingID, otherRec.FindingID)
 	if len(active) != 2 || active[0].ID != rOther.ID || active[1].ID != r3.ID {
@@ -254,7 +254,7 @@ func TestMCPFindingRetestListingPG(t *testing.T) {
 	}
 
 	// Verify otherRec's own per-finding history only contains rOther.
-	rawOther := callMCPToolOK(t, mcpSrv, "artex_list_finding_retests", map[string]any{"finding_id": otherIDStr})
+	rawOther := callMCPToolOK(t, mcpSrv, "purplespider_list_finding_retests", map[string]any{"finding_id": otherIDStr})
 	assertFindingRetestsShape(t, rawOther)
 	otherRetests := decodeFindingRetests(t, rawOther)
 	if len(otherRetests) != 1 || otherRetests[0].ID != rOther.ID {
@@ -267,13 +267,13 @@ func TestMCPFindingRetestListingPG(t *testing.T) {
 	if _, err := pg.Exec(`DELETE FROM conversations WHERE id=$1`, c3.ID); err != nil {
 		t.Fatalf("delete r3 conversation: %v", err)
 	}
-	rawActive = callMCPToolOK(t, mcpSrv, "artex_list_active_retests", map[string]any{})
+	rawActive = callMCPToolOK(t, mcpSrv, "purplespider_list_active_retests", map[string]any{})
 	assertActiveRetestsCompactShape(t, rawActive)
 	active = filterActiveRetests(decodeActiveRetests(t, rawActive), targetRec.FindingID, otherRec.FindingID)
 	if len(active) != 1 || active[0].ID != rOther.ID {
 		t.Fatalf("active retests after deleting r3 conversation = %+v, want only [%d]", active, rOther.ID)
 	}
-	raw = callMCPToolOK(t, mcpSrv, "artex_list_finding_retests", map[string]any{"finding_id": targetIDStr})
+	raw = callMCPToolOK(t, mcpSrv, "purplespider_list_finding_retests", map[string]any{"finding_id": targetIDStr})
 	assertFindingRetestsShape(t, raw)
 	retests = decodeFindingRetests(t, raw)
 	if len(retests) != 3 || retests[0].ID != r3.ID || retests[0].Status != "stopped" || retests[0].ConversationID != nil || retests[0].Error != "retest session deleted" {
@@ -281,20 +281,20 @@ func TestMCPFindingRetestListingPG(t *testing.T) {
 	}
 
 	// 7. Missing finding ID returns HTTP 404.
-	errText := callMCPToolErr(t, mcpSrv, "artex_list_finding_retests", map[string]any{"finding_id": "999999999"})
+	errText := callMCPToolErr(t, mcpSrv, "purplespider_list_finding_retests", map[string]any{"finding_id": "999999999"})
 	if !strings.Contains(errText, "HTTP 404") {
 		t.Fatalf("missing finding error = %q, want HTTP 404", errText)
 	}
 
 	// 8. Unknown arguments are rejected client-side.
-	errText = callMCPToolErr(t, mcpSrv, "artex_list_finding_retests", map[string]any{
+	errText = callMCPToolErr(t, mcpSrv, "purplespider_list_finding_retests", map[string]any{
 		"finding_id": targetIDStr,
 		"extra":      "nope",
 	})
 	if !strings.Contains(errText, "unknown field") {
 		t.Fatalf("extra field error on list_finding_retests = %q, want unknown field", errText)
 	}
-	errText = callMCPToolErr(t, mcpSrv, "artex_list_active_retests", map[string]any{"task_id": "1"})
+	errText = callMCPToolErr(t, mcpSrv, "purplespider_list_active_retests", map[string]any{"task_id": "1"})
 	if !strings.Contains(errText, "unknown field") {
 		t.Fatalf("extra field error on list_active_retests = %q, want unknown field", errText)
 	}
@@ -305,11 +305,11 @@ func TestMCPFindingRetestListingPG(t *testing.T) {
 		t.Fatalf("newAPIClient unauth: %v", err)
 	}
 	unauthSrv := newMCPServer(unauthClient)
-	errText = callMCPToolErr(t, unauthSrv, "artex_list_finding_retests", map[string]any{"finding_id": targetIDStr})
+	errText = callMCPToolErr(t, unauthSrv, "purplespider_list_finding_retests", map[string]any{"finding_id": targetIDStr})
 	if !strings.Contains(errText, "HTTP 401") {
 		t.Fatalf("unauthenticated list_finding_retests error = %q, want HTTP 401", errText)
 	}
-	errText = callMCPToolErr(t, unauthSrv, "artex_list_active_retests", map[string]any{})
+	errText = callMCPToolErr(t, unauthSrv, "purplespider_list_active_retests", map[string]any{})
 	if !strings.Contains(errText, "HTTP 401") {
 		t.Fatalf("unauthenticated list_active_retests error = %q, want HTTP 401", errText)
 	}
@@ -512,23 +512,23 @@ func TestMaxTaskCompanyCountMatchesDB(t *testing.T) {
 }
 
 // End-to-end API + PostgreSQL test exercising company discovery, task filtering,
-// and artex_create_task turbo/company_ids behavior against the real ARTEX HTTP
-// handlers and database. Skipped when ARTEX_PG_DSN is unset.
+// and artex_create_task turbo/company_ids behavior against the real PurpleSpider HTTP
+// handlers and database. Skipped when PURPLESPIDER_PG_DSN is unset.
 func TestMCPCreateTaskTurboDefaultAndScopeApprovalPG(t *testing.T) {
-	if strings.TrimSpace(os.Getenv("ARTEX_PG_DSN")) == "" {
-		t.Skip("ARTEX_PG_DSN not set")
+	if strings.TrimSpace(os.Getenv("PURPLESPIDER_PG_DSN")) == "" {
+		t.Skip("PURPLESPIDER_PG_DSN not set")
 	}
-	t.Setenv("ARTEX_SANDBOX", "")
+	t.Setenv("PURPLESPIDER_SANDBOX", "")
 
 	mgr, err := server.NewManager(t.TempDir(), "")
 	if err != nil {
-		t.Fatalf("NewManager with ARTEX_PG_DSN set: %v", err)
+		t.Fatalf("NewManager with PURPLESPIDER_PG_DSN set: %v", err)
 	}
 	t.Cleanup(func() { _ = mgr.Close() })
 
 	pg := mgr.PG()
 	if pg == nil {
-		t.Fatal("PG store is nil with ARTEX_PG_DSN set")
+		t.Fatal("PG store is nil with PURPLESPIDER_PG_DSN set")
 	}
 
 	sfx := strconv.FormatInt(time.Now().UnixNano(), 36)
@@ -581,7 +581,7 @@ func TestMCPCreateTaskTurboDefaultAndScopeApprovalPG(t *testing.T) {
 	t.Cleanup(func() { _ = pg.Companies().DeleteCompany(companyID) })
 
 	// 1. artex_list_companies discovers the newly created company with its name, scope, and asset count.
-	listCompaniesOut := callMCPToolOK(t, mcpSrv, "artex_list_companies", map[string]any{})
+	listCompaniesOut := callMCPToolOK(t, mcpSrv, "purplespider_list_companies", map[string]any{})
 	var companies []struct {
 		ID         int64  `json:"id"`
 		Name       string `json:"name"`
@@ -593,7 +593,7 @@ func TestMCPCreateTaskTurboDefaultAndScopeApprovalPG(t *testing.T) {
 		} `json:"scope"`
 	}
 	if err := json.Unmarshal([]byte(listCompaniesOut), &companies); err != nil {
-		t.Fatalf("decode artex_list_companies response: %v (raw=%s)", err, listCompaniesOut)
+		t.Fatalf("decode purplespider_list_companies response: %v (raw=%s)", err, listCompaniesOut)
 	}
 	foundCompany := false
 	for _, c := range companies {
@@ -609,7 +609,7 @@ func TestMCPCreateTaskTurboDefaultAndScopeApprovalPG(t *testing.T) {
 		}
 	}
 	if !foundCompany {
-		t.Fatalf("company %d not found in artex_list_companies: %s", companyID, listCompaniesOut)
+		t.Fatalf("company %d not found in purplespider_list_companies: %s", companyID, listCompaniesOut)
 	}
 
 	const goal = "Probe the lab target at http://127.0.0.1:9/v1 for unauthenticated data exposure; record one record as evidence and stop."
@@ -698,7 +698,7 @@ func TestMCPCreateTaskTurboDefaultAndScopeApprovalPG(t *testing.T) {
 	}
 
 	// 5. artex_list_tasks filtered by company_id returns both linked tasks and excludes the unlinked control task.
-	listTasksOut := callMCPToolOK(t, mcpSrv, "artex_list_tasks", map[string]any{
+	listTasksOut := callMCPToolOK(t, mcpSrv, "purplespider_list_tasks", map[string]any{
 		"company_id": strconv.FormatInt(companyID, 10),
 	})
 	var listed struct {
@@ -707,7 +707,7 @@ func TestMCPCreateTaskTurboDefaultAndScopeApprovalPG(t *testing.T) {
 		} `json:"tasks"`
 	}
 	if err := json.Unmarshal([]byte(listTasksOut), &listed); err != nil {
-		t.Fatalf("decode artex_list_tasks response: %v (raw=%s)", err, listTasksOut)
+		t.Fatalf("decode purplespider_list_tasks response: %v (raw=%s)", err, listTasksOut)
 	}
 	gotIDs := make([]string, 0, len(listed.Tasks))
 	for _, item := range listed.Tasks {
@@ -717,43 +717,43 @@ func TestMCPCreateTaskTurboDefaultAndScopeApprovalPG(t *testing.T) {
 	wantTurboID := strconv.FormatInt(turboResp.TaskID, 10)
 	wantUnlinkedID := strconv.FormatInt(unlinkedResp.TaskID, 10)
 	if !slices.Contains(gotIDs, wantDefaultID) || !slices.Contains(gotIDs, wantTurboID) {
-		t.Fatalf("filtered artex_list_tasks ids = %v, want both %s and %s", gotIDs, wantDefaultID, wantTurboID)
+		t.Fatalf("filtered purplespider_list_tasks ids = %v, want both %s and %s", gotIDs, wantDefaultID, wantTurboID)
 	}
 	if slices.Contains(gotIDs, wantUnlinkedID) {
-		t.Fatalf("filtered artex_list_tasks ids = %v, unexpectedly included unlinked task %s", gotIDs, wantUnlinkedID)
+		t.Fatalf("filtered purplespider_list_tasks ids = %v, unexpectedly included unlinked task %s", gotIDs, wantUnlinkedID)
 	}
 
 	// Unfiltered artex_list_tasks includes the unlinked control task as well.
-	allTasksOut := callMCPToolOK(t, mcpSrv, "artex_list_tasks", map[string]any{})
+	allTasksOut := callMCPToolOK(t, mcpSrv, "purplespider_list_tasks", map[string]any{})
 	var allListed struct {
 		Tasks []struct {
 			ID string `json:"id"`
 		} `json:"tasks"`
 	}
 	if err := json.Unmarshal([]byte(allTasksOut), &allListed); err != nil {
-		t.Fatalf("decode unfiltered artex_list_tasks response: %v (raw=%s)", err, allTasksOut)
+		t.Fatalf("decode unfiltered purplespider_list_tasks response: %v (raw=%s)", err, allTasksOut)
 	}
 	allIDs := make([]string, 0, len(allListed.Tasks))
 	for _, item := range allListed.Tasks {
 		allIDs = append(allIDs, item.ID)
 	}
 	if !slices.Contains(allIDs, wantUnlinkedID) {
-		t.Fatalf("unfiltered artex_list_tasks ids = %v, want unlinked control task %s", allIDs, wantUnlinkedID)
+		t.Fatalf("unfiltered purplespider_list_tasks ids = %v, want unlinked control task %s", allIDs, wantUnlinkedID)
 	}
 
 	// 6. Unknown filter/argument properties are rejected client-side and do not reach the server.
-	if errText := callMCPToolErr(t, mcpSrv, "artex_list_tasks", map[string]any{"company": strconv.FormatInt(companyID, 10)}); !strings.Contains(errText, "unknown field") {
-		t.Fatalf("unknown filter on artex_list_tasks = %q, want unknown field", errText)
+	if errText := callMCPToolErr(t, mcpSrv, "purplespider_list_tasks", map[string]any{"company": strconv.FormatInt(companyID, 10)}); !strings.Contains(errText, "unknown field") {
+		t.Fatalf("unknown filter on purplespider_list_tasks = %q, want unknown field", errText)
 	}
-	if errText := callMCPToolErr(t, mcpSrv, "artex_list_companies", map[string]any{"company_id": strconv.FormatInt(companyID, 10)}); !strings.Contains(errText, "unknown field") {
-		t.Fatalf("unknown arg on artex_list_companies = %q, want unknown field", errText)
+	if errText := callMCPToolErr(t, mcpSrv, "purplespider_list_companies", map[string]any{"company_id": strconv.FormatInt(companyID, 10)}); !strings.Contains(errText, "unknown field") {
+		t.Fatalf("unknown arg on purplespider_list_companies = %q, want unknown field", errText)
 	}
-	if errText := callMCPToolErr(t, mcpSrv, "artex_create_task", map[string]any{
+	if errText := callMCPToolErr(t, mcpSrv, "purplespider_create_task", map[string]any{
 		"description": "should not be created",
 		"goal":        goal,
 		"company_id":  []int64{companyID},
 	}); !strings.Contains(errText, "unknown field") {
-		t.Fatalf("unknown arg on artex_create_task = %q, want unknown field", errText)
+		t.Fatalf("unknown arg on purplespider_create_task = %q, want unknown field", errText)
 	}
 
 	// 7. Unauthenticated client receives HTTP 401 on company listing, task listing, and task creation.
@@ -762,18 +762,18 @@ func TestMCPCreateTaskTurboDefaultAndScopeApprovalPG(t *testing.T) {
 		t.Fatalf("newAPIClient unauth: %v", err)
 	}
 	unauthSrv := newMCPServer(unauthClient)
-	if errText := callMCPToolErr(t, unauthSrv, "artex_list_companies", map[string]any{}); !strings.Contains(errText, "HTTP 401") {
-		t.Fatalf("unauthenticated artex_list_companies = %q, want HTTP 401", errText)
+	if errText := callMCPToolErr(t, unauthSrv, "purplespider_list_companies", map[string]any{}); !strings.Contains(errText, "HTTP 401") {
+		t.Fatalf("unauthenticated purplespider_list_companies = %q, want HTTP 401", errText)
 	}
-	if errText := callMCPToolErr(t, unauthSrv, "artex_list_tasks", map[string]any{"company_id": strconv.FormatInt(companyID, 10)}); !strings.Contains(errText, "HTTP 401") {
-		t.Fatalf("unauthenticated artex_list_tasks = %q, want HTTP 401", errText)
+	if errText := callMCPToolErr(t, unauthSrv, "purplespider_list_tasks", map[string]any{"company_id": strconv.FormatInt(companyID, 10)}); !strings.Contains(errText, "HTTP 401") {
+		t.Fatalf("unauthenticated purplespider_list_tasks = %q, want HTTP 401", errText)
 	}
-	if errText := callMCPToolErr(t, unauthSrv, "artex_create_task", map[string]any{
+	if errText := callMCPToolErr(t, unauthSrv, "purplespider_create_task", map[string]any{
 		"description": "unauth create",
 		"goal":        goal,
 		"company_ids": []int64{companyID},
 	}); !strings.Contains(errText, "HTTP 401") {
-		t.Fatalf("unauthenticated artex_create_task = %q, want HTTP 401", errText)
+		t.Fatalf("unauthenticated purplespider_create_task = %q, want HTTP 401", errText)
 	}
 }
 
@@ -788,10 +788,10 @@ type createdTaskResp struct {
 
 func createTaskViaMCP(t *testing.T, srv *mcpServer, pg *db.DB, args map[string]any) createdTaskResp {
 	t.Helper()
-	raw := callMCPToolOK(t, srv, "artex_create_task", args)
+	raw := callMCPToolOK(t, srv, "purplespider_create_task", args)
 	var out createdTaskResp
 	if err := json.Unmarshal([]byte(raw), &out); err != nil {
-		t.Fatalf("decode artex_create_task response: %v (raw=%s)", err, raw)
+		t.Fatalf("decode purplespider_create_task response: %v (raw=%s)", err, raw)
 	}
 	id, err := strconv.ParseInt(out.ID, 10, 64)
 	if err != nil || id <= 0 {
@@ -859,22 +859,22 @@ func TestValidFindingStatusesMatchDB(t *testing.T) {
 }
 
 // End-to-end API + PostgreSQL test exercising artex_set_finding_status against
-// the real ARTEX HTTP handler and database. Skipped when ARTEX_PG_DSN is unset.
+// the real PurpleSpider HTTP handler and database. Skipped when PURPLESPIDER_PG_DSN is unset.
 func TestMCPSetFindingStatusPG(t *testing.T) {
-	if strings.TrimSpace(os.Getenv("ARTEX_PG_DSN")) == "" {
-		t.Skip("ARTEX_PG_DSN not set")
+	if strings.TrimSpace(os.Getenv("PURPLESPIDER_PG_DSN")) == "" {
+		t.Skip("PURPLESPIDER_PG_DSN not set")
 	}
-	t.Setenv("ARTEX_SANDBOX", "")
+	t.Setenv("PURPLESPIDER_SANDBOX", "")
 
 	mgr, err := server.NewManager(t.TempDir(), "")
 	if err != nil {
-		t.Fatalf("NewManager with ARTEX_PG_DSN set: %v", err)
+		t.Fatalf("NewManager with PURPLESPIDER_PG_DSN set: %v", err)
 	}
 	t.Cleanup(func() { _ = mgr.Close() })
 
 	pg := mgr.PG()
 	if pg == nil {
-		t.Fatal("PG store is nil with ARTEX_PG_DSN set")
+		t.Fatal("PG store is nil with PURPLESPIDER_PG_DSN set")
 	}
 
 	sfx := strconv.FormatInt(time.Now().UnixNano(), 36)
@@ -971,7 +971,7 @@ func TestMCPSetFindingStatusPG(t *testing.T) {
 	targetIDStr := strconv.FormatInt(targetRec.FindingID, 10)
 
 	// 1. risk_accepted: persists to DB + node mirror, keeps goal met, leaves control untouched.
-	respText := callMCPToolOK(t, mcpSrv, "artex_set_finding_status", map[string]any{
+	respText := callMCPToolOK(t, mcpSrv, "purplespider_set_finding_status", map[string]any{
 		"finding_id": targetIDStr,
 		"status":     db.FindingRiskAccepted,
 	})
@@ -981,7 +981,7 @@ func TestMCPSetFindingStatusPG(t *testing.T) {
 	assertStoredFindingAndNodeStatus(t, pg, controlRec.FindingID, controlRec.NodeID, db.FindingPending, "")
 
 	// 2. fixed while goal is still met: persists to DB + node mirror, keeps goal met, leaves control untouched.
-	respText = callMCPToolOK(t, mcpSrv, "artex_set_finding_status", map[string]any{
+	respText = callMCPToolOK(t, mcpSrv, "purplespider_set_finding_status", map[string]any{
 		"finding_id": targetIDStr,
 		"status":     db.FindingFixed,
 	})
@@ -996,7 +996,7 @@ func TestMCPSetFindingStatusPG(t *testing.T) {
 		if err := es.SetNodeState(goalID, "met"); err != nil {
 			t.Fatalf("SetNodeState met before %s: %v", invalidating, err)
 		}
-		respText = callMCPToolOK(t, mcpSrv, "artex_set_finding_status", map[string]any{
+		respText = callMCPToolOK(t, mcpSrv, "purplespider_set_finding_status", map[string]any{
 			"finding_id": targetIDStr,
 			"status":     invalidating,
 		})
@@ -1007,7 +1007,7 @@ func TestMCPSetFindingStatusPG(t *testing.T) {
 	}
 
 	// 4. Transition back to fixed so final stored state is distinct from the rejected probes below.
-	respText = callMCPToolOK(t, mcpSrv, "artex_set_finding_status", map[string]any{
+	respText = callMCPToolOK(t, mcpSrv, "purplespider_set_finding_status", map[string]any{
 		"finding_id": targetIDStr,
 		"status":     db.FindingFixed,
 	})
@@ -1015,7 +1015,7 @@ func TestMCPSetFindingStatusPG(t *testing.T) {
 	assertStoredFindingAndNodeStatus(t, pg, targetRec.FindingID, targetRec.NodeID, db.FindingFixed, db.FindingFixed)
 
 	// 5. Missing finding ID returns isError:true with HTTP 404 and leaves target/control untouched.
-	errText := callMCPToolErr(t, mcpSrv, "artex_set_finding_status", map[string]any{
+	errText := callMCPToolErr(t, mcpSrv, "purplespider_set_finding_status", map[string]any{
 		"finding_id": "999999999",
 		"status":     db.FindingFixed,
 	})
@@ -1024,14 +1024,14 @@ func TestMCPSetFindingStatusPG(t *testing.T) {
 	}
 
 	// 6. Invalid status, unsupported extra fields, and case-variant keys are rejected client-side and do not mutate DB.
-	errText = callMCPToolErr(t, mcpSrv, "artex_set_finding_status", map[string]any{
+	errText = callMCPToolErr(t, mcpSrv, "purplespider_set_finding_status", map[string]any{
 		"finding_id": targetIDStr,
 		"status":     "not_a_status",
 	})
 	if !strings.Contains(errText, "invalid status") {
 		t.Fatalf("invalid status error = %q, want invalid status", errText)
 	}
-	errText = callMCPToolErr(t, mcpSrv, "artex_set_finding_status", map[string]any{
+	errText = callMCPToolErr(t, mcpSrv, "purplespider_set_finding_status", map[string]any{
 		"finding_id": targetIDStr,
 		"status":     db.FindingConfirmed,
 		"note":       "unsupported field",
@@ -1039,7 +1039,7 @@ func TestMCPSetFindingStatusPG(t *testing.T) {
 	if !strings.Contains(errText, "unknown field") {
 		t.Fatalf("extra field error = %q, want unknown field", errText)
 	}
-	errText = callMCPToolErr(t, mcpSrv, "artex_set_finding_status", map[string]any{
+	errText = callMCPToolErr(t, mcpSrv, "purplespider_set_finding_status", map[string]any{
 		"Finding_ID": targetIDStr,
 		"Status":     db.FindingConfirmed,
 	})
@@ -1053,7 +1053,7 @@ func TestMCPSetFindingStatusPG(t *testing.T) {
 		t.Fatalf("newAPIClient unauth: %v", err)
 	}
 	unauthSrv := newMCPServer(unauthClient)
-	errText = callMCPToolErr(t, unauthSrv, "artex_set_finding_status", map[string]any{
+	errText = callMCPToolErr(t, unauthSrv, "purplespider_set_finding_status", map[string]any{
 		"finding_id": targetIDStr,
 		"status":     db.FindingIgnored,
 	})

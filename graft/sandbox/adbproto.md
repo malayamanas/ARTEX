@@ -1,0 +1,26 @@
+# sandbox/adbproto.go
+
+- adbClientEnv · function · L26-L38 — func adbClientEnv(endpoint netip.AddrPort, socksURL, serial string) []string
+- ParseADBEndpoint · function · L42-L60 — func ParseADBEndpoint(raw string) (netip.AddrPort, error)
+- ValidADBSerial · function · L66-L83 — func ValidADBSerial(serial string) bool
+- ADBSOCKS5ProxyAddr · function · L101-L118 — func ADBSOCKS5ProxyAddr(raw string) (string, error)
+- ADBDialSOCKS5 · function · L123-L188 — func ADBDialSOCKS5(proxyAddr string, endpoint netip.AddrPort, timeout time.Duration) (net.Conn, error)
+- adbReadByte · function · L190-L196 — func adbReadByte(r io.Reader) (byte, error)
+- ADBReadRequest · function · L199-L216 — func ADBReadRequest(r io.Reader) ([]byte, error)
+- ADBWriteRequest · function · L219-L228 — func ADBWriteRequest(w io.Writer, payload []byte) error
+- ADBReadLengthPayload · function · L231-L248 — func ADBReadLengthPayload(r io.Reader) ([]byte, error)
+- ADBReadSmartStatusPayload · function · L253-L267 — func ADBReadSmartStatusPayload(r io.Reader) (string, []byte, error)
+- ADBWriteOK · function · L270-L279 — func ADBWriteOK(w io.Writer, payload []byte) error
+- ADBWriteFailPayload · function · L282-L294 — func ADBWriteFailPayload(w io.Writer, payload []byte) error
+- ADBWriteFail · function · L297-L299 — func ADBWriteFail(w io.Writer, message string) error
+- ADBTransportSerial · function · L304-L312 — func ADBTransportSerial(req string) (serial string, tport bool, ok bool)
+- ADBIsFeaturesRequest · function · L317-L327 — func ADBIsFeaturesRequest(req, serial string) bool
+- isADBWaitForSubcmd · function · L329-L336 — func isADBWaitForSubcmd(sub string) bool
+- ADBIsWaitForDeviceRequest · function · L341-L350 — func ADBIsWaitForDeviceRequest(req, serial string) bool
+- ADBPinnedWaitForDeviceRequest · function · L356-L367 — func ADBPinnedWaitForDeviceRequest(req, serial string) (string, bool)
+- ADBAllowedDeviceService · function · L376-L398 — func ADBAllowedDeviceService(req string) bool
+- validADBName · function · L400-L417 — func validADBName(name string) bool
+- ADBParseForwardSpec · function · L423-L436 — func ADBParseForwardSpec(spec string) (localPort int, remote string, err error)
+- ADBParseForwardLocal · function · L440-L450 — func ADBParseForwardLocal(local string) (int, error)
+- validADBRemoteSpec · function · L452-L461 — func validADBRemoteSpec(remote string) bool
+- ADBFilterDevicesPayload · function · L466-L481 — func ADBFilterDevicesPayload(payload []byte, serial string) []byte

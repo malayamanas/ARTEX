@@ -1,0 +1,46 @@
+# server/dreamer_background_test.go
+
+- dreamerFixtureProvider · struct · L21-L24 — dreamerFixtureProvider
+- TestDreamerWorkerStartupContext · function · L26-L56 — func TestDreamerWorkerStartupContext(t *testing.T)
+- TestDreamerGuardedProviderRequest · function · L58-L123 — func TestDreamerGuardedProviderRequest(t *testing.T)
+- TestDreamerRequestConfig · function · L125-L188 — func TestDreamerRequestConfig(t *testing.T)
+- TestDreamerDisablesThinkingForOpenAIReasoningProfile · function · L190-L252 — func TestDreamerDisablesThinkingForOpenAIReasoningProfile(t *testing.T)
+- TestDreamerStrictGatewayRejectsThinkingField · function · L254-L321 — func TestDreamerStrictGatewayRejectsThinkingField(t *testing.T)
+- TestDreamerStrictGatewayFallbackFailure · function · L323-L379 — func TestDreamerStrictGatewayFallbackFailure(t *testing.T)
+- TestDreamerStrictGatewayFallbackSharesAttemptBudget · function · L381-L432 — func TestDreamerStrictGatewayFallbackSharesAttemptBudget(t *testing.T)
+- TestDreamerValidationThinkingFieldDoesNotFallback · function · L434-L475 — func TestDreamerValidationThinkingFieldDoesNotFallback(t *testing.T)
+- TestDreamerRepairProviderThinkingErrorDoesNotFallback · function · L477-L523 — func TestDreamerRepairProviderThinkingErrorDoesNotFallback(t *testing.T)
+- TestDreamerClaimUsageCombinesFallbackAttempts · function · L525-L535 — func TestDreamerClaimUsageCombinesFallbackAttempts(t *testing.T)
+- TestDreamerThinkingFieldRejectedClassification · function · L537-L564 — func TestDreamerThinkingFieldRejectedClassification(t *testing.T)
+- TestDreamerPreservesMaxCompletionTokensField · function · L566-L617 — func TestDreamerPreservesMaxCompletionTokensField(t *testing.T)
+- TestDreamerOllamaRequestShape · function · L619-L669 — func TestDreamerOllamaRequestShape(t *testing.T)
+- Complete · method · L671-L673 — func (p dreamerFixtureProvider) Complete(ctx context.Context, req llm.CompletionRequest) (llm.Message, string, llm.Usage, error)
+- dreamerFixture · function · L675-L697 — func dreamerFixture(t *testing.T) (*Server, *Task, *db.LLMProfile)
+- startedDreamerFixture · function · L700-L706 — func startedDreamerFixture(t *testing.T) (*Server, *Task, *db.LLMProfile)
+- TestDreamerBackgroundPublishesOnlyCurrentResults · function · L708-L828 — func TestDreamerBackgroundPublishesOnlyCurrentResults(t *testing.T)
+- TestDreamerEligibleCreatedRunningTask · function · L830-L867 — func TestDreamerEligibleCreatedRunningTask(t *testing.T)
+- TestDreamerCompletedSettlementClearsSettling · function · L869-L890 — func TestDreamerCompletedSettlementClearsSettling(t *testing.T)
+- TestSettlingOwnershipSurvivesRevival · function · L892-L912 — func TestSettlingOwnershipSurvivesRevival(t *testing.T)
+- TestStaleSettlementDoesNotOverwriteRevivedRun · function · L914-L933 — func TestStaleSettlementDoesNotOverwriteRevivedRun(t *testing.T)
+- TestDreamerCompletedTaskPass · function · L935-L979 — func TestDreamerCompletedTaskPass(t *testing.T)
+- TestDreamerSourceProjection · function · L981-L1023 — func TestDreamerSourceProjection(t *testing.T)
+- TestDreamerSourceProjectionSkipsMetaFeedback · function · L1025-L1150 — func TestDreamerSourceProjectionSkipsMetaFeedback(t *testing.T)
+- TestDreamerSnapshotFiltersInvalidProvenance · function · L1152-L1217 — func TestDreamerSnapshotFiltersInvalidProvenance(t *testing.T)
+- TestDreamerSettingsRoute · function · L1219-L1268 — func TestDreamerSettingsRoute(t *testing.T)
+- TestDreamerLateActivityCommitAndModelFence · function · L1270-L1332 — func TestDreamerLateActivityCommitAndModelFence(t *testing.T)
+- TestDreamerBlockedReadsHonorDeadline · function · L1334-L1369 — func TestDreamerBlockedReadsHonorDeadline(t *testing.T)
+- TestDreamerBackgroundWritesBackCandidates · function · L1371-L1433 — func TestDreamerBackgroundWritesBackCandidates(t *testing.T)
+- dreamerModelText · function · L1437-L1449 — func dreamerModelText(t *testing.T, snapshot agent.DreamerSnapshot) string
+- dreamerSourceText · function · L1451-L1460 — func dreamerSourceText(t *testing.T, snapshot agent.DreamerSnapshot, kind string, id int64) string
+- mustDreamerSnapshot · function · L1462-L1469 — func mustDreamerSnapshot(t *testing.T, s *Server, task *Task) (agent.DreamerSnapshot, []int64)
+- mustDreamerActivity · function · L1471-L1478 — func mustDreamerActivity(t *testing.T, task *Task, a db.Activity) int64
+- mustDreamerFact · function · L1480-L1487 — func mustDreamerFact(t *testing.T, task *Task, payload map[string]any) int64
+- TestDreamerLongTextsStayWithinLimits · function · L1489-L1562 — func TestDreamerLongTextsStayWithinLimits(t *testing.T)
+- TestDreamerWindowKeepsRoomForFacts · function · L1564-L1624 — func TestDreamerWindowKeepsRoomForFacts(t *testing.T)
+- TestDreamerCutLeavesNoPartOfASecret · function · L1626-L1688 — func TestDreamerCutLeavesNoPartOfASecret(t *testing.T)
+- TestDreamerMaskSecretsBoundaryFragments · function · L1690-L1731 — func TestDreamerMaskSecretsBoundaryFragments(t *testing.T)
+- TestDreamerProjectActivityTextMultilineSecretBoundary · function · L1733-L1829 — func TestDreamerProjectActivityTextMultilineSecretBoundary(t *testing.T)
+- TestDreamerCutLeavesNoPartOfMultilineSecret · function · L1831-L1984 — func TestDreamerCutLeavesNoPartOfMultilineSecret(t *testing.T)
+- dreamerNotified · function · L1988-L1995 — func dreamerNotified(task *Task) bool
+- TestDreamerRelationsAreLinkedToTheirFactsWithoutWakeup · function · L1997-L2060 — func TestDreamerRelationsAreLinkedToTheirFactsWithoutWakeup(t *testing.T)
+- TestDreamerWakesTaskOnlyForAnInsertedIntent · function · L2062-L2120 — func TestDreamerWakesTaskOnlyForAnInsertedIntent(t *testing.T)

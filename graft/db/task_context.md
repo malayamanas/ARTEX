@@ -1,0 +1,24 @@
+# db/task_context.go
+
+- TaskLLMProfile · struct · L15-L21 — TaskLLMProfile
+- TaskSource · struct · L24-L30 — TaskSource
+- TaskLLMTransition · struct · L34-L43 — TaskLLMTransition
+- hydrateTaskContext · method · L45-L68 — func (d *DB) hydrateTaskContext(t *Task) error
+- applyTaskLLMContext · function · L70-L109 — func applyTaskLLMContext( t *Task, legacyProfileID, activeProfileID *int64, revision int64, chain []TaskLLMProfile, )
+- taskBatchContext · struct · L111-L118 — taskBatchContext
+- hydrateTasksContext · method · L123-L223 — func (d *DB) hydrateTasksContext(tasks []*Task) error
+- taskLLMContext · method · L229-L273 — func (d *DB) taskLLMContext(taskID int64) (*int64, *int64, int64, []TaskLLMProfile, error)
+- nullInt64Ptr · function · L275-L280 — func nullInt64Ptr(n sql.NullInt64) *int64
+- chainEntry · function · L282-L293 — func chainEntry(profileID, position sql.NullInt64, status, lastError sql.NullString, exhaustedAt sql.NullTime) TaskLLMProfile
+- TaskSourceIDs · method · L297-L299 — func (d *DB) TaskSourceIDs(taskID int64) ([]int64, error)
+- TaskCompanyIDs · method · L303-L305 — func (d *DB) TaskCompanyIDs(taskID int64) ([]int64, error)
+- TaskCompanyIDsContext · method · L308-L313 — func (d *DB) TaskCompanyIDsContext(ctx context.Context, taskID int64) ([]int64, error)
+- TaskSources · method · L315-L326 — func (d *DB) TaskSources(taskID int64) ([]TaskSource, error)
+- TaskLLMProfiles · method · L328-L335 — func (d *DB) TaskLLMProfiles(taskID int64) ([]TaskLLMProfile, error)
+- ReplaceTaskLLMProfiles · method · L343-L394 — func (d *DB) ReplaceTaskLLMProfiles(taskID int64, profileIDs []int64, activeProfileID int64, rotate ...*bool) error
+- MarkTaskLLMProfileQuotaExhausted · method · L399-L401 — func (d *DB) MarkTaskLLMProfileQuotaExhausted(taskID, profileID int64, reason string) (TaskLLMTransition, error)
+- MarkTaskLLMProfileQuotaExhaustedAtRevision · method · L405-L407 — func (d *DB) MarkTaskLLMProfileQuotaExhaustedAtRevision(taskID, profileID, revision int64, reason string) (TaskLLMTransition, error)
+- markTaskLLMProfileQuotaExhausted · method · L409-L487 — func (d *DB) markTaskLLMProfileQuotaExhausted(taskID, profileID, revision int64, checkRevision bool, reason string) (TaskLLMTransition, error)
+- truncateUTF8 · function · L489-L502 — func truncateUTF8(value string, maxBytes int) string
+- SetIntentBlockedReason · method · L504-L509 — func (s *ExplorationStore) SetIntentBlockedReason(id int64, reason string) error
+- ReopenIntentsByBlockedReason · method · L511-L520 — func (s *ExplorationStore) ReopenIntentsByBlockedReason(reason string) (int64, error)

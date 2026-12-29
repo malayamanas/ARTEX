@@ -1,0 +1,24 @@
+# web/src/app/(main)/chat/page.tsx
+
+- AgentGroup · interface · L95-L100 — interface AgentGroup
+- groupByAgent · function · L105-L122 — function groupByAgent(conversations: Conversation[], agentByKey: Map<string, Agent>): AgentGroup[]
+- LiveBadge · function · L126-L133 — function LiveBadge()
+- Composer · function · L137-L286 — function Composer({ value, onChange, onSend, disabled, placeholder, leftSlot, running, onStop, stopDisabled, attachments, onPickFiles, onRemoveAttachment, uploading, allowBtw, }: { value: string; onChange: (v: string) => void; onSend: () => void; disabled: boolean; placeholder: string; leftSlot?: React.ReactNode; running?: boolean; onStop?: () => void; stopDisabled?: boolean; // Upload method 1: the paperclip button + attachment chip preview only appear when onPickFiles is provided. attachments?: ChatAttachment[]; onPickFiles?: (files: File[]) => void; onRemoveAttachment?: (path: string) => void; uploading?: boolean; allowBtw?: boolean; })
+- onKeyDown · function · L173-L177 — function onKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>)
+- LLMProfileRow · function · L290-L376 — function LLMProfileRow({ profiles, selected, onChange, disabled, rightSlot, }: { profiles: LLMProfile[]; selected: number | null; onChange: (id: number | null) => void; disabled?: boolean; rightSlot?: React.ReactNode; })
+- DraftChat · function · L382-L513 — function DraftChat({ agents, profiles, defaultAgentKey = null, onStarted, }: { agents: Agent[]; profiles: LLMProfile[]; defaultAgentKey?: string | null; onStarted: (c: Conversation, pending?: { input?: string; attachments?: ChatAttachment[] }, select?: boolean) => void; })
+- send · function · L420-L435 — async function send()
+- pickFiles · function · L442-L455 — async function pickFiles(files: File[])
+- ChatView · function · L518-L930 — function ChatView({ conv, agents, profiles, initial, onDraftChanged, onSendFailed, onAttachmentsUploaded, onTitleMaybeChanged, onConvUpdated, }: { conv: Conversation; agents: Agent[]; profiles: LLMProfile[]; // Unsent text + already-uploaded attachments to start from (read once, on mount). initial?: ComposerDraft; onDraftChanged: (id: number, draft: ComposerDraft) => void; onSendFailed: (id: number, draft: ComposerDraft) => void; onAttachmentsUploaded: (id: number, attachments: ChatAttachment[]) => void; onTitleMaybeChanged: () => void; onConvUpdated: () => void; })
+- toggleTurbo · function · L562-L573 — async function toggleTurbo(next: boolean)
+- changeProfile · function · L575-L582 — async function changeProfile(id: number | null)
+- tick · function · L637-L652 — tick = async ()
+- pickFiles · function · L763-L776 — async function pickFiles(files: File[])
+- send · function · L778-L798 — async function send()
+- stop · function · L803-L813 — async function stop()
+- AgentGroupHeader · function · L1104-L1144 — function AgentGroupHeader({ group, collapsed, hasActive, onToggle, }: { group: AgentGroup; collapsed: boolean; hasActive: boolean; onToggle: (key: string) => void; })
+- ChatPage · function · L1146-L1659 — function ChatPage()
+- poll · function · L1219-L1222 — async function poll()
+- changeAgentFilter · function · L1319-L1324 — function changeAgentFilter(key: string | null)
+- toggleAllConversations · function · L1338-L1341 — function toggleAllConversations(checked: boolean)
+- deleteSelectedConversations · function · L1357-L1397 — async function deleteSelectedConversations()

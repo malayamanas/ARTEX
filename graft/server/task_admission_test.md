@@ -1,0 +1,21 @@
+# server/task_admission_test.go
+
+- newAdmissionTestServer · function · L18-L33 — func newAdmissionTestServer(m *Manager, available func(*Task) bool) *Server
+- restoreConcurrencySetting · function · L35-L46 — func restoreConcurrencySetting(t *testing.T, m *Manager) func()
+- TestAdmitAlreadyRunningTaskDoesNotQueueAfterLimitDecrease · function · L48-L88 — func TestAdmitAlreadyRunningTaskDoesNotQueueAfterLimitDecrease(t *testing.T)
+- TestAdmissionDoesNotOverwriteConcurrentTerminalStatus · function · L90-L125 — func TestAdmissionDoesNotOverwriteConcurrentTerminalStatus(t *testing.T)
+- TestAdmitKeepsQueuedBootstrapMode · function · L127-L168 — func TestAdmitKeepsQueuedBootstrapMode(t *testing.T)
+- TestTerminalTaskQueuedByAdmissionKeepsExecutionBarrier · function · L170-L216 — func TestTerminalTaskQueuedByAdmissionKeepsExecutionBarrier(t *testing.T)
+- TestTimedOutTaskRevivalResetsClockAndSettlingAcrossFIFO · function · L218-L312 — func TestTimedOutTaskRevivalResetsClockAndSettlingAcrossFIFO(t *testing.T)
+- TestQueuedTaskCanPauseAndResumeAtFIFOTail · function · L314-L362 — func TestQueuedTaskCanPauseAndResumeAtFIFOTail(t *testing.T)
+- TestReadyFIFOIsAdmittedBeforeNewTask · function · L364-L409 — func TestReadyFIFOIsAdmittedBeforeNewTask(t *testing.T)
+- TestUnavailableTaskReleasesSlotForReadyQueue · function · L411-L448 — func TestUnavailableTaskReleasesSlotForReadyQueue(t *testing.T)
+- TestUnavailableTaskWaitsForActiveLLMCallBeforeParking · function · L450-L502 — func TestUnavailableTaskWaitsForActiveLLMCallBeforeParking(t *testing.T)
+- TestRerunAdmissionFailureRestoresIntentState · function · L504-L546 — func TestRerunAdmissionFailureRestoresIntentState(t *testing.T)
+- TestTaskLLMResolutionRejectsInvalidExplicitProfile · function · L548-L585 — func TestTaskLLMResolutionRejectsInvalidExplicitProfile(t *testing.T)
+- TestTaskLLMResolutionPrefersAgentBindingOverTaskChain · function · L589-L654 — func TestTaskLLMResolutionPrefersAgentBindingOverTaskChain(t *testing.T)
+- TestTaskLLMResolutionReportsDatabaseFailure · function · L656-L687 — func TestTaskLLMResolutionReportsDatabaseFailure(t *testing.T)
+- TestTokenStatsWithoutTaskReturnsStableShape · function · L689-L708 — func TestTokenStatsWithoutTaskReturnsStableShape(t *testing.T)
+- TestBatchControlLimitCountsDeduplicatedIDs · function · L710-L782 — func TestBatchControlLimitCountsDeduplicatedIDs(t *testing.T)
+- TestPauseTaskToolPersistsAndDequeuesTask · function · L784-L818 — func TestPauseTaskToolPersistsAndDequeuesTask(t *testing.T)
+- TestPauseTaskToolUsesOrchestratorCancellationCause · function · L820-L844 — func TestPauseTaskToolUsesOrchestratorCancellationCause(t *testing.T)

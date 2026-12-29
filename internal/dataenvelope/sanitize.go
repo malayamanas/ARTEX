@@ -1,6 +1,6 @@
 // Package dataenvelope provides shared, cycle-free sanitization for untrusted
 // text that may reach model prompts or tool outputs across packages (agent,
-// mcphttp). It neutralizes forged ARTEX_DATA boundary stems (including case,
+// mcphttp). It neutralizes forged PURPLESPIDER_DATA boundary stems (including case,
 // fullwidth, Cyrillic/Greek homoglyph, underscore confusable, and invisible
 // format-rune variants), strips smuggled Unicode tag and bidi override runes,
 // and breaks common chat-template control tokens.
@@ -15,11 +15,11 @@ import (
 
 const (
 	// MarkerStem is the code-owned data-envelope marker stem.
-	MarkerStem = "ARTEX_DATA"
+	MarkerStem = "PURPLESPIDER_DATA"
 	// MarkerReplacement replaces any untrusted occurrence of MarkerStem.
 	// Using hyphens instead of an underscore guarantees idempotence and
-	// prevents nested splices (e.g. "ARTEX_ARTEX_DATADATA") from fusing.
-	MarkerReplacement = "artex-data-marker-removed"
+	// prevents nested splices (e.g. "PURPLESPIDER_PURPLESPIDER_DATADATA") from fusing.
+	MarkerReplacement = "purplespider-data-marker-removed"
 )
 
 var markerStemBytes = [len(MarkerStem)]byte{'A', 'R', 'T', 'E', 'X', '_', 'D', 'A', 'T', 'A'}
@@ -244,7 +244,7 @@ func NeutraliseMarkers(text string) string {
 }
 
 // SanitizeUntrustedText removes smuggled tag/bidi runes, breaks chat-template
-// control tokens, and neutralizes ARTEX_DATA marker stems (including confusable
+// control tokens, and neutralizes PURPLESPIDER_DATA marker stems (including confusable
 // and invisible-rune obfuscations). Safe to call on arbitrary JSON or text
 // outputs: benign content passes through unchanged, and a second pass is a
 // no-op.

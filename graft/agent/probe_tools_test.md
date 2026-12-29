@@ -1,0 +1,29 @@
+# agent/probe_tools_test.go
+
+- probeShop · struct · L30-L36 — probeShop
+- newProbeShop · function · L38-L295 — func newProbeShop(t *testing.T) *probeShop
+- query2 · function · L297-L300 — func query2(query func(string, ...any) (string, error), v string) (string, error, int, string)
+- call · method · L302-L325 — func (s *probeShop) call(tool actool.CoreTool, ctx context.Context, in map[string]any, out any) string
+- values · method · L327-L331 — func (s *probeShop) values() []string
+- get · method · L333-L335 — func (s *probeShop) get(path string) map[string]any
+- TestVerifySQLi · function · L337-L393 — func TestVerifySQLi(t *testing.T)
+- TestProbeReusesTheRecordedSession · function · L396-L407 — func TestProbeReusesTheRecordedSession(t *testing.T)
+- TestProbeToolsRefuseBeforeSending · function · L409-L449 — func TestProbeToolsRefuseBeforeSending(t *testing.T)
+- TestBatchProbe · function · L451-L502 — func TestBatchProbe(t *testing.T)
+- TestVerifyTimingEndToEnd · function · L504-L524 — func TestVerifyTimingEndToEnd(t *testing.T)
+- TestVerifyTimingOnUnevenServers · function · L527-L612 — func TestVerifyTimingOnUnevenServers(t *testing.T)
+- TestTimingUnevenControls · function · L614-L631 — func TestTimingUnevenControls(t *testing.T)
+- TestTimingGainUsesTheControlsAround · function · L633-L640 — func TestTimingGainUsesTheControlsAround(t *testing.T)
+- TestTimingDetectable · function · L643-L658 — func TestTimingDetectable(t *testing.T)
+- TestProbeToolsExistWhileTrafficIsRecorded · function · L660-L683 — func TestProbeToolsExistWhileTrafficIsRecorded(t *testing.T)
+- shrinkingScope · struct · L688-L692 — shrinkingScope
+- Value · method · L694-L699 — func (c shrinkingScope) Value(key any) any
+- TestProbesAreCheckedOneByOne · function · L701-L711 — func TestProbesAreCheckedOneByOne(t *testing.T)
+- TestProbesRecheckSafetyAfterMutation · function · L715-L842 — func TestProbesRecheckSafetyAfterMutation(t *testing.T)
+- TestProbeRedactsRecordedCredentials · function · L845-L927 — func TestProbeRedactsRecordedCredentials(t *testing.T)
+- TestBatchProbeRejectsUnusableDeepJSON · function · L929-L938 — func TestBatchProbeRejectsUnusableDeepJSON(t *testing.T)
+- TestVerifySQLiRejectsStatus400AsRepair · function · L941-L948 — func TestVerifySQLiRejectsStatus400AsRepair(t *testing.T)
+- TestVerifySQLiStopsOnLazyBaselineRateLimit · function · L951-L967 — func TestVerifySQLiStopsOnLazyBaselineRateLimit(t *testing.T)
+- TestVerifyTimingRejectsBlockedAndIncompleteAnswers · function · L970-L992 — func TestVerifyTimingRejectsBlockedAndIncompleteAnswers(t *testing.T)
+- TestBatchProbeRejectsIncompleteAnswers · function · L995-L1004 — func TestBatchProbeRejectsIncompleteAnswers(t *testing.T)
+- TestBatchProbeRedactsLoginSecretFields · function · L1006-L1050 — func TestBatchProbeRedactsLoginSecretFields(t *testing.T)

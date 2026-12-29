@@ -1,0 +1,24 @@
+# agent/coldgraph.go
+
+- cgNode · struct · L27-L31 — cgNode
+- cgEdge · struct · L34-L38 — cgEdge
+- coldParams · struct · L41-L45 — coldParams
+- defaultColdParams · function · L47-L47 — func defaultColdParams() coldParams
+- coldGraph · struct · L51-L56 — coldGraph
+- newColdGraph · function · L58-L85 — func newColdGraph(nodes []cgNode, edges []cgEdge) *coldGraph
+- isLiveIntent · function · L90-L99 — func isLiveIntent(n cgNode) bool
+- foldableKind · function · L103-L103 — func foldableKind(k string) bool
+- hotSet · method · L111-L138 — func (g *coldGraph) hotSet() map[int64]bool
+- structuralCold · method · L142-L150 — func (g *coldGraph) structuralCold(hot map[int64]bool) map[int64]bool
+- stampOp · struct · L155-L159 — stampOp
+- computeStampOps · function · L167-L184 — func computeStampOps(structCold map[int64]bool, coldSince map[int64]*int64, roundNo int64) []stampOp
+- eligibleCold · method · L189-L197 — func (g *coldGraph) eligibleCold(structCold map[int64]bool, coldSince map[int64]*int64, roundNo int64, p coldParams) map[int64]bool
+- block · struct · L202-L205 — block
+- group · method · L216-L296 — func (g *coldGraph) group(set map[int64]bool, stamps map[int64]*int64, p coldParams) []block
+- splitComponent · function · L300-L354 — func splitComponent(ids []int64, stamps map[int64]*int64, owner map[int64]int64, p coldParams) [][]int64
+- blockSignature · function · L361-L370 — func blockSignature(b block, contentVer map[int64]int) string
+- unionFind · struct · L374-L374 — unionFind
+- newUnionFind · function · L376-L382 — func newUnionFind(set map[int64]bool) *unionFind
+- find · method · L384-L390 — func (u *unionFind) find(x int64) int64
+- union · method · L392-L397 — func (u *unionFind) union(a, b int64)
+- components · method · L399-L406 — func (u *unionFind) components() map[int64][]int64

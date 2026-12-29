@@ -47,8 +47,8 @@ const (
 	// the import limit.
 	DefaultHARMaxExportJSONBytes int64 = 31 << 20
 
-	maxHARImportErrors = 50
-	maxArtexIDLen      = 128
+	maxHARImportErrors   = 50
+	maxPurpleSpiderIDLen = 128
 )
 
 // ErrInvalidHAR marks a malformed or unsupported HAR document (mapped to HTTP 400).
@@ -85,13 +85,13 @@ type HARTimings struct {
 }
 
 type HAREntry struct {
-	StartedDateTime string      `json:"startedDateTime"`
-	Time            float64     `json:"time"`
-	Request         HARRequest  `json:"request"`
-	Response        HARResponse `json:"response"`
-	Cache           HARCache    `json:"cache"`
-	Timings         HARTimings  `json:"timings"`
-	ArtexExchangeID string      `json:"_artexExchangeId,omitempty"`
+	StartedDateTime        string      `json:"startedDateTime"`
+	Time                   float64     `json:"time"`
+	Request                HARRequest  `json:"request"`
+	Response               HARResponse `json:"response"`
+	Cache                  HARCache    `json:"cache"`
+	Timings                HARTimings  `json:"timings"`
+	PurpleSpiderExchangeID string      `json:"_purplespiderExchangeId,omitempty"`
 }
 
 type HARRequest struct {
@@ -195,7 +195,7 @@ type HARExportMeta struct {
 }
 
 // ImportHAR parses a HAR 1.2 JSON document and inserts valid entries into the
-// traffic store. ARTEX-exported entries carrying a valid _artexExchangeId
+// traffic store. PurpleSpider-exported entries carrying a valid _artexExchangeId
 // preserve that ID so distinct exchanges within the same second round-trip
 // cleanly; external HAR entries receive a deterministic content-based har- ID
 // so re-importing the same HAR is idempotent and skips existing rows. URL
@@ -405,7 +405,7 @@ func parseHAREntry(entry HAREntry) (parsedHARExchange, error) {
 
 	canonicalURL := u.String()
 	id := harExchangeID(ts, method, canonicalURL, entry.Response.Status, reqBody, respBody)
-	if preserved := strings.TrimSpace(entry.ArtexExchangeID); validArtexExchangeID(preserved) {
+	if preserved := strings.TrimSpace(entry.PurpleSpiderExchangeID); validPurpleSpiderExchangeID(preserved) {
 		id = preserved
 	}
 	return parsedHARExchange{
@@ -437,8 +437,8 @@ func harExchangeID(ts int64, method, rawURL string, status int, reqBody, respBod
 	return "har-" + hex.EncodeToString(h.Sum(nil))
 }
 
-func validArtexExchangeID(id string) bool {
-	if id == "" || len(id) > maxArtexIDLen {
+func validPurpleSpiderExchangeID(id string) bool {
+	if id == "" || len(id) > maxPurpleSpiderIDLen {
 		return false
 	}
 	for i := 0; i < len(id); i++ {
@@ -876,13 +876,13 @@ func (t *Traffic) ExportHAR(f PageQuery, opts HARExportOptions) (HAR, HARExportM
 		}
 
 		entry := HAREntry{
-			StartedDateTime: time.Unix(r.ts, 0).UTC().Format(time.RFC3339),
-			Time:            0,
-			Request:         harReq,
-			Response:        harResp,
-			Cache:           HARCache{},
-			Timings:         HARTimings{Send: -1, Wait: -1, Receive: -1},
-			ArtexExchangeID: r.id,
+			StartedDateTime:        time.Unix(r.ts, 0).UTC().Format(time.RFC3339),
+			Time:                   0,
+			Request:                harReq,
+			Response:               harResp,
+			Cache:                  HARCache{},
+			Timings:                HARTimings{Send: -1, Wait: -1, Receive: -1},
+			PurpleSpiderExchangeID: r.id,
 		}
 
 		entryJSON, err := json.Marshal(entry)
@@ -909,7 +909,7 @@ func (t *Traffic) ExportHAR(f PageQuery, opts HARExportOptions) (HAR, HARExportM
 	doc := HAR{
 		Log: &HARLog{
 			Version:         HARVersion,
-			Creator:         HARCreator{Name: "ARTEX", Version: creatorVer},
+			Creator:         HARCreator{Name: "PurpleSpider", Version: creatorVer},
 			Entries:         entries,
 			Truncated:       meta.Truncated,
 			TruncatedReason: meta.TruncatedReason,

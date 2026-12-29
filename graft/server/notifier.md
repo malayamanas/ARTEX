@@ -1,0 +1,28 @@
+# server/notifier.go
+
+- Notifier · struct · L103-L111 — Notifier
+- notifyBucket · struct · L120-L123 — notifyBucket
+- newNotifier · function · L125-L127 — func newNotifier(s *Server) *Notifier
+- Run · method · L130-L144 — func (n *Notifier) Run(ctx context.Context)
+- step · method · L151-L171 — func (n *Notifier) step(ctx context.Context)
+- stepChannel · method · L191-L208 — func (n *Notifier) stepChannel(ctx context.Context, ch *db.NotificationChannel, baseURL string, now time.Time)
+- digestTickPlan · function · L234-L236 — func digestTickPlan() (tokens, claimLimit int)
+- stepRealtime · method · L243-L271 — func (n *Notifier) stepRealtime(ctx context.Context, ch *db.NotificationChannel, allow int, baseURL string) int
+- stepDigest · method · L277-L323 — func (n *Notifier) stepDigest(ctx context.Context, ch *db.NotificationChannel, allow int, baseURL string) int
+- send · method · L337-L417 — func (n *Notifier) send(ctx context.Context, channel notify.Channel, cfg map[string]any, msg notify.Message, deliveries []*db.NotificationDelivery)
+- excludeDeliveries · function · L422-L434 — func excludeDeliveries(all, keep []*db.NotificationDelivery) []*db.NotificationDelivery
+- adapt · method · L439-L455 — func (n *Notifier) adapt(ch *db.NotificationChannel) (notify.Channel, map[string]any, bool)
+- renderSingle · method · L458-L468 — func (n *Notifier) renderSingle(ctx context.Context, dl *db.NotificationDelivery, baseURL string, limits notify.Limits) (notify.Message, error)
+- renderBatch · method · L481-L510 — func (n *Notifier) renderBatch(ctx context.Context, deliveries []*db.NotificationDelivery, baseURL string, windowMinutes int, limits notify.Limits) (notify.Message, []*db.NotificationDelivery, error)
+- itemFor · method · L514-L538 — func (n *Notifier) itemFor(ctx context.Context, snap notify.Snapshot, baseURL string) (notify.Item, error)
+- takeTokens · method · L557-L587 — func (n *Notifier) takeTokens(channelID int64, ratePerMin, want int, now time.Time) int
+- returnTokens · method · L593-L602 — func (n *Notifier) returnTokens(channelID int64, ratePerMin, k int)
+- enabled · method · L605-L607 — func (n *Notifier) enabled() bool
+- publicBaseURL · method · L611-L617 — func (n *Notifier) publicBaseURL() string
+- digestInterval · method · L621-L631 — func (n *Notifier) digestInterval() time.Duration
+- notifyLimits · function · L634-L641 — func notifyLimits(pg *db.DB) notify.Limits
+- notifyLimitValue · function · L646-L655 — func notifyLimitValue(v string, ok bool, def, max int) int
+- parseSnapshot · function · L658-L672 — func parseSnapshot(dl *db.NotificationDelivery) (notify.Snapshot, error)
+- deliveryIDs · function · L674-L680 — func deliveryIDs(deliveries []*db.NotificationDelivery) []int64
+- trimTrailingSlash · function · L682-L687 — func trimTrailingSlash(s string) string
+- minF · function · L689-L694 — func minF(a, b float64) float64

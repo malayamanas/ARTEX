@@ -1,0 +1,29 @@
+# server/task_archives.go
+
+- archiveBatchRequest · struct · L25-L28 — archiveBatchRequest
+- archiveBatchItem · struct · L30-L36 — archiveBatchItem
+- initTaskArchiveStore · method · L39-L49 — func (s *Server) initTaskArchiveStore()
+- startTaskArchiveWorker · method · L51-L91 — func (s *Server) startTaskArchiveWorker()
+- notifyTaskArchiveWorker · method · L93-L101 — func (s *Server) notifyTaskArchiveWorker()
+- runOneTaskArchiveJob · method · L103-L130 — func (s *Server) runOneTaskArchiveJob() error
+- runClaimedTaskArchiveJob · method · L138-L155 — func (s *Server) runClaimedTaskArchiveJob(job *pgdb.TaskArchive) (runErr error)
+- archiveTask · method · L157-L319 — func (s *Server) archiveTask(job *pgdb.TaskArchive) (runErr error)
+- restoreTaskArchive · method · L321-L387 — func (s *Server) restoreTaskArchive(job *pgdb.TaskArchive) (runErr error)
+- restoreTaskArchivePayload · method · L389-L470 — func (s *Server) restoreTaskArchivePayload(job *pgdb.TaskArchive, snapshot *pgdb.TaskArchiveSnapshot, extracted string) (runErr error)
+- loadRestoredTask · method · L472-L499 — func (s *Server) loadRestoredTask(taskID int64)
+- deleteTaskArchive · method · L501-L528 — func (s *Server) deleteTaskArchive(job *pgdb.TaskArchive) error
+- validateArchivePath · function · L530-L547 — func validateArchivePath(dataDir, candidate string) error
+- listTaskArchives · method · L549-L558 — func (s *Server) listTaskArchives(w http.ResponseWriter, r *http.Request)
+- getTaskArchive · method · L560-L576 — func (s *Server) getTaskArchive(w http.ResponseWriter, r *http.Request)
+- queueTaskArchive · method · L578-L592 — func (s *Server) queueTaskArchive(w http.ResponseWriter, r *http.Request)
+- queueTaskArchiveRestore · method · L594-L607 — func (s *Server) queueTaskArchiveRestore(w http.ResponseWriter, r *http.Request)
+- queueTaskArchiveDelete · method · L609-L622 — func (s *Server) queueTaskArchiveDelete(w http.ResponseWriter, r *http.Request)
+- queueTaskArchivesBatch · method · L624-L662 — func (s *Server) queueTaskArchivesBatch(w http.ResponseWriter, r *http.Request)
+- queueTaskArchiveActionBatch · method · L664-L694 — func (s *Server) queueTaskArchiveActionBatch(w http.ResponseWriter, r *http.Request, action string)
+- restoreTaskArchivesBatch · method · L696-L698 — func (s *Server) restoreTaskArchivesBatch(w http.ResponseWriter, r *http.Request)
+- deleteTaskArchivesBatch · method · L700-L702 — func (s *Server) deleteTaskArchivesBatch(w http.ResponseWriter, r *http.Request)
+- normalizeArchiveIDs · function · L704-L723 — func normalizeArchiveIDs(ids []int64) ([]int64, error)
+- orderLiveTaskArchiveBatch · method · L725-L735 — func (s *Server) orderLiveTaskArchiveBatch(ids []string) []string
+- orderColdTaskArchiveBatch · method · L737-L767 — func (s *Server) orderColdTaskArchiveBatch(ids []int64, restore bool) []int64
+- topoTaskIDs · function · L772-L825 — func topoTaskIDs(ids []string, sources map[string][]string, restore bool) []string
+- writeArchiveError · function · L827-L839 — func writeArchiveError(w http.ResponseWriter, err error)

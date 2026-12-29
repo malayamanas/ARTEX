@@ -1,0 +1,21 @@
+# agent/negation_audit.go
+
+- NegationAuditResult · struct · L26-L31 — NegationAuditResult
+- negationRiskPattern · struct · L33-L36 — negationRiskPattern
+- normalizeNegationAuditText · function · L158-L169 — func normalizeNegationAuditText(text string) string
+- detectNegationRiskClass · function · L171-L178 — func detectNegationRiskClass(norm string) string
+- findBareNoClassClauses · function · L180-L194 — func findBareNoClassClauses(norm string) []string
+- findNotVulnerableClassClauses · function · L196-L211 — func findNotVulnerableClassClauses(norm string) []string
+- extractClauseAt · function · L216-L240 — func extractClauseAt(norm string, start, end int) string
+- detectNegationRiskClassFromClauses · function · L242-L249 — func detectNegationRiskClassFromClauses(clauses []string) string
+- hasConcreteTestedLocus · function · L251-L259 — func hasConcreteTestedLocus(norm string) bool
+- AuditNegationClaim · function · L269-L356 — func AuditNegationClaim(text string) NegationAuditResult
+- factNegationAudit · struct · L358-L362 — factNegationAudit
+- isSafeNegationRiskClass · function · L364-L374 — func isSafeNegationRiskClass(s string) bool
+- negationRiskClassFrontierAliases · function · L376-L415 — func negationRiskClassFrontierAliases(rc string) []string
+- negationClassMatchesFrontierRiskArea · function · L417-L441 — func negationClassMatchesFrontierRiskArea(riskClass, frontierRiskArea string) bool
+- countOpenFrontierCellsForClass · function · L443-L457 — func countOpenFrontierCellsForClass(rep *db.CoverageFrontierReport, riskClass string) int
+- openFrontierCellsForRiskClass · method · L459-L468 — func (t *ToolSet) openFrontierCellsForRiskClass(riskClass string) int
+- formatNegationScopeWarning · function · L470-L481 — func formatNegationScopeWarning(res NegationAuditResult, openCells int) string
+- auditFactNegation · method · L483-L494 — func (t *ToolSet) auditFactNegation(summary string) factNegationAudit
+- applyFactNegationAudit · function · L496-L507 — func applyFactNegationAudit(payload map[string]any, audit factNegationAudit)

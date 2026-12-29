@@ -1,7 +1,7 @@
-# ARTEX Helm chart
+# PurpleSpider Helm chart
 
-Deploys the ARTEX panel, PostgreSQL (or uses an external database) and `artex-runner` with the
-Kubernetes sandbox backend (`ARTEX_RUNNER_BACKEND=kubernetes`), and optionally the world model
+Deploys the PurpleSpider panel, PostgreSQL (or uses an external database) and `purplespider-runner` with the
+Kubernetes sandbox backend (`PURPLESPIDER_RUNNER_BACKEND=kubernetes`), and optionally the world model
 sidecar (`jepa.enabled`, see `docs/jepa.md`). Every agent command runs in a per-task worker pod
 behind its own egress-proxy pod. No container runtime socket is mounted.
 
@@ -47,31 +47,31 @@ The chart creates no Secret. Create one in the release namespace with these keys
 | Key | |
 |---|---|
 | `POSTGRES_PASSWORD` | Database password, for the bundled or an external database. Required. |
-| `ARTEX_RUNNER_TOKEN` | Token the panel sends to the runner. Required. It must not hold `$(` or `${`. |
-| `ARTEX_JEPA_TOKEN` | Token the panel sends to the world model sidecar: at least 16 characters, without `$(` or `${`. Required with `jepa.enabled`. |
-| `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `ARTEX_SECRET_KEY` | Optional. |
+| `PURPLESPIDER_RUNNER_TOKEN` | Token the panel sends to the runner. Required. It must not hold `$(` or `${`. |
+| `PURPLESPIDER_JEPA_TOKEN` | Token the panel sends to the world model sidecar: at least 16 characters, without `$(` or `${`. Required with `jepa.enabled`. |
+| `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `PURPLESPIDER_SECRET_KEY` | Optional. |
 
 ```sh
-kubectl create namespace artex
+kubectl create namespace purplespider
 umask 077
-printf 'POSTGRES_PASSWORD=%s\nARTEX_RUNNER_TOKEN=%s\n' "$(openssl rand -hex 24)" "$(openssl rand -hex 32)" >artex.env
-kubectl -n artex create secret generic artex-secrets --from-env-file=artex.env
-rm artex.env
+printf 'POSTGRES_PASSWORD=%s\nPURPLESPIDER_RUNNER_TOKEN=%s\n' "$(openssl rand -hex 24)" "$(openssl rand -hex 32)" >purplespider.env
+kubectl -n purplespider create secret generic purplespider-secrets --from-env-file=purplespider.env
+rm purplespider.env
 ```
 
 Pods read the Secret when they start: after a change, restart the Deployments
-(`kubectl -n artex rollout restart deployment`). The bundled PostgreSQL uses `POSTGRES_PASSWORD`
+(`kubectl -n purplespider rollout restart deployment`). The bundled PostgreSQL uses `POSTGRES_PASSWORD`
 only when it creates its database: changing the key alone locks the panel out of the database.
 To change the password, set it in the database first, then in the Secret, then restart the panel:
 
 ```sh
 NEWPW=$(openssl rand -hex 24)
 printf "ALTER ROLE CURRENT_USER PASSWORD '%s';\n" "$NEWPW" |
-  kubectl -n artex exec -i artex-postgres-0 -c postgres -- \
+  kubectl -n purplespider exec -i purplespider-postgres-0 -c postgres -- \
     sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' &&
   printf '{"stringData":{"POSTGRES_PASSWORD":"%s"}}' "$NEWPW" |
-  kubectl -n artex patch secret artex-secrets --type merge --patch-file /dev/stdin &&
-  kubectl -n artex rollout restart deployment/artex-panel &&
+  kubectl -n purplespider patch secret purplespider-secrets --type merge --patch-file /dev/stdin &&
+  kubectl -n purplespider rollout restart deployment/purplespider-panel &&
   unset NEWPW
 ```
 
@@ -83,7 +83,7 @@ With an external database, change the role's password there instead of the first
 
 | Value | What it is |
 |---|---|
-| `images.tag` | The ARTEX release the chart comes from (0.7.2 or later), or the tag of your own build of this checkout. Digests (`images.<image>.digest`) pin the exact image. |
+| `images.tag` | The PurpleSpider release the chart comes from (0.7.2 or later), or the tag of your own build of this checkout. Digests (`images.<image>.digest`) pin the exact image. |
 | `existingSecret` | The Secret from step 1. |
 | `sandbox.clusterCIDRs` | The cluster's pod, service and node CIDRs, IPv4 and IPv6. No task scope can open them or their NAT64 forms, and the panel's egress excepts them. |
 | `networkPolicy.apiServerCIDRs` | The kubernetes Service IP and the API server endpoint addresses. The runner reaches only these (on 443 and 6443), and no task scope can open them. |
@@ -123,7 +123,7 @@ the node network, here a k3d docker network):
 ```yaml
 images:
   tag: "0.7.2" # the release of the chart, or the tag of your own build
-existingSecret: artex-secrets
+existingSecret: purplespider-secrets
 sandbox:
   clusterCIDRs: ["10.42.0.0/16", "10.43.0.0/16", "172.18.0.0/16"]
 networkPolicy:
@@ -173,7 +173,7 @@ task pods remain before restarting the runner to reconcile inventory.
 
 A client must explicitly request the [heavy profile](../../../docs/SANDBOX.md#worker-memory-profiles).
 Enabling the runner limit alone does not queue tasks. Only panels that
-support heavy task scheduling honor `panel.env.ARTEX_HEAVY_TASK_CONCURRENCY`.
+support heavy task scheduling honor `panel.env.PURPLESPIDER_HEAVY_TASK_CONCURRENCY`.
 On those panels set it to a string from `"1"` to `"100"` to limit active
 heavy tasks. Omitting it or setting `"0"` disables the extra cap. Leave
 memory for resident pods, proxies and node services.
@@ -186,9 +186,9 @@ would be left without them. Install so that a failed install is rolled back:
 
 ```sh
 # Helm 4
-helm install artex deploy/helm/artex -n artex -f my-values.yaml --rollback-on-failure --timeout 10m
+helm install purplespider deploy/helm/purplespider -n purplespider -f my-values.yaml --rollback-on-failure --timeout 10m
 # Helm 3
-helm install artex deploy/helm/artex -n artex -f my-values.yaml --atomic --timeout 10m
+helm install purplespider deploy/helm/purplespider -n purplespider -f my-values.yaml --atomic --timeout 10m
 ```
 
 Use the same flags for `helm upgrade`, and upgrade the chart and the images together: the
@@ -213,12 +213,12 @@ blocks in Bash (`set -o pipefail` is not in every `sh`):
 (
   set -eo pipefail
   umask 077
-  backup=artex-backup-$(date -u +%Y%m%dT%H%M%SZ)
+  backup=purplespider-backup-$(date -u +%Y%m%dT%H%M%SZ)
   mkdir -m 700 "$backup"
-  kubectl -n artex exec artex-postgres-0 -c postgres -- \
-    sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"' | gzip >"$backup/artex-db.sql.gz" ||
+  kubectl -n purplespider exec purplespider-postgres-0 -c postgres -- \
+    sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"' | gzip >"$backup/purplespider-db.sql.gz" ||
     { rm -rf "$backup"; exit 1; }
-  kubectl -n artex exec deploy/artex-panel -c artex -- tar -C /app/keys -cf - . >"$backup/artex-keys.tar" ||
+  kubectl -n purplespider exec deploy/purplespider-panel -c purplespider -- tar -C /app/keys -cf - . >"$backup/purplespider-keys.tar" ||
     { rm -rf "$backup"; exit 1; }
   echo "backup complete: $backup"
 )
@@ -230,11 +230,11 @@ open the backup to others. At the first error the block stops and removes the ne
 Without the keys, session tokens cannot be verified and stored secrets cannot be decrypted: keep the
 directory under the same access controls as the dump. A dump opens only with the keys it was taken
 with, so do not rotate the keys (`docs/OPS.md`, section 4) while the block runs. When
-`existingSecret` sets `ARTEX_SECRET_KEY`, the panel uses it instead of `/app/keys/secret.key`: keep
+`existingSecret` sets `PURPLESPIDER_SECRET_KEY`, the panel uses it instead of `/app/keys/secret.key`: keep
 a copy of that value with each backup. With an external database, dump it with your own tools.
 
 To roll back an upgrade that applied a migration, go back to the previous chart and images first
-(`helm rollback artex -n artex`, unless `--rollback-on-failure` or `--atomic` already did). The
+(`helm rollback purplespider -n purplespider`, unless `--rollback-on-failure` or `--atomic` already did). The
 previous panel refuses the database until the dump is restored. Then set `backup` to the directory
 the backup printed and run the last block below. It checks the dump, stops the panel, waits until
 its pod is gone, restores the dump into an empty database in one transaction, and starts the panel
@@ -245,57 +245,57 @@ startup the panel refuses a key that cannot open every stored secret. The block 
 archive holds `secret.key`, reads the panel's image, keys claim, pull secrets and placement from its
 Deployment, stops the panel, and unpacks only `secret.key` into that claim from a one-off pod. It
 keeps the current `jwt.key`: the backup's `jwt.key` would accept again the sessions the rotation
-revoked. When `existingSecret` sets `ARTEX_SECRET_KEY`, skip the block and put the value saved with
+revoked. When `existingSecret` sets `PURPLESPIDER_SECRET_KEY`, skip the block and put the value saved with
 the backup back into that Secret instead. Only then run the last block, which starts the panel.
 
 ```bash
 (
   set -eo pipefail
-  backup=artex-backup-YYYYMMDDTHHMMSSZ   # the directory the backup printed
-  tar -xOf "$backup/artex-keys.tar" ./secret.key >/dev/null
-  get() { kubectl -n artex get deployment artex-panel -o jsonpath="{.spec.template.spec.$1}"; }
-  image=$(get 'containers[?(@.name=="artex")].image')
+  backup=purplespider-backup-YYYYMMDDTHHMMSSZ   # the directory the backup printed
+  tar -xOf "$backup/purplespider-keys.tar" ./secret.key >/dev/null
+  get() { kubectl -n purplespider get deployment purplespider-panel -o jsonpath="{.spec.template.spec.$1}"; }
+  image=$(get 'containers[?(@.name=="purplespider")].image')
   claim=$(get 'volumes[?(@.name=="keys")].persistentVolumeClaim.claimName')
   pull=$(get imagePullSecrets)
   nodes=$(get nodeSelector)
   affinity=$(get affinity)
   tolerations=$(get tolerations)
   : "${image:?no panel image}" "${claim:?no keys claim}"
-  kubectl -n artex scale deployment/artex-panel --replicas=0
+  kubectl -n purplespider scale deployment/purplespider-panel --replicas=0
   while :; do
-    pods=$(kubectl -n artex get pods -o name \
-      -l app.kubernetes.io/instance=artex,app.kubernetes.io/component=panel)
+    pods=$(kubectl -n purplespider get pods -o name \
+      -l app.kubernetes.io/instance=purplespider,app.kubernetes.io/component=panel)
     [ -z "$pods" ] && break
     sleep 2
   done
-  kubectl -n artex run artex-keys-restore --rm -i --quiet --restart=Never --image="$image" \
+  kubectl -n purplespider run purplespider-keys-restore --rm -i --quiet --restart=Never --image="$image" \
     --overrides='{"spec":{"imagePullSecrets":'"${pull:-null}"',"nodeSelector":'"${nodes:-null}"',
       "affinity":'"${affinity:-null}"',"tolerations":'"${tolerations:-null}"',
-      "containers":[{"name":"artex-keys-restore","image":"'"$image"'","stdin":true,"stdinOnce":true,
+      "containers":[{"name":"purplespider-keys-restore","image":"'"$image"'","stdin":true,"stdinOnce":true,
       "command":["tar","-C","/app/keys","-xf","-","./secret.key"],"securityContext":{"runAsUser":0},
       "volumeMounts":[{"name":"keys","mountPath":"/app/keys"}]}],
       "volumes":[{"name":"keys","persistentVolumeClaim":{"claimName":"'"$claim"'"}}]}}' \
-    <"$backup/artex-keys.tar"
+    <"$backup/purplespider-keys.tar"
 )
 ```
 
 ```bash
 (
   set -eo pipefail
-  backup=artex-backup-YYYYMMDDTHHMMSSZ   # the directory the backup printed
-  gzip -t "$backup/artex-db.sql.gz"
-  kubectl -n artex scale deployment/artex-panel --replicas=0
+  backup=purplespider-backup-YYYYMMDDTHHMMSSZ   # the directory the backup printed
+  gzip -t "$backup/purplespider-db.sql.gz"
+  kubectl -n purplespider scale deployment/purplespider-panel --replicas=0
   while :; do
-    pods=$(kubectl -n artex get pods -o name \
-      -l app.kubernetes.io/instance=artex,app.kubernetes.io/component=panel)
+    pods=$(kubectl -n purplespider get pods -o name \
+      -l app.kubernetes.io/instance=purplespider,app.kubernetes.io/component=panel)
     [ -z "$pods" ] && break
     sleep 2
   done
-  kubectl -n artex exec artex-postgres-0 -c postgres -- \
+  kubectl -n purplespider exec purplespider-postgres-0 -c postgres -- \
     sh -c 'dropdb --if-exists -U "$POSTGRES_USER" "$POSTGRES_DB" && createdb -U "$POSTGRES_USER" "$POSTGRES_DB"'
-  gunzip -c "$backup/artex-db.sql.gz" | kubectl -n artex exec -i artex-postgres-0 -c postgres -- \
+  gunzip -c "$backup/purplespider-db.sql.gz" | kubectl -n purplespider exec -i purplespider-postgres-0 -c postgres -- \
     sh -c 'psql -1 -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
-  kubectl -n artex scale deployment/artex-panel --replicas=1
+  kubectl -n purplespider scale deployment/purplespider-panel --replicas=1
 )
 ```
 
@@ -304,8 +304,8 @@ the backup back into that Secret instead. Only then run the last block, which st
 Helm does not track the task objects the runner creates. Delete them first, then the release:
 
 ```sh
-kubectl -n artex delete pods,services,networkpolicies -l artex.managed_by=artex-runner
-helm uninstall artex -n artex
+kubectl -n purplespider delete pods,services,networkpolicies -l purplespider.managed_by=purplespider-runner
+helm uninstall purplespider -n purplespider
 ```
 
 The data, keys and sandbox claims, the world model checkpoint claim and the PostgreSQL claim are
@@ -313,8 +313,8 @@ kept. Delete them by hand to remove the data.
 
 ## Network isolation
 
-The chart's `tasks-default-deny` policy (`artex-tasks-default-deny` for the release `artex`)
-blocks all traffic of every pod labelled `artex.managed_by=artex-runner`. For each task the runner
+The chart's `tasks-default-deny` policy (`purplespider-tasks-default-deny` for the release `purplespider`)
+blocks all traffic of every pod labelled `purplespider.managed_by=purplespider-runner`. For each task the runner
 adds two policies before it creates the pods: the worker reaches only its proxy on 3128 and 1080;
 the proxy is reached only by its worker, and reaches cluster DNS, the IPv4 internet except the
 denied ranges, and the task's scope CIDRs except the never-reachable ranges. The runner itself
@@ -333,13 +333,13 @@ The policies apply to requests made with the runner's service account and admit 
 `sandbox/kube.go` builds:
 
 - **Task pods** (`task-pods`): the worker and proxy shapes, names, labels and annotations (the
-  worker's `artex.landlock` is `enforce`, `required` or `off`); the task service account without
+  worker's `purplespider.landlock` is `enforce`, `required` or `off`); the task service account without
   its token and without service links; no host namespaces; one container with the configured image
   and command, uid and gid 10001, a read-only root filesystem, all capabilities dropped and
   RuntimeDefault seccomp; no environment from Secrets or other objects; the worker's and the
-  proxy's environment variables exactly as the runner sets them, with `ARTEX_NEVER_CIDRS` equal to
+  proxy's environment variables exactly as the runner sets them, with `PURPLESPIDER_NEVER_CIDRS` equal to
   the list the chart computes (the proxy address and the scope values are checked for their form
-  only, the block rules `ARTEX_DENY_RULES` for their presence only); the default termination
+  only, the block rules `PURPLESPIDER_DENY_RULES` for their presence only); the default termination
   message path; no probes or hooks except the proxy's tcpSocket readiness probe without a host; CPU
   and memory within the limits and no other resources (no device plugin resources); the DNS
   settings; no pull secrets, host aliases, owner references or finalizers; no node name,
@@ -392,10 +392,10 @@ They do not cover:
 ## Troubleshooting
 
 - **Every task fails with `create proxy pod`** and the admission message "the egress proxy's
-  ARTEX_NEVER_CIDRS is the list the chart computes": the kubernetes Service IP is outside
+  PURPLESPIDER_NEVER_CIDRS is the list the chart computes": the kubernetes Service IP is outside
   `sandbox.clusterCIDRs` and `networkPolicy.apiServerCIDRs`. Add it to `apiServerCIDRs`.
 - **Every task fails with `create worker pod`** and the admission message "task pod annotations
-  are artex.task and, on the proxy, artex.scope_hash": the runner sets the worker's filesystem
+  are purplespider.task and, on the proxy, purplespider.scope_hash": the runner sets the worker's filesystem
   policy annotation, which a chart older than that feature refuses. Upgrade the chart with the
   images.
 - **"network path ... not in effect"**: the CNI does not enforce NetworkPolicy, or `sandbox.dns`
@@ -404,8 +404,8 @@ They do not cover:
 - **Commands exit 126 with "sandbox worker cannot enforce the filesystem policy"** or the
   wrapper's "refusing to run the command": `sandbox.landlock` is `required` and the node's kernel
   or RuntimeClass cannot enforce Landlock. Run task pods on nodes that can, or use `enforce`.
-- **"the worker image's artex-exec-wrap does not accept the policy flag"** or **"the worker image
-  has no artex-exec-wrap"**: the worker image is older than the runner. Use one version for all
+- **"the worker image's purplespider-exec-wrap does not accept the policy flag"** or **"the worker image
+  has no purplespider-exec-wrap"**: the worker image is older than the runner. Use one version for all
   images.
 - **Cilium: the runner cannot reach the API server.** `ipBlock` rules may not match it
   (`policy-cidr-match-mode`). Allow it with a CiliumNetworkPolicy (`toEntities: kube-apiserver`).
@@ -420,12 +420,12 @@ They do not cover:
   runner could send. It also checks the Role against the calls the backend makes, and the fields
   the backend sets against a known list. A change in `sandbox/kube.go` that the policies refuse, a
   new field or a new API call fails there until the chart follows.
-- `ARTEX_E2E_K3D=1 deploy/helm/test/e2e-k3d.sh` builds the panel, runner, worker and egress proxy
+- `PURPLESPIDER_E2E_K3D=1 deploy/helm/test/e2e-k3d.sh` builds the panel, runner, worker and egress proxy
   images from this checkout, installs the chart on a local k3d cluster, runs one task through the
   runner (over a local port kubectl picks) and checks the admission policies against the live API
   server. It needs docker, k3d, kubectl, helm 3.10 or later, curl and jq; CI does not run it.
-- `ARTEX_SANDBOX_KUBE_E2E=1 go test ./sandbox/ -run TestKubeSandboxE2E` drives the runner of an
-  installed release. With `ARTEX_E2E_HELM_RELEASE` it also changes `sandbox.selinuxLevel` with
+- `PURPLESPIDER_SANDBOX_KUBE_E2E=1 go test ./sandbox/ -run TestKubeSandboxE2E` drives the runner of an
+  installed release. With `PURPLESPIDER_E2E_HELM_RELEASE` it also changes `sandbox.selinuxLevel` with
   `helm upgrade` and checks that task pods are replaced (pass `-timeout 60m`, and use a test
   release: the panel and the runner restart each time); only a node with SELinux enforcing also
   tests access to the files. `sandbox/kube_e2e_test.go` lists the variables.

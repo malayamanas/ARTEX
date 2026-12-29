@@ -812,7 +812,7 @@ func TestFingerprintExtraProbesPropagatePolicyBlockedRedirects(t *testing.T) {
 }
 
 func TestFingerprintExtraProbesRespectURLBlockRules(t *testing.T) {
-	t.Setenv("ARTEX_FINGERPRINT_PROBES", "1")
+	t.Setenv("PURPLESPIDER_FINGERPRINT_PROBES", "1")
 	g := newGateServer(t)
 	on := true
 	task := g.newTask(t, db.TaskCreateOptions{TargetGate: &on})

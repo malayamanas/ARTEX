@@ -134,7 +134,7 @@ func TestUnenforceablePolicy(t *testing.T) {
 	if !strings.Contains(enforce, "landlock policy not applied") || !strings.Contains(enforce, "WARNING") {
 		t.Fatalf("enforce must mark the degradation: %q", enforce)
 	}
-	if !strings.Contains(enforce, "without filesystem confinement") || !strings.Contains(enforce, "ARTEX_LANDLOCK=required") {
+	if !strings.Contains(enforce, "without filesystem confinement") || !strings.Contains(enforce, "PURPLESPIDER_LANDLOCK=required") {
 		t.Fatalf("enforce must say the command runs unconfined and how to fail closed: %q", enforce)
 	}
 	if strings.Contains(enforce, "refusing") {

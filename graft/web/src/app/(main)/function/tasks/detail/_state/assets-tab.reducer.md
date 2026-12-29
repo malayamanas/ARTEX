@@ -1,0 +1,8 @@
+# web/src/app/(main)/function/tasks/detail/_state/assets-tab.reducer.ts
+
+- AssetsFilters · type · L22-L27 — type AssetsFilters = { /** Asset type tab. */ tab: NewAssetType; /** Raw DSL search box value; empty means a plain listing. */ query: string; };
+- AssetsListMeta · type · L30-L37 — type AssetsListMeta = { /** Per-type asset counts shown on the tabs. */ counts: Record<string, number>; /** Error from the last DSL search, shown under the search box. */ dslError: string; /** Bumped to force a reload. */ refreshKey: number; };
+- AssetsDialogs · type · L39-L43 — type AssetsDialogs = { addOpen: boolean; /** Asset awaiting remove confirmation. */ removeTarget: Asset | null; };
+- AssetsTabState · type · L45-L57 — type AssetsTabState = { filters: AssetsFilters; /** Zero-based pages. */ pagination: Pagination; /** * `loaded` is false until the first load settles, and again after a manual refresh until that load settles * (shows the spinner row). Tab, page and query changes do not reset it. */ list: ListState<Asset>; listMeta: AssetsListMeta; dialogs: AssetsDialogs; requests: Requests<"remove">; };
+- AssetsTabAction · type · L59-L68 — type AssetsTabAction = | PaginationAction | ListAction<Asset> | RequestAction<"remove"> | { type: "tabChanged"; tab: NewAssetType } | { type: "queryChanged"; query: string } | { type: "assetsLoaded"; rows: Asset[]; total: number; counts: Record<string, number> } | { type: "searchFailed"; error: string } | { type: "refreshRequested" } | { type: "dialogsChanged"; patch: Partial<AssetsDialogs> };
+- assetsTabReducer · function · L79-L129 — function assetsTabReducer(state: AssetsTabState, action: AssetsTabAction): AssetsTabState

@@ -1,0 +1,23 @@
+# server/scheduler.go
+
+- Scheduler · struct · L27-L31 — Scheduler
+- newScheduler · function · L41-L43 — func newScheduler(s *Server) *Scheduler
+- Run · method · L46-L62 — func (sc *Scheduler) Run(ctx context.Context)
+- init · method · L66-L118 — func (sc *Scheduler) init()
+- step · method · L120-L136 — func (sc *Scheduler) step()
+- activatedTriggers · function · L145-L154 — func activatedTriggers(want []*db.AgentTrigger, e db.TaskEvent, at func(*db.AgentTrigger) *time.Time) []*db.AgentTrigger
+- fireIntervals · method · L157-L171 — func (sc *Scheduler) fireIntervals(triggers []*db.AgentTrigger)
+- fireFindings · method · L175-L204 — func (sc *Scheduler) fireFindings(triggers []*db.AgentTrigger)
+- fireGoals · method · L207-L239 — func (sc *Scheduler) fireGoals(triggers []*db.AgentTrigger)
+- fireTaskTimeouts · method · L245-L262 — func (sc *Scheduler) fireTaskTimeouts(triggers []*db.AgentTrigger)
+- newTaskTimeouts · method · L267-L286 — func (sc *Scheduler) newTaskTimeouts() []db.TaskEvent
+- fireTaskCreates · method · L290-L317 — func (sc *Scheduler) fireTaskCreates(triggers []*db.AgentTrigger)
+- fireToolCalls · method · L322-L362 — func (sc *Scheduler) fireToolCalls(triggers []*db.AgentTrigger)
+- findingTriggerContext · function · L364-L367 — func findingTriggerContext(e db.TaskEvent) string
+- goalTriggerContext · function · L369-L372 — func goalTriggerContext(e db.TaskEvent) string
+- toolCallTriggerContext · function · L374-L381 — func toolCallTriggerContext(e db.TaskEvent) string
+- containsFold · function · L384-L391 — func containsFold(set []string, name string) bool
+- trunc · function · L394-L400 — func trunc(s string, max int) string
+- mustState · method · L402-L405 — func (sc *Scheduler) mustState(key string) string
+- firedSet · method · L407-L420 — func (sc *Scheduler) firedSet(key string) map[int64]bool
+- saveFiredSet · method · L422-L431 — func (sc *Scheduler) saveFiredSet(key string, set map[int64]bool)

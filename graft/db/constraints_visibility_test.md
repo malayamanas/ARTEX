@@ -1,0 +1,23 @@
+# db/constraints_visibility_test.go
+
+- constraintVisState · struct · L19-L32 — constraintVisState
+- constraintVisDriver · struct · L34-L37 — constraintVisDriver
+- openConstraintVisDB · function · L44-L64 — func openConstraintVisDB(t *testing.T, st *constraintVisState) *DB
+- Open · method · L66-L74 — func (d *constraintVisDriver) Open(dsn string) (driver.Conn, error)
+- constraintVisConn · struct · L76-L76 — constraintVisConn
+- constraintVisTx · struct · L77-L77 — constraintVisTx
+- Prepare · method · L79-L79 — func (c *constraintVisConn) Prepare(string) (driver.Stmt, error)
+- Close · method · L80-L80 — func (c *constraintVisConn) Close() error
+- Begin · method · L81-L83 — func (c *constraintVisConn) Begin() (driver.Tx, error)
+- BeginTx · method · L84-L89 — func (c *constraintVisConn) BeginTx(context.Context, driver.TxOptions) (driver.Tx, error)
+- Commit · method · L91-L106 — func (tx *constraintVisTx) Commit() error
+- Rollback · method · L108-L113 — func (tx *constraintVisTx) Rollback() error
+- ExecContext · method · L115-L128 — func (c *constraintVisConn) ExecContext(_ context.Context, query string, _ []driver.NamedValue) (driver.Result, error)
+- QueryContext · method · L130-L168 — func (c *constraintVisConn) QueryContext(_ context.Context, query string, _ []driver.NamedValue) (driver.Rows, error)
+- constraintVisRows · struct · L170-L174 — constraintVisRows
+- Columns · method · L176-L176 — func (r *constraintVisRows) Columns() []string
+- Close · method · L177-L177 — func (r *constraintVisRows) Close() error
+- Next · method · L178-L185 — func (r *constraintVisRows) Next(dest []driver.Value) error
+- TestRetargetTaskOrdersConstraintVisibilityAfterCommit · function · L187-L249 — func TestRetargetTaskOrdersConstraintVisibilityAfterCommit(t *testing.T)
+- TestUpdateAndAddConstraintVisibilityOrdering · function · L251-L301 — func TestUpdateAndAddConstraintVisibilityOrdering(t *testing.T)
+- TestCheckDenyConstraintsForStartFailClosed · function · L303-L346 — func TestCheckDenyConstraintsForStartFailClosed(t *testing.T)

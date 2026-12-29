@@ -201,7 +201,7 @@ func TestRepairRecordFactSchemaPreservesObservationScope(t *testing.T) {
 	}
 }
 
-// Pure unit test (runs with or without ARTEX_PG_DSN) verifying handler-level
+// Pure unit test (runs with or without PURPLESPIDER_PG_DSN) verifying handler-level
 // case-sensitive key rejection, normalization, and unscoped-negative warnings.
 func TestObservationScopeDecodeNormalizeAndWarningNoDB(t *testing.T) {
 	t.Parallel()

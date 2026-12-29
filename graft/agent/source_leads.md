@@ -1,0 +1,39 @@
+# agent/source_leads.go
+
+- leadClass · struct · L39-L43 — leadClass
+- leadClassOf · function · L76-L83 — func leadClassOf(kind string) *leadClass
+- isSourceLeadRule · function · L86-L89 — func isSourceLeadRule(rule string) bool
+- confirmationLead · struct · L92-L101 — confirmationLead
+- leadSource · struct · L105-L111 — leadSource
+- noteLeads · method · L115-L142 — func (e *sourceExposure) noteLeads(task int64, s leadSource, surf *sourceintel.Surface, keep func(rel string) bool)
+- notShown · function · L144-L144 — func notShown(r rune) bool
+- hasLeads · method · L148-L157 — func (e *sourceExposure) hasLeads() bool
+- leadSources · method · L159-L166 — func (e *sourceExposure) leadSources(task int64) []leadSource
+- splitPath · function · L173-L175 — func splitPath(path string) []string
+- pathSegments · function · L178-L178 — func pathSegments(path string) []string
+- openSegments · function · L182-L190 — func openSegments(path string) []string
+- plainRoute · function · L193-L193 — func plainRoute(route string) string
+- routePattern · function · L198-L210 — func routePattern(route string) []string
+- countWords · function · L212-L220 — func countWords(pattern []string) int
+- matchesPath · function · L224-L234 — func matchesPath(pattern, path []string) bool
+- isScript · function · L238-L240 — func isScript(pattern []string) bool
+- fitRoute · function · L245-L262 — func fitRoute(pattern, path []string) (mounted int, ok bool)
+- sourceLead · struct · L265-L272 — sourceLead
+- place · method · L276-L281 — func (l sourceLead) place() string
+- shown · method · L286-L302 — func (l sourceLead) shown(route string, n, at int) string
+- wordsAtEnd · function · L305-L305 — func wordsAtEnd(pattern []string, n int) int
+- closest · method · L310-L322 — func (s leadSource) closest(path []string) []string
+- belongs · function · L328-L335 — func belongs(path, pattern, best []string) bool
+- serves · method · L338-L340 — func (s leadSource) serves(path []string) bool
+- hostsOf · method · L344-L377 — func (s leadSource) hostsOf(routes []sweepRoute) []string
+- placeLeads · function · L382-L420 — func placeLeads(sources []leadSource, routes []sweepRoute) []sourceLead
+- find · method · L425-L454 — func (l *sourceLead) find(host string, routes []sweepRoute, closest [][]string) bool
+- chain · method · L458-L501 — func (l sourceLead) chain() UnlockedChain
+- sourceLeads · function · L505-L534 — func sourceLeads(facts, findings, open []*db.Node, history chainHistory, room int, recorded func() []sweepRoute) []UnlockedChain
+- settled · struct · L537-L541 — settled
+- placedText · struct · L544-L547 — placedText
+- place · struct · L549-L552 — place
+- settledBy · method · L558-L584 — func (l sourceLead) settledBy(s settled) bool
+- namesParam · function · L587-L601 — func namesParam(text string) bool
+- whatSettles · function · L608-L691 — func whatSettles(facts, findings, intents []*db.Node) []settled
+- placesIn · function · L714-L727 — func placesIn(text string) []place

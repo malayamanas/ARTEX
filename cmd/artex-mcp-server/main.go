@@ -1,7 +1,7 @@
-// Command artex-mcp-server exposes a running ARTEX instance over the Model
+// Command artex-mcp-server exposes a running PurpleSpider instance over the Model
 // Context Protocol (MCP) JSON-RPC 2.0 stdio transport so external MCP clients
 // and IDEs can inspect tasks, coverage, findings, and reports or launch tasks
-// and finding retests through ARTEX's authenticated HTTP API.
+// and finding retests through PurpleSpider's authenticated HTTP API.
 package main
 
 import (
@@ -25,7 +25,7 @@ import (
 
 const (
 	protocolVersion     = "2024-11-05"
-	serverName          = "artex-mcp-server"
+	serverName          = "purplespider-mcp-server"
 	serverVersion       = "0.1.0"
 	maxRPCRequest       = 1 << 20 // 1 MiB
 	maxHTTPBodyBytes    = 512 << 10
@@ -57,17 +57,17 @@ type apiClient struct {
 func newAPIClient(rawURL, token string) (*apiClient, error) {
 	rawURL = strings.TrimSpace(rawURL)
 	if rawURL == "" {
-		return nil, errors.New("ARTEX_URL is required (for example http://127.0.0.1:8787)")
+		return nil, errors.New("PURPLESPIDER_URL is required (for example http://127.0.0.1:8787)")
 	}
 	u, err := url.Parse(rawURL)
 	if err != nil {
-		return nil, fmt.Errorf("invalid ARTEX_URL: %w", err)
+		return nil, fmt.Errorf("invalid PURPLESPIDER_URL: %w", err)
 	}
 	if (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
-		return nil, errors.New("ARTEX_URL must be an http:// or https:// URL with a host")
+		return nil, errors.New("PURPLESPIDER_URL must be an http:// or https:// URL with a host")
 	}
 	if u.User != nil {
-		return nil, errors.New("ARTEX_URL must not embed credentials; pass ARTEX_TOKEN instead")
+		return nil, errors.New("PURPLESPIDER_URL must not embed credentials; pass PURPLESPIDER_TOKEN instead")
 	}
 	base := strings.TrimRight(u.Scheme+"://"+u.Host+u.Path, "/")
 	return &apiClient{
@@ -100,7 +100,7 @@ func (c *apiClient) doComplete(ctx context.Context, method, path string, body an
 		return "", err
 	}
 	if truncated {
-		return "", fmt.Errorf("ARTEX API response exceeded %d KiB limit and was truncated", maxHTTPBodyBytes>>10)
+		return "", fmt.Errorf("PurpleSpider API response exceeded %d KiB limit and was truncated", maxHTTPBodyBytes>>10)
 	}
 	return out, nil
 }
@@ -140,14 +140,14 @@ func (c *apiClient) doRaw(ctx context.Context, method, path string, body any) (s
 		truncated = true
 	}
 	if resp.StatusCode >= 300 && resp.StatusCode < 400 {
-		return "", false, fmt.Errorf("ARTEX server returned redirect HTTP %d (redirects are refused to protect credentials)", resp.StatusCode)
+		return "", false, fmt.Errorf("PurpleSpider server returned redirect HTTP %d (redirects are refused to protect credentials)", resp.StatusCode)
 	}
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
 		snippet := strings.TrimSpace(c.sanitizeErr(string(raw)))
 		if len(snippet) > 512 {
 			snippet = snippet[:512] + "..."
 		}
-		return "", false, fmt.Errorf("ARTEX API HTTP %d: %s", resp.StatusCode, snippet)
+		return "", false, fmt.Errorf("PurpleSpider API HTTP %d: %s", resp.StatusCode, snippet)
 	}
 	return string(raw), truncated, nil
 }
@@ -212,37 +212,37 @@ func newMCPServer(client *apiClient) *mcpServer {
 		client: client,
 		tools: []mcpTool{
 			{
-				Name:        "artex_health",
-				Description: "Check ARTEX server health, version, and build commit.",
+				Name:        "purplespider_health",
+				Description: "Check PurpleSpider server health, version, and build commit.",
 				InputSchema: obj(map[string]any{}),
 				Annotations: ro,
 			},
 			{
-				Name:        "artex_list_companies",
+				Name:        "purplespider_list_companies",
 				Description: "List companies with their IDs, scopes, and asset counts.",
 				InputSchema: obj(map[string]any{}),
 				Annotations: ro,
 			},
 			{
-				Name:        "artex_list_tasks",
-				Description: "List ARTEX penetration testing tasks and the active task ID, optionally filtered to a single company_id.",
+				Name:        "purplespider_list_tasks",
+				Description: "List PurpleSpider penetration testing tasks and the active task ID, optionally filtered to a single company_id.",
 				InputSchema: obj(map[string]any{"company_id": str("optional numeric company ID filter")}),
 				Annotations: ro,
 			},
 			{
-				Name:        "artex_get_task",
-				Description: "Get detailed metadata and status for a single ARTEX task.",
+				Name:        "purplespider_get_task",
+				Description: "Get detailed metadata and status for a single PurpleSpider task.",
 				InputSchema: obj(map[string]any{"task_id": str("numeric task ID")}, "task_id"),
 				Annotations: ro,
 			},
 			{
-				Name:        "artex_create_task",
-				Description: "Create a new ARTEX task with a target description, goal, and optional company_ids, turbo (default false), task_mode ('goal' or 'coverage'), and coverage_profile ('web_api', 'auth_access', 'recon_surface'). Linking company_ids enables target_gate and records the operator-linked company scope. Turbo mode is off by default so target-gate prompts, command intercepts, and agent-discovered scope additions require an operator in the Web UI; pass turbo: true explicitly to enable auto-acceptance of non-HumanOnly approval requests and auto-promotion of in-scope agent-discovered scope additions.",
+				Name:        "purplespider_create_task",
+				Description: "Create a new PurpleSpider task with a target description, goal, and optional company_ids, turbo (default false), task_mode ('goal' or 'coverage'), and coverage_profile ('web_api', 'auth_access', 'recon_surface'). Linking company_ids enables target_gate and records the operator-linked company scope. Turbo mode is off by default so target-gate prompts, command intercepts, and agent-discovered scope additions require an operator in the Web UI; pass turbo: true explicitly to enable auto-acceptance of non-HumanOnly approval requests and auto-promotion of in-scope agent-discovered scope additions.",
 				InputSchema: obj(map[string]any{
 					"name":             str("optional display name for the task"),
 					"description":      str("target scope, context, and instructions"),
 					"goal":             str("primary security testing objective"),
-					"company_ids":      map[string]any{"type": "array", "items": map[string]any{"type": "integer", "minimum": 1}, "description": fmt.Sprintf("optional company IDs to link to the task (at most %d unique IDs; enables target_gate; use artex_list_companies to discover IDs)", maxTaskCompanyCount)},
+					"company_ids":      map[string]any{"type": "array", "items": map[string]any{"type": "integer", "minimum": 1}, "description": fmt.Sprintf("optional company IDs to link to the task (at most %d unique IDs; enables target_gate; use purplespider_list_companies to discover IDs)", maxTaskCompanyCount)},
 					"turbo":            map[string]any{"type": "boolean", "description": "optional Turbo mode switch (default false; pass true explicitly to enable auto-acceptance of non-HumanOnly approval requests and auto-promotion of in-scope agent-discovered scope additions)"},
 					"task_mode":        map[string]any{"type": "string", "enum": []string{"goal", "coverage"}, "description": "optional execution mode (default goal)"},
 					"coverage_profile": map[string]any{"type": "string", "enum": []string{"web_api", "auth_access", "recon_surface"}, "description": "optional coverage profile when task_mode is coverage"},
@@ -250,19 +250,19 @@ func newMCPServer(client *apiClient) *mcpServer {
 				Annotations: wr,
 			},
 			{
-				Name:        "artex_list_findings",
+				Name:        "purplespider_list_findings",
 				Description: "List vulnerability findings, optionally filtered to a single task_id.",
 				InputSchema: obj(map[string]any{"task_id": str("optional numeric task ID filter")}),
 				Annotations: ro,
 			},
 			{
-				Name:        "artex_get_task_coverage",
+				Name:        "purplespider_get_task_coverage",
 				Description: "Get asset test coverage and coverage gaps for a task.",
 				InputSchema: obj(map[string]any{"task_id": str("numeric task ID")}, "task_id"),
 				Annotations: ro,
 			},
 			{
-				Name:        "artex_get_task_frontier",
+				Name:        "purplespider_get_task_frontier",
 				Description: "Get the Active-SLAM coverage frontier report for a coverage-mode task.",
 				InputSchema: obj(map[string]any{
 					"task_id": str("numeric task ID"),
@@ -271,19 +271,19 @@ func newMCPServer(client *apiClient) *mcpServer {
 				Annotations: ro,
 			},
 			{
-				Name:        "artex_get_task_egress",
+				Name:        "purplespider_get_task_egress",
 				Description: "Get the applied sandbox egress allowlist and recent proxy decisions for a task.",
 				InputSchema: obj(map[string]any{"task_id": str("numeric task ID")}, "task_id"),
 				Annotations: ro,
 			},
 			{
-				Name:        "artex_get_task_report",
+				Name:        "purplespider_get_task_report",
 				Description: "Get the structured vulnerability report for a task.",
 				InputSchema: obj(map[string]any{"task_id": str("numeric task ID")}, "task_id"),
 				Annotations: ro,
 			},
 			{
-				Name:        "artex_list_finding_retests",
+				Name:        "purplespider_list_finding_retests",
 				Description: "List retest runs for a standalone vulnerability finding (GET /api/exploration/findings/{id}/retests), newest first, including status, verdict, notes, summary, evidence, error, and timestamps (created_at, started_at, finished_at; finding_id is a JSON integer and internal agent snapshots are omitted).",
 				InputSchema: obj(map[string]any{
 					"finding_id": str("numeric standalone finding ID"),
@@ -291,13 +291,13 @@ func newMCPServer(client *apiClient) *mcpServer {
 				Annotations: ro,
 			},
 			{
-				Name:        "artex_list_active_retests",
+				Name:        "purplespider_list_active_retests",
 				Description: "List currently pending or running finding retests with an associated conversation across all findings (including detached/taskless findings) (GET /api/exploration/findings/retests/active), ordered by retest ID, with compact status fields (id, finding_id as a JSON string, conversation_id, status).",
 				InputSchema: obj(map[string]any{}),
 				Annotations: ro,
 			},
 			{
-				Name:        "artex_start_finding_retest",
+				Name:        "purplespider_start_finding_retest",
 				Description: "Start an independent vulnerability retest session for a finding.",
 				InputSchema: obj(map[string]any{
 					"finding_id": str("numeric standalone finding ID"),
@@ -306,8 +306,8 @@ func newMCPServer(client *apiClient) *mcpServer {
 				Annotations: wr,
 			},
 			{
-				Name:        "artex_set_finding_status",
-				Description: "Update the triage status of a standalone vulnerability finding (PATCH /api/exploration/findings/{id}). Updates the finding row and mirrors the status onto its originating exploration node (when present) in one transaction, with best-effort status-change notification registration. Setting false_positive, duplicate, or ignored excludes the finding from generated task reports (artex_get_task_report) and reopens any task goal proved solely by it; fixed and risk_accepted keep it counted as a valid finding in task reports and goal proof.",
+				Name:        "purplespider_set_finding_status",
+				Description: "Update the triage status of a standalone vulnerability finding (PATCH /api/exploration/findings/{id}). Updates the finding row and mirrors the status onto its originating exploration node (when present) in one transaction, with best-effort status-change notification registration. Setting false_positive, duplicate, or ignored excludes the finding from generated task reports (purplespider_get_task_report) and reopens any task goal proved solely by it; fixed and risk_accepted keep it counted as a valid finding in task reports and goal proof.",
 				InputSchema: obj(map[string]any{
 					"finding_id": str("numeric standalone finding ID"),
 					"status": map[string]any{
@@ -420,14 +420,14 @@ func (s *mcpServer) callTool(ctx context.Context, name string, rawArgs json.RawM
 		rawArgs = json.RawMessage(`{}`)
 	}
 	switch name {
-	case "artex_health":
+	case "purplespider_health":
 		return s.client.do(ctx, http.MethodGet, "/api/health", nil)
-	case "artex_list_companies":
+	case "purplespider_list_companies":
 		if err := decodeStrictObjectArgs(rawArgs, nil); err != nil {
 			return "", err
 		}
 		return s.client.doComplete(ctx, http.MethodGet, "/api/companies", nil)
-	case "artex_list_tasks":
+	case "purplespider_list_tasks":
 		var a struct {
 			CompanyID json.RawMessage `json:"company_id"`
 		}
@@ -450,7 +450,7 @@ func (s *mcpServer) callTool(ctx context.Context, name string, rawArgs json.RawM
 			path += "?company=" + url.QueryEscape(id)
 		}
 		return s.client.do(ctx, http.MethodGet, path, nil)
-	case "artex_get_task":
+	case "purplespider_get_task":
 		var a struct {
 			TaskID string `json:"task_id"`
 		}
@@ -462,7 +462,7 @@ func (s *mcpServer) callTool(ctx context.Context, name string, rawArgs json.RawM
 			return "", err
 		}
 		return s.client.do(ctx, http.MethodGet, "/api/tasks/"+id, nil)
-	case "artex_create_task":
+	case "purplespider_create_task":
 		var a struct {
 			Name            string  `json:"name"`
 			Description     string  `json:"description"`
@@ -499,7 +499,7 @@ func (s *mcpServer) callTool(ctx context.Context, name string, rawArgs json.RawM
 			payload["coverage_profile"] = p
 		}
 		return s.client.do(ctx, http.MethodPost, "/api/tasks", payload)
-	case "artex_list_findings":
+	case "purplespider_list_findings":
 		var a struct {
 			TaskID string `json:"task_id"`
 		}
@@ -515,7 +515,7 @@ func (s *mcpServer) callTool(ctx context.Context, name string, rawArgs json.RawM
 			path += "?task=" + url.QueryEscape(id)
 		}
 		return s.client.do(ctx, http.MethodGet, path, nil)
-	case "artex_get_task_coverage":
+	case "purplespider_get_task_coverage":
 		var a struct {
 			TaskID string `json:"task_id"`
 		}
@@ -527,7 +527,7 @@ func (s *mcpServer) callTool(ctx context.Context, name string, rawArgs json.RawM
 			return "", err
 		}
 		return s.client.do(ctx, http.MethodGet, "/api/tasks/"+id+"/coverage", nil)
-	case "artex_get_task_frontier":
+	case "purplespider_get_task_frontier":
 		var a struct {
 			TaskID string `json:"task_id"`
 			Limit  int    `json:"limit"`
@@ -547,7 +547,7 @@ func (s *mcpServer) callTool(ctx context.Context, name string, rawArgs json.RawM
 			path += "?limit=" + strconv.Itoa(a.Limit)
 		}
 		return s.client.do(ctx, http.MethodGet, path, nil)
-	case "artex_get_task_egress":
+	case "purplespider_get_task_egress":
 		var a struct {
 			TaskID string `json:"task_id"`
 		}
@@ -559,7 +559,7 @@ func (s *mcpServer) callTool(ctx context.Context, name string, rawArgs json.RawM
 			return "", err
 		}
 		return s.client.do(ctx, http.MethodGet, "/api/tasks/"+id+"/egress", nil)
-	case "artex_get_task_report":
+	case "purplespider_get_task_report":
 		var a struct {
 			TaskID string `json:"task_id"`
 		}
@@ -571,7 +571,7 @@ func (s *mcpServer) callTool(ctx context.Context, name string, rawArgs json.RawM
 			return "", err
 		}
 		return s.client.do(ctx, http.MethodGet, "/api/report?task="+url.QueryEscape(id), nil)
-	case "artex_list_finding_retests":
+	case "purplespider_list_finding_retests":
 		var a struct {
 			FindingID *string `json:"finding_id"`
 		}
@@ -586,12 +586,12 @@ func (s *mcpServer) callTool(ctx context.Context, name string, rawArgs json.RawM
 			return "", err
 		}
 		return s.client.doComplete(ctx, http.MethodGet, "/api/exploration/findings/"+id+"/retests", nil)
-	case "artex_list_active_retests":
+	case "purplespider_list_active_retests":
 		if err := decodeStrictObjectArgs(rawArgs, nil); err != nil {
 			return "", err
 		}
 		return s.client.doComplete(ctx, http.MethodGet, "/api/exploration/findings/retests/active", nil)
-	case "artex_start_finding_retest":
+	case "purplespider_start_finding_retest":
 		var a struct {
 			FindingID string `json:"finding_id"`
 			Notes     string `json:"notes"`
@@ -608,7 +608,7 @@ func (s *mcpServer) callTool(ctx context.Context, name string, rawArgs json.RawM
 			body["notes"] = notes
 		}
 		return s.client.do(ctx, http.MethodPost, "/api/exploration/findings/"+id+"/retests", body)
-	case "artex_set_finding_status":
+	case "purplespider_set_finding_status":
 		var a struct {
 			FindingID *string `json:"finding_id"`
 			Status    *string `json:"status"`
@@ -719,7 +719,7 @@ func (s *mcpServer) serve(ctx context.Context, in io.Reader, out io.Writer) erro
 }
 
 func main() {
-	client, err := newAPIClient(os.Getenv("ARTEX_URL"), os.Getenv("ARTEX_TOKEN"))
+	client, err := newAPIClient(os.Getenv("PURPLESPIDER_URL"), os.Getenv("PURPLESPIDER_TOKEN"))
 	if err != nil {
 		fmt.Fprintln(os.Stderr, serverName+":", err)
 		os.Exit(1)

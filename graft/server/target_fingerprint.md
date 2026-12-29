@@ -1,0 +1,39 @@
+# server/target_fingerprint.go
+
+- allowFingerprintExtraProbes · function · L38-L46 — func allowFingerprintExtraProbes(goal, desc string) bool
+- sameTargetScope · function · L48-L56 — func sameTargetScope(base, next *url.URL) bool
+- normalizedHostPort · function · L58-L73 — func normalizedHostPort(u *url.URL) string
+- TargetFingerprint · struct · L77-L91 — TargetFingerprint
+- fingerprintPolicyBlockError · struct · L95-L98 — fingerprintPolicyBlockError
+- Error · method · L100-L105 — func (e *fingerprintPolicyBlockError) Error() string
+- Unwrap · method · L107-L112 — func (e *fingerprintPolicyBlockError) Unwrap() []error
+- sandboxProbeSkipReason · function · L114-L123 — func sandboxProbeSkipReason(err error) string
+- probeSkipReasonFromErr · function · L125-L134 — func probeSkipReasonFromErr(err error) (string, bool)
+- fingerprintProbeURLVariants · function · L138-L161 — func fingerprintProbeURLVariants(originBase, path string) (string, []string)
+- runFingerprintExtraProbes · function · L163-L206 — func runFingerprintExtraProbes( reqCtx context.Context, client *http.Client, originBase string, sandboxPolicy *sandbox.EgressPolicy, gateURL func(context.Context, string, string, ...string) intercept.TargetResult, ) (map[string]int, map[string]bool, map[string]string)
+- formatFingerprintProbeDesc · function · L208-L221 — func formatFingerprintProbeDesc(probePaths map[string]int, probeSkipped map[string]string) string
+- firstGoalURL · function · L226-L240 — func firstGoalURL(text string) string
+- sameSiteHost · function · L244-L251 — func sameSiteHost(targetHost, linkHost string) bool
+- linkHost · function · L255-L257 — func linkHost(u *url.URL) string
+- canonicalLinkHref · function · L262-L277 — func canonicalLinkHref(body string) string
+- canonicalLinkToken · function · L292-L353 — func canonicalLinkToken(body string) string
+- visibleMarkup · function · L356-L376 — func visibleMarkup(body string) string
+- canonicalHref · function · L379-L393 — func canonicalHref(attrs []html.Attribute) string
+- inTemplate · function · L395-L402 — func inTemplate(n *html.Node) bool
+- scanFingerprintLinks · function · L409-L454 — func scanFingerprintLinks(body, rootHost, canonicalHost string) ([]string, string)
+- FingerprintTarget · method · L459-L673 — func (s *Server) FingerprintTarget(ctx context.Context, t *Task, goalURL string) (*TargetFingerprint, int64, error)
+- fingerprintTransport · method · L682-L746 — func (s *Server) fingerprintTransport(taskID string, policy *sandbox.EgressPolicy) *fingerprintProxyTransport
+- fingerprintProxyTransport · struct · L757-L759 — fingerprintProxyTransport
+- fingerprintUpstreamErrorKey · struct · L761-L761 — fingerprintUpstreamErrorKey
+- fingerprintUpstreamError · struct · L763-L767 — fingerprintUpstreamError
+- record · method · L769-L778 — func (s *fingerprintUpstreamError) record(err error)
+- recordTLSVerification · method · L780-L787 — func (s *fingerprintUpstreamError) recordTLSVerification(err error)
+- load · method · L789-L793 — func (s *fingerprintUpstreamError) load() (dialErr, verificationErr error)
+- RoundTrip · method · L795-L813 — func (t *fingerprintProxyTransport) RoundTrip(req *http.Request) (*http.Response, error)
+- fingerprintPinnedConn · struct · L815-L819 — fingerprintPinnedConn
+- Close · method · L821-L824 — func (c *fingerprintPinnedConn) Close() error
+- directFingerprintTransport · function · L826-L828 — func directFingerprintTransport(policy *sandbox.EgressPolicy) *http.Transport
+- fingerprintTransportVia · function · L834-L852 — func fingerprintTransportVia(policy *sandbox.EgressPolicy, open func(context.Context, string, string) (net.Conn, error)) *http.Transport
+- probeHeadThenGet · function · L854-L893 — func probeHeadThenGet(ctx context.Context, client *http.Client, target string, probesRemaining int) (int, string)
+- logFingerprintError · function · L897-L899 — func logFingerprintError(taskID, goalURL string, err error)
+- fingerprintTaskAsync · method · L901-L929 — func (s *Server) fingerprintTaskAsync(t *Task, seedText string)

@@ -1,0 +1,34 @@
+# guard/guard.go
+
+- AuditEntry · struct · L29-L35 — AuditEntry
+- Guard · struct · L38-L46 — Guard
+- New · function · L50-L50 — func New() *Guard
+- NewWithInterceptor · function · L53-L53 — func NewWithInterceptor(ic *intercept.Interceptor) *Guard
+- NewTargetOnly · function · L60-L65 — func NewTargetOnly(ic *intercept.Interceptor) *Guard
+- newGuard · function · L67-L74 — func newGuard(ic *intercept.Interceptor) *Guard
+- setGate · method · L78-L82 — func (g *Guard) setGate(ic *intercept.Interceptor)
+- Hooks · method · L85-L85 — func (g *Guard) Hooks() *hook.Registry
+- Advisor · type · L92-L92 — Advisor func(ctx context.Context, toolName string, input []byte) (message string, hold bool)
+- advisorKey · struct · L94-L94 — advisorKey
+- WithAdvisor · function · L98-L103 — func WithAdvisor(ctx context.Context, a Advisor) context.Context
+- preToolUse · method · L105-L147 — func (g *Guard) preToolUse(ctx context.Context, ev hook.Event) hook.Result
+- toolAuditCommand · function · L153-L183 — func toolAuditCommand(ev hook.Event) string
+- targetGate · interface · L187-L190 — targetGate
+- gateScope · method · L199-L202 — func (g *Guard) gateScope(ctx context.Context) (intercept.TargetScope, bool)
+- hasAmbiguousToolInput · function · L227-L235 — func hasAmbiguousToolInput(toolName string, input []byte) bool
+- hasAmbiguousTopLevelJSONKeys · function · L237-L271 — func hasAmbiguousTopLevelJSONKeys(raw []byte) bool
+- foldKey · function · L276-L289 — func foldKey(s string) string
+- applyIntercept · method · L291-L409 — func (g *Guard) applyIntercept(ctx context.Context, ev hook.Event, cmd string, decided *bool) hook.Result
+- actionRank · function · L412-L422 — func actionRank(action string) int
+- ruleDecision · struct · L426-L431 — ruleDecision
+- consider · method · L436-L447 — func (d *ruleDecision) consider(dec intercept.Decision, tool string, input []byte, ok bool)
+- requestTargets · method · L454-L469 — func (g *Guard) requestTargets(ctx context.Context, scope intercept.TargetScope, ev hook.Event, unpinned []intercept.TargetRequest, ask *intercept.Decision) (res intercept.TargetResult, merged bool)
+- TargetBlockMessage · function · L497-L514 — func TargetBlockMessage(res intercept.TargetResult) string
+- systemBlockMessage · function · L528-L531 — func systemBlockMessage(reason string) string
+- BlockMessage · function · L535-L535 — func BlockMessage(reason string) string
+- capBlockReason · function · L546-L555 — func capBlockReason(s string) string
+- postToolUse · method · L562-L581 — func (g *Guard) postToolUse(ctx context.Context, ev hook.Event) hook.Result
+- Attributions · method · L584-L590 — func (g *Guard) Attributions() map[string]int
+- block · method · L592-L595 — func (g *Guard) block(tool, reason, cmd string) hook.Result
+- record · method · L597-L604 — func (g *Guard) record(tool, action, reason, cmd string)
+- Audit · method · L607-L613 — func (g *Guard) Audit() []AuditEntry

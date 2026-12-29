@@ -1,0 +1,23 @@
+# server/platform_tools.go
+
+- platformTools · method · L21-L34 — func (s *Server) platformTools() []actool.CoreTool
+- parseFindingStatusToolInput · function · L47-L85 — func parseFindingStatusToolInput(in json.RawMessage) ([]int64, string, error)
+- parsePositiveFindingID · function · L87-L104 — func parsePositiveFindingID(raw json.RawMessage, field string) (int64, error)
+- toolSetFindingStatus · method · L106-L156 — func (s *Server) toolSetFindingStatus() actool.CoreTool
+- toolDeleteAssetsByHost · method · L162-L197 — func (s *Server) toolDeleteAssetsByHost() actool.CoreTool
+- toolCreateSkill · method · L201-L245 — func (s *Server) toolCreateSkill() actool.CoreTool
+- toolUpdateSkillFile · method · L247-L287 — func (s *Server) toolUpdateSkillFile() actool.CoreTool
+- customToolToolInput · struct · L291-L300 — customToolToolInput
+- customToolSchema · function · L302-L313 — func customToolSchema(keyDesc string) map[string]any
+- toDBTool · function · L315-L324 — func toDBTool(a customToolToolInput) *db.Tool
+- toolCreateCustomTool · method · L326-L354 — func (s *Server) toolCreateCustomTool() actool.CoreTool
+- toolUpdateCustomTool · method · L356-L381 — func (s *Server) toolUpdateCustomTool() actool.CoreTool
+- toolMCPStatus · method · L388-L399 — func (s *Server) toolMCPStatus() actool.CoreTool
+- formatMCPStatus · function · L401-L426 — func formatMCPStatus(servers []*db.MCPServer) string
+- coalesceStr · function · L428-L433 — func coalesceStr(p *string, fallback string) string
+- enabledWord · function · L435-L440 — func enabledWord(b bool) string
+- mcpToolInput · struct · L444-L454 — mcpToolInput
+- mcpSchema · function · L456-L473 — func mcpSchema(withID bool) map[string]any
+- toDB · method · L475-L488 — func (a mcpToolInput) toDB() *db.MCPServer
+- toolCreateMCP · method · L490-L509 — func (s *Server) toolCreateMCP() actool.CoreTool
+- toolUpdateMCP · method · L511-L528 — func (s *Server) toolUpdateMCP() actool.CoreTool

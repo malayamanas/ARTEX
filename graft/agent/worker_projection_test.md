@@ -1,0 +1,26 @@
+# agent/worker_projection_test.go
+
+- TestWorkerIntentProjectionFiltersUnrelatedHostsAndShrinksContext · function · L15-L135 — func TestWorkerIntentProjectionFiltersUnrelatedHostsAndShrinksContext(t *testing.T)
+- TestWorkerIntentProjectionFallbackWithoutHost · function · L137-L157 — func TestWorkerIntentProjectionFallbackWithoutHost(t *testing.T)
+- TestWorkerFullOverviewEnvToggle · function · L159-L168 — func TestWorkerFullOverviewEnvToggle(t *testing.T)
+- workerProjectionIntent · function · L171-L184 — func workerProjectionIntent(t *testing.T, ts *db.ExplorationStore) *db.Node
+- TestWorkerIntentProjectionKeepsOperatorBlock · function · L190-L238 — func TestWorkerIntentProjectionKeepsOperatorBlock(t *testing.T)
+- TestWorkerIntentProjectionKeepsTaskCredentials · function · L244-L275 — func TestWorkerIntentProjectionKeepsTaskCredentials(t *testing.T)
+- TestWorkerIntentProjectionIncludesAssetAnchoredFactsFrontierAndCapabilities · function · L277-L384 — func TestWorkerIntentProjectionIncludesAssetAnchoredFactsFrontierAndCapabilities(t *testing.T)
+- TestIntentAssetIDsAcceptsLegacyStringIDsAndDeduplicates · function · L386-L392 — func TestIntentAssetIDsAcceptsLegacyStringIDsAndDeduplicates(t *testing.T)
+- TestWorkerIntentProjectionPrioritizesIntentAssetFrontierCells · function · L394-L460 — func TestWorkerIntentProjectionPrioritizesIntentAssetFrontierCells(t *testing.T)
+- TestWorkerIntentProjectionPreservesStateBearingFactsUnderReconFlood · function · L462-L573 — func TestWorkerIntentProjectionPreservesStateBearingFactsUnderReconFlood(t *testing.T)
+- TestWorkerIntentProjectionReservesHalfSlotsForStateFactsAndBackfills · function · L575-L665 — func TestWorkerIntentProjectionReservesHalfSlotsForStateFactsAndBackfills(t *testing.T)
+- TestWorkerIntentProjectionPropagatesHostScopedDebriefs · function · L667-L826 — func TestWorkerIntentProjectionPropagatesHostScopedDebriefs(t *testing.T)
+- TestWorkerIntentProjectionFramesForgedDebriefMarkers · function · L828-L902 — func TestWorkerIntentProjectionFramesForgedDebriefMarkers(t *testing.T)
+- makeProjectionFactNode · function · L904-L919 — func makeProjectionFactNode(t *testing.T, id int64, priority int, state, origin string, payload map[string]any, anchors ...int64) *db.Node
+- makeProjectionIntentNode · function · L921-L939 — func makeProjectionIntentNode(t *testing.T, id int64, state string, summary string, assetIDs []int64, inherited bool) *db.Node
+- TestSelectWorkerProjectionFactsPreservesVerifiedStateUnderReconFlood · function · L943-L1115 — func TestSelectWorkerProjectionFactsPreservesVerifiedStateUnderReconFlood(t *testing.T)
+- TestProjectPriorHostDebriefsScopesRedactsAndCaps · function · L1117-L1208 — func TestProjectPriorHostDebriefsScopesRedactsAndCaps(t *testing.T)
+- TestRenderWorkerIntentProjectionFramesForgedDebriefMarkers · function · L1210-L1281 — func TestRenderWorkerIntentProjectionFramesForgedDebriefMarkers(t *testing.T)
+- TestHostMatchesBoundaryRejectsPartialIPv6Matches · function · L1283-L1370 — func TestHostMatchesBoundaryRejectsPartialIPv6Matches(t *testing.T)
+- TestHostMatchesBoundaryMatchesHostBeforeTrailingFullStop · function · L1372-L1400 — func TestHostMatchesBoundaryMatchesHostBeforeTrailingFullStop(t *testing.T)
+- TestHostMatchesBoundaryKeepsHostPunctuationControls · function · L1402-L1426 — func TestHostMatchesBoundaryKeepsHostPunctuationControls(t *testing.T)
+- TestIsStateBearingFactExcludesInferredAndFailureWordedFacts · function · L1428-L1468 — func TestIsStateBearingFactExcludesInferredAndFailureWordedFacts(t *testing.T)
+- TestSelectWorkerProjectionFactsReservesStateSlotsAgainstLineageAndCountsCapabilityOverflow · function · L1470-L1553 — func TestSelectWorkerProjectionFactsReservesStateSlotsAgainstLineageAndCountsCapabilityOverflow(t *testing.T)
+- TestWorkerIntentProjectionLoadsStateFactsBeyondNewest200 · function · L1555-L1732 — func TestWorkerIntentProjectionLoadsStateFactsBeyondNewest200(t *testing.T)

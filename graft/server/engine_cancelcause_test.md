@@ -1,0 +1,17 @@
+# server/engine_cancelcause_test.go
+
+- TestWaitBlocksUntilDetachedInflightEnds · function · L12-L44 — func TestWaitBlocksUntilDetachedInflightEnds(t *testing.T)
+- TestWaitCancelsRuntimeWithShutdown · function · L46-L64 — func TestWaitCancelsRuntimeWithShutdown(t *testing.T)
+- TestPauseCancelsWithNamedCause · function · L66-L75 — func TestPauseCancelsWithNamedCause(t *testing.T)
+- TestKillWorkCancelsOnlyThatWorkWithNamedCause · function · L77-L93 — func TestKillWorkCancelsOnlyThatWorkWithNamedCause(t *testing.T)
+- TestControlWorkCarriesUserActionCause · function · L95-L123 — func TestControlWorkCarriesUserActionCause(t *testing.T)
+- TestControlWorkReturnsSettlementError · function · L125-L138 — func TestControlWorkReturnsSettlementError(t *testing.T)
+- TestControlWorkWaitHonorsContextAndReleasesReservation · function · L140-L158 — func TestControlWorkWaitHonorsContextAndReleasesReservation(t *testing.T)
+- TestControlWorkRejectsConcurrentController · function · L160-L178 — func TestControlWorkRejectsConcurrentController(t *testing.T)
+- TestSettleDrainAndGoalMetCausesAreDistinct · function · L180-L195 — func TestSettleDrainAndGoalMetCausesAreDistinct(t *testing.T)
+- TestExecContextWhilePausedCarriesRaceGuardCause · function · L197-L207 — func TestExecContextWhilePausedCarriesRaceGuardCause(t *testing.T)
+- TestResumeYieldsFreshContext · function · L209-L220 — func TestResumeYieldsFreshContext(t *testing.T)
+- TestTaskPauseCauseSurvivesImmediateResume · function · L222-L237 — func TestTaskPauseCauseSurvivesImmediateResume(t *testing.T)
+- TestDeleteCancellationReturnsRunningIntentToFrontier · function · L239-L246 — func TestDeleteCancellationReturnsRunningIntentToFrontier(t *testing.T)
+- TestResumeDoesNotClearDeleteBarrier · function · L248-L257 — func TestResumeDoesNotClearDeleteBarrier(t *testing.T)
+- TestBootstrapAdmissionClearsQueuedPauseBarrier · function · L259-L271 — func TestBootstrapAdmissionClearsQueuedPauseBarrier(t *testing.T)

@@ -10,7 +10,7 @@ import (
 
 func TestJudgeConfigCurrentTracksJudgeSettingsAndProfile(t *testing.T) {
 	d := targetTestDB(t)
-	t.Setenv("ARTEX_SECRET_KEY", strings.Repeat("00", 32))
+	t.Setenv("PURPLESPIDER_SECRET_KEY", strings.Repeat("00", 32))
 	if err := d.InitSecrets(t.TempDir()); err != nil {
 		t.Fatal(err)
 	}

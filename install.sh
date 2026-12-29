@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ARTEX install script: 1) all-Docker  2) local build & run
+# PurpleSpider install script: 1) all-Docker  2) local build & run
 set -euo pipefail
 cd "$(cd "$(dirname "$0")" && pwd)"
 
@@ -28,18 +28,18 @@ set_env(){
 }
 
 # stamp_version records the commit the image or binary is built from. Without it
-# docker-compose.yml passes ARTEX_VERSION=dev and every local install reports the
+# docker-compose.yml passes PURPLESPIDER_VERSION=dev and every local install reports the
 # same meaningless version in the UI and the startup banner.
 stamp_version(){
   if ! command -v git >/dev/null 2>&1 || ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-    warn "not a git working copy: leaving ARTEX_VERSION in .env unchanged"
+    warn "not a git working copy: leaving PURPLESPIDER_VERSION in .env unchanged"
     return 0
   fi
   BUILD_VERSION="$(git describe --tags --always --dirty 2>/dev/null || git rev-parse --short HEAD)"
   BUILD_REVISION="$(git rev-parse HEAD 2>/dev/null || true)"
   if [ -f .env ]; then
-    set_env ARTEX_VERSION "$BUILD_VERSION"
-    [ -n "$BUILD_REVISION" ] && set_env ARTEX_REVISION "$BUILD_REVISION"
+    set_env PURPLESPIDER_VERSION "$BUILD_VERSION"
+    [ -n "$BUILD_REVISION" ] && set_env PURPLESPIDER_REVISION "$BUILD_REVISION"
   fi
   ok "Build identity: ${BUILD_VERSION}${BUILD_REVISION:+ (${BUILD_REVISION:0:12})}"
 }
@@ -54,7 +54,7 @@ normalize_env(){
   ok ".env converted from CRLF to LF"
 }
 
-# ensure_runner_token fills ARTEX_RUNNER_TOKEN in .env once. The panel and the
+# ensure_runner_token fills PURPLESPIDER_RUNNER_TOKEN in .env once. The panel and the
 # runner authenticate the internal execution API with it; an empty value makes
 # the panel fail closed, so the token is generated with the rest of the setup.
 # A token that nothing expands is replaced too: Compose hands over as written a
@@ -63,14 +63,14 @@ normalize_env(){
 # Compose expands it. Neither the old value nor the new one is printed.
 ensure_runner_token(){
   [ -f .env ] || return 0
-  if grep -Eq "^ARTEX_RUNNER_TOKEN=([^#]*[$][(]|'[^']*[$][{])" .env; then
-    set_env ARTEX_RUNNER_TOKEN "$(rand)"
-    warn "ARTEX_RUNNER_TOKEN in .env held an unexpanded command or variable: it was regenerated in .env. A runner deployed elsewhere needs the new value."
+  if grep -Eq "^PURPLESPIDER_RUNNER_TOKEN=([^#]*[$][(]|'[^']*[$][{])" .env; then
+    set_env PURPLESPIDER_RUNNER_TOKEN "$(rand)"
+    warn "PURPLESPIDER_RUNNER_TOKEN in .env held an unexpanded command or variable: it was regenerated in .env. A runner deployed elsewhere needs the new value."
     return 0
   fi
-  grep -q '^ARTEX_RUNNER_TOKEN=[^[:space:]]' .env && return 0
-  set_env ARTEX_RUNNER_TOKEN "$(rand)"
-  ok "ARTEX_RUNNER_TOKEN generated"
+  grep -q '^PURPLESPIDER_RUNNER_TOKEN=[^[:space:]]' .env && return 0
+  set_env PURPLESPIDER_RUNNER_TOKEN "$(rand)"
+  ok "PURPLESPIDER_RUNNER_TOKEN generated"
 }
 
 # json_str prints $1 as a JSON string literal: backslash, double quote and the
@@ -312,7 +312,7 @@ persist_docker_sock(){
   if [ "$DOCKER_SOCK_RESOLVED" = "$DOCKER_DEFAULT_SOCK" ]; then
     return 0
   fi
-  set_env ARTEX_DOCKER_SOCK "$DOCKER_SOCK_RESOLVED"
+  set_env PURPLESPIDER_DOCKER_SOCK "$DOCKER_SOCK_RESOLVED"
   ok "Docker API socket: $DOCKER_SOCK_RESOLVED"
 }
 
@@ -376,12 +376,12 @@ install_docker(){
   persist_docker_sock
   use_desktop_overlay_on_windows
   info "building the panel and the sandbox images from this checkout..."
-  "${COMPOSE_CMD[@]}" build artex artex-runner
-  "${COMPOSE_CMD[@]}" --profile build-only build artex-worker artex-egress-proxy
+  "${COMPOSE_CMD[@]}" build purplespider purplespider-runner
+  "${COMPOSE_CMD[@]}" --profile build-only build purplespider-worker purplespider-egress-proxy
   info "starting..."
   "${COMPOSE_CMD[@]}" up -d
   ok "started → http://localhost:8787"
-  info "view logs: ${COMPOSE_CMD[*]} logs -f artex"
+  info "view logs: ${COMPOSE_CMD[*]} logs -f purplespider"
 }
 
 # ── 2) Local build & run ──────────────────────────────
@@ -392,7 +392,7 @@ install_local(){
     die "a local build only runs on Linux (the agent isolation self-test needs it); on $DOCKER_HOST_OS choose 1) All-Docker, or run this script inside WSL2"
   fi
   if [ "$(id -u)" != "0" ]; then
-    warn "not running as root: ./artex will stop at start-up with 'agent isolation self-test failed'; rerun with sudo (see INSTALL.md, Troubleshooting)"
+    warn "not running as root: ./purplespider will stop at start-up with 'agent isolation self-test failed'; rerun with sudo (see INSTALL.md, Troubleshooting)"
   fi
   echo "Database setup:"
   echo "  1) Connect to an existing PostgreSQL"
@@ -405,22 +405,22 @@ install_local(){
       port="$(ask 'Host port for PostgreSQL (pick another if 5432 is taken)' 5432)"
       check_port "$port"
       local pg_id
-      pg_id="$(docker create --name artex-pg -p "127.0.0.1:${port}:5432" \
-        -e POSTGRES_USER=artex -e POSTGRES_PASSWORD="$pw" -e POSTGRES_DB=artex \
-        -v artex-pg:/var/lib/postgresql/data postgres:16-alpine)" \
-        || die "could not create PostgreSQL; if an artex-pg container already exists, remove it or reuse it via option 1"
+      pg_id="$(docker create --name purplespider-pg -p "127.0.0.1:${port}:5432" \
+        -e POSTGRES_USER=purplespider -e POSTGRES_PASSWORD="$pw" -e POSTGRES_DB=purplespider \
+        -v purplespider-pg:/var/lib/postgresql/data postgres:16-alpine)" \
+        || die "could not create PostgreSQL; if an purplespider-pg container already exists, remove it or reuse it via option 1"
       if ! docker start "$pg_id" >/dev/null; then
         # Remove by ID: only the container this run created, which would block the rerun.
         docker rm "$pg_id" >/dev/null
         die "could not start PostgreSQL; if port ${port} is in use, rerun and pick another"
       fi
-      DB_HOST=127.0.0.1 DB_PORT="$port" DB_USER=artex DB_PASS="$pw" DB_NAME=artex DB_SSL=disable ;;
+      DB_HOST=127.0.0.1 DB_PORT="$port" DB_USER=purplespider DB_PASS="$pw" DB_NAME=purplespider DB_SSL=disable ;;
     *)
       DB_HOST="$(ask 'Database host' 127.0.0.1)"
       DB_PORT="$(ask 'Port' 5432)"
-      DB_USER="$(ask 'User' artex)"
+      DB_USER="$(ask 'User' purplespider)"
       DB_PASS="$(ask 'Password' '')"
-      DB_NAME="$(ask 'Database name' artex)"
+      DB_NAME="$(ask 'Database name' purplespider)"
       DB_SSL="$(ask 'sslmode (disable/require)' disable)" ;;
   esac
 
@@ -455,19 +455,19 @@ JSON
     ( cd web && npm ci --ignore-scripts && npm run build:static )
     rm -rf server/webui/dist && mkdir -p server/webui && cp -r web/out server/webui/dist
     info "compiling embedded single binary..."
-    CGO_ENABLED=0 go build -tags embedui -trimpath -ldflags "${LDFLAGS}" -o artex ./cmd/artex
+    CGO_ENABLED=0 go build -tags embedui -trimpath -ldflags "${LDFLAGS}" -o purplespider ./cmd/artex
   else
     warn "npm not detected: building a backend WITHOUT the embedded frontend (run npm run dev separately for the frontend)"
-    CGO_ENABLED=0 go build -ldflags "${LDFLAGS}" -o artex ./cmd/artex
+    CGO_ENABLED=0 go build -ldflags "${LDFLAGS}" -o purplespider ./cmd/artex
   fi
-  ok "build complete → ./artex"
+  ok "build complete → ./purplespider"
 
   info "starting... (Ctrl-C to exit)"
-  ./artex
+  ./purplespider
 }
 
 echo "=============================="
-echo "  ARTEX Install"
+echo "  PurpleSpider Install"
 echo "  1) All-Docker install"
 echo "  2) Run locally (go build)"
 echo "=============================="

@@ -478,7 +478,7 @@ func TestCleanRoomReplayWaitsForAPlaceOnlyUntilTheStop(t *testing.T) {
 
 func TestCleanRoomReplayIsOffWithTheSwitch(t *testing.T) {
 	fx := newReplayFixture(t)
-	t.Setenv("ARTEX_CLEAN_ROOM_RETEST", "")
+	t.Setenv("PURPLESPIDER_CLEAN_ROOM_RETEST", "")
 	if msg, isErr := updateReport(t, fx.s, fx.f.NodeID, replayQuotes); isErr || !strings.Contains(msg, "verification: verified (POE L3)") {
 		t.Fatalf("report: %q", msg)
 	}

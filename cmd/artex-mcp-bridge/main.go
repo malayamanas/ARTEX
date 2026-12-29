@@ -21,7 +21,7 @@ import (
 	actool "github.com/Autumn-27/norma/tool"
 )
 
-var socket = "/tmp/artex-mcp.sock"
+var socket = "/tmp/purplespider-mcp.sock"
 
 // clientGrace lets the server's reply arrive after it enforces TimeoutMS itself;
 // the runner's exec timeout is TimeoutMS plus 10s.
@@ -173,7 +173,7 @@ func bridgeHandler(name string, descriptors []sandbox.MCPTool, lookup map[string
 				out.Error = "unknown MCP tool"
 				break
 			}
-			result, err := t.Call(callCtx, req.Input, &actool.ToolContext{WorkingDir: "/workspace", OutputDir: "/workspace/.artex-mcp-output", MaxOutputChars: 30000})
+			result, err := t.Call(callCtx, req.Input, &actool.ToolContext{WorkingDir: "/workspace", OutputDir: "/workspace/.purplespider-mcp-output", MaxOutputChars: 30000})
 			result.Extra = nil
 			// Norma returns transport errors as tool results. Probe the connection
 			// before deciding whether to reset; ordinary MCP isError results must

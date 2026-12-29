@@ -133,7 +133,7 @@ func joinBaseRouteURL(baseURL, routePath string) string {
 }
 
 // sourceSinkRiskArea maps a canonical sourceintel sink kind to its canonical
-// ARTEX coverage risk area.
+// PurpleSpider coverage risk area.
 func sourceSinkRiskArea(kind string) string {
 	switch sourceintel.NormalizeSinkKind(kind) {
 	case sourceintel.SinkSQLi, sourceintel.SinkRCE, sourceintel.SinkSSTI,
@@ -509,20 +509,20 @@ func (t *ToolSet) ingestSourceSurface() actool.CoreTool {
 	const name = "ingest_source_surface"
 	return actool.Build(actool.Spec{
 		Name: name,
-		Description: "Ingest a grey-box web application source surface (schema artex.source_surface.v1) for an in-scope target_host.\n" +
-			"Provide target_host (hostname or http(s) base URL already in the task's declared scope; out-of-scope hosts are refused fail-closed and scope is never expanded) and exactly one source input: surface_json (inline artex.source_surface.v1 JSON, preferred from sandboxed workers), path (workspace-relative JSON file), or source_dir (workspace-relative source directory when directly accessible).\n" +
-			"Records a framed source_surface fact summarizing discovered routes, auth-unprotected routes, and bounded secret-redacted file:line sinks, and seeds coverage_frontier cells mapped to canonical ARTEX risk areas (respecting MaxFrontierCellsPerTask and preserving existing completed outcomes).\n" +
+		Description: "Ingest a grey-box web application source surface (schema purplespider.source_surface.v1) for an in-scope target_host.\n" +
+			"Provide target_host (hostname or http(s) base URL already in the task's declared scope; out-of-scope hosts are refused fail-closed and scope is never expanded) and exactly one source input: surface_json (inline purplespider.source_surface.v1 JSON, preferred from sandboxed workers), path (workspace-relative JSON file), or source_dir (workspace-relative source directory when directly accessible).\n" +
+			"Records a framed source_surface fact summarizing discovered routes, auth-unprotected routes, and bounded secret-redacted file:line sinks, and seeds coverage_frontier cells mapped to canonical PurpleSpider risk areas (respecting MaxFrontierCellsPerTask and preserving existing completed outcomes).\n" +
 			"Idempotent per (target_host, base_url, surface_hash, actor): re-ingesting an identical fully seeded surface short-circuits cleanly with already_ingested=true.\n" +
 			"Returns: {target_host, base_url, repo_name, surface_hash, already_ingested, languages, routes_total, routes_unprotected, sinks_total, sinks_by_kind, frontier_candidates, frontier_cells_added, ledger_entries_added, frontier_capped, frontier_omitted, frontier_skipped, coverage_mode, facts_written, facts_existing, fact_errors}",
 		Schema: obj(map[string]any{
 			"target_host": str("hostname or http(s) base URL of the running web target (must already be in declared task scope)"),
 			"surface_json": map[string]any{
 				"type":        "string",
-				"description": "inline artex.source_surface.v1 JSON document (primary portable input from worker sandbox)",
+				"description": "inline purplespider.source_surface.v1 JSON document (primary portable input from worker sandbox)",
 			},
 			"path": map[string]any{
 				"type":        "string",
-				"description": "optional path to an artex.source_surface.v1 JSON file relative to your working directory",
+				"description": "optional path to an purplespider.source_surface.v1 JSON file relative to your working directory",
 			},
 			"source_dir": map[string]any{
 				"type":        "string",

@@ -1,0 +1,31 @@
+# traffic/rewrite/engine.go
+
+- Request · struct · L17-L22 — Request
+- Response · struct · L25-L29 — Response
+- Input · struct · L34-L46 — Input
+- Result · struct · L52-L63 — Result
+- state · struct · L75-L78 — state
+- run · struct · L80-L91 — run
+- Apply · method · L96-L131 — func (s *Set) Apply(phase Phase, in Input) Result
+- applyRule · method · L133-L188 — func (x *run) applyRule(r *compiledRule, upgrade bool)
+- skip · method · L190-L192 — func (x *run) skip(r *compiledRule, reason string)
+- fail · method · L194-L197 — func (x *run) fail(r *compiledRule, action, field, class string)
+- emit · method · L199-L206 — func (x *run) emit(r *compiledRule, l TraceLine)
+- header · method · L209-L214 — func (x *run) header(st *state) *http.Header
+- body · method · L216-L221 — func (x *run) body(st *state) *[]byte
+- hash · method · L223-L228 — func (x *run) hash(b []byte, secret bool) string
+- ineligible · method · L230-L246 — func (x *run) ineligible(r *compiledRule) string
+- bodyIneligible · method · L248-L263 — func (x *run) bodyIneligible(h http.Header, body []byte) string
+- nulInHead · function · L265-L267 — func nulInHead(_ string, body []byte) bool
+- matchHead · method · L270-L294 — func (r *compiledRule) matchHead(st *state) bool
+- matchHeaders · function · L296-L307 — func matchHeaders(ms []headerMatcher, h http.Header) bool
+- spellings · function · L312-L321 — func spellings(h http.Header, name string) []string
+- matchBody · method · L323-L325 — func (r *compiledRule) matchBody(st *state) bool
+- writesConnectionHeader · method · L329-L334 — func (r *compiledRule) writesConnectionHeader(h http.Header) bool
+- field · method · L336-L349 — func (a *compiledAction) field() string
+- work · struct · L353-L361 — work
+- exec · method · L365-L460 — func (w *work) exec(a *compiledAction) string
+- header · method · L463-L474 — func (w *work) header() http.Header
+- isTainted · method · L476-L478 — func (w *work) isTainted(field string) bool
+- note · method · L483-L502 — func (w *work) note(a *compiledAction, before []byte, hadBefore bool, after []byte, hasAfter bool, readFields ...string)
+- expandReplace · function · L506-L525 — func expandReplace(re *regexp.Regexp, src []byte, template string) ([]byte, bool)

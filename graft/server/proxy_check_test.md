@@ -1,0 +1,21 @@
+# server/proxy_check_test.go
+
+- testTLS · function · L29-L35 — func testTLS(t *testing.T) (*tls.Config, *x509.CertPool)
+- trustTestTLS · function · L38-L42 — func trustTestTLS(t *testing.T, pool *x509.CertPool)
+- echoReply · struct · L46-L49 — echoReply
+- ipReply · function · L51-L53 — func ipReply(body string) echoReply
+- serveEcho · function · L58-L79 — func serveEcho(c net.Conn, br *bufio.Reader, cfg *tls.Config, reply echoReply, record func(string))
+- fakeSOCKS5 · struct · L84-L91 — fakeSOCKS5
+- seen · method · L93-L97 — func (f *fakeSOCKS5) seen() (offered [][]byte, targets, paths []string)
+- newFakeSOCKS5 · function · L99-L117 — func newFakeSOCKS5(t *testing.T, method byte, user, pass string, echoTLS *tls.Config, reply echoReply) *fakeSOCKS5
+- serve · method · L119-L184 — func (f *fakeSOCKS5) serve(c net.Conn, method byte, user, pass string, echoTLS *tls.Config, reply echoReply)
+- fakeHTTPProxy · struct · L190-L196 — fakeHTTPProxy
+- seen · method · L198-L202 — func (f *fakeHTTPProxy) seen() (lines, auth []string)
+- newFakeHTTPProxy · function · L204-L257 — func newFakeHTTPProxy(t *testing.T, proxyTLS, echoTLS *tls.Config, connectStatus int, reply echoReply) *fakeHTTPProxy
+- replyListener · function · L261-L292 — func replyListener(t *testing.T, reply []byte) string
+- mustURL · function · L294-L301 — func mustURL(t *testing.T, raw string) *url.URL
+- probe · function · L303-L318 — func probe(t *testing.T, proxy, echo string, timeout time.Duration) proxyCheckResult
+- TestProxyCheckReachability · function · L320-L378 — func TestProxyCheckReachability(t *testing.T)
+- TestProxyCheckTimeout · function · L380-L391 — func TestProxyCheckTimeout(t *testing.T)
+- TestProxyCheckEcho · function · L393-L476 — func TestProxyCheckEcho(t *testing.T)
+- TestValidateProxyCheckURL · function · L478-L501 — func TestValidateProxyCheckURL(t *testing.T)

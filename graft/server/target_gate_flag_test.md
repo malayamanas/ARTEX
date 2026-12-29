@@ -1,0 +1,26 @@
+# server/target_gate_flag_test.go
+
+- gateServer · struct · L27-L31 — gateServer
+- newGateServer · function · L33-L36 — func newGateServer(t *testing.T) *gateServer
+- newGateServerWithProxy · function · L38-L54 — func newGateServerWithProxy(t *testing.T, proxyAddr string) *gateServer
+- do · method · L57-L66 — func (g *gateServer) do(t *testing.T, method, path, body string) (int, map[string]any)
+- newTask · method · L70-L82 — func (g *gateServer) newTask(t *testing.T, opts db.TaskCreateOptions) *Task
+- cleanupTask · method · L84-L93 — func (g *gateServer) cleanupTask(t *testing.T, id string)
+- taskRef · function · L95-L102 — func taskRef(t *testing.T, task *Task) db.TargetScopeRef
+- openTargetRow · function · L105-L116 — func openTargetRow(t *testing.T, pg *db.DB, scope db.TargetScopeRef, host string, ips ...string) int64
+- TestTargetGateLiveSwitch · function · L120-L155 — func TestTargetGateLiveSwitch(t *testing.T)
+- TestTargetGateChangeActivity · function · L157-L177 — func TestTargetGateChangeActivity(t *testing.T)
+- TestTaskTargetGateSwitchOffClosesOpenRequests · function · L179-L222 — func TestTaskTargetGateSwitchOffClosesOpenRequests(t *testing.T)
+- TestCreateTaskAcceptsTargetGate · function · L228-L257 — func TestCreateTaskAcceptsTargetGate(t *testing.T)
+- ruleLines · function · L260-L272 — func ruleLines(t *testing.T, as *db.AssetStore, taskID string) []string
+- checkSpawnedChild · method · L276-L295 — func (g *gateServer) checkSpawnedChild(t *testing.T, childID string, gate bool, rules []string)
+- TestSpawnedTaskInheritsGateFromCaller · function · L301-L376 — func TestSpawnedTaskInheritsGateFromCaller(t *testing.T)
+- toolCallProvider · struct · L380-L383 — toolCallProvider
+- Stream · method · L385-L401 — func (p *toolCallProvider) Stream(context.Context, llm.CompletionRequest) iter.Seq2[llm.StreamEvent, error]
+- Complete · method · L403-L405 — func (p *toolCallProvider) Complete(ctx context.Context, req llm.CompletionRequest) (llm.Message, string, llm.Usage, error)
+- TestSpawnTaskSeesCallerScopeThroughHarness · function · L411-L441 — func TestSpawnTaskSeesCallerScopeThroughHarness(t *testing.T)
+- TestTriggeredConversationInheritsGate · function · L447-L515 — func TestTriggeredConversationInheritsGate(t *testing.T)
+- TestConversationTargetGateOverHTTP · function · L519-L573 — func TestConversationTargetGateOverHTTP(t *testing.T)
+- TestInterceptDecideRecordsApproverOverHTTP · function · L579-L641 — func TestInterceptDecideRecordsApproverOverHTTP(t *testing.T)
+- TestTargetPinRoutes · function · L644-L723 — func TestTargetPinRoutes(t *testing.T)
+- TestClaimLostEndsGateWait · function · L728-L839 — func TestClaimLostEndsGateWait(t *testing.T)

@@ -518,7 +518,7 @@ func TestDoDNSWithResolverDeadDB(t *testing.T) {
 func TestDoDNSQueryError(t *testing.T) {
 	e := testResolver(t)
 	e.as = deadAssetStore(t)
-	e.doDNS("this-domain-does-not-exist-artex-test.example")
+	e.doDNS("this-domain-does-not-exist-purplespider-test.example")
 }
 
 func TestDoDNSCNAME(t *testing.T) {

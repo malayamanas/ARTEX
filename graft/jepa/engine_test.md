@@ -1,0 +1,24 @@
+# jepa/engine_test.go
+
+- TestSignalNeedsAConfidentWrongPrediction · function · L27-L65 — func TestSignalNeedsAConfidentWrongPrediction(t *testing.T)
+- TestRepeatedSurprisesAreDeduplicated · function · L69-L100 — func TestRepeatedSurprisesAreDeduplicated(t *testing.T)
+- TestEndlessNoveltyHitsTheCaps · function · L105-L142 — func TestEndlessNoveltyHitsTheCaps(t *testing.T)
+- TestNoiseRaisesNoSignal · function · L147-L188 — func TestNoiseRaisesNoSignal(t *testing.T)
+- TestUntrainedModelAndUnknownAssetRaiseNothing · function · L192-L215 — func TestUntrainedModelAndUnknownAssetRaiseNothing(t *testing.T)
+- TestActorsAreScopedAndOpaque · function · L219-L255 — func TestActorsAreScopedAndOpaque(t *testing.T)
+- TestObserveNeverWaits · function · L259-L281 — func TestObserveNeverWaits(t *testing.T)
+- TestObserveReadsInOrderAndCloseSaves · function · L283-L303 — func TestObserveReadsInOrderAndCloseSaves(t *testing.T)
+- TestTasksAreBounded · function · L307-L325 — func TestTasksAreBounded(t *testing.T)
+- TestUntrainedModelActsOnNothingInActiveMode · function · L330-L350 — func TestUntrainedModelActsOnNothingInActiveMode(t *testing.T)
+- TestCountsOfAFailedSaveAreStoredOnce · function · L355-L391 — func TestCountsOfAFailedSaveAreStoredOnce(t *testing.T)
+- TestFailedSaveIsTriedAgainAfterAPause · function · L396-L444 — func TestFailedSaveIsTriedAgainAfterAPause(t *testing.T)
+- testCall · function · L446-L451 — func testCall(template string) Call
+- TestAdviseHoldsAConfidentUselessCallOnce · function · L455-L486 — func TestAdviseHoldsAConfidentUselessCallOnce(t *testing.T)
+- TestAdviseConcurrentIdenticalCallsHoldOnce · function · L490-L562 — func TestAdviseConcurrentIdenticalCallsHoldOnce(t *testing.T)
+- res · struct · L512-L515 — res
+- TestAdviseHoldsABoundedNumberOfCallsOfATask · function · L566-L585 — func TestAdviseHoldsABoundedNumberOfCallsOfATask(t *testing.T)
+- TestAdviseNeedsAnAsset · function · L589-L598 — func TestAdviseNeedsAnAsset(t *testing.T)
+- TestAdviseStaysSilentOutsideActiveMode · function · L601-L616 — func TestAdviseStaysSilentOutsideActiveMode(t *testing.T)
+- TestStatusNeverHoldsTheToken · function · L618-L637 — func TestStatusNeverHoldsTheToken(t *testing.T)
+- TestNewRouteNoiseIsFilteredAndCounted · function · L641-L691 — func TestNewRouteNoiseIsFilteredAndCounted(t *testing.T)
+- TestStatusExposesSuppressedReasonBreakdown · function · L695-L715 — func TestStatusExposesSuppressedReasonBreakdown(t *testing.T)

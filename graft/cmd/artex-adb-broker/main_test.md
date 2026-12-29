@@ -1,0 +1,27 @@
+# cmd/artex-adb-broker/main_test.go
+
+- testADBServer · struct · L18-L29 — testADBServer
+- startTestADBServer · function · L31-L49 — func startTestADBServer(t *testing.T) *testADBServer
+- record · method · L51-L55 — func (s *testADBServer) record(req string)
+- snapshot · method · L57-L61 — func (s *testADBServer) snapshot() []string
+- trailingSnapshot · method · L63-L67 — func (s *testADBServer) trailingSnapshot() []byte
+- captureTrailing · method · L69-L77 — func (s *testADBServer) captureTrailing(c net.Conn)
+- serveConn · method · L79-L131 — func (s *testADBServer) serveConn(c net.Conn)
+- serveNext · method · L133-L153 — func (s *testADBServer) serveNext(c net.Conn)
+- testSocksProxy · struct · L155-L160 — testSocksProxy
+- targetSnapshot · method · L162-L166 — func (p *testSocksProxy) targetSnapshot() []string
+- startTestSocks · function · L168-L186 — func startTestSocks(t *testing.T) *testSocksProxy
+- handle · method · L188-L253 — func (p *testSocksProxy) handle(c net.Conn)
+- startTestBroker · function · L255-L274 — func startTestBroker(t *testing.T) (adb *testADBServer, socks *testSocksProxy, addr string, b *broker)
+- dialBroker · function · L276-L284 — func dialBroker(t *testing.T, addr string) net.Conn
+- brokerSend · function · L286-L291 — func brokerSend(t *testing.T, c net.Conn, req string)
+- brokerReadStatus · function · L293-L300 — func brokerReadStatus(t *testing.T, c net.Conn) string
+- brokerReadFail · function · L302-L309 — func brokerReadFail(t *testing.T, c net.Conn) string
+- TestBrokerRejectsDangerousHostAndDeviceCommands · function · L311-L364 — func TestBrokerRejectsDangerousHostAndDeviceCommands(t *testing.T)
+- TestBrokerFiltersDevicesAndAllowsShell · function · L366-L399 — func TestBrokerFiltersDevicesAndAllowsShell(t *testing.T)
+- TestBrokerLocalForwardThroughSOCKS5 · function · L401-L487 — func TestBrokerLocalForwardThroughSOCKS5(t *testing.T)
+- TestBrokerTopLevelForwardNorebindAndWrongSerial · function · L489-L630 — func TestBrokerTopLevelForwardNorebindAndWrongSerial(t *testing.T)
+- TestBrokerStopsOnUpstreamTransportFail · function · L632-L662 — func TestBrokerStopsOnUpstreamTransportFail(t *testing.T)
+- TestBrokerSingleShotDoesNotForwardTrailingBytes · function · L664-L688 — func TestBrokerSingleShotDoesNotForwardTrailingBytes(t *testing.T)
+- TestBrokerDeniesReverseService · function · L690-L708 — func TestBrokerDeniesReverseService(t *testing.T)
+- TestBrokerWaitForDevicePinsSerialAndBlocksPipelining · function · L710-L792 — func TestBrokerWaitForDevicePinsSerialAndBlocksPipelining(t *testing.T)

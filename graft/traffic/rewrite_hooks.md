@@ -1,0 +1,26 @@
+# traffic/rewrite_hooks.go
+
+- TamperHooksEnabledFromEnv · function · L34-L41 — func TamperHooksEnabledFromEnv() bool
+- HookDef · struct · L44-L55 — HookDef
+- compiledHook · struct · L57-L66 — compiledHook
+- hookErrorTable · struct · L68-L71 — hookErrorTable
+- record · method · L73-L87 — func (t *hookErrorTable) record(id int64, class string)
+- get · method · L89-L100 — func (t *hookErrorTable) get(id int64) *rewrite.LastError
+- HookSet · struct · L103-L113 — HookSet
+- ValidateHookDef · function · L116-L119 — func ValidateHookDef(def HookDef) error
+- compileHookDef · function · L121-L155 — func compileHookDef(def HookDef) (*compiledHook, error)
+- CompileHooks · function · L159-L192 — func CompileHooks(defs []HookDef, traceKey []byte) (*HookSet, map[int64]string)
+- Len · method · L195-L203 — func (s *HookSet) Len(phase rewrite.Phase) int
+- LastError · method · L206-L211 — func (s *HookSet) LastError(id int64) *rewrite.LastError
+- DryRunHook · function · L215-L234 — func DryRunHook(def HookDef, in rewrite.Input, traceKey []byte) (rewrite.Result, error)
+- Apply · method · L238-L308 — func (s *HookSet) Apply(phase rewrite.Phase, in rewrite.Input, tainted map[string]bool) rewrite.Result
+- hookBodyIneligible · function · L310-L337 — func hookBodyIneligible(phase rewrite.Phase, in rewrite.Input, req rewrite.Request, resp rewrite.Response) string
+- runOne · method · L339-L374 — func (s *HookSet) runOne(h *compiledHook, phase rewrite.Phase, req rewrite.Request, resp rewrite.Response, tainted map[string]bool, timeout time.Duration) (rewrite.Request, rewrite.Response, []rewrite.TraceLine, string)
+- commitRequest · method · L376-L440 — func (s *HookSet) commitRequest(h *compiledHook, origReq rewrite.Request, origResp rewrite.Response, vmReq *hookvm.Request, tainted map[string]bool) (rewrite.Request, rewrite.Response, []rewrite.TraceLine, string)
+- commitResponse · method · L442-L482 — func (s *HookSet) commitResponse(h *compiledHook, origReq rewrite.Request, origResp rewrite.Response, vmResp *hookvm.Response, tainted map[string]bool) (rewrite.Request, rewrite.Response, []rewrite.TraceLine, string)
+- diffAndValidateHeaders · method · L484-L532 — func (s *HookSet) diffAndValidateHeaders(h *compiledHook, phase rewrite.Phase, orig http.Header, mutated map[string][]string, dst http.Header, tainted map[string]bool, firstLine bool) ([]rewrite.TraceLine, string)
+- makeAppliedLine · method · L534-L557 — func (s *HookSet) makeAppliedLine(h *compiledHook, phase rewrite.Phase, includeSnap bool, field string, before, after []byte, masked bool) rewrite.TraceLine
+- hookTraceSkip · function · L559-L570 — func hookTraceSkip(h *compiledHook, phase rewrite.Phase, reason string) rewrite.TraceLine
+- hookTraceError · function · L572-L583 — func hookTraceError(h *compiledHook, phase rewrite.Phase, class string) rewrite.TraceLine
+- classifyHookErr · function · L585-L603 — func classifyHookErr(err error) string
+- cloneHeaderMap · function · L605-L611 — func cloneHeaderMap(h http.Header) map[string][]string

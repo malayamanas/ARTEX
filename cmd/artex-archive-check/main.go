@@ -30,12 +30,12 @@ func check() error {
 	if s == nil {
 		return fmt.Errorf("S3 archive storage is not configured")
 	}
-	dir, err := os.MkdirTemp("", "artex-archive-check-")
+	dir, err := os.MkdirTemp("", "purplespider-archive-check-")
 	if err != nil {
 		return err
 	}
 	defer os.RemoveAll(dir)
-	data := []byte("ARTEX object storage connectivity check " + time.Now().UTC().Format(time.RFC3339Nano))
+	data := []byte("PurpleSpider object storage connectivity check " + time.Now().UTC().Format(time.RFC3339Nano))
 	h := sha256.Sum256(data)
 	checksum := hex.EncodeToString(h[:])
 	uri := s.URI(0, time.Now().UnixNano(), checksum)

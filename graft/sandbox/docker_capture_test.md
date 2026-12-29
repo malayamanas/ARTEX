@@ -1,0 +1,25 @@
+# sandbox/docker_capture_test.go
+
+- captureDocker · struct · L29-L39 — captureDocker
+- captureWorker · struct · L41-L45 — captureWorker
+- ServeHTTP · method · L47-L103 — func (f *captureDocker) ServeHTTP(w http.ResponseWriter, r *http.Request)
+- snapshot · method · L105-L109 — func (f *captureDocker) snapshot() ([][]string, []captureWorker, []string)
+- networkConnects · method · L111-L115 — func (f *captureDocker) networkConnects() []string
+- envValue · function · L118-L125 — func envValue(env []string, name string) string
+- newCaptureBackend · function · L127-L142 — func newCaptureBackend(t *testing.T, f http.Handler, upstream string) (*DockerBackend, string)
+- hasEnv · function · L144-L146 — func hasEnv(env []string, prefix string) bool
+- TestDockerCaptureChainsProxyAndMountsCA · function · L152-L216 — func TestDockerCaptureChainsProxyAndMountsCA(t *testing.T)
+- TestDockerCaptureWithoutUpstreamUnchanged · function · L220-L239 — func TestDockerCaptureWithoutUpstreamUnchanged(t *testing.T)
+- TestDockerCaptureReplacesWorkerWithoutMount · function · L242-L254 — func TestDockerCaptureReplacesWorkerWithoutMount(t *testing.T)
+- TestCaptureExecEnv · function · L256-L314 — func TestCaptureExecEnv(t *testing.T)
+- mapsEqual · function · L315-L325 — func mapsEqual(a, b map[string]string) bool
+- testCert · function · L327-L345 — func testCert(t *testing.T, isCA bool) (certPEM, keyPEM string)
+- TestValidateCaptureAcceptsOnlyCACertificates · function · L347-L370 — func TestValidateCaptureAcceptsOnlyCACertificates(t *testing.T)
+- TestWriteCaptureCA · function · L372-L426 — func TestWriteCaptureCA(t *testing.T)
+- TestWriteCaptureFileReportsErrorAndCleansUp · function · L429-L445 — func TestWriteCaptureFileReportsErrorAndCleansUp(t *testing.T)
+- TestWriteCaptureFileRepairsMode · function · L449-L479 — func TestWriteCaptureFileRepairsMode(t *testing.T)
+- hasEntry · function · L481-L488 — func hasEntry(entries []os.DirEntry, name string) bool
+- entryNames · function · L490-L496 — func entryNames(entries []os.DirEntry) []string
+- TestDockerCaptureTokenChangeRecreatesProxy · function · L500-L516 — func TestDockerCaptureTokenChangeRecreatesProxy(t *testing.T)
+- TestDockerCaptureRefusesOpenOrUnlistedCaptureNet · function · L521-L537 — func TestDockerCaptureRefusesOpenOrUnlistedCaptureNet(t *testing.T)
+- TestValidateCaptureToken · function · L539-L559 — func TestValidateCaptureToken(t *testing.T)

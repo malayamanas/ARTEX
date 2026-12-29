@@ -86,14 +86,14 @@ func TestNewAPIClientValidation(t *testing.T) {
 }
 
 func TestAPIClientRefusesRedirectsAndRedactsToken(t *testing.T) {
-	const secret = "artex-jwt-super-secret-value"
+	const secret = "purplespider-jwt-super-secret-value"
 	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case "/api/redirect":
 			http.Redirect(w, r, "http://evil.invalid/steal", http.StatusFound)
 		case "/api/fail":
 			w.WriteHeader(http.StatusInternalServerError)
-			_, _ = w.Write([]byte("echoed " + secret + " postgres://u:pw@db/artex"))
+			_, _ = w.Write([]byte("echoed " + secret + " postgres://u:pw@db/purplespider"))
 		}
 	}))
 	defer ts.Close()
@@ -194,30 +194,30 @@ func TestMCPStdioServeFullProtocolAndTools(t *testing.T) {
 		`{"jsonrpc":"2.0","method":"notifications/initialized"}`,
 		`{"jsonrpc":"2.0","id":2,"method":"ping"}`,
 		`{"jsonrpc":"2.0","id":3,"method":"tools/list"}`,
-		`{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"artex_health","arguments":{}}}`,
-		`{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"artex_list_companies","arguments":{}}}`,
-		`{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"artex_list_tasks","arguments":{}}}`,
-		`{"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"artex_list_tasks","arguments":{"company_id":null}}}`,
-		`{"jsonrpc":"2.0","id":8,"method":"tools/call","params":{"name":"artex_list_tasks","arguments":{"company_id":"1"}}}`,
-		`{"jsonrpc":"2.0","id":9,"method":"tools/call","params":{"name":"artex_list_tasks","arguments":{"company_id":""}}}`,
-		`{"jsonrpc":"2.0","id":10,"method":"tools/call","params":{"name":"artex_list_tasks","arguments":{"company_id":"   "}}}`,
-		`{"jsonrpc":"2.0","id":11,"method":"tools/call","params":{"name":"artex_list_tasks","arguments":{"company_id":"1&admin=true"}}}`,
-		`{"jsonrpc":"2.0","id":12,"method":"tools/call","params":{"name":"artex_create_task","arguments":{"description":"target https://app.test","goal":"audit api","task_mode":"coverage","coverage_profile":"web_api"}}}`,
-		`{"jsonrpc":"2.0","id":13,"method":"tools/call","params":{"name":"artex_create_task","arguments":{"description":"target https://app.test","goal":"audit api","company_ids":[1,2,1]}}}`,
-		`{"jsonrpc":"2.0","id":14,"method":"tools/call","params":{"name":"artex_create_task","arguments":{"description":"target https://app.test","goal":"audit api","company_ids":[2],"turbo":false}}}`,
-		`{"jsonrpc":"2.0","id":15,"method":"tools/call","params":{"name":"artex_create_task","arguments":{"description":"target https://app.test","goal":"audit api","company_ids":[2],"turbo":null}}}`,
-		`{"jsonrpc":"2.0","id":16,"method":"tools/call","params":{"name":"artex_create_task","arguments":{"description":"target https://app.test","goal":"audit api","company_ids":[1],"turbo":true}}}`,
-		`{"jsonrpc":"2.0","id":17,"method":"tools/call","params":{"name":"artex_create_task","arguments":{"description":"target https://app.test","goal":"audit api","turbo":"true"}}}`,
-		`{"jsonrpc":"2.0","id":18,"method":"tools/call","params":{"name":"artex_create_task","arguments":{"description":"target https://app.test","goal":"audit api","company_ids":[0]}}}`,
-		`{"jsonrpc":"2.0","id":19,"method":"tools/call","params":{"name":"artex_create_task","arguments":{"description":"target https://app.test","goal":"audit api","company_ids":[null]}}}`,
-		`{"jsonrpc":"2.0","id":20,"method":"tools/call","params":{"name":"artex_create_task","arguments":{"description":"target https://app.test","goal":"audit api","company_ids":[1.5]}}}`,
-		`{"jsonrpc":"2.0","id":21,"method":"tools/call","params":{"name":"artex_get_task_frontier","arguments":{"task_id":"12","limit":25}}}`,
-		`{"jsonrpc":"2.0","id":22,"method":"tools/call","params":{"name":"artex_list_findings","arguments":{"task_id":"12"}}}`,
-		`{"jsonrpc":"2.0","id":23,"method":"tools/call","params":{"name":"artex_start_finding_retest","arguments":{"finding_id":"9","notes":"verify fix"}}}`,
-		`{"jsonrpc":"2.0","id":24,"method":"tools/call","params":{"name":"artex_list_finding_retests","arguments":{"finding_id":"9"}}}`,
-		`{"jsonrpc":"2.0","id":25,"method":"tools/call","params":{"name":"artex_list_active_retests","arguments":{}}}`,
-		`{"jsonrpc":"2.0","id":26,"method":"tools/call","params":{"name":"artex_set_finding_status","arguments":{"finding_id":"9","status":"risk_accepted"}}}`,
-		`{"jsonrpc":"2.0","id":27,"method":"tools/call","params":{"name":"artex_get_task","arguments":{"task_id":"../etc/passwd"}}}`,
+		`{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"purplespider_health","arguments":{}}}`,
+		`{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"purplespider_list_companies","arguments":{}}}`,
+		`{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"purplespider_list_tasks","arguments":{}}}`,
+		`{"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"purplespider_list_tasks","arguments":{"company_id":null}}}`,
+		`{"jsonrpc":"2.0","id":8,"method":"tools/call","params":{"name":"purplespider_list_tasks","arguments":{"company_id":"1"}}}`,
+		`{"jsonrpc":"2.0","id":9,"method":"tools/call","params":{"name":"purplespider_list_tasks","arguments":{"company_id":""}}}`,
+		`{"jsonrpc":"2.0","id":10,"method":"tools/call","params":{"name":"purplespider_list_tasks","arguments":{"company_id":"   "}}}`,
+		`{"jsonrpc":"2.0","id":11,"method":"tools/call","params":{"name":"purplespider_list_tasks","arguments":{"company_id":"1&admin=true"}}}`,
+		`{"jsonrpc":"2.0","id":12,"method":"tools/call","params":{"name":"purplespider_create_task","arguments":{"description":"target https://app.test","goal":"audit api","task_mode":"coverage","coverage_profile":"web_api"}}}`,
+		`{"jsonrpc":"2.0","id":13,"method":"tools/call","params":{"name":"purplespider_create_task","arguments":{"description":"target https://app.test","goal":"audit api","company_ids":[1,2,1]}}}`,
+		`{"jsonrpc":"2.0","id":14,"method":"tools/call","params":{"name":"purplespider_create_task","arguments":{"description":"target https://app.test","goal":"audit api","company_ids":[2],"turbo":false}}}`,
+		`{"jsonrpc":"2.0","id":15,"method":"tools/call","params":{"name":"purplespider_create_task","arguments":{"description":"target https://app.test","goal":"audit api","company_ids":[2],"turbo":null}}}`,
+		`{"jsonrpc":"2.0","id":16,"method":"tools/call","params":{"name":"purplespider_create_task","arguments":{"description":"target https://app.test","goal":"audit api","company_ids":[1],"turbo":true}}}`,
+		`{"jsonrpc":"2.0","id":17,"method":"tools/call","params":{"name":"purplespider_create_task","arguments":{"description":"target https://app.test","goal":"audit api","turbo":"true"}}}`,
+		`{"jsonrpc":"2.0","id":18,"method":"tools/call","params":{"name":"purplespider_create_task","arguments":{"description":"target https://app.test","goal":"audit api","company_ids":[0]}}}`,
+		`{"jsonrpc":"2.0","id":19,"method":"tools/call","params":{"name":"purplespider_create_task","arguments":{"description":"target https://app.test","goal":"audit api","company_ids":[null]}}}`,
+		`{"jsonrpc":"2.0","id":20,"method":"tools/call","params":{"name":"purplespider_create_task","arguments":{"description":"target https://app.test","goal":"audit api","company_ids":[1.5]}}}`,
+		`{"jsonrpc":"2.0","id":21,"method":"tools/call","params":{"name":"purplespider_get_task_frontier","arguments":{"task_id":"12","limit":25}}}`,
+		`{"jsonrpc":"2.0","id":22,"method":"tools/call","params":{"name":"purplespider_list_findings","arguments":{"task_id":"12"}}}`,
+		`{"jsonrpc":"2.0","id":23,"method":"tools/call","params":{"name":"purplespider_start_finding_retest","arguments":{"finding_id":"9","notes":"verify fix"}}}`,
+		`{"jsonrpc":"2.0","id":24,"method":"tools/call","params":{"name":"purplespider_list_finding_retests","arguments":{"finding_id":"9"}}}`,
+		`{"jsonrpc":"2.0","id":25,"method":"tools/call","params":{"name":"purplespider_list_active_retests","arguments":{}}}`,
+		`{"jsonrpc":"2.0","id":26,"method":"tools/call","params":{"name":"purplespider_set_finding_status","arguments":{"finding_id":"9","status":"risk_accepted"}}}`,
+		`{"jsonrpc":"2.0","id":27,"method":"tools/call","params":{"name":"purplespider_get_task","arguments":{"task_id":"../etc/passwd"}}}`,
 		`{"jsonrpc":"2.0","id":28,"method":"unknown/method"}`,
 		`{not-valid-json`,
 	}, "\n") + "\n"
@@ -238,11 +238,11 @@ func TestMCPStdioServeFullProtocolAndTools(t *testing.T) {
 		t.Errorf("bad initialize response: %s", lines[0])
 	}
 	// Verify tools/list exposes read/operator tools, exposes turbo defaulting to false, omits raw-length maxItems on company_ids, and never exposes approval bypass.
-	if !strings.Contains(lines[2], `"artex_get_task_frontier"`) ||
-		!strings.Contains(lines[2], `"artex_list_companies"`) ||
-		!strings.Contains(lines[2], `"artex_list_finding_retests"`) ||
-		!strings.Contains(lines[2], `"artex_list_active_retests"`) ||
-		!strings.Contains(lines[2], `"artex_set_finding_status"`) ||
+	if !strings.Contains(lines[2], `"purplespider_get_task_frontier"`) ||
+		!strings.Contains(lines[2], `"purplespider_list_companies"`) ||
+		!strings.Contains(lines[2], `"purplespider_list_finding_retests"`) ||
+		!strings.Contains(lines[2], `"purplespider_list_active_retests"`) ||
+		!strings.Contains(lines[2], `"purplespider_set_finding_status"`) ||
 		!strings.Contains(lines[2], `"turbo":{"description":`) ||
 		!strings.Contains(lines[2], `default false`) ||
 		strings.Contains(lines[2], `"decide_approval"`) ||
@@ -251,11 +251,11 @@ func TestMCPStdioServeFullProtocolAndTools(t *testing.T) {
 	}
 	// Verify artex_list_companies returned the companies payload.
 	if !strings.Contains(lines[4], `home`) || strings.Contains(lines[4], `"isError":true`) {
-		t.Errorf("unexpected artex_list_companies response: %s", lines[4])
+		t.Errorf("unexpected purplespider_list_companies response: %s", lines[4])
 	}
 	// Verify artex_list_tasks with {} succeeded without error.
 	if strings.Contains(lines[5], `"isError":true`) || !strings.Contains(lines[5], `\"active\":\"12\"`) {
-		t.Errorf("unexpected unfiltered artex_list_tasks response: %s", lines[5])
+		t.Errorf("unexpected unfiltered purplespider_list_tasks response: %s", lines[5])
 	}
 	// Verify invalid company_id (null, "", "   ", "1&admin=true") on artex_list_tasks were rejected with isError:true and never hit HTTP server.
 	for _, idx := range []int{6, 8, 9, 10} {
@@ -281,14 +281,14 @@ func TestMCPStdioServeFullProtocolAndTools(t *testing.T) {
 	}
 	// Verify retest list responses return expected JSON without error.
 	if strings.Contains(lines[23], `"isError":true`) || !strings.Contains(lines[23], `\"verdict\":\"fixed\"`) {
-		t.Errorf("unexpected artex_list_finding_retests response: %s", lines[23])
+		t.Errorf("unexpected purplespider_list_finding_retests response: %s", lines[23])
 	}
 	if strings.Contains(lines[24], `"isError":true`) || !strings.Contains(lines[24], `\"conversation_id\":12`) {
-		t.Errorf("unexpected artex_list_active_retests response: %s", lines[24])
+		t.Errorf("unexpected purplespider_list_active_retests response: %s", lines[24])
 	}
 	// Verify artex_set_finding_status returned updated finding JSON without error.
 	if strings.Contains(lines[25], `"isError":true`) || !strings.Contains(lines[25], `\"risk_accepted\"`) {
-		t.Errorf("unexpected artex_set_finding_status response: %s", lines[25])
+		t.Errorf("unexpected purplespider_set_finding_status response: %s", lines[25])
 	}
 	// Verify path traversal task_id was rejected with isError:true and never hit HTTP server.
 	if !strings.Contains(lines[26], `"isError":true`) || !strings.Contains(lines[26], "positive integer") {
@@ -434,42 +434,42 @@ func TestFindingRetestListToolsSchemaAndValidation(t *testing.T) {
 		byName[tool.Name] = tool
 	}
 
-	listTool, ok := byName["artex_list_finding_retests"]
+	listTool, ok := byName["purplespider_list_finding_retests"]
 	if !ok {
-		t.Fatal("artex_list_finding_retests missing from tools/list")
+		t.Fatal("purplespider_list_finding_retests missing from tools/list")
 	}
 	if !listTool.Annotations.ReadOnlyHint || listTool.Annotations.DestructiveHint {
-		t.Errorf("artex_list_finding_retests annotations = %+v, want readOnly=true destructive=false", listTool.Annotations)
+		t.Errorf("purplespider_list_finding_retests annotations = %+v, want readOnly=true destructive=false", listTool.Annotations)
 	}
 	if listTool.InputSchema["additionalProperties"] != false {
-		t.Errorf("artex_list_finding_retests additionalProperties = %v, want false", listTool.InputSchema["additionalProperties"])
+		t.Errorf("purplespider_list_finding_retests additionalProperties = %v, want false", listTool.InputSchema["additionalProperties"])
 	}
 	reqAny, _ := listTool.InputSchema["required"].([]any)
 	if len(reqAny) != 1 || reqAny[0] != "finding_id" {
-		t.Errorf("artex_list_finding_retests required = %#v, want [finding_id]", reqAny)
+		t.Errorf("purplespider_list_finding_retests required = %#v, want [finding_id]", reqAny)
 	}
 	props, _ := listTool.InputSchema["properties"].(map[string]any)
 	fidProp, _ := props["finding_id"].(map[string]any)
 	if fidProp["type"] != "string" {
-		t.Errorf("artex_list_finding_retests finding_id.type = %v, want string", fidProp["type"])
+		t.Errorf("purplespider_list_finding_retests finding_id.type = %v, want string", fidProp["type"])
 	}
 
-	activeTool, ok := byName["artex_list_active_retests"]
+	activeTool, ok := byName["purplespider_list_active_retests"]
 	if !ok {
-		t.Fatal("artex_list_active_retests missing from tools/list")
+		t.Fatal("purplespider_list_active_retests missing from tools/list")
 	}
 	if !activeTool.Annotations.ReadOnlyHint || activeTool.Annotations.DestructiveHint {
-		t.Errorf("artex_list_active_retests annotations = %+v, want readOnly=true destructive=false", activeTool.Annotations)
+		t.Errorf("purplespider_list_active_retests annotations = %+v, want readOnly=true destructive=false", activeTool.Annotations)
 	}
 	if activeTool.InputSchema["additionalProperties"] != false {
-		t.Errorf("artex_list_active_retests additionalProperties = %v, want false", activeTool.InputSchema["additionalProperties"])
+		t.Errorf("purplespider_list_active_retests additionalProperties = %v, want false", activeTool.InputSchema["additionalProperties"])
 	}
 	if _, hasReq := activeTool.InputSchema["required"]; hasReq {
-		t.Errorf("artex_list_active_retests should have no required fields, got %#v", activeTool.InputSchema["required"])
+		t.Errorf("purplespider_list_active_retests should have no required fields, got %#v", activeTool.InputSchema["required"])
 	}
 	activeProps, _ := activeTool.InputSchema["properties"].(map[string]any)
 	if len(activeProps) != 0 {
-		t.Errorf("artex_list_active_retests properties = %#v, want empty", activeProps)
+		t.Errorf("purplespider_list_active_retests properties = %#v, want empty", activeProps)
 	}
 
 	// Positive cases for artex_list_finding_retests.
@@ -484,7 +484,7 @@ func TestFindingRetestListToolsSchemaAndValidation(t *testing.T) {
 	} {
 		t.Run("list_"+tc.name, func(t *testing.T) {
 			resetRecorded()
-			out, err := srv.callTool(context.Background(), "artex_list_finding_retests", json.RawMessage(tc.args))
+			out, err := srv.callTool(context.Background(), "purplespider_list_finding_retests", json.RawMessage(tc.args))
 			if err != nil {
 				t.Fatalf("callTool(%s) unexpected error: %v", tc.args, err)
 			}
@@ -508,7 +508,7 @@ func TestFindingRetestListToolsSchemaAndValidation(t *testing.T) {
 	} {
 		t.Run("active_"+tc.name, func(t *testing.T) {
 			resetRecorded()
-			out, err := srv.callTool(context.Background(), "artex_list_active_retests", tc.args)
+			out, err := srv.callTool(context.Background(), "purplespider_list_active_retests", tc.args)
 			if err != nil {
 				t.Fatalf("callTool(%q) unexpected error: %v", string(tc.args), err)
 			}
@@ -529,41 +529,41 @@ func TestFindingRetestListToolsSchemaAndValidation(t *testing.T) {
 		args    json.RawMessage
 		wantErr string
 	}{
-		{"list_omitted_args", "artex_list_finding_retests", nil, "positive integer"},
-		{"list_empty_object", "artex_list_finding_retests", json.RawMessage(`{}`), "positive integer"},
-		{"list_null_args", "artex_list_finding_retests", json.RawMessage(`null`), "expected JSON object"},
-		{"list_null_id", "artex_list_finding_retests", json.RawMessage(`{"finding_id":null}`), "positive integer"},
-		{"list_empty_id", "artex_list_finding_retests", json.RawMessage(`{"finding_id":""}`), "positive integer"},
-		{"list_whitespace_id", "artex_list_finding_retests", json.RawMessage(`{"finding_id":"   "}`), "positive integer"},
-		{"list_zero_id", "artex_list_finding_retests", json.RawMessage(`{"finding_id":"0"}`), "positive integer"},
-		{"list_negative_id", "artex_list_finding_retests", json.RawMessage(`{"finding_id":"-5"}`), "positive integer"},
-		{"list_non_numeric_id", "artex_list_finding_retests", json.RawMessage(`{"finding_id":"abc"}`), "positive integer"},
-		{"list_path_traversal", "artex_list_finding_retests", json.RawMessage(`{"finding_id":"../active"}`), "positive integer"},
-		{"list_path_segment", "artex_list_finding_retests", json.RawMessage(`{"finding_id":"9/retests"}`), "positive integer"},
-		{"list_query_injection", "artex_list_finding_retests", json.RawMessage(`{"finding_id":"9?x=1"}`), "positive integer"},
-		{"list_int64_overflow", "artex_list_finding_retests", json.RawMessage(`{"finding_id":"99999999999999999999"}`), "positive integer"},
-		{"list_numeric_type", "artex_list_finding_retests", json.RawMessage(`{"finding_id":9}`), "invalid arguments"},
-		{"list_uppercase_key", "artex_list_finding_retests", json.RawMessage(`{"FINDING_ID":"9"}`), "unknown field"},
-		{"list_unicode_uppercase_key", "artex_list_finding_retests", json.RawMessage(`{"\u0046INDING_ID":"9"}`), "unknown field"},
-		{"list_mixedcase_override", "artex_list_finding_retests", json.RawMessage(`{"finding_id":"9","FINDING_ID":"42"}`), "unknown field"},
-		{"list_duplicate_key", "artex_list_finding_retests", json.RawMessage(`{"finding_id":"9","finding_id":"42"}`), "duplicate field"},
-		{"list_unicode_duplicate_key", "artex_list_finding_retests", json.RawMessage(`{"finding_id":"9","\u0066inding_id":"42"}`), "duplicate field"},
-		{"list_unknown_field", "artex_list_finding_retests", json.RawMessage(`{"finding_id":"9","task_id":"1"}`), "unknown field"},
-		{"list_trailing_json", "artex_list_finding_retests", json.RawMessage(`{"finding_id":"9"}{"finding_id":"9"}`), "trailing JSON"},
-		{"list_trailing_null", "artex_list_finding_retests", json.RawMessage(`{"finding_id":"9"} null`), "trailing JSON"},
-		{"list_malformed_open_brace", "artex_list_finding_retests", json.RawMessage(`{`), "invalid arguments"},
-		{"list_malformed_missing_val", "artex_list_finding_retests", json.RawMessage(`{"finding_id":}`), "invalid arguments"},
-		{"list_malformed_trailing_comma", "artex_list_finding_retests", json.RawMessage(`{"finding_id":"9",}`), "invalid arguments"},
-		{"list_array_args", "artex_list_finding_retests", json.RawMessage(`[]`), "expected JSON object"},
-		{"active_null_args", "artex_list_active_retests", json.RawMessage(`null`), "expected JSON object"},
-		{"active_bool_args", "artex_list_active_retests", json.RawMessage(`false`), "expected JSON object"},
-		{"active_unknown_task_id", "artex_list_active_retests", json.RawMessage(`{"task_id":"1"}`), "unknown field"},
-		{"active_unknown_finding_id", "artex_list_active_retests", json.RawMessage(`{"finding_id":"9"}`), "unknown field"},
-		{"active_array_args", "artex_list_active_retests", json.RawMessage(`[]`), "expected JSON object"},
-		{"active_string_args", "artex_list_active_retests", json.RawMessage(`"active"`), "expected JSON object"},
-		{"active_number_args", "artex_list_active_retests", json.RawMessage(`123`), "expected JSON object"},
-		{"active_trailing_json", "artex_list_active_retests", json.RawMessage(`{}{}`), "trailing JSON"},
-		{"active_trailing_comma", "artex_list_active_retests", json.RawMessage(`{} ,`), "trailing JSON"},
+		{"list_omitted_args", "purplespider_list_finding_retests", nil, "positive integer"},
+		{"list_empty_object", "purplespider_list_finding_retests", json.RawMessage(`{}`), "positive integer"},
+		{"list_null_args", "purplespider_list_finding_retests", json.RawMessage(`null`), "expected JSON object"},
+		{"list_null_id", "purplespider_list_finding_retests", json.RawMessage(`{"finding_id":null}`), "positive integer"},
+		{"list_empty_id", "purplespider_list_finding_retests", json.RawMessage(`{"finding_id":""}`), "positive integer"},
+		{"list_whitespace_id", "purplespider_list_finding_retests", json.RawMessage(`{"finding_id":"   "}`), "positive integer"},
+		{"list_zero_id", "purplespider_list_finding_retests", json.RawMessage(`{"finding_id":"0"}`), "positive integer"},
+		{"list_negative_id", "purplespider_list_finding_retests", json.RawMessage(`{"finding_id":"-5"}`), "positive integer"},
+		{"list_non_numeric_id", "purplespider_list_finding_retests", json.RawMessage(`{"finding_id":"abc"}`), "positive integer"},
+		{"list_path_traversal", "purplespider_list_finding_retests", json.RawMessage(`{"finding_id":"../active"}`), "positive integer"},
+		{"list_path_segment", "purplespider_list_finding_retests", json.RawMessage(`{"finding_id":"9/retests"}`), "positive integer"},
+		{"list_query_injection", "purplespider_list_finding_retests", json.RawMessage(`{"finding_id":"9?x=1"}`), "positive integer"},
+		{"list_int64_overflow", "purplespider_list_finding_retests", json.RawMessage(`{"finding_id":"99999999999999999999"}`), "positive integer"},
+		{"list_numeric_type", "purplespider_list_finding_retests", json.RawMessage(`{"finding_id":9}`), "invalid arguments"},
+		{"list_uppercase_key", "purplespider_list_finding_retests", json.RawMessage(`{"FINDING_ID":"9"}`), "unknown field"},
+		{"list_unicode_uppercase_key", "purplespider_list_finding_retests", json.RawMessage(`{"\u0046INDING_ID":"9"}`), "unknown field"},
+		{"list_mixedcase_override", "purplespider_list_finding_retests", json.RawMessage(`{"finding_id":"9","FINDING_ID":"42"}`), "unknown field"},
+		{"list_duplicate_key", "purplespider_list_finding_retests", json.RawMessage(`{"finding_id":"9","finding_id":"42"}`), "duplicate field"},
+		{"list_unicode_duplicate_key", "purplespider_list_finding_retests", json.RawMessage(`{"finding_id":"9","\u0066inding_id":"42"}`), "duplicate field"},
+		{"list_unknown_field", "purplespider_list_finding_retests", json.RawMessage(`{"finding_id":"9","task_id":"1"}`), "unknown field"},
+		{"list_trailing_json", "purplespider_list_finding_retests", json.RawMessage(`{"finding_id":"9"}{"finding_id":"9"}`), "trailing JSON"},
+		{"list_trailing_null", "purplespider_list_finding_retests", json.RawMessage(`{"finding_id":"9"} null`), "trailing JSON"},
+		{"list_malformed_open_brace", "purplespider_list_finding_retests", json.RawMessage(`{`), "invalid arguments"},
+		{"list_malformed_missing_val", "purplespider_list_finding_retests", json.RawMessage(`{"finding_id":}`), "invalid arguments"},
+		{"list_malformed_trailing_comma", "purplespider_list_finding_retests", json.RawMessage(`{"finding_id":"9",}`), "invalid arguments"},
+		{"list_array_args", "purplespider_list_finding_retests", json.RawMessage(`[]`), "expected JSON object"},
+		{"active_null_args", "purplespider_list_active_retests", json.RawMessage(`null`), "expected JSON object"},
+		{"active_bool_args", "purplespider_list_active_retests", json.RawMessage(`false`), "expected JSON object"},
+		{"active_unknown_task_id", "purplespider_list_active_retests", json.RawMessage(`{"task_id":"1"}`), "unknown field"},
+		{"active_unknown_finding_id", "purplespider_list_active_retests", json.RawMessage(`{"finding_id":"9"}`), "unknown field"},
+		{"active_array_args", "purplespider_list_active_retests", json.RawMessage(`[]`), "expected JSON object"},
+		{"active_string_args", "purplespider_list_active_retests", json.RawMessage(`"active"`), "expected JSON object"},
+		{"active_number_args", "purplespider_list_active_retests", json.RawMessage(`123`), "expected JSON object"},
+		{"active_trailing_json", "purplespider_list_active_retests", json.RawMessage(`{}{}`), "trailing JSON"},
+		{"active_trailing_comma", "purplespider_list_active_retests", json.RawMessage(`{} ,`), "trailing JSON"},
 	}
 	for _, tc := range invalidCases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -592,21 +592,21 @@ func TestFindingRetestListToolsSchemaAndValidation(t *testing.T) {
 	}{
 		{
 			name:      "serve_active_omitted_arguments",
-			reqLine:   `{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"artex_list_active_retests"}}`,
+			reqLine:   `{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"purplespider_list_active_retests"}}`,
 			wantErr:   false,
 			wantSub:   `"conversation_id":21`,
 			wantCalls: 1,
 		},
 		{
 			name:      "serve_active_explicit_null_arguments",
-			reqLine:   `{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"artex_list_active_retests","arguments":null}}`,
+			reqLine:   `{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"purplespider_list_active_retests","arguments":null}}`,
 			wantErr:   true,
 			wantSub:   "expected JSON object",
 			wantCalls: 0,
 		},
 		{
 			name:      "serve_list_explicit_null_arguments",
-			reqLine:   `{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"artex_list_finding_retests","arguments":null}}`,
+			reqLine:   `{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"purplespider_list_finding_retests","arguments":null}}`,
 			wantErr:   true,
 			wantSub:   "expected JSON object",
 			wantCalls: 0,
@@ -647,7 +647,7 @@ func TestFindingRetestListToolsSchemaAndValidation(t *testing.T) {
 
 	// HTTP 404 propagates and redacts Bearer token.
 	resetRecorded()
-	_, err = srv.callTool(context.Background(), "artex_list_finding_retests", json.RawMessage(`{"finding_id":"404"}`))
+	_, err = srv.callTool(context.Background(), "purplespider_list_finding_retests", json.RawMessage(`{"finding_id":"404"}`))
 	if err == nil || !strings.Contains(err.Error(), "HTTP 404") {
 		t.Fatalf("404 error = %v, want HTTP 404", err)
 	}
@@ -669,7 +669,7 @@ func TestFindingRetestListToolsSchemaAndValidation(t *testing.T) {
 		t.Fatal(err)
 	}
 	errSrv := newMCPServer(errClient)
-	_, err = errSrv.callTool(context.Background(), "artex_list_active_retests", json.RawMessage(`{}`))
+	_, err = errSrv.callTool(context.Background(), "purplespider_list_active_retests", json.RawMessage(`{}`))
 	if err == nil || !strings.Contains(err.Error(), "HTTP 500") {
 		t.Fatalf("500 error = %v, want HTTP 500", err)
 	}
@@ -750,7 +750,7 @@ func TestFindingRetestListToolsTruncationReturnsError(t *testing.T) {
 	}
 
 	// Exactly 512 KiB succeeds and preserves valid JSON.
-	text, isErr := invoke("artex_list_finding_retests", `{"finding_id":"1"}`)
+	text, isErr := invoke("purplespider_list_finding_retests", `{"finding_id":"1"}`)
 	if isErr {
 		t.Fatalf("exact 512 KiB history returned isError=true: %s", text)
 	}
@@ -759,28 +759,28 @@ func TestFindingRetestListToolsTruncationReturnsError(t *testing.T) {
 	}
 
 	// 512 KiB + 1 byte returns isError=true instead of cut-off JSON for both retest list tools.
-	text, isErr = invoke("artex_list_finding_retests", `{"finding_id":"2"}`)
+	text, isErr = invoke("purplespider_list_finding_retests", `{"finding_id":"2"}`)
 	if !isErr || !strings.Contains(text, "512 KiB") || !strings.Contains(text, "truncated") {
 		t.Fatalf("oversized history got isErr=%v text=%q, want isErr=true mentioning 512 KiB truncated", isErr, text)
 	}
-	text, isErr = invoke("artex_list_active_retests", `{}`)
+	text, isErr = invoke("purplespider_list_active_retests", `{}`)
 	if !isErr || !strings.Contains(text, "512 KiB") || !strings.Contains(text, "truncated") {
 		t.Fatalf("oversized active retests got isErr=%v text=%q, want isErr=true mentioning 512 KiB truncated", isErr, text)
 	}
 
 	// Oversized non-2xx responses must report HTTP status/redirect (with token redaction),
 	// never a misleading truncation error.
-	text, isErr = invoke("artex_list_finding_retests", `{"finding_id":"3"}`)
+	text, isErr = invoke("purplespider_list_finding_retests", `{"finding_id":"3"}`)
 	if !isErr || !strings.Contains(text, "HTTP 500") || !strings.Contains(text, "[REDACTED]") || strings.Contains(text, token) || strings.Contains(text, "truncated") {
 		t.Fatalf("oversized 500 got isErr=%v text=%q, want HTTP 500 with [REDACTED] and no truncation error", isErr, text)
 	}
-	text, isErr = invoke("artex_list_finding_retests", `{"finding_id":"4"}`)
+	text, isErr = invoke("purplespider_list_finding_retests", `{"finding_id":"4"}`)
 	if !isErr || !strings.Contains(text, "redirect") || strings.Contains(text, "truncated") {
 		t.Fatalf("oversized 302 got isErr=%v text=%q, want redirect refusal and no truncation error", isErr, text)
 	}
 
 	// Existing tools using apiClient.do keep the 512 KiB cap + truncation marker unchanged.
-	text, isErr = invoke("artex_health", `{}`)
+	text, isErr = invoke("purplespider_health", `{}`)
 	if isErr || !strings.HasSuffix(text, "\n[response truncated at 512 KiB]") {
 		t.Fatalf("existing route behavior changed: isErr=%v suffix=%q", isErr, text[max(0, len(text)-40):])
 	}
@@ -802,64 +802,64 @@ func TestCompanyToolsStrictValidationAndTruncation(t *testing.T) {
 			byName[tool.Name] = tool
 		}
 
-		compTool, ok := byName["artex_list_companies"]
+		compTool, ok := byName["purplespider_list_companies"]
 		if !ok {
-			t.Fatal("artex_list_companies missing")
+			t.Fatal("purplespider_list_companies missing")
 		}
 		if !compTool.Annotations.ReadOnlyHint || compTool.Annotations.DestructiveHint {
-			t.Errorf("artex_list_companies annotations = %+v, want readOnly=true destructive=false", compTool.Annotations)
+			t.Errorf("purplespider_list_companies annotations = %+v, want readOnly=true destructive=false", compTool.Annotations)
 		}
 		if compTool.InputSchema["additionalProperties"] != false {
-			t.Errorf("artex_list_companies additionalProperties = %v, want false", compTool.InputSchema["additionalProperties"])
+			t.Errorf("purplespider_list_companies additionalProperties = %v, want false", compTool.InputSchema["additionalProperties"])
 		}
 		if props, _ := compTool.InputSchema["properties"].(map[string]any); len(props) != 0 {
-			t.Errorf("artex_list_companies properties = %#v, want empty", props)
+			t.Errorf("purplespider_list_companies properties = %#v, want empty", props)
 		}
 
-		listTool, ok := byName["artex_list_tasks"]
+		listTool, ok := byName["purplespider_list_tasks"]
 		if !ok {
-			t.Fatal("artex_list_tasks missing")
+			t.Fatal("purplespider_list_tasks missing")
 		}
 		if !listTool.Annotations.ReadOnlyHint || listTool.Annotations.DestructiveHint {
-			t.Errorf("artex_list_tasks annotations = %+v, want readOnly=true destructive=false", listTool.Annotations)
+			t.Errorf("purplespider_list_tasks annotations = %+v, want readOnly=true destructive=false", listTool.Annotations)
 		}
 		if listTool.InputSchema["additionalProperties"] != false {
-			t.Errorf("artex_list_tasks additionalProperties = %v, want false", listTool.InputSchema["additionalProperties"])
+			t.Errorf("purplespider_list_tasks additionalProperties = %v, want false", listTool.InputSchema["additionalProperties"])
 		}
 		listProps, _ := listTool.InputSchema["properties"].(map[string]any)
 		if len(listProps) != 1 {
-			t.Errorf("artex_list_tasks properties = %#v, want 1 property (company_id)", listProps)
+			t.Errorf("purplespider_list_tasks properties = %#v, want 1 property (company_id)", listProps)
 		}
 		cidProp, _ := listProps["company_id"].(map[string]any)
 		if cidProp["type"] != "string" {
-			t.Errorf("artex_list_tasks company_id.type = %v, want string", cidProp["type"])
+			t.Errorf("purplespider_list_tasks company_id.type = %v, want string", cidProp["type"])
 		}
 
-		createTool, ok := byName["artex_create_task"]
+		createTool, ok := byName["purplespider_create_task"]
 		if !ok {
-			t.Fatal("artex_create_task missing")
+			t.Fatal("purplespider_create_task missing")
 		}
 		if createTool.Annotations.ReadOnlyHint || createTool.Annotations.DestructiveHint {
-			t.Errorf("artex_create_task annotations = %+v, want readOnly=false destructive=false", createTool.Annotations)
+			t.Errorf("purplespider_create_task annotations = %+v, want readOnly=false destructive=false", createTool.Annotations)
 		}
 		if createTool.InputSchema["additionalProperties"] != false {
-			t.Errorf("artex_create_task additionalProperties = %v, want false", createTool.InputSchema["additionalProperties"])
+			t.Errorf("purplespider_create_task additionalProperties = %v, want false", createTool.InputSchema["additionalProperties"])
 		}
 		createProps, _ := createTool.InputSchema["properties"].(map[string]any)
 		cidsProp, _ := createProps["company_ids"].(map[string]any)
 		if cidsProp["type"] != "array" {
-			t.Errorf("artex_create_task company_ids.type = %v, want array", cidsProp["type"])
+			t.Errorf("purplespider_create_task company_ids.type = %v, want array", cidsProp["type"])
 		}
 		itemsProp, _ := cidsProp["items"].(map[string]any)
 		if itemsProp["type"] != "integer" || itemsProp["minimum"] != 1 {
-			t.Errorf("artex_create_task company_ids.items = %#v, want type=integer minimum=1", itemsProp)
+			t.Errorf("purplespider_create_task company_ids.items = %#v, want type=integer minimum=1", itemsProp)
 		}
 		if _, hasMaxItems := cidsProp["maxItems"]; hasMaxItems {
-			t.Errorf("artex_create_task company_ids must not set raw maxItems: %#v", cidsProp)
+			t.Errorf("purplespider_create_task company_ids must not set raw maxItems: %#v", cidsProp)
 		}
 		turboProp, _ := createProps["turbo"].(map[string]any)
 		if turboProp["type"] != "boolean" {
-			t.Errorf("artex_create_task turbo.type = %v, want boolean", turboProp["type"])
+			t.Errorf("purplespider_create_task turbo.type = %v, want boolean", turboProp["type"])
 		}
 	})
 
@@ -892,8 +892,8 @@ func TestCompanyToolsStrictValidationAndTruncation(t *testing.T) {
 		srv := newMCPServer(client)
 
 		reqs := strings.Join([]string{
-			`{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"artex_list_companies"}}`,
-			`{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"artex_list_tasks"}}`,
+			`{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"purplespider_list_companies"}}`,
+			`{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"purplespider_list_tasks"}}`,
 		}, "\n") + "\n"
 		var out bytes.Buffer
 		if err := srv.serve(context.Background(), strings.NewReader(reqs), &out); err != nil {
@@ -935,39 +935,39 @@ func TestCompanyToolsStrictValidationAndTruncation(t *testing.T) {
 			wantErr string
 		}{
 			// artex_list_companies
-			{name: "companies_null_args", tool: "artex_list_companies", args: json.RawMessage(`null`), wantErr: "expected JSON object"},
-			{name: "companies_array_args", tool: "artex_list_companies", args: json.RawMessage(`[]`), wantErr: "expected JSON object"},
-			{name: "companies_unknown_field", tool: "artex_list_companies", args: json.RawMessage(`{"name":"home"}`), wantErr: "unknown field"},
-			{name: "companies_trailing_json", tool: "artex_list_companies", args: json.RawMessage(`{}{}`), wantErr: "trailing JSON"},
+			{name: "companies_null_args", tool: "purplespider_list_companies", args: json.RawMessage(`null`), wantErr: "expected JSON object"},
+			{name: "companies_array_args", tool: "purplespider_list_companies", args: json.RawMessage(`[]`), wantErr: "expected JSON object"},
+			{name: "companies_unknown_field", tool: "purplespider_list_companies", args: json.RawMessage(`{"name":"home"}`), wantErr: "unknown field"},
+			{name: "companies_trailing_json", tool: "purplespider_list_companies", args: json.RawMessage(`{}{}`), wantErr: "trailing JSON"},
 
 			// artex_list_tasks
-			{name: "tasks_null_args", tool: "artex_list_tasks", args: json.RawMessage(`null`), wantErr: "expected JSON object"},
-			{name: "tasks_array_args", tool: "artex_list_tasks", args: json.RawMessage(`[]`), wantErr: "expected JSON object"},
-			{name: "tasks_unknown_company", tool: "artex_list_tasks", args: json.RawMessage(`{"company":"1"}`), wantErr: "unknown field"},
-			{name: "tasks_unknown_camel", tool: "artex_list_tasks", args: json.RawMessage(`{"companyId":"1"}`), wantErr: "unknown field"},
-			{name: "tasks_unknown_extra_with_valid", tool: "artex_list_tasks", args: json.RawMessage(`{"company_id":"1","status":"running"}`), wantErr: "unknown field"},
-			{name: "tasks_uppercase_key", tool: "artex_list_tasks", args: json.RawMessage(`{"COMPANY_ID":"1"}`), wantErr: "unknown field"},
-			{name: "tasks_unicode_uppercase_key", tool: "artex_list_tasks", args: json.RawMessage(`{"\u0043ompany_id":"1"}`), wantErr: "unknown field"},
-			{name: "tasks_mixedcase_override", tool: "artex_list_tasks", args: json.RawMessage(`{"company_id":"1","COMPANY_ID":"2"}`), wantErr: "unknown field"},
-			{name: "tasks_duplicate_key", tool: "artex_list_tasks", args: json.RawMessage(`{"company_id":"1","company_id":"2"}`), wantErr: "duplicate field"},
-			{name: "tasks_unicode_duplicate_key", tool: "artex_list_tasks", args: json.RawMessage(`{"company_id":"1","\u0063ompany_id":"2"}`), wantErr: "duplicate field"},
-			{name: "tasks_null_company_id", tool: "artex_list_tasks", args: json.RawMessage(`{"company_id":null}`), wantErr: "positive integer"},
-			{name: "tasks_numeric_company_id", tool: "artex_list_tasks", args: json.RawMessage(`{"company_id":1}`), wantErr: "invalid arguments"},
-			{name: "tasks_int64_overflow_company_id", tool: "artex_list_tasks", args: json.RawMessage(`{"company_id":"9223372036854775808"}`), wantErr: "positive integer"},
-			{name: "tasks_trailing_json", tool: "artex_list_tasks", args: json.RawMessage(`{"company_id":"1"}{}`), wantErr: "trailing JSON"},
-			{name: "tasks_trailing_null", tool: "artex_list_tasks", args: json.RawMessage(`{} null`), wantErr: "trailing JSON"},
+			{name: "tasks_null_args", tool: "purplespider_list_tasks", args: json.RawMessage(`null`), wantErr: "expected JSON object"},
+			{name: "tasks_array_args", tool: "purplespider_list_tasks", args: json.RawMessage(`[]`), wantErr: "expected JSON object"},
+			{name: "tasks_unknown_company", tool: "purplespider_list_tasks", args: json.RawMessage(`{"company":"1"}`), wantErr: "unknown field"},
+			{name: "tasks_unknown_camel", tool: "purplespider_list_tasks", args: json.RawMessage(`{"companyId":"1"}`), wantErr: "unknown field"},
+			{name: "tasks_unknown_extra_with_valid", tool: "purplespider_list_tasks", args: json.RawMessage(`{"company_id":"1","status":"running"}`), wantErr: "unknown field"},
+			{name: "tasks_uppercase_key", tool: "purplespider_list_tasks", args: json.RawMessage(`{"COMPANY_ID":"1"}`), wantErr: "unknown field"},
+			{name: "tasks_unicode_uppercase_key", tool: "purplespider_list_tasks", args: json.RawMessage(`{"\u0043ompany_id":"1"}`), wantErr: "unknown field"},
+			{name: "tasks_mixedcase_override", tool: "purplespider_list_tasks", args: json.RawMessage(`{"company_id":"1","COMPANY_ID":"2"}`), wantErr: "unknown field"},
+			{name: "tasks_duplicate_key", tool: "purplespider_list_tasks", args: json.RawMessage(`{"company_id":"1","company_id":"2"}`), wantErr: "duplicate field"},
+			{name: "tasks_unicode_duplicate_key", tool: "purplespider_list_tasks", args: json.RawMessage(`{"company_id":"1","\u0063ompany_id":"2"}`), wantErr: "duplicate field"},
+			{name: "tasks_null_company_id", tool: "purplespider_list_tasks", args: json.RawMessage(`{"company_id":null}`), wantErr: "positive integer"},
+			{name: "tasks_numeric_company_id", tool: "purplespider_list_tasks", args: json.RawMessage(`{"company_id":1}`), wantErr: "invalid arguments"},
+			{name: "tasks_int64_overflow_company_id", tool: "purplespider_list_tasks", args: json.RawMessage(`{"company_id":"9223372036854775808"}`), wantErr: "positive integer"},
+			{name: "tasks_trailing_json", tool: "purplespider_list_tasks", args: json.RawMessage(`{"company_id":"1"}{}`), wantErr: "trailing JSON"},
+			{name: "tasks_trailing_null", tool: "purplespider_list_tasks", args: json.RawMessage(`{} null`), wantErr: "trailing JSON"},
 
 			// artex_create_task
-			{name: "create_null_args", tool: "artex_create_task", args: json.RawMessage(`null`), wantErr: "expected JSON object"},
-			{name: "create_array_args", tool: "artex_create_task", args: json.RawMessage(`[]`), wantErr: "expected JSON object"},
-			{name: "create_unknown_singular_company_id", tool: "artex_create_task", args: json.RawMessage(`{"description":"d","goal":"g","company_id":[1]}`), wantErr: "unknown field"},
-			{name: "create_uppercase_turbo", tool: "artex_create_task", args: json.RawMessage(`{"description":"d","goal":"g","TURBO":true}`), wantErr: "unknown field"},
-			{name: "create_mixedcase_turbo_override", tool: "artex_create_task", args: json.RawMessage(`{"description":"d","goal":"g","turbo":false,"TURBO":true}`), wantErr: "unknown field"},
-			{name: "create_duplicate_turbo", tool: "artex_create_task", args: json.RawMessage(`{"description":"d","goal":"g","turbo":false,"turbo":true}`), wantErr: "duplicate field"},
-			{name: "create_duplicate_company_ids", tool: "artex_create_task", args: json.RawMessage(`{"description":"d","goal":"g","company_ids":[1],"company_ids":[2]}`), wantErr: "duplicate field"},
-			{name: "create_company_ids_int64_overflow", tool: "artex_create_task", args: json.RawMessage(`{"description":"d","goal":"g","company_ids":[9223372036854775808]}`), wantErr: "invalid arguments"},
-			{name: "create_company_ids_over_max_unique", tool: "artex_create_task", args: json.RawMessage(`{"description":"d","goal":"g","company_ids":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33]}`), wantErr: "at most 32 unique companies"},
-			{name: "create_trailing_json", tool: "artex_create_task", args: json.RawMessage(`{"description":"d","goal":"g"}{}`), wantErr: "trailing JSON"},
+			{name: "create_null_args", tool: "purplespider_create_task", args: json.RawMessage(`null`), wantErr: "expected JSON object"},
+			{name: "create_array_args", tool: "purplespider_create_task", args: json.RawMessage(`[]`), wantErr: "expected JSON object"},
+			{name: "create_unknown_singular_company_id", tool: "purplespider_create_task", args: json.RawMessage(`{"description":"d","goal":"g","company_id":[1]}`), wantErr: "unknown field"},
+			{name: "create_uppercase_turbo", tool: "purplespider_create_task", args: json.RawMessage(`{"description":"d","goal":"g","TURBO":true}`), wantErr: "unknown field"},
+			{name: "create_mixedcase_turbo_override", tool: "purplespider_create_task", args: json.RawMessage(`{"description":"d","goal":"g","turbo":false,"TURBO":true}`), wantErr: "unknown field"},
+			{name: "create_duplicate_turbo", tool: "purplespider_create_task", args: json.RawMessage(`{"description":"d","goal":"g","turbo":false,"turbo":true}`), wantErr: "duplicate field"},
+			{name: "create_duplicate_company_ids", tool: "purplespider_create_task", args: json.RawMessage(`{"description":"d","goal":"g","company_ids":[1],"company_ids":[2]}`), wantErr: "duplicate field"},
+			{name: "create_company_ids_int64_overflow", tool: "purplespider_create_task", args: json.RawMessage(`{"description":"d","goal":"g","company_ids":[9223372036854775808]}`), wantErr: "invalid arguments"},
+			{name: "create_company_ids_over_max_unique", tool: "purplespider_create_task", args: json.RawMessage(`{"description":"d","goal":"g","company_ids":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33]}`), wantErr: "at most 32 unique companies"},
+			{name: "create_trailing_json", tool: "purplespider_create_task", args: json.RawMessage(`{"description":"d","goal":"g"}{}`), wantErr: "trailing JSON"},
 		}
 		for _, tc := range badCases {
 			_, err := srv.callTool(context.Background(), tc.tool, tc.args)
@@ -988,27 +988,27 @@ func TestCompanyToolsStrictValidationAndTruncation(t *testing.T) {
 		}{
 			{
 				name:    "serve_companies_explicit_null",
-				reqLine: `{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"artex_list_companies","arguments":null}}`,
+				reqLine: `{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"purplespider_list_companies","arguments":null}}`,
 				wantSub: "expected JSON object",
 			},
 			{
 				name:    "serve_tasks_unknown_filter",
-				reqLine: `{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"artex_list_tasks","arguments":{"company":"1"}}}`,
+				reqLine: `{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"purplespider_list_tasks","arguments":{"company":"1"}}}`,
 				wantSub: "unknown field",
 			},
 			{
 				name:    "serve_tasks_explicit_null",
-				reqLine: `{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"artex_list_tasks","arguments":null}}`,
+				reqLine: `{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"purplespider_list_tasks","arguments":null}}`,
 				wantSub: "expected JSON object",
 			},
 			{
 				name:    "serve_tasks_null_company_id",
-				reqLine: `{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"artex_list_tasks","arguments":{"company_id":null}}}`,
+				reqLine: `{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"purplespider_list_tasks","arguments":{"company_id":null}}}`,
 				wantSub: "positive integer",
 			},
 			{
 				name:    "serve_create_mixedcase_turbo",
-				reqLine: `{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"artex_create_task","arguments":{"description":"d","goal":"g","turbo":false,"TURBO":true}}}`,
+				reqLine: `{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"purplespider_create_task","arguments":{"description":"d","goal":"g","turbo":false,"TURBO":true}}}`,
 				wantSub: "unknown field",
 			},
 		} {
@@ -1041,7 +1041,7 @@ func TestCompanyToolsStrictValidationAndTruncation(t *testing.T) {
 		}
 	})
 
-	t.Run("artex_list_companies truncation returns error and exact cap succeeds", func(t *testing.T) {
+	t.Run("purplespider_list_companies truncation returns error and exact cap succeeds", func(t *testing.T) {
 		t.Parallel()
 		makeCompaniesPayload := func(totalLen int) []byte {
 			prefix := `[{"id":1,"name":"`
@@ -1072,7 +1072,7 @@ func TestCompanyToolsStrictValidationAndTruncation(t *testing.T) {
 		}
 		srv := newMCPServer(client)
 
-		out, err := srv.callTool(context.Background(), "artex_list_companies", json.RawMessage(`{}`))
+		out, err := srv.callTool(context.Background(), "purplespider_list_companies", json.RawMessage(`{}`))
 		if err != nil {
 			t.Fatalf("exact 512 KiB companies response errored: %v", err)
 		}
@@ -1081,7 +1081,7 @@ func TestCompanyToolsStrictValidationAndTruncation(t *testing.T) {
 		}
 
 		oversize.Store(true)
-		_, err = srv.callTool(context.Background(), "artex_list_companies", json.RawMessage(`{}`))
+		_, err = srv.callTool(context.Background(), "purplespider_list_companies", json.RawMessage(`{}`))
 		if err == nil || !strings.Contains(err.Error(), "512 KiB") || !strings.Contains(err.Error(), "truncated") {
 			t.Fatalf("oversized companies err = %v, want 512 KiB truncated error", err)
 		}
@@ -1125,7 +1125,7 @@ func TestCompanyToolsStrictValidationAndTruncation(t *testing.T) {
 			`{"description":"d","goal":"g","company_ids":null}`,
 			`{"description":"d","goal":"g","company_ids":[]}`,
 		} {
-			if _, err := srv.callTool(context.Background(), "artex_create_task", json.RawMessage(raw)); err != nil {
+			if _, err := srv.callTool(context.Background(), "purplespider_create_task", json.RawMessage(raw)); err != nil {
 				t.Fatalf("callTool(%s) unexpected error: %v", raw, err)
 			}
 		}
@@ -1144,7 +1144,7 @@ func TestCompanyToolsStrictValidationAndTruncation(t *testing.T) {
 			}
 		}
 
-		_, err = srv.callTool(context.Background(), "artex_list_companies", json.RawMessage(`{}`))
+		_, err = srv.callTool(context.Background(), "purplespider_list_companies", json.RawMessage(`{}`))
 		if err == nil || !strings.Contains(err.Error(), "HTTP 500") {
 			t.Fatalf("companies 500 err = %v, want HTTP 500", err)
 		}
@@ -1166,13 +1166,13 @@ func TestSetFindingStatusToolSchemaAndValidation(t *testing.T) {
 		srv := newMCPServer(client)
 		var tool *mcpTool
 		for i := range srv.tools {
-			if srv.tools[i].Name == "artex_set_finding_status" {
+			if srv.tools[i].Name == "purplespider_set_finding_status" {
 				tool = &srv.tools[i]
 				break
 			}
 		}
 		if tool == nil {
-			t.Fatal("artex_set_finding_status missing from tools list")
+			t.Fatal("purplespider_set_finding_status missing from tools list")
 		}
 		if tool.Annotations.ReadOnlyHint || !tool.Annotations.DestructiveHint {
 			t.Fatalf("unexpected annotations: %+v", tool.Annotations)
@@ -1242,7 +1242,7 @@ func TestSetFindingStatusToolSchemaAndValidation(t *testing.T) {
 				if err != nil {
 					t.Fatal(err)
 				}
-				out, err := srv.callTool(context.Background(), "artex_set_finding_status", rawArgs)
+				out, err := srv.callTool(context.Background(), "purplespider_set_finding_status", rawArgs)
 				if err != nil {
 					t.Fatalf("callTool(%q) unexpected error: %v", st, err)
 				}
@@ -1319,7 +1319,7 @@ func TestSetFindingStatusToolSchemaAndValidation(t *testing.T) {
 			{name: "malformed missing value", args: json.RawMessage(`{"finding_id":"9","status":}`), wantErr: "invalid arguments"},
 		}
 		for _, tc := range badCases {
-			_, err := srv.callTool(context.Background(), "artex_set_finding_status", tc.args)
+			_, err := srv.callTool(context.Background(), "purplespider_set_finding_status", tc.args)
 			if err == nil {
 				t.Errorf("%s: callTool(%s) succeeded, want error containing %q", tc.name, string(tc.args), tc.wantErr)
 				continue
@@ -1337,17 +1337,17 @@ func TestSetFindingStatusToolSchemaAndValidation(t *testing.T) {
 		}{
 			{
 				name:    "serve_explicit_null_arguments",
-				reqLine: `{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"artex_set_finding_status","arguments":null}}`,
+				reqLine: `{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"purplespider_set_finding_status","arguments":null}}`,
 				wantSub: "expected JSON object",
 			},
 			{
 				name:    "serve_case_variant_keys",
-				reqLine: `{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"artex_set_finding_status","arguments":{"Finding_ID":"9","Status":"fixed"}}}`,
+				reqLine: `{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"purplespider_set_finding_status","arguments":{"Finding_ID":"9","Status":"fixed"}}}`,
 				wantSub: "unknown field",
 			},
 			{
 				name:    "serve_duplicate_status_key",
-				reqLine: `{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"artex_set_finding_status","arguments":{"finding_id":"9","status":"fixed","status":"ignored"}}}`,
+				reqLine: `{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"purplespider_set_finding_status","arguments":{"finding_id":"9","status":"fixed","status":"ignored"}}}`,
 				wantSub: "duplicate field",
 			},
 		} {
@@ -1382,7 +1382,7 @@ func TestSetFindingStatusToolSchemaAndValidation(t *testing.T) {
 
 	t.Run("server 404 propagates error and redacts token", func(t *testing.T) {
 		t.Parallel()
-		const secret = "artex-secret-bearer-token-999"
+		const secret = "purplespider-secret-bearer-token-999"
 		ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			w.WriteHeader(http.StatusNotFound)
 			_, _ = w.Write([]byte(`{"error":"finding not found ` + secret + `"}`))
@@ -1394,7 +1394,7 @@ func TestSetFindingStatusToolSchemaAndValidation(t *testing.T) {
 			t.Fatal(err)
 		}
 		srv := newMCPServer(client)
-		_, err = srv.callTool(context.Background(), "artex_set_finding_status", json.RawMessage(`{"finding_id":"9999","status":"fixed"}`))
+		_, err = srv.callTool(context.Background(), "purplespider_set_finding_status", json.RawMessage(`{"finding_id":"9999","status":"fixed"}`))
 		if err == nil {
 			t.Fatal("expected HTTP 404 error")
 		}

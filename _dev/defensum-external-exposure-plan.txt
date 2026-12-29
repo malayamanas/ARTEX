@@ -1,0 +1,253 @@
+DEFENSUM - EXTERNAL EXPOSURE MANAGEMENT: GAP PLAN
+=================================================
+
+Status:   DESIGN / ROADMAP for an EXISTING module. Draft 2026-12-19.
+Scope:    Defensum (route "defensivus", EASM engine "easm-engine") already ships
+          a large CTEM / exposure-management surface. This plan verifies it
+          against an autonomous external-exposure-management use case and plans
+          only the MISSING features; it does not re-describe what already works.
+Framing:  Defensum is defensive exposure management. Its safety model - scan only
+          customer-declared, ownership-verified, reserved-range-filtered targets,
+          behind a Rules-of-Engagement gate - is a hard invariant this plan keeps.
+          Every new discovery capability produces CANDIDATES for human ownership
+          approval; it never widens what is actively scanned without that approval.
+
+Source of truth read for this plan (current code):
+  docker/easm-engine/engine.py ............. the active scan engine (naabu -> httpx
+                                             -> tlsx -> nuclei; curated, no exploit)
+  services/easm_scope_manager.py ........... ownership FSM, ROE gate, reserved block
+  services/easm_scan_orchestrator.py ....... runs, engine protocol, ingest, scoring
+  services/easm_passive_adapter.py ......... Shodan / Censys passive tier
+  services/easm_scheduler.py ............... HA-gated cron dispatcher
+  services/posture_chat.py ................. Defensum Agentic Chat (bounded tool loop)
+  services/posture_* ....................... risk scorer, CVE/KEV/EPSS enrich, attack
+                                             chains, toxic combos, cases, graph, ITSM
+  models/easm.py + migrations 017/018/445 .. scope / run / engine / findings schema
+  routers/defensivus.py, routers/easm_engine.py
+  llm/manager.py (create_manager_with_pii_redactor) the governed Veil LLM path
+  docs/easm-engine-install.md .............. the operator install / ops guide
+
+Superseded in part by docs/defensum-v2-umbrella-plan.txt (2026-12-22): see its header for
+the decisions it re-decides.
+
+Related rules this plan must satisfy:
+  .claude/rules/tenant-ownership.md, governance-policy.md, veil-llm.md,
+  audit-trail.md, iam.md, case-lifecycle.md, case-notifications.md,
+  playbook-dispatch.md, connector-*.md, licensing.md
+
+
+0. OWNER DECISIONS
+------------------
+D1. DECIDED (2026-12-19): enable all four passive discovery sources -
+    certificate transparency, passive DNS, ASN / RDAP reverse, and seed-domain
+    pivoting. All are passive OSINT attribution; no packets reach a candidate.
+D2. DECIDED (2026-12-19): a discovered candidate is UNCONFIRMED and is NOT
+    scanned until a human approves its ownership through the existing gate; no
+    auto-promotion. The ownership / ROE / reserved-range safety model is
+    unchanged.
+D3. DECIDED (2026-12-19): the discovery/triage agent's autonomy is `none` by
+    default for anything that sends a packet or changes scope; the agent plans
+    and proposes, and a human approves through the existing ownership and
+    remediation gates.
+D4. DECIDED (2026-12-19): a newly identified critical exposure raises a
+    first-class new-exposure alert AND the existing posture case; notifications
+    go only to the case's defined contacts.
+D5. DECIDED (2026-12-19): each feature below is built as its own reviewed lane
+    with an MR; nothing weakens the ownership / ROE / reserved-range safety
+    model.
+
+
+1. VERIFICATION AGAINST THE USE CASE (current state)
+----------------------------------------------------
+EXISTS today (no work needed), inherited from the EASM engine + the Posture
+engine it feeds:
+- Exposed services, TLS misconfigurations and known CVEs on declared targets
+  (engine `_naabu`/`_httpx_enrich`/`_tls_issues`/`_nuclei`; curated, exploitation
+  templates stripped).
+- Correlation with vulnerability intelligence and asset context (CVE enrich from
+  RAG, KEV, EPSS; `posture_entity_resolver`, the posture graph).
+- Exploitability + risk + business-criticality prioritisation
+  (`posture_risk_scorer`, SSVC tier, CTEM asset tier).
+- Attack paths from combinations (`attack_chain_engine`, toxic combinations,
+  blast radius, reachability, KAG graph).
+- Remediation recommendations + ITSM / ticketing + approval-gated remediation
+  (`posture_remediation`, `posture_itsm_bridge`, the auto-remediation playbook).
+- Human-in-the-loop approvals (ownership approval needs a platform admin and a
+  real person, self-approval blocked; ROE acceptance; two-step chat actions;
+  high/critical remediation forced to approval).
+- Integration via connectors (Shodan/Censys passive; external-EASM ingestion
+  connectors; the engine pull-protocol; ITSM; playbooks).
+- Reproducible findings + evidence (raw staging buffer, deterministic runs, RDAP
+  ownership evidence).
+- RBAC + audit + data protection + testing boundaries (`defensivus.easm.*`
+  permissions, `emit_audit(category="defensivus")` on every state change, tenant
+  isolation, Vault-held keys, ROE + reserved-range hard block).
+- Secure deployment (outbound-only pull engine, managed vs self-hosted,
+  offline-first installer, one-time tokens, per-run job tokens).
+- A governed, bounded agentic chat assistant (Defensum Agentic Chat), an
+  autonomous investigation (Virtus Pilot) and an opt-in auto-remediation
+  playbook - all approval-gated.
+
+PARTIAL / MISSING (this plan's subject):
+- Continuous discovery + inventory of ALL internet-facing assets: PARTIAL - no
+  subdomain enumeration, no application / API-surface inventory, no cloud-service
+  enumeration inside the EASM engine.
+- Finding UNKNOWN / unmanaged / unauthorised exposed assets: MISSING by design -
+  everything is restricted to declared, ownership-verified scope.
+- Continuous monitoring of CHANGE + alerting on new critical exposures: PARTIAL -
+  no first-class "new since last scan -> alert" stream.
+- EASM-specific effectiveness metrics (discovery rate, false-positive reduction,
+  scan efficiency): PARTIAL - only posture-wide exec KPIs.
+- Autonomous, adaptive scan PLANNING: MISSING - the scan pipeline is a fixed
+  naabu->httpx->tlsx->nuclei chain; the use case asks for agentic planning and
+  adaptation, not a predefined workflow.
+
+
+2. THE MISSING FEATURES (each a build, grounded in existing seams)
+------------------------------------------------------------------
+F1. Unknown-asset discovery tier (the core EASM premise), safety-preserving.
+    - A new PASSIVE discovery stage that attributes CANDIDATE external assets from
+      seed domains / organisations the tenant owns, using certificate
+      transparency, passive DNS, ASN / RDAP reverse and seed-domain pivoting (D1).
+      No packets are sent to a candidate; this is open-source-intelligence
+      attribution only.
+    - Each candidate is written as an UNCONFIRMED asset with an attribution source,
+      a confidence and the evidence, and is surfaced in a new "Discovered /
+      unconfirmed" triage view. It is NOT in the active-scan scope and is NOT
+      scanned until a human approves its ownership through the EXISTING ownership
+      FSM (`easm_scope_manager`, `_EASM_OWNERSHIP_GATES`): the safety model is
+      unchanged (D2). Approval promotes the candidate into a verified scope.
+    - Where: a new `services/easm_discovery.py` feeding `easm_scope_manager`;
+      new candidate state on `easm_scan_scopes` (or a sibling table) + migration;
+      a connector/source per discovery feed (reuse the connector framework); the
+      scheduler runs discovery on its own cadence. Tests: a candidate is never
+      scanned before approval; a reserved / out-of-policy candidate is refused;
+      attribution evidence is stored and reproducible.
+
+F2. Subdomain + application / API-surface discovery.
+    - Add subdomain enumeration (a subfinder-class passive source) feeding F1's
+      candidates (the schema already reserves `finding_type="subdomain"`).
+    - Deepen the active HTTP stage beyond title/tech: an application / API surface
+      inventory (endpoints, web fingerprint, optional screenshot) on
+      ownership-verified targets only, through the engine's existing bounded,
+      timeout-guarded pipeline (no new egress path, no exploitation).
+    - Where: `engine.run_pipeline` gains the stages behind a config flag;
+      `easm_scan_orchestrator._ingest_findings` maps the new finding types into
+      the posture seams. Tests: the new stages respect the IP block list and the
+      per-tool timeout; findings carry the asset and tenant.
+
+F3. Cloud-service external-exposure discovery (inside EASM).
+    - Attribute and check externally-observable cloud exposure (exposed storage /
+      PaaS endpoints) for the tenant's owned cloud footprint, as candidates (F1)
+      and, once owned, as findings. Reuse the posture cloud connectors for the
+      owned-account context; the EASM engine only checks external observability.
+    - Where: a discovery source in `easm_discovery.py` + an engine check stage.
+      Tests: nothing is checked outside an owned, approved cloud asset.
+
+F4. Change-detection + new-critical-exposure alert stream.
+    - A first-class diff between a scan run and the asset's prior state: a new
+      open port, a new service, a newly-exposed asset, a new critical CVE or KEV,
+      a new TLS failure. A crossing raises a NEW-EXPOSURE alert (D4) in addition
+      to the existing re-scored posture case, with the evidence and the delta.
+    - Where: compute the diff in `_finish_downstream` against the prior
+      `AssetExposureState` / `AssetVulnerabilityObservation`; a new alert record
+      and a "Changes / new exposures" view; notifications only to the case's
+      defined contacts (case-notifications.md). Tests: a new critical exposure
+      raises exactly one alert; an unchanged rescan raises none; a closed
+      exposure is marked resolved.
+
+F5. EASM-specific effectiveness metrics.
+    - A discovery-and-exposure KPI surface distinct from the posture-wide exec
+      summary: assets discovered over time, unknown-vs-known ratio, candidates
+      approved, mean time to validate / remediate an external exposure,
+      false-positive-suppression rate, scan coverage and efficiency.
+    - Where: extend `posture_exec_summary` with EASM series, or a sibling
+      `easm_metrics` service; a metrics tab. Tests: each metric is computed from
+      stored runs / findings, never estimated; unknown is never shown as zero.
+
+F6. Autonomous, adaptive surface-discovery / triage agent (the headline gap).
+    - An agent that PLANS and ADAPTS within the boundaries: it decides which seeds
+      to pivot on, which candidates to prioritise for ownership review, and - for
+      ownership-verified assets only - what scan depth or follow-up each asset
+      warrants from the prior results, rather than running one fixed pipeline for
+      all. It runs on the governed local-model path (section 3), through the same
+      bounded tool loop as Defensum Agentic Chat (`posture_chat` pattern: a tool
+      budget, a round cap, read tools plus approval-gated action tools).
+    - Hard boundary (D3): the agent proposes; a human approves anything that sends
+      a packet to a new target or changes scope, through the existing ownership /
+      ROE / remediation gates. The scan engine stays the deterministic executor;
+      the agent chooses WHAT to run within the allow-list, never HOW to exploit.
+      Default autonomy `none` for packet-sending / scope-changing acts.
+    - Where: a new `services/easm_agent.py` reusing `posture_toolkit`, the Veil
+      manager and the approval store; its acts are identity acts
+      (`easm.*`, iam.md) and fully audited. Tests: the agent cannot scan an
+      unapproved target; every escalating act waits for a non-requester human;
+      a local (non-native-tool) model drives it through the plan-then-execute
+      path.
+
+
+3. LOCAL AI MODEL (DGX SPARK OSS GPT-120B, 4-BIT) - ALREADY SUPPORTED
+--------------------------------------------------------------------
+Defensum's AI already runs on Imperum's governed Veil path and can use a local
+model today; the new agent (F6) inherits this, so no new model plumbing is needed:
+- Every Defensum LLM call goes through `llm.manager.create_manager_with_pii_redactor`
+  (the Veil redacting manager, tenant passed explicitly): the chat, the briefing
+  narration and the Virtus outcome narrative. Source code, findings and tool
+  results are PII-redacted before the model sees them (veil-llm.md).
+- The provider layer carries a per-provider `base_url` and supports local /
+  self-hosted types (`openai_private`, `vllm`, LiteLLM), so a tenant can point
+  Defensum at a LOCAL OpenAI-compatible endpoint (e.g. a DGX-hosted OSS GPT-120B,
+  served quantised - 4-bit is transparent to the API) through the normal LLM
+  provider configuration. The chat already DOWNGRADES a provider that refuses
+  native tool-use to a PLAN-THEN-EXECUTE path and trims its planning prompt for a
+  16k local model (`posture_chat._resolve_tool_support`), so a local model drives
+  the agentic loop without native function-calling.
+- Work needed for F6: only to run the new discovery/triage agent through the same
+  manager and the same plan-then-execute fallback; the governance (local_only /
+  the tenant policy) and redaction are reused, not rebuilt.
+
+
+4. BUILD PLAN (lanes; each its own worktree, review, MR, green CI)
+------------------------------------------------------------------
+Wave A - discovery intake (passive, candidate-only; no change to active scope):
+  A1 F1 discovery tier: `easm_discovery.py`, the candidate model + migration, the
+     "Discovered / unconfirmed" view, the ownership-approval promotion path.
+     Tests: a candidate is never scanned pre-approval; reserved / out-of-policy
+     refused; evidence stored.
+  A2 F2 subdomain enumeration feeding F1; the schema `subdomain` finding type.
+Wave B - deeper scanning on owned assets, and change intelligence:
+  B1 F2 application / API-surface inventory in the engine (flagged, bounded).
+  B2 F3 cloud external-exposure discovery + check.
+  B3 F4 change-detection diff + the new-exposure alert stream and view.
+Wave C - metrics and autonomy:
+  C1 F5 EASM-specific effectiveness metrics + the tab.
+  C2 F6 the autonomous discovery / triage agent on the governed local-model path,
+     approval-gated, audited.
+Dependencies: A1 -> A2 -> B1; A1 -> B2; B-any -> B3; C1 after B3; C2 last (reuses
+A1-B3 as its tools). Every lane: the imperum-code-review skill, an MR landed
+green, and a rules/findings update (the EASM safety invariants, the new candidate
+state, the agent's boundary) per CLAUDE.md "Keep the rules current".
+
+
+5. RISKS AND OPEN QUESTIONS
+---------------------------
+R1 Discovery must never become unauthorised scanning. Mitigation: discovery is
+   passive attribution only; a candidate is never scanned until a human approves
+   its ownership through the existing FSM; the reserved-range block and ROE gate
+   are unchanged. This is the plan's central invariant (D2, D5).
+R2 An autonomous agent widening scope. Mitigation: the agent proposes, a human
+   approves every packet-sending / scope-changing act (D3); default autonomy
+   `none`; the scan engine stays the deterministic executor.
+R3 Passive-intelligence feeds (CT / passive DNS / RDAP) are third-party sources;
+   a wrong attribution could mis-assign an asset. Mitigation: confidence +
+   evidence on every candidate; ownership verification before any action; a
+   candidate is never treated as owned.
+R4 Change-alert noise. Mitigation: alert only on a real new critical exposure
+   (a crossing), reuse the case thresholds, suppress unchanged rescans.
+R5 Local-model quality for the F6 agent. Mitigation: the plan-then-execute path
+   already handles a local 16k model; the agent is bounded (round cap, tool
+   budget) and read-plus-approval only, so a weak plan cannot act.
+Q1 D1-D5 above.
+Q2 Managed-mode discovery must honour the cloud-provider scanning-prohibition
+   note in docs/easm-engine-install.md - discovery of cloud assets stays passive
+   attribution in managed mode. Confirm per source.

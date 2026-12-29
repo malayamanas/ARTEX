@@ -1191,8 +1191,8 @@ func TestLoadEmbeddedMigrationsCache(t *testing.T) {
 
 func TestScratchTemplateSQLAndNaming(t *testing.T) {
 	t.Parallel()
-	if got := scratchTemplateName("artex_db", 4242); got != "artex_db_mig_tmpl_4242" {
-		t.Fatalf("scratchTemplateName = %q, want artex_db_mig_tmpl_4242", got)
+	if got := scratchTemplateName("purplespider_db", 4242); got != "purplespider_db_mig_tmpl_4242" {
+		t.Fatalf("scratchTemplateName = %q, want purplespider_db_mig_tmpl_4242", got)
 	}
 	longBase := strings.Repeat("a", 80)
 	gotLong := scratchTemplateName(longBase, 1234567)
@@ -1208,7 +1208,7 @@ func TestScratchTemplateSQLAndNaming(t *testing.T) {
 }
 
 func TestScratchTemplateAvailabilityFailuresRetry(t *testing.T) {
-	baseURL, err := url.Parse("postgres://postgres@127.0.0.1:5432/artex_test?sslmode=disable")
+	baseURL, err := url.Parse("postgres://postgres@127.0.0.1:5432/purplespider_test?sslmode=disable")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -1417,7 +1417,7 @@ func TestScratchTemplateAvailabilityFailuresRetry(t *testing.T) {
 			wg.Wait()
 		})
 
-		unreachableURL, err := url.Parse("postgres://postgres@" + ln.Addr().String() + "/artex_test?sslmode=disable&connect_timeout=1")
+		unreachableURL, err := url.Parse("postgres://postgres@" + ln.Addr().String() + "/purplespider_test?sslmode=disable&connect_timeout=1")
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -1477,12 +1477,12 @@ func TestUniqueScratchDBName(t *testing.T) {
 	longBase := strings.Repeat("a", 80)
 	longSuffix := strings.Repeat("s", 70)
 	for _, tc := range []struct{ base, suffix string }{
-		{"artex_db", "named"},
-		{"artex_db", "named"},
+		{"purplespider_db", "named"},
+		{"purplespider_db", "named"},
 		{longBase, "operator_company_lock_order"},
 		{longBase, "operator_company_lock_order"},
-		{"artex_db", longSuffix},
-		{"artex_db", longSuffix},
+		{"purplespider_db", longSuffix},
+		{"purplespider_db", longSuffix},
 	} {
 		name := uniqueScratchDBName(tc.base, tc.suffix)
 		if len(name) == 0 || len(name) > 63 {

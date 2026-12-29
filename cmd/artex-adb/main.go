@@ -20,14 +20,14 @@ import (
 
 const (
 	brokerListen = "127.0.0.1:5037"
-	brokerBin    = "/usr/local/bin/artex-adb-broker"
-	realADBBin   = "/usr/local/lib/artex-adb/adb.real"
-	stateDir     = "/tmp/artex-adb"
+	brokerBin    = "/usr/local/bin/purplespider-adb-broker"
+	realADBBin   = "/usr/local/lib/purplespider-adb/adb.real"
+	stateDir     = "/tmp/purplespider-adb"
 )
 
 func main() {
 	args := os.Args[1:]
-	endpoint := strings.TrimSpace(os.Getenv("ARTEX_ADB_ENDPOINT"))
+	endpoint := strings.TrimSpace(os.Getenv("PURPLESPIDER_ADB_ENDPOINT"))
 	if endpoint == "" {
 		switch {
 		case len(args) == 0 || isInfoCommand(args):
@@ -36,21 +36,21 @@ func main() {
 			fmt.Print("List of devices attached\n")
 			os.Exit(0)
 		default:
-			fmt.Fprintln(os.Stderr, "adb: no Android device endpoint is configured for this task (ARTEX_ADB_ENDPOINT is unset)")
+			fmt.Fprintln(os.Stderr, "adb: no Android device endpoint is configured for this task (PURPLESPIDER_ADB_ENDPOINT is unset)")
 			os.Exit(1)
 		}
 	}
 	if len(args) > 0 && isInfoCommand(args) {
 		os.Exit(runReal(args, false, ""))
 	}
-	serial := strings.TrimSpace(os.Getenv("ARTEX_ADB_SERIAL"))
+	serial := strings.TrimSpace(os.Getenv("PURPLESPIDER_ADB_SERIAL"))
 	if !validSerial(serial) {
-		fmt.Fprintln(os.Stderr, "adb: ARTEX_ADB_SERIAL is not configured for this task")
+		fmt.Fprintln(os.Stderr, "adb: PURPLESPIDER_ADB_SERIAL is not configured for this task")
 		os.Exit(1)
 	}
-	proxy := firstEnv("ARTEX_ADB_PROXY", "ALL_PROXY", "all_proxy")
+	proxy := firstEnv("PURPLESPIDER_ADB_PROXY", "ALL_PROXY", "all_proxy")
 	if proxy == "" {
-		fmt.Fprintln(os.Stderr, "adb: no SOCKS5 proxy is configured for this task (ARTEX_ADB_PROXY or ALL_PROXY)")
+		fmt.Fprintln(os.Stderr, "adb: no SOCKS5 proxy is configured for this task (PURPLESPIDER_ADB_PROXY or ALL_PROXY)")
 		os.Exit(1)
 	}
 	if err := ensureBroker(endpoint, proxy, serial); err != nil {

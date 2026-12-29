@@ -1,0 +1,18 @@
+# agent/bedrock_gateway_test.go
+
+- TestBedrockGatewayCompleteAndStream · function · L20-L106 — func TestBedrockGatewayCompleteAndStream(t *testing.T)
+- TestBedrockGatewayStreamExceptionIsAnError · function · L108-L131 — func TestBedrockGatewayStreamExceptionIsAnError(t *testing.T)
+- TestBedrockGatewayErrorBodyIsRedacted · function · L133-L146 — func TestBedrockGatewayErrorBodyIsRedacted(t *testing.T)
+- TestBedrockGatewayQuotaClassificationAfterRedaction · function · L148-L180 — func TestBedrockGatewayQuotaClassificationAfterRedaction(t *testing.T)
+- TestBedrockGatewayDoesNotFollowRedirectWithToken · function · L182-L199 — func TestBedrockGatewayDoesNotFollowRedirectWithToken(t *testing.T)
+- TestBedrockGatewayEscapesModelARN · function · L201-L219 — func TestBedrockGatewayEscapesModelARN(t *testing.T)
+- TestBedrockGatewayChatCompletionCompleteAndStream · function · L221-L265 — func TestBedrockGatewayChatCompletionCompleteAndStream(t *testing.T)
+- TestBedrockGatewayChatCompletionChunkStream · function · L267-L311 — func TestBedrockGatewayChatCompletionChunkStream(t *testing.T)
+- TestBedrockGatewayChatCompletionToolCall · function · L313-L348 — func TestBedrockGatewayChatCompletionToolCall(t *testing.T)
+- TestBedrockGatewayConnectionErrorIsRedacted · function · L350-L361 — func TestBedrockGatewayConnectionErrorIsRedacted(t *testing.T)
+- TestBedrockGatewayReasoningOnlyConnectionError · function · L363-L376 — func TestBedrockGatewayReasoningOnlyConnectionError(t *testing.T)
+- TestBedrockGatewayUnexpectedShapeIsStructural · function · L378-L390 — func TestBedrockGatewayUnexpectedShapeIsStructural(t *testing.T)
+- TestBedrockGatewayRetriesChatCompletionRequest · function · L392-L470 — func TestBedrockGatewayRetriesChatCompletionRequest(t *testing.T)
+- TestBedrockGatewayChatRequestRejectionStaysRedacted · function · L472-L492 — func TestBedrockGatewayChatRequestRejectionStaysRedacted(t *testing.T)
+- TestBedrockGatewayRejectsUnsafeConfig · function · L494-L510 — func TestBedrockGatewayRejectsUnsafeConfig(t *testing.T)
+- TestBedrockGatewayChatChunkStreamTrailingUsage · function · L514-L554 — func TestBedrockGatewayChatChunkStreamTrailingUsage(t *testing.T)

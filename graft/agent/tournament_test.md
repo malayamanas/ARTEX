@@ -1,0 +1,55 @@
+# agent/tournament_test.go
+
+- TestBranchAngle · function · L25-L77 — func TestBranchAngle(t *testing.T)
+- TestPlannerSeesBranches · function · L79-L107 — func TestPlannerSeesBranches(t *testing.T)
+- TestTournamentClosesTheCheckpoint · function · L111-L155 — func TestTournamentClosesTheCheckpoint(t *testing.T)
+- TestFinishReport · function · L158-L199 — func TestFinishReport(t *testing.T)
+- key · struct · L159-L159 — key
+- TestCheckTournamentObjective · function · L201-L282 — func TestCheckTournamentObjective(t *testing.T)
+- constantGate · function · L285-L290 — func constantGate(t *testing.T, ts *db.ExplorationStore)
+- addIntentIn · function · L292-L302 — func addIntentIn(t *testing.T, ts *db.ExplorationStore, summary, state string) int64
+- addFactIn · function · L304-L311 — func addFactIn(t *testing.T, ts *db.ExplorationStore, payload map[string]any) int64
+- TestCapabilityObjective · function · L313-L384 — func TestCapabilityObjective(t *testing.T)
+- held · struct · L314-L319 — held
+- TestFindingBelongsToTheRunningIntent · function · L387-L421 — func TestFindingBelongsToTheRunningIntent(t *testing.T)
+- branchLab · struct · L425-L437 — branchLab
+- newBranchLab · function · L439-L471 — func newBranchLab(t *testing.T) *branchLab
+- open · method · L474-L488 — func (l *branchLab) open(t *testing.T)
+- SuspectedDecoys · method · L490-L492 — func (l *branchLab) SuspectedDecoys(context.Context, int64, []string) (map[string]string, error)
+- enter · method · L494-L499 — func (l *branchLab) enter(call string)
+- FindingExchange · method · L501-L504 — func (l *branchLab) FindingExchange(ctx context.Context, task int64, id string) (traffic.AccessExchange, error)
+- BindBetterForTask · method · L506-L509 — func (l *branchLab) BindBetterForTask(ctx context.Context, task, finding int64, refs []db.TrafficRef, text string) (*db.FindingTraffic, []string, error)
+- Duplicate · method · L511-L514 — func (l *branchLab) Duplicate(ctx context.Context, _ TriageCandidate, _ []TriageCandidate) (DuplicateAnswer, error)
+- report · method · L517-L540 — func (l *branchLab) report(t *testing.T, ctx context.Context, intent int64, class, name string, refs ...string) string
+- winner · method · L542-L552 — func (l *branchLab) winner(t *testing.T) (branch string)
+- TestReportSurvivesTheWinOfASibling · function · L556-L596 — func TestReportSurvivesTheWinOfASibling(t *testing.T)
+- TestWhoWinsWithAKnownFinding · function · L600-L651 — func TestWhoWinsWithAKnownFinding(t *testing.T)
+- report · struct · L601-L604 — report
+- TestUnchangedBindingRoleDoesNotClearFindingDoubt · function · L656-L703 — func TestUnchangedBindingRoleDoesNotClearFindingDoubt(t *testing.T)
+- committedProofSQLState · struct · L705-L710 — committedProofSQLState
+- committedProofSQLDriver · struct · L712-L715 — committedProofSQLDriver
+- openCommittedProofStore · function · L722-L743 — func openCommittedProofStore(t *testing.T, branchResult bool) (*db.ExplorationStore, *committedProofSQLState)
+- Open · method · L745-L753 — func (d *committedProofSQLDriver) Open(name string) (driver.Conn, error)
+- committedProofSQLConn · struct · L755-L755 — committedProofSQLConn
+- committedProofSQLTx · struct · L756-L756 — committedProofSQLTx
+- committedProofSQLRows · struct · L757-L761 — committedProofSQLRows
+- Commit · method · L763-L763 — func (*committedProofSQLTx) Commit() error
+- Rollback · method · L764-L764 — func (*committedProofSQLTx) Rollback() error
+- Prepare · method · L765-L767 — func (c *committedProofSQLConn) Prepare(string) (driver.Stmt, error)
+- Close · method · L768-L768 — func (c *committedProofSQLConn) Close() error
+- Begin · method · L769-L769 — func (c *committedProofSQLConn) Begin() (driver.Tx, error)
+- BeginTx · method · L770-L772 — func (c *committedProofSQLConn) BeginTx(context.Context, driver.TxOptions) (driver.Tx, error)
+- CheckNamedValue · method · L773-L773 — func (*committedProofSQLConn) CheckNamedValue(*driver.NamedValue) error
+- record · method · L775-L784 — func (c *committedProofSQLConn) record(query string, args []driver.NamedValue)
+- QueryContext · method · L786-L807 — func (c *committedProofSQLConn) QueryContext(_ context.Context, query string, args []driver.NamedValue) (driver.Rows, error)
+- ExecContext · method · L809-L812 — func (c *committedProofSQLConn) ExecContext(_ context.Context, query string, args []driver.NamedValue) (driver.Result, error)
+- Columns · method · L814-L814 — func (r *committedProofSQLRows) Columns() []string
+- Close · method · L815-L815 — func (r *committedProofSQLRows) Close() error
+- Next · method · L816-L823 — func (r *committedProofSQLRows) Next(dest []driver.Value) error
+- committedProofRecorder · struct · L825-L829 — committedProofRecorder
+- Record · method · L831-L833 — func (*committedProofRecorder) Record(context.Context, db.RecordFindingInput, []db.TrafficRef) (*db.RecordedFinding, error)
+- BindForTask · method · L835-L837 — func (r *committedProofRecorder) BindForTask(_ context.Context, _, findingID int64, _ []db.TrafficRef) (*db.FindingTraffic, error)
+- FindingExchange · method · L839-L845 — func (r *committedProofRecorder) FindingExchange(_ context.Context, _ int64, id string) (traffic.AccessExchange, error)
+- SuspectedDecoys · method · L847-L855 — func (r *committedProofRecorder) SuspectedDecoys(_ context.Context, _ int64, ids []string) (map[string]string, error)
+- TestBindDuplicateTrafficUsesCommittedProofRoles · function · L857-L980 — func TestBindDuplicateTrafficUsesCommittedProofRoles(t *testing.T)
+- TestCheckpointOfALostBranch · function · L984-L1011 — func TestCheckpointOfALostBranch(t *testing.T)

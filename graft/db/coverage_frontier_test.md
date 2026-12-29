@@ -1,0 +1,15 @@
+# db/coverage_frontier_test.go
+
+- TestNormalizeTaskModeAndCoverage · function · L9-L47 — func TestNormalizeTaskModeAndCoverage(t *testing.T)
+- TestAndroidCoverageProfileClasses · function · L49-L81 — func TestAndroidCoverageProfileClasses(t *testing.T)
+- TestWithoutAndroidOnlyRiskAreasDropsAllAndroidClasses · function · L83-L102 — func TestWithoutAndroidOnlyRiskAreasDropsAllAndroidClasses(t *testing.T)
+- TestFrontierStateForOutcome · function · L104-L123 — func TestFrontierStateForOutcome(t *testing.T)
+- TestBuildFrontierSummaryDeterministicPriority · function · L125-L147 — func TestBuildFrontierSummaryDeterministicPriority(t *testing.T)
+- TestBuildFrontierSummaryStagePriority · function · L149-L167 — func TestBuildFrontierSummaryStagePriority(t *testing.T)
+- TestNormalizeFrontierSeedInputsDeduplicatesAndPrefersAssetAnchor · function · L169-L184 — func TestNormalizeFrontierSeedInputsDeduplicatesAndPrefersAssetAnchor(t *testing.T)
+- TestFrontierActorInvariantsAndRunningLifecyclePG · function · L186-L351 — func TestFrontierActorInvariantsAndRunningLifecyclePG(t *testing.T)
+- TestGenericRiskAreaActorRecordClosesActorAgnosticCellAndSanitizesSurfaces · function · L353-L456 — func TestGenericRiskAreaActorRecordClosesActorAgnosticCellAndSanitizesSurfaces(t *testing.T)
+- TestBuildFrontierSummaryStaticVsDeviceOpen · function · L458-L480 — func TestBuildFrontierSummaryStaticVsDeviceOpen(t *testing.T)
+- TestBuildFrontierSummaryRunningStaticBeatsUntestedDevice · function · L482-L503 — func TestBuildFrontierSummaryRunningStaticBeatsUntestedDevice(t *testing.T)
+- TestFrontierVectorActorDeviceAndLedgerPG · function · L505-L608 — func TestFrontierVectorActorDeviceAndLedgerPG(t *testing.T)
+- TestSeedFrontierSurfacesDeclaredScopePG · function · L610-L651 — func TestSeedFrontierSurfacesDeclaredScopePG(t *testing.T)

@@ -1,0 +1,39 @@
+# sourceintel/extract.go
+
+- languageForExt · function · L34-L51 — func languageForExt(ext string) string
+- hasSkippedDirComponent · function · L53-L70 — func hasSkippedDirComponent(relSlash string, isDir bool) bool
+- resolveSymlinkInRoot · function · L75-L138 — func resolveSymlinkInRoot(root *os.Root, relSlash string) (string, os.FileInfo, bool)
+- readDirFromRoot · function · L140-L152 — func readDirFromRoot(root *os.Root, dirRel string) ([]os.DirEntry, error)
+- ExtractDir · function · L156-L182 — func ExtractDir(root string, opts ExtractOptions) (*Surface, error)
+- ExtractRoot · function · L187-L411 — func ExtractRoot(root *os.Root, opts ExtractOptions) (*Surface, error)
+- sourceMap · struct · L241-L244 — sourceMap
+- walkFrame · struct · L247-L252 — walkFrame
+- readBoundedFileFromRoot · function · L413-L435 — func readBoundedFileFromRoot(root *os.Root, relSlash string, maxBytes int64) ([]byte, bool)
+- scanSourceFile · function · L537-L601 — func scanSourceFile(lang, relPath, content string, maxSnippetRunes int) ([]SourceRoute, []SourceSink)
+- extractPathParams · function · L603-L625 — func extractPathParams(routePath string) []string
+- pythonRouteAuthContext · function · L629-L661 — func pythonRouteAuthContext(lines []string, idx int) string
+- javaRouteAuthContext · function · L663-L685 — func javaRouteAuthContext(lines []string, idx int) string
+- phpRouteAuthContext · function · L687-L696 — func phpRouteAuthContext(lines []string, idx int) string
+- classifyAuthHint · function · L698-L706 — func classifyAuthHint(routePath, ctx string) string
+- deriveRouteRiskHints · function · L708-L735 — func deriveRouteRiskHints(r SourceRoute, fileSinkKinds []string) []string
+- extractGoRoutes · function · L737-L780 — func extractGoRoutes(relPath string, lines []string) []SourceRoute
+- lastArgument · function · L784-L807 — func lastArgument(rest string) string
+- extractLastHandlerArg · function · L809-L821 — func extractLastHandlerArg(args string) string
+- inlineHandler · function · L825-L830 — func inlineHandler(read, rest string) string
+- extractPythonRoutes · function · L832-L909 — func extractPythonRoutes(relPath string, lines []string) []SourceRoute
+- nextJSRoutePath · function · L911-L935 — func nextJSRoutePath(relPath string) (routePath string, isAppRouter bool, ok bool)
+- isJSImportLine · function · L937-L942 — func isJSImportLine(trimmed string) bool
+- filterNonImportJSLines · function · L944-L955 — func filterNonImportJSLines(lines []string) string
+- braceDeltaOutsideStrings · function · L957-L959 — func braceDeltaOutsideStrings(line string) (opens, closes int)
+- braceDeltaForLang · function · L961-L1013 — func braceDeltaForLang(line, lang string) (opens, closes int)
+- jsBlockSlice · function · L1015-L1035 — func jsBlockSlice(lines []string, startIdx, endLimit int) string
+- extractJSRoutes · function · L1037-L1147 — func extractJSRoutes(relPath string, lines []string) []SourceRoute
+- appExport · struct · L1042-L1046 — appExport
+- methodBranch · struct · L1083-L1086 — methodBranch
+- javaAnnotationTargetsClass · function · L1149-L1158 — func javaAnnotationTargetsClass(lines []string, idx int) bool
+- extractJavaRoutes · function · L1160-L1293 — func extractJavaRoutes(relPath string, lines []string) []SourceRoute
+- javaClassScope · struct · L1162-L1165 — javaClassScope
+- extractPHPRoutes · function · L1295-L1324 — func extractPHPRoutes(relPath string, lines []string) []SourceRoute
+- isCommentLine · function · L1326-L1338 — func isCommentLine(lang, trimmed string) bool
+- extractSinks · function · L1340-L1518 — func extractSinks(lang, relPath string, lines []string, maxSnippetRunes int) []SourceSink
+- detectHardcodedSecret · function · L1520-L1553 — func detectHardcodedSecret(line string) (string, bool)

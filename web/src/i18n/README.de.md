@@ -15,7 +15,7 @@ vereinfachtes Chinesisch (`zh-CN`), traditionelles Chinesisch (Taiwan, `zh-TW`)
 und Vietnamesisch (`vi`) zur Verfügung. Die Sprachauswahl in den Einstellungen
 übernimmt die Einträge direkt aus `LOCALES`.
 
-Eine im Browser unter `artex.locale` gespeicherte Auswahl hat Vorrang.
+Eine im Browser unter `purplespider.locale` gespeicherte Auswahl hat Vorrang.
 Andernfalls prüft die Anwendung für jede bevorzugte Browsersprache zuerst
 das vollständige Sprachkürzel und dann die Grundsprache. Für `zh-Hant`,
 `zh-TW`, `zh-HK` und `zh-MO` sowie deren Varianten (etwa `zh-Hant-HK`)

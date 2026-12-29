@@ -4,17 +4,17 @@
 images:
   tag: "0.8.0"
   worker:
-    repository: registry.example.com:5000/artex-worker
+    repository: registry.example.com:5000/purplespider-worker
     digest: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
   pullSecrets: [regcred]
-existingSecret: artex-secrets
+existingSecret: purplespider-secrets
 panel:
   recordingProxy:
     enabled: true
   env:
-    ARTEX_LLM_PROVIDER: anthropic
-    ARTEX_UPDATE_CHECK: "0"
-    ARTEX_HEAVY_TASK_CONCURRENCY: "1"
+    PURPLESPIDER_LLM_PROVIDER: anthropic
+    PURPLESPIDER_UPDATE_CHECK: "0"
+    PURPLESPIDER_HEAVY_TASK_CONCURRENCY: "1"
 sandbox:
   runtimeClassName: gvisor
   globalDefaultPriorityClass: default-priority
@@ -54,7 +54,7 @@ networkPolicy:
 ingress:
   enabled: true
   className: nginx
-  host: artex.example.com
+  host: purplespider.example.com
   tls:
-    - hosts: [artex.example.com]
-      secretName: artex-tls
+    - hosts: [purplespider.example.com]
+      secretName: purplespider-tls

@@ -69,7 +69,7 @@ func (s *Server) ingestTraffic(w http.ResponseWriter, r *http.Request) {
 }
 
 // rejectIngestedExchange drops exchanges that target non-http(s) URLs, target
-// the ARTEX panel's own origin (preventing self-capture of /api/*), or carry
+// the PurpleSpider panel's own origin (preventing self-capture of /api/*), or carry
 // the caller's own session credential so admin JWTs are never stored in
 // exchange_bodies or full-text search.
 func rejectIngestedExchange(e traffic.ExternalExchange, panelHost, panelPort string, panelExplicitPort bool, callerTokens []string) bool {

@@ -1,0 +1,30 @@
+# agent/impact_oracle.go
+
+- FindingExchangeReader · interface · L26-L28 — FindingExchangeReader
+- FindingCallbackReader · interface · L32-L34 — FindingCallbackReader
+- citedExchange · struct · L36-L41 — citedExchange
+- impactVerdict · struct · L43-L47 — impactVerdict
+- checkFindingImpact · method · L98-L129 — func (t *ToolSet) checkFindingImpact(ctx context.Context, in db.RecordFindingInput, refs []db.TrafficRef) impactVerdict
+- impactJudge · function · L147-L150 — func impactJudge(in db.RecordFindingInput) func([]citedExchange) impactVerdict
+- impactClassOf · function · L154-L210 — func impactClassOf(in db.RecordFindingInput) (class string, judge func([]citedExchange) impactVerdict)
+- check · struct · L159-L164 — check
+- impactProofMask · function · L215-L237 — func impactProofMask(cited []citedExchange) ([]citedExchange, []bool)
+- impactProofs · function · L242-L245 — func impactProofs(cited []citedExchange) []citedExchange
+- header · method · L247-L254 — func (x citedExchange) header(name string) string
+- redirects · method · L256-L258 — func (x citedExchange) redirects() bool
+- empty · method · L260-L260 — func (x citedExchange) empty() bool
+- leavesSite · function · L264-L280 — func leavesSite(page, target string) bool
+- redirectHost · method · L283-L289 — func (x citedExchange) redirectHost() string
+- opensRedirect · method · L295-L320 — func (x citedExchange) opensRedirect() bool
+- judgeRedirect · function · L322-L353 — func judgeRedirect(cited []citedExchange) impactVerdict
+- shownAs · method · L364-L384 — func (x citedExchange) shownAs() string
+- markupEcho · method · L391-L416 — func (x citedExchange) markupEcho() string
+- sendsMarkup · method · L418-L421 — func (x citedExchange) sendsMarkup() bool
+- judgeXSS · function · L425-L476 — func judgeXSS(cited []citedExchange, stored, quiet bool) impactVerdict
+- judgeAccess · function · L478-L516 — func judgeAccess(cited []citedExchange) impactVerdict
+- accessPair · function · L522-L546 — func accessPair(owner, other citedExchange, cited []citedExchange, isProof []bool) (doubt string)
+- deniedAgainst · method · L551-L571 — func (x citedExchange) deniedAgainst(cited []citedExchange) bool
+- disclosesSameContent · function · L573-L588 — func disclosesSameContent(owner, got citedExchange) bool
+- path · method · L590-L596 — func (x citedExchange) path() string
+- differentialPair · function · L600-L612 — func differentialPair(a, b citedExchange) bool
+- impactStatuses · function · L614-L624 — func impactStatuses(cited []citedExchange) string

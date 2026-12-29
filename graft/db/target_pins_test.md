@@ -1,0 +1,36 @@
+# db/target_pins_test.go
+
+- openTargetDB · function · L18-L26 — func openTargetDB(t *testing.T) *DB
+- targetTask · function · L30-L46 — func targetTask(t *testing.T, d *DB, opts TaskCreateOptions) *Task
+- defaultOffTargetTask · function · L48-L52 — func defaultOffTargetTask(t *testing.T, d *DB) *Task
+- targetConversation · function · L54-L65 — func targetConversation(t *testing.T, d *DB) *Conversation
+- openTargetRequest · function · L68-L83 — func openTargetRequest(t *testing.T, d *DB, scope TargetScopeRef, host string, port int, ips ...string) (int64, bool)
+- approveTarget · function · L86-L97 — func approveTarget(t *testing.T, d *DB, scope TargetScopeRef, host string, port int, ips ...string) *TargetPin
+- pendingTargetRows · function · L99-L112 — func pendingTargetRows(t *testing.T, d *DB, scope TargetScopeRef) int
+- TestTargetGateSchemaIdempotent · function · L117-L180 — func TestTargetGateSchemaIdempotent(t *testing.T)
+- TestTargetRequestFindOrCreateIsIdempotent · function · L185-L240 — func TestTargetRequestFindOrCreateIsIdempotent(t *testing.T)
+- TestTargetRequestNewRowAfterDecision · function · L244-L279 — func TestTargetRequestNewRowAfterDecision(t *testing.T)
+- TestCloseTargetRequestsOnlyClosesPendingTargetsInScope · function · L281-L320 — func TestCloseTargetRequestsOnlyClosesPendingTargetsInScope(t *testing.T)
+- TestResolveTargetRequestIsAtomic · function · L325-L367 — func TestResolveTargetRequestIsAtomic(t *testing.T)
+- TestResolveTargetRequestRefusesApprovalAfterTaskGateDisabled · function · L369-L395 — func TestResolveTargetRequestRefusesApprovalAfterTaskGateDisabled(t *testing.T)
+- TestResolveTargetRequestWaitsForTaskGateLock · function · L397-L449 — func TestResolveTargetRequestWaitsForTaskGateLock(t *testing.T)
+- resolveResult · struct · L417-L421 — resolveResult
+- TestTargetPinVersioningExtends · function · L453-L482 — func TestTargetPinVersioningExtends(t *testing.T)
+- TestTargetPinOneActivePerKey · function · L485-L510 — func TestTargetPinOneActivePerKey(t *testing.T)
+- TestTargetPinRevokeIdempotent · function · L512-L545 — func TestTargetPinRevokeIdempotent(t *testing.T)
+- TestActiveTargetPinPortPrecedence · function · L550-L588 — func TestActiveTargetPinPortPrecedence(t *testing.T)
+- TestTaskDeleteKeepsPinsAndApprovalRows · function · L592-L636 — func TestTaskDeleteKeepsPinsAndApprovalRows(t *testing.T)
+- archiveTargetTask · function · L640-L668 — func archiveTargetTask(t *testing.T, d *DB, taskID int64) (int64, *TaskArchiveSnapshot, *bytes.Buffer)
+- TestArchiveStubDeleteRevokesPins · function · L670-L692 — func TestArchiveStubDeleteRevokesPins(t *testing.T)
+- TestArchiveRestoreKeepsPinsAndFlag · function · L696-L741 — func TestArchiveRestoreKeepsPinsAndFlag(t *testing.T)
+- TestRestoreInterceptRowsWithoutTargetKey · function · L745-L785 — func TestRestoreInterceptRowsWithoutTargetKey(t *testing.T)
+- TestConversationDeleteRevokesPinsInSameTx · function · L790-L843 — func TestConversationDeleteRevokesPinsInSameTx(t *testing.T)
+- TestConversationBatchDeleteRevokesOnlyDeletedIds · function · L847-L881 — func TestConversationBatchDeleteRevokesOnlyDeletedIds(t *testing.T)
+- TestTaskTargetGateDefaultsOff · function · L883-L908 — func TestTaskTargetGateDefaultsOff(t *testing.T)
+- TestTaskTargetGatePatchRoundTrip · function · L910-L940 — func TestTaskTargetGatePatchRoundTrip(t *testing.T)
+- TestConversationTargetGateRoundTrip · function · L942-L974 — func TestConversationTargetGateRoundTrip(t *testing.T)
+- TestRetestConversationCopiesFlagNotPins · function · L978-L1031 — func TestRetestConversationCopiesFlagNotPins(t *testing.T)
+- TestResolveInterceptByRecordsApprover · function · L1035-L1068 — func TestResolveInterceptByRecordsApprover(t *testing.T)
+- TestTargetPinRefusesEmptyAddressList · function · L1073-L1117 — func TestTargetPinRefusesEmptyAddressList(t *testing.T)
+- TestTargetGateExemptionSeedAndLog · function · L1122-L1200 — func TestTargetGateExemptionSeedAndLog(t *testing.T)
+- TestLogTargetDecision · function · L1204-L1237 — func TestLogTargetDecision(t *testing.T)

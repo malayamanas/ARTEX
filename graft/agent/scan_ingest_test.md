@@ -1,0 +1,21 @@
+# agent/scan_ingest_test.go
+
+- parseScan · function · L34-L41 — func parseScan(t *testing.T, format, content string) *scanIngest
+- checkScanFacts · function · L45-L65 — func checkScanFacts(t *testing.T, s *scanIngest)
+- TestScanIngestNmap · function · L69-L98 — func TestScanIngestNmap(t *testing.T)
+- TestScanIngestNmapTruncated · function · L102-L111 — func TestScanIngestNmapTruncated(t *testing.T)
+- TestScanIngestNotableCap · function · L114-L130 — func TestScanIngestNotableCap(t *testing.T)
+- TestOpenScanOutputConfinement · function · L135-L180 — func TestOpenScanOutputConfinement(t *testing.T)
+- TestScanIngestJSONFormats · function · L202-L228 — func TestScanIngestJSONFormats(t *testing.T)
+- TestScanIngestFfufTruncated · function · L232-L241 — func TestScanIngestFfufTruncated(t *testing.T)
+- TestScanIngestJSONLLineLimits · function · L245-L251 — func TestScanIngestJSONLLineLimits(t *testing.T)
+- TestScanURLUserinfo · function · L255-L270 — func TestScanURLUserinfo(t *testing.T)
+- TestStripUserinfo · function · L272-L290 — func TestStripUserinfo(t *testing.T)
+- hasScanCreds · function · L305-L312 — func hasScanCreds(v string) bool
+- checkNoUserinfo · function · L314-L335 — func checkNoUserinfo(t *testing.T, format string, s *scanIngest)
+- TestScanIngestStripsUserinfo · function · L337-L367 — func TestScanIngestStripsUserinfo(t *testing.T)
+- TestScanIngestUserinfoDedup · function · L371-L378 — func TestScanIngestUserinfoDedup(t *testing.T)
+- TestScanIngestItemCap · function · L385-L396 — func TestScanIngestItemCap(t *testing.T)
+- decodeScanDetail · function · L398-L409 — func decodeScanDetail(t *testing.T, f factItem) map[string]any
+- TestScanIngestNmapFilteredInconclusive · function · L411-L625 — func TestScanIngestNmapFilteredInconclusive(t *testing.T)
+- TestScanIngestNoInventedStatus · function · L630-L666 — func TestScanIngestNoInventedStatus(t *testing.T)

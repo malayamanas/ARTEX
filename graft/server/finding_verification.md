@@ -1,0 +1,27 @@
+# server/finding_verification.go
+
+- boundBody · struct · L44-L59 — boundBody
+- normalizeEvidenceText · function · L63-L65 — func normalizeEvidenceText(s string) string
+- decodeEvidenceBody · function · L73-L125 — func decodeEvidenceBody(respHead string, body io.Reader, limit int) (out []byte, truncated bool, err error)
+- readBoundResponse · function · L130-L160 — func readBoundResponse(store *evidence.Store, snap db.TrafficEvidenceSnapshot) (boundBody, error)
+- assessFindingVerification · method · L167-L228 — func (s *Server) assessFindingVerification(ctx context.Context, findingID int64, poe int, quotes []string) (status, note string, assessedVersion int64, hasVersion bool)
+- validateVerificationBinding · function · L234-L254 — func validateVerificationBinding(b db.FindingTrafficBinding) error
+- assessBoundQuotes · function · L256-L289 — func assessBoundQuotes(quotes []string, bodies []boundBody) (status, note string)
+- boundClaim · struct · L292-L296 — boundClaim
+- classifyBoundBody · function · L305-L347 — func classifyBoundBody(snap db.TrafficEvidenceSnapshot, body boundBody) boundClaim
+- startsJSONObject · function · L351-L353 — func startsJSONObject(text string) bool
+- callbackClaim · function · L358-L364 — func callbackClaim(snap db.TrafficEvidenceSnapshot, body boundBody) string
+- acknowledgementObject · function · L369-L389 — func acknowledgementObject(obj map[string]json.RawMessage) bool
+- ackField · function · L393-L400 — func ackField(key string) bool
+- outputFieldFragments · function · L405-L432 — func outputFieldFragments(text string) []string
+- responseStatus · function · L434-L436 — func responseStatus(b db.FindingTrafficBinding) int
+- beaconObject · function · L442-L460 — func beaconObject(obj map[string]json.RawMessage) bool
+- cutBeacon · function · L464-L485 — func cutBeacon(text string) bool
+- quoteInBodies · function · L489-L513 — func quoteInBodies(nq string, bodies []boundBody) bool
+- headLines · function · L517-L530 — func headLines(head string) []string
+- statusLine · function · L535-L539 — func statusLine(line string) (code, reason string)
+- headerField · function · L541-L544 — func headerField(line string) (name, value string)
+- quoteInHead · function · L551-L581 — func quoteInHead(quote string, bb boundBody) bool
+- shortQuote · function · L590-L596 — func shortQuote(q string) string
+- seedFindingVerificationSchema · method · L601-L625 — func (s *Server) seedFindingVerificationSchema()
+- seedFindingEvidenceSchema · method · L632-L662 — func (s *Server) seedFindingEvidenceSchema()

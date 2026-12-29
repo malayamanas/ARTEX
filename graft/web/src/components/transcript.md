@@ -1,0 +1,25 @@
+# web/src/components/transcript.tsx
+
+- workerColor · function · L40-L46 — function workerColor(name: string): string
+- chip · function · L48-L49 — chip = (worker: string)
+- useInView · function · L57-L79 — function useInView(rootMargin = "400px"): [React.RefObject<HTMLDivElement | null>, boolean]
+- Group · type · L84-L90 — type Group = | { type: "user"; key: number; step: Activity; intent?: boolean } | { type: "answer"; key: number; step: Activity } | { type: "round"; key: number; label: string } | { type: "tool"; key: number; worker: string; use?: Activity; result?: Activity } | { type: "msg"; key: number; worker: string; steps: Activity[] } | { type: "intercept"; key: number; step: Activity };
+- groupSteps · function · L92-L136 — function groupSteps(steps: Activity[], chat: boolean): Group[]
+- kindLabel · function · L138-L138 — kindLabel = (k: string)
+- ActivityTime · function · L140-L159 — function ActivityTime({ ts }: { ts: string })
+- toolInputText · function · L165-L188 — function toolInputText(tool: string, raw: string): string
+- InterceptCard · function · L193-L389 — function InterceptCard({ step, getDetail }: { step: Activity; getDetail: (seq: number) => Promise<string> })
+- decide · function · L255-L271 — async function decide(decision: "allowed" | "denied", egress?: boolean)
+- ToolBlock · function · L394-L536 — function ToolBlock({ group, getDetail, showWorker, focused = false, }: { group: Extract<Group, { type: "tool" }>; getDetail: (seq: number) => Promise<string>; showWorker?: boolean; focused?: boolean; })
+- center · function · L474-L478 — center = ()
+- stop · function · L484-L484 — stop = ()
+- toggle · function · L500-L502 — function toggle()
+- MessageBlock · function · L540-L609 — function MessageBlock({ group, getDetail, showWorker, }: { group: Extract<Group, { type: "msg" }>; getDetail: (seq: number) => Promise<string>; showWorker?: boolean; })
+- toggle · function · L581-L583 — function toggle()
+- MsgAttachment · type · L611-L611 — type MsgAttachment = { name: string; path: string; size: number };
+- parseUserBody · function · L617-L634 — function parseUserBody(body: string): { text: string; attachments: MsgAttachment[]; targetDerivedHosts?: string[] }
+- UserRow · function · L641-L709 — function UserRow({ step, intent, getDetail, }: { step: Activity; intent?: boolean; getDetail: (seq: number) => Promise<string>; })
+- AnswerBlock · function · L714-L748 — function AnswerBlock({ step, getDetail }: { step: Activity; getDetail: (seq: number) => Promise<string> })
+- ExecView · function · L754-L803 — function ExecView({ activity, taskId, chat, fetchDetail, focusedSeq, }: { activity: Activity[]; taskId?: string; chat?: boolean; fetchDetail?: (seq: number) => Promise<string>; focusedSeq?: number; })
+- Transcript · function · L808-L857 — function Transcript({ activity, live, taskId, chat, fetchDetail, focusedSeq, }: { activity: Activity[]; live?: boolean; taskId?: string; chat?: boolean; fetchDetail?: (seq: number) => Promise<string>; focusedSeq?: number; })
+- measure · function · L832-L832 — measure = ()

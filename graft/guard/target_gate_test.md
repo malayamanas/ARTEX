@@ -1,0 +1,44 @@
+# guard/target_gate_test.go
+
+- fakeGate · struct · L20-L28 — fakeGate
+- CheckTargets · method · L30-L42 — func (f *fakeGate) CheckTargets(_ context.Context, scope intercept.TargetScope, _ string, _ []byte) ([]intercept.TargetRequest, intercept.TargetResult)
+- RequestTargets · method · L44-L54 — func (f *fakeGate) RequestTargets(_ context.Context, _ intercept.TargetScope, _ string, _ []byte, targets []intercept.TargetRequest, ask *intercept.Decision) intercept.TargetResult
+- unpinnedOnce · function · L58-L63 — func unpinnedOnce(n int) ([]intercept.TargetRequest, intercept.TargetResult)
+- gateOn · function · L70-L73 — func gateOn(ctx context.Context, taskID string, wait time.Duration) context.Context
+- pre · function · L75-L78 — func pre(g *Guard, ctx context.Context, tool, input string) (bool, string)
+- TestTargetGateRunsOutsideEnabledToolSet · function · L82-L126 — func TestTargetGateRunsOutsideEnabledToolSet(t *testing.T)
+- TestTargetOnlyGuardRecordsBlocksOnly · function · L130-L192 — func TestTargetOnlyGuardRecordsBlocksOnly(t *testing.T)
+- TestTargetRequestLoopIsBoundedToThreePasses · function · L195-L232 — func TestTargetRequestLoopIsBoundedToThreePasses(t *testing.T)
+- TestTargetBlockMessage · function · L237-L273 — func TestTargetBlockMessage(t *testing.T)
+- gateDB · struct · L277-L283 — gateDB
+- stubResolver · struct · L287-L292 — stubResolver
+- Name · method · L294-L294 — func (r *stubResolver) Name() string
+- lookups · method · L296-L300 — func (r *stubResolver) lookups() int
+- LookupIPs · method · L302-L314 — func (r *stubResolver) LookupIPs(context.Context, string) ([]netip.Addr, error)
+- answer · method · L317-L322 — func (g *gateDB) answer(err error, ips ...string)
+- newGateDB · function · L324-L349 — func newGateDB(t *testing.T) *gateDB
+- rule · method · L352-L361 — func (g *gateDB) rule(action, marker string) db.InterceptRule
+- judge · method · L364-L376 — func (g *gateDB) judge(action string)
+- ctx · method · L379-L385 — func (g *gateDB) ctx(gate bool, wait time.Duration) context.Context
+- approvalRow · struct · L387-L394 — approvalRow
+- rows · method · L397-L414 — func (g *gateDB) rows() []approvalRow
+- pending · method · L416-L424 — func (g *gateDB) pending() []approvalRow
+- pins · method · L426-L434 — func (g *gateDB) pins() []*db.TargetPin
+- hookResult · struct · L436-L439 — hookResult
+- call · function · L442-L449 — func call(g *Guard, ctx context.Context, tool, input string) <-chan hookResult
+- result · method · L451-L460 — func (g *gateDB) result(ch <-chan hookResult) hookResult
+- onePending · method · L463-L482 — func (g *gateDB) onePending(ch <-chan hookResult) approvalRow
+- decide · method · L484-L489 — func (g *gateDB) decide(id int64, allowed bool)
+- approve · method · L493-L500 — func (g *gateDB) approve(guard *Guard, url string)
+- marker · function · L502-L504 — func marker(t *testing.T) string
+- TestGateOffLeavesEveryBranchUnchanged · function · L508-L589 — func TestGateOffLeavesEveryBranchUnchanged(t *testing.T)
+- TestDenyRuleWinsBeforeTargetRequest · function · L593-L643 — func TestDenyRuleWinsBeforeTargetRequest(t *testing.T)
+- TestBlockRuleWinsOverAllowAndAsk · function · L649-L688 — func TestBlockRuleWinsOverAllowAndAsk(t *testing.T)
+- TestRuleAllowDoesNotSatisfyGate · function · L692-L698 — func TestRuleAllowDoesNotSatisfyGate(t *testing.T)
+- TestJudgeAllowDoesNotSatisfyGate · function · L700-L704 — func TestJudgeAllowDoesNotSatisfyGate(t *testing.T)
+- allowDoesNotSatisfyGate · function · L706-L742 — func allowDoesNotSatisfyGate(t *testing.T, g *gateDB, input, decidedBy string)
+- TestAskAndUnpinnedTargetCreateOneRequest · function · L746-L816 — func TestAskAndUnpinnedTargetCreateOneRequest(t *testing.T)
+- TestAskAloneIsUnchanged · function · L819-L864 — func TestAskAloneIsUnchanged(t *testing.T)
+- TestTargetGateThroughHook · function · L868-L956 — func TestTargetGateThroughHook(t *testing.T)
+- TestProxySetAfterApprovalNeitherBlocksNorAsks · function · L961-L1004 — func TestProxySetAfterApprovalNeitherBlocksNorAsks(t *testing.T)
+- TestTargetGateConversationScope · function · L1009-L1083 — func TestTargetGateConversationScope(t *testing.T)

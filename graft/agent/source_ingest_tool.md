@@ -1,0 +1,28 @@
+# agent/source_ingest_tool.go
+
+- sourceIngestBackend · interface · L33-L40 — sourceIngestBackend
+- toolSetSourceBackend · struct · L42-L44 — toolSetSourceBackend
+- HostInDeclaredScope · method · L46-L48 — func (b *toolSetSourceBackend) HostInDeclaredScope(taskID int64, host string) (bool, error)
+- TaskCoverageConfig · method · L50-L52 — func (b *toolSetSourceBackend) TaskCoverageConfig(taskID int64) (string, string, []string, error)
+- CoverageFrontierFull · method · L54-L56 — func (b *toolSetSourceBackend) CoverageFrontierFull(taskID int64) (bool, error)
+- IngestSourceSurfaceCells · method · L58-L60 — func (b *toolSetSourceBackend) IngestSourceSurfaceCells(taskID int64, targetHost string, cells []db.SourceFrontierCell, evidence string, candidatesOmitted bool) (int, int, bool, bool, error)
+- ListFactNodes · method · L62-L79 — func (b *toolSetSourceBackend) ListFactNodes() ([]*db.Node, error)
+- RecordFacts · method · L81-L83 — func (b *toolSetSourceBackend) RecordFacts(facts []factItem) (int, int, []string, error)
+- normalizeSourceTarget · function · L88-L122 — func normalizeSourceTarget(raw string) (baseURL, host string, err error)
+- joinBaseRouteURL · function · L124-L133 — func joinBaseRouteURL(baseURL, routePath string) string
+- sourceSinkRiskArea · function · L137-L151 — func sourceSinkRiskArea(kind string) string
+- isSourceActorScopedRisk · function · L153-L160 — func isSourceActorScopedRisk(riskArea string) bool
+- sourceSurfaceCells · function · L166-L288 — func sourceSurfaceCells(s *sourceintel.Surface, baseURL, actor string) ([]db.SourceFrontierCell, bool)
+- cellKey · struct · L177-L177 — cellKey
+- sourceFrontierCellLess · function · L290-L301 — func sourceFrontierCellLess(a, b db.SourceFrontierCell) bool
+- sourceFrontierCellsHash · function · L303-L317 — func sourceFrontierCellsHash(cells []db.SourceFrontierCell) string
+- sourceHashesForFact · function · L324-L329 — func sourceHashesForFact(frontierSeeded, frontierOmitted bool, surfaceHash, frontierHash string) (recordedSurfaceHash, recordedFrontierHash string)
+- sourceSurfaceIngestMeta · struct · L331-L347 — sourceSurfaceIngestMeta
+- priorSourceIngestBetter · function · L349-L361 — func priorSourceIngestBetter(candidate, current sourceSurfaceIngestMeta, wantedFrontierHash string) bool
+- matchPriorSourceSurfaceIngest · function · L363-L393 — func matchPriorSourceSurfaceIngest(nodes []*db.Node, targetHost, baseURL, surfaceHash, actor, wantedFrontierHash string) (sourceSurfaceIngestMeta, bool)
+- shouldShortCircuitSourceIngest · function · L395-L412 — func shouldShortCircuitSourceIngest(prior sourceSurfaceIngestMeta, matched, coverageMode bool, candidateCells int, candidateHash string, candidatesCapped bool) bool
+- extractSourceDirInBase · function · L419-L500 — func extractSourceDirInBase(base, workingDir, rel string, opts sourceintel.ExtractOptions) (*sourceintel.Surface, error)
+- ingestSourceSurface · method · L508-L544 — func (t *ToolSet) ingestSourceSurface() actool.CoreTool
+- IngestSourceDir · method · L552-L562 — func (t *ToolSet) IngestSourceDir(ctx context.Context, targetHost, sourceDir, actor, workingDir string) (actool.Result, error)
+- runIngestSourceSurface · method · L564-L572 — func (t *ToolSet) runIngestSourceSurface(ctx context.Context, in json.RawMessage, tc *actool.ToolContext) (actool.Result, error)
+- runIngestSourceSurfaceWithBackend · method · L574-L822 — func (t *ToolSet) runIngestSourceSurfaceWithBackend(_ context.Context, in json.RawMessage, tc *actool.ToolContext, backend sourceIngestBackend) (actool.Result, error)

@@ -1,0 +1,38 @@
+# server/conversations.go
+
+- decodeConversationRequest · function · L29-L41 — func decodeConversationRequest(w http.ResponseWriter, r *http.Request, value any) bool
+- conversationListItem · struct · L50-L53 — conversationListItem
+- pgListConversations · method · L55-L72 — func (s *Server) pgListConversations(w http.ResponseWriter, r *http.Request)
+- pgCreateConversation · method · L74-L128 — func (s *Server) pgCreateConversation(w http.ResponseWriter, r *http.Request)
+- pgUpdateConversation · method · L130-L152 — func (s *Server) pgUpdateConversation(w http.ResponseWriter, r *http.Request)
+- convByID · method · L155-L175 — func (s *Server) convByID(w http.ResponseWriter, r *http.Request) (*db.DB, *db.Conversation, bool)
+- pgRenameConversation · method · L177-L217 — func (s *Server) pgRenameConversation(w http.ResponseWriter, r *http.Request)
+- pgDeleteConversation · method · L219-L232 — func (s *Server) pgDeleteConversation(w http.ResponseWriter, r *http.Request)
+- removeConversationSpill · method · L236-L241 — func (s *Server) removeConversationSpill(id int64)
+- conversationDeleteItem · struct · L245-L249 — conversationDeleteItem
+- cancelConversation · method · L251-L259 — func (s *Server) cancelConversation(id int64)
+- pgDeleteConversationsBatch · method · L264-L316 — func (s *Server) pgDeleteConversationsBatch(w http.ResponseWriter, r *http.Request)
+- convBusyKey · method · L318-L318 — func (s *Server) convBusyKey(id int64) string
+- pgConversationMessages · method · L323-L361 — func (s *Server) pgConversationMessages(w http.ResponseWriter, r *http.Request)
+- convMessageLimit · function · L365-L374 — func convMessageLimit(raw string, maxN, def int) int
+- pgConversationMsgDetail · method · L377-L393 — func (s *Server) pgConversationMsgDetail(w http.ResponseWriter, r *http.Request)
+- pgStopConversation · method · L398-L413 — func (s *Server) pgStopConversation(w http.ResponseWriter, r *http.Request)
+- pgSendConversationMessage · method · L418-L489 — func (s *Server) pgSendConversationMessage(w http.ResponseWriter, r *http.Request)
+- runConversation · method · L495-L507 — func (s *Server) runConversation(c *db.Conversation, msg, busyKey string, userMessage ...string)
+- runConversationSync · method · L513-L528 — func (s *Server) runConversationSync(c *db.Conversation, msg, busyKey string, sourceTaskIDs []int64)
+- conversationRunContext · method · L532-L540 — func (s *Server) conversationRunContext(id int64, busyKey string) (context.Context, context.CancelCauseFunc)
+- runConversationTurn · method · L542-L642 — func (s *Server) runConversationTurn(ctx context.Context, cancel context.CancelCauseFunc, c *db.Conversation, msg, busyKey string)
+- triggerBehavior · struct · L647-L651 — triggerBehavior
+- readTriggerBehavior · method · L655-L673 — func (s *Server) readTriggerBehavior(agentKey string) triggerBehavior
+- StartTriggeredRun · method · L679-L701 — func (s *Server) StartTriggeredRun(agentKey, title, message string, taskID int64, mergeable bool, taskDesc, taskGoal string)
+- pumpLocked · method · L707-L725 — func (s *Server) pumpLocked(agentKey string)
+- runAndPump · method · L729-L741 — func (s *Server) runAndPump(agentKey string, item triggeredRun)
+- nextTriggerRun · method · L750-L777 — func (s *Server) nextTriggerRun(agentKey string, cfg triggerBehavior) triggeredRun
+- taskContextHeader · function · L784-L794 — func taskContextHeader(taskID int64, desc, goal string) string
+- finalTriggerMessage · function · L800-L805 — func finalTriggerMessage(item triggeredRun) string
+- mergeTriggeredRuns · function · L811-L834 — func mergeTriggeredRuns(items []triggeredRun) triggeredRun
+- triggerSourceTasks · function · L838-L850 — func triggerSourceTasks(items []triggeredRun) []int64
+- anyTriggerGated · function · L853-L860 — func anyTriggerGated(items []triggeredRun) bool
+- mergeAllRuns · function · L868-L904 — func mergeAllRuns(items []triggeredRun) triggeredRun
+- runTriggeredRun · method · L909-L930 — func (s *Server) runTriggeredRun(item triggeredRun)
+- firstLine · function · L933-L942 — func firstLine(s string, max int) string

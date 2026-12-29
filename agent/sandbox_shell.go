@@ -29,12 +29,12 @@ import (
 )
 
 // SandboxInteractiveShellEnv opts a deployment into tmux-backed interactive
-// PTY tools (shell_open/send/read/close/list) inside ARTEX_SANDBOX=required
+// PTY tools (shell_open/send/read/close/list) inside PURPLESPIDER_SANDBOX=required
 // worker containers. Off by default so sandbox deployments keep the Bash-only
 // interception surface unless an operator explicitly opts in.
-const SandboxInteractiveShellEnv = "ARTEX_SANDBOX_INTERACTIVE_SHELL"
+const SandboxInteractiveShellEnv = "PURPLESPIDER_SANDBOX_INTERACTIVE_SHELL"
 
-// SandboxInteractiveShellEnabled reports whether ARTEX_SANDBOX_INTERACTIVE_SHELL
+// SandboxInteractiveShellEnabled reports whether PURPLESPIDER_SANDBOX_INTERACTIVE_SHELL
 // is explicitly enabled (1/true/on/yes, case-insensitive).
 func SandboxInteractiveShellEnabled() bool {
 	switch strings.ToLower(strings.TrimSpace(os.Getenv(SandboxInteractiveShellEnv))) {
@@ -126,10 +126,10 @@ func SandboxShellSessionTools() []actool.CoreTool {
 
 func sandboxShellSocket(taskID string) string {
 	if sandboxShellTaskIDRe.MatchString(taskID) {
-		return "/tmp/artex-shell-" + taskID + ".sock"
+		return "/tmp/purplespider-shell-" + taskID + ".sock"
 	}
 	sum := sha256.Sum256([]byte(taskID))
-	return "/tmp/artex-shell-" + hex.EncodeToString(sum[:8]) + ".sock"
+	return "/tmp/purplespider-shell-" + hex.EncodeToString(sum[:8]) + ".sock"
 }
 
 // exactSessionTarget returns tmux's exact-match session selector ("=s1"),
@@ -144,7 +144,7 @@ func sandboxShellContext(ctx context.Context) (SandboxRunInfo, string, error) {
 		return SandboxRunInfo{}, "", errors.New("interactive shell is globally disabled (AGENT_CORE_DISABLE_INTERACTIVE_SHELL)")
 	}
 	if !SandboxRequired() {
-		return SandboxRunInfo{}, "", errors.New("sandbox interactive shell requires ARTEX_SANDBOX=required")
+		return SandboxRunInfo{}, "", errors.New("sandbox interactive shell requires PURPLESPIDER_SANDBOX=required")
 	}
 	info, ok := SandboxRunInfoFromContext(ctx)
 	if !ok || info.TaskID == "" {
@@ -231,7 +231,7 @@ func noteWorkerDegradation(ctx context.Context) {
 		l.order = l.order[1:]
 	}
 	l.mu.Unlock()
-	log.Printf("[sandbox] task %s: the worker cannot enforce the filesystem policy; its commands run without confinement (set ARTEX_LANDLOCK=required to fail closed)", info.TaskID)
+	log.Printf("[sandbox] task %s: the worker cannot enforce the filesystem policy; its commands run without confinement (set PURPLESPIDER_LANDLOCK=required to fail closed)", info.TaskID)
 }
 
 // sandboxCatastrophicShell mirrors Norma's catastrophicBash safety floor so

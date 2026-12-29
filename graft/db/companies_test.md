@@ -1,0 +1,16 @@
+# db/companies_test.go
+
+- cleanupCompany · function · L12-L15 — func cleanupCompany(d *DB, id int64)
+- TestCompanyUpsertAndGet · function · L17-L62 — func TestCompanyUpsertAndGet(t *testing.T)
+- TestCreateCompanyWithScopeRejectsNormalizedDuplicate · function · L64-L102 — func TestCreateCompanyWithScopeRejectsNormalizedDuplicate(t *testing.T)
+- TestCreateCompanyWithScopeRollsBackOnScopeWriteFailure · function · L104-L127 — func TestCreateCompanyWithScopeRollsBackOnScopeWriteFailure(t *testing.T)
+- TestCompanyScope · function · L129-L165 — func TestCompanyScope(t *testing.T)
+- TestCompanyScopeInvalid · function · L167-L194 — func TestCompanyScopeInvalid(t *testing.T)
+- TestResolveCompany · function · L196-L235 — func TestResolveCompany(t *testing.T)
+- TestUpdateScope · function · L237-L280 — func TestUpdateScope(t *testing.T)
+- TestUpdateScopeRollsBackOnInsertFailure · function · L282-L315 — func TestUpdateScopeRollsBackOnInsertFailure(t *testing.T)
+- TestDeleteCompany · function · L317-L343 — func TestDeleteCompany(t *testing.T)
+- TestDeleteCompanyWithAssetsDeletesBoth · function · L345-L390 — func TestDeleteCompanyWithAssetsDeletesBoth(t *testing.T)
+- TestRecomputeAttribution · function · L392-L432 — func TestRecomputeAttribution(t *testing.T)
+- TestListCompanies · function · L434-L461 — func TestListCompanies(t *testing.T)
+- TestMalformedIPAssetWarningTextCountsOmitted · function · L463-L479 — func TestMalformedIPAssetWarningTextCountsOmitted(t *testing.T)

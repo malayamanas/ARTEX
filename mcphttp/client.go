@@ -407,7 +407,7 @@ func (c *Client) initialize(ctx context.Context) error {
 		result, err := c.call(ctx, "initialize", map[string]any{
 			"protocolVersion": version,
 			"capabilities":    map[string]any{},
-			"clientInfo":      map[string]any{"name": "artex", "version": "0.2"},
+			"clientInfo":      map[string]any{"name": "purplespider", "version": "0.2"},
 		})
 		if err != nil {
 			if i+1 < len(versions) && isUnsupportedVersion(err) {
@@ -538,7 +538,7 @@ func (c *Client) wrap(rt remoteTool) actool.CoreTool {
 	})
 }
 
-// sanitizeMCPToolOutput neutralizes forged ARTEX_DATA boundary markers
+// sanitizeMCPToolOutput neutralizes forged PURPLESPIDER_DATA boundary markers
 // (including confusable and invisible-rune variants), strips smuggled Unicode
 // tag/bidi runes, and breaks chat-template control tokens in remote MCP tool
 // output before it reaches the agent or spills to disk.

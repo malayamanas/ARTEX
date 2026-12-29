@@ -1,0 +1,431 @@
+VIRTUS REDTEAM MODULE (PurpleSpider ENGINE) - IMPERUM INTEGRATION PLAN
+===========================================================================
+
+Status:   PROPOSAL (not approved, not committed). Draft 2026-12-19.
+Scope:    Integrate the PurpleSpider autonomous penetration-testing engine
+          (a Go + Next.js fork of the open-source ARTEX project, AGPL-3.0)
+          into the Imperum platform as a new LICENSED product module that
+          (a) runs its LLM agents against a local DGX Spark OSS GPT-120B
+          REST endpoint, (b) writes its results into Imperum's Casebook,
+          (c) is usable either as a separate software module OR embedded as
+          a docker image in Imperum's docker-compose, and (d) is driven and
+          shown ONLY through Imperum's own web UI, never PurpleSpider's.
+Framing:  This is an AUTHORIZED adversary-emulation / detection-validation
+          capability. It runs only against customer-owned, written-authorised,
+          scope-pinned targets, under Imperum's AI-PAM, approval gates, scope
+          authority and audit. It is not a tool for use outside that envelope,
+          and this plan adds no offensive technique content: it is wiring,
+          governance, data mapping, licensing and deployment only.
+
+Superseded in part by docs/defensum-v2-umbrella-plan.txt (2026-12-22): see its header for
+the decisions it re-decides.
+
+Related Imperum rules this plan must satisfy (source of truth, read before building):
+  .claude/rules/licensing.md ............ module registries, licence gate, counters
+  .claude/rules/governance-policy.md .... every model call / agent launch / auto-approval
+  .claude/rules/ai-infrastructure.md .... Virtus overview, auto-approve defaults
+  .claude/rules/endpoint-authority.md ... one gate, a named authority, autonomy caps
+  .claude/rules/case-lifecycle.md ....... terminal moves only via apply_transition
+  .claude/rules/case-notifications.md ... recipients, status moves
+  .claude/rules/case-restriction.md ..... who may open a case
+  .claude/rules/tenant-ownership.md ..... every subject carries its owning tenant
+  .claude/rules/audit-trail.md .......... hash chain, retention floor, SIEM forwarding
+  .claude/rules/iam.md .................. every principal an identity; non-humans never approve
+  .claude/rules/veil-llm.md ............. every LLM call through a redacting manager
+  .claude/rules/agent-licence-notice.md . the AGPL arm's-length + source-offer precedent
+  .claude/rules/imperum-cli.md .......... compose overlays, HA tiers, process roles
+  frontend/CLAUDE.md .................... a new surface ships 7-locale i18n, Wiki,
+                                          How-it-works, pagination; no purple
+  .claude/rules/virtus-sentinel.md ...... the existing red-team runner (overlaps; reuse)
+
+
+0. OWNER DECISIONS
+------------------
+D1. DECIDED (2026-12-19): module id `virtus_redteam`, product "Red Team",
+    a top-tier add-on, metered per concurrent engagement.
+D2. DECIDED (2026-12-19): the engine stays a separate network service with its
+    source offer shipped and a CI licence gate, never linked into Imperum's
+    proprietary code, in BOTH deployment modes. Legal sign-off is a hard gate
+    before any engine code ships (section 7).
+    NOTE (2026-12-19): the owner said the AGPL licence check "can be ignored".
+    It is kept here as-is pending legal review, because an AGPL copyleft
+    obligation is a legal matter a plan cannot waive; legal confirms or lifts
+    this gate before any build. Dropping it is not encoded here.
+D3. DECIDED (2026-12-19; amended 2026-12-19 to support authorised full-auto):
+    the engine's agents run at autonomous level `none` by default (every
+    escalating action a human approves), raisable per engagement to a capped
+    level up to and INCLUDING full-auto exploitation. Full-auto is reached ONLY
+    under an explicit written authorisation that grants that level for the
+    engagement, and only within the D4 boundary (a staging / controlled /
+    isolated target, never production). The tenant AI-PAM policy sets the
+    ceiling, and the scope authority, the target allow-list, the tenant halt /
+    kill switch, the per-engagement budget / deadline and the full audit apply at
+    every level, full-auto included - they are not waivable.
+D4. DECIDED (2026-12-19; amended 2026-12-19): a run may perform reconnaissance
+    and BOTH non-destructive and destructive / exploitation-class validation,
+    and at the authorised full-auto level (D3) may chain exploitation WITHOUT
+    per-action approval - but ONLY when the scope authority holds, for the
+    target, (a) an environment class of staging / controlled / isolated (never
+    production), (b) a signed engagement authorisation on file, and (c) for
+    full-auto, an explicit authorisation of the full-auto level in that
+    engagement. Absent the environment class or the signed authorisation, only
+    non-destructive validation is allowed; against a production-classed target
+    destructive actions are ALWAYS refused, at every autonomy level. Below the
+    full-auto level, every escalating action is still approved by a human who is
+    not the requester; at the authorised full-auto level that per-action approval
+    is waived for exploitation WITHIN the allow-listed scope only, while the scope
+    boundary, the reserved / out-of-scope target refusal, the tenant halt / kill
+    switch, the budget / deadline and the full audit remain in force and
+    unwaivable. The scope authority records the environment class, the signed
+    authorisation and the authorised autonomy level, and the audit stamps them on
+    every act (sections 4-5).
+D5. DECIDED (2026-12-19): the engine's data lives in the SAME common PostgreSQL
+    instance Imperum uses, in the engine's own database / schema. Imperum's
+    proprietary code never queries those tables; it reads engine state only
+    through the engine's REST API (the D2 boundary). Sharing one instance is an
+    operational convenience and does not link code across the AGPL boundary.
+D6. DECIDED (2026-12-19): one Imperum case per engagement; each confirmed
+    finding is an entry / alert on that case, with its evidence
+    (services/virtus_redteam/casebook_bridge.py, section 6).
+D7. DECIDED (2026-12-19): PLAN ONLY, NO BUILD YET. This document is a proposal;
+    no lane starts until the owner gives a build go-ahead (and D4-D6 are settled
+    and legal has signed off on D2).
+
+
+1. WHAT PURPLESPIDER IS, AT THE INTEGRATION SURFACE
+---------------------------------------------------
+Read-only survey of _dev/PurpleSpider-global-main (upstream ARTEX, AGPL-3.0);
+only the integration-relevant surface is described here.
+
+- Runtime: a single Go 1.26 binary (`cmd/PurpleSpider`) with the Next.js
+  frontend (`web/`) embedded. All state in PostgreSQL (`db/schema.sql`).
+- LLM client (`agent/provider.go`, `llmpool/`): a provider Config with a
+  `BaseURL`, OpenAI-format OR Anthropic-format, optional proxy, a model name,
+  a key, and a reasoning-effort mapping. A pool of endpoints with a health
+  policy. => Pointing the agents at ANY OpenAI-compatible REST endpoint is a
+  config change, not a code change. This is the hook for both the DGX Spark
+  model and the governed proxy (section 4).
+- Data model (`db/`): `companies` (an engagement / client), `company_scope`
+  and `task_scope` (the in-scope target definition), `tasks` (a run), `assets`
+  (discovered hosts/services), `findings` (+ `finding_assets`, `finding_traffic`,
+  `finding_retests`, `finding_workflow`), `exploration` (the asset/vuln graph),
+  `intercept` (captured traffic + human-in-the-loop review), `conversations`,
+  `llm_usage`, `tool_usage`, `skill_usage`, `notification`, `settings`, `skills`.
+- Safety primitives already in the engine, to be subordinated to Imperum's:
+  `guard/` (scope enforcement), `intercept/` (capture + approval of actions),
+  `company_scope`/`task_scope` (target allow-list), `intent_admission`
+  (an admission gate on agent intents).
+- Tooling: `skills/` (api-recon, playwright-cli, scopesentry), `mcphttp/`
+  (MCP over HTTP), `traffic/`, `evidence/`, `report/`, `screenshots/`.
+- Defensive assets (high integration value): `detections/` ships sigma,
+  suricata, ATT&CK indicators and triage material for autonomous-AI attacks.
+- API: a REST surface under `/api/*` (auth, companies, tasks, findings,
+  exploration, intercept, llm, mcp, notify, settings, skills, health).
+- Self-update (`selfupdate/github.go`): MUST be disabled in Imperum builds
+  (Imperum pins and ships its own images; no phone-home).
+
+
+2. TARGET ARCHITECTURE (both deployment modes share one boundary)
+-----------------------------------------------------------------
+One rule governs both modes: the engine is a NETWORK SERVICE behind one
+Imperum-owned adapter. Imperum's proprietary code never imports or links the
+engine; it speaks to it over HTTP. This keeps the AGPL boundary clean (D2,
+section 7) and makes the two deployment modes differ only in where the
+container runs, not in the contract.
+
+  Imperum UI (Next.js, existing)
+      |  (new module surface; tenant header; no PurpleSpider UI served)
+      v
+  Imperum API (FastAPI)
+      |- services/virtus_redteam/ ............ the adapter (new):
+  NOTE: the adapter package is services/virtus_redteam/, deliberately NOT
+  services/redteam/ - Virtus Sentinel already owns services/redteam/** (its own
+  red-team runner, see .claude/rules/virtus-sentinel.md). The two must not clash.
+
+      |     client.py ................... typed HTTP client to the engine API
+      |     scope_authority.py .......... maps engagement -> tenant + written
+      |                                    authorisation + target allow-list
+      |     casebook_bridge.py .......... findings/evidence -> Casebook
+      |     governed_llm_shim (sec 4) ... OpenAI-compatible endpoint the engine
+      |                                    calls, backed by the Veil LLM factory
+      |     run_control.py .............. start/pause/stop under AI-PAM + authority
+      |     poller.py ................... pulls findings/assets/graph on a cursor
+      |- routers/virtus_redteam.py ........... the tenant-scoped REST the UI calls
+      |- licence gate (virtus_redteam) ... module registries, counters
+      v
+  PurpleSpider engine service (separate container, AGPL, own Postgres)
+      ^  LLM calls go OUT only to the governed shim, never to the DGX directly
+      v
+  Governed LLM shim -> Veil LLM factory -> DGX Spark OSS GPT-120B REST (local)
+
+Separate-module mode (D7 first): the engine runs as its own deployment the
+customer stands up; Imperum is configured with its base URL and a service
+credential; the adapter pushes findings into Casebook over Imperum's public
+API. "Create casebook if installed as a separate software module" = this path.
+
+Embedded-compose mode: the engine image is added to Imperum's docker-compose
+(and the HA overlays / Helm chart) as its own service on the internal network,
+fronted by the Caddy gateway; the adapter reaches it in-cluster. Same contract.
+Both: the engine's own Next.js UI is NOT served (gateway does not route to it;
+the image can be built with the embedded UI stripped or simply not exposed).
+
+
+3. UI: IMPERUM'S UI ONLY (a new licensed surface)
+-------------------------------------------------
+Requirement: keep all web UI Imperum's, never PurpleSpider's.
+- Do NOT expose the engine's embedded Next.js app. In embedded mode the gateway
+  routes nothing to it; in separate mode its UI port is not published to users.
+- Build a new Imperum module surface (frontend/src/app/redteam/** +
+  components), driven only by Imperum's API, which proxies the engine:
+    * engagements list + an engagement detail (runs, assets, the exploration
+      graph - the multi-stage attack paths the run found, including privilege
+      escalation and lateral movement where applicable - and findings), read
+      through routers/virtus_redteam.py;
+    * a run-control panel (start / pause / stop) that goes through AI-PAM and
+      the scope authority, never straight to the engine;
+    * a human-in-the-loop review queue (the engine's intercept approvals surfaced
+      as Imperum approvals, see section 5);
+    * findings that link to the Imperum case they created (section 6).
+- A new surface ships, per frontend/CLAUDE.md: 7-locale i18n + regenerated
+  pseudo, a Wiki article, a How-it-works modal, pagination, toolbar buttons,
+  proxy routes, the licence gate, and NO PURPLE.
+- The engine's own five-language UI strings are irrelevant; the agent OUTPUT
+  language (findings/reports) is forced by the engine's output-language
+  directive (`agent/outputlang.go`) - set it to match the tenant, English by
+  default, and let the Casebook/report rendering use Imperum's i18n.
+
+
+4. LLM: DGX SPARK OSS GPT-120B, THROUGH IMPERUM GOVERNANCE
+----------------------------------------------------------
+The DGX Spark OSS GPT-120B is a LOCAL OpenAI-compatible REST endpoint. A local
+model is exactly what a pentest agent must use (nothing in-scope should ever
+reach a cloud model). The model is served quantised on the DGX (for example a
+4-bit quantisation of the 120B model); the quantisation is transparent to the
+integration, which sees only the OpenAI-compatible API, so it needs no special
+handling. But the engine makes its own LLM calls, so routing matters:
+
+- Do NOT point the engine's BaseURL straight at the DGX. Point it at a GOVERNED
+  SHIM Imperum serves (an OpenAI-compatible endpoint, services/virtus_redteam/
+  governed_llm_shim), which:
+    * resolves the owning tenant from the engine's service credential + the
+      engagement, and calls through the Veil LLM factory with that tenant
+      (veil-llm.md): redaction on, the tenant governance policy applied,
+      `local_only` / `local_for_governance` enforced so the call can only reach
+      the DGX (governance-policy.md);
+    * records every call as AI work with a refused-call audit row where the
+      policy denies it (ai-infrastructure.md);
+    * applies a per-engagement token / side-effect budget carried across
+      retries;
+    * passes the model id and reasoning effort the engine asked for THROUGH to
+      the DGX (the engine already maps reasoning_effort; preserve it).
+- The DGX endpoint is configured once, in Imperum, as the module's model
+  provider (an LLM vendor connector marked local). The engine never holds the
+  DGX address or key; it holds only the shim's address and a service token.
+- Parity: on-prem this is the DGX on the customer network; cloud uses whatever
+  local/governed model the tenant's policy allows. The shim is the only thing
+  that knows which, so both environments are the same code path.
+
+
+5. AUTHORITY, APPROVAL AND SAFETY (the core of the module)
+----------------------------------------------------------
+A pentest engine is the most dangerous automation the platform can host, so it
+inherits Imperum's strongest gates and adds a scope gate of its own.
+
+5.1 Scope authority (new, modelled on endpoint-authority.md's "named authority")
+    - An engagement exists only with: an owning tenant, a written-authorisation
+      record (who authorised, scope statement, start/end dates), and a target
+      allow-list (domains/CIDRs/hosts). services/virtus_redteam/scope_authority.py is
+      the one gate; a run cannot start without an approved, in-window scope.
+    - The rules of engagement are part of this record: besides the allow-list, an
+      explicit deny-list of out-of-bounds targets (refused even when an allow-list
+      entry would otherwise match), the permitted technique classes for the
+      engagement (reconnaissance only, non-destructive validation, or
+      exploitation-class), and an optional schedule window (the hours testing may
+      run). The permitted technique classes bound what the autonomy ceiling (5.2)
+      can ever reach: a class the engagement does not permit is refused before the
+      engine sees it, independent of the approval flow.
+    - The engine's own guard/ + company_scope + task_scope are configured FROM
+      the Imperum scope on every run and are never editable from the engine UI
+      (which is not served). Imperum's scope is the source of truth; a target
+      outside it is refused before the engine sees it.
+    - Expiry: when the authorisation window closes, the authority refuses new
+      runs and the tenant halt (5.3) stops any running one.
+
+5.2 AI-PAM and approvals (governance-policy.md, ai-infrastructure.md)
+    - Launching an engagement run and raising its autonomy are governed actions
+      asked of the tenant AI governance policy; the ceiling caps every launcher.
+    - Default autonomy `none` (D3): the engine's intent-admission / intercept
+      approvals are surfaced as Imperum approvals through the approval store and
+      waiter; a human who is not the requester approves each escalating action
+      (an exploitation-class or state-changing action), per iam.md
+      (non-humans never approve; the requester never approves).
+    - Reconnaissance / non-destructive validation may run without per-action
+      approval when the engagement's level allows it. Destructive /
+      exploitation-class validation is permitted ONLY against a target the scope
+      authority has classed staging / controlled / isolated with a signed
+      authorization on file (D4); against production it is always refused at every
+      level. Below the authorised full-auto level, every escalating action is
+      human-approved per D3; at the authorised full-auto level (an explicit
+      written authorisation of that level for the engagement) the per-action
+      approval is waived for exploitation WITHIN the allow-listed scope, while the
+      scope boundary, the reserved-target refusal, the tenant halt / kill switch,
+      the budget / deadline and the full audit remain unwaivable (D3/D4).
+
+5.3 Identity, halt, audit (iam.md, audit-trail.md, virtus-sentinel.md)
+    - The engine's agent is an iam_identities principal (an `mcp_client` or a new
+      agent identity type), acting as the engagement's named authority, never a
+      borrowed human. All writes carry the actor from the principal context.
+    - Tenant halt (the Sentinel pattern) and a governed deadline stop a run; a
+      kill switch in the UI maps to the engine's run-stop plus the authority
+      refusing further actions.
+    - Every agent action, tool call, LLM call and finding is recorded in
+      Imperum's hash-chained audit (not best-effort), with the engagement and
+      tenant, and forwarded to the customer SIEM (siem-forwarding). This is also
+      where the module's value as an AUDITABLE adversary-emulation record lives.
+
+5.4 Tenant isolation (tenant-ownership.md)
+    - The engine's `companies` map one-to-one to Imperum tenants; `company_scope`
+      carries the tenant. Findings, assets and traffic are tenant-owned. The
+      adapter stamps tenant_id on everything it brings into Imperum; a read for
+      tenant B never returns tenant A's engagement.
+
+
+6. CASEBOOK CREATION (the required outcome, in both modes)
+----------------------------------------------------------
+services/virtus_redteam/casebook_bridge.py turns engine findings into Imperum cases.
+- One case per engagement (D6), opened through the case-restriction family gate
+  with the owning tenant; each confirmed finding becomes an entry/alert on that
+  case carrying: a severity and a security-impact assessment; the affected assets
+  and the attack path that reached them (from the exploration graph, so a
+  multi-stage path, a privilege escalation or a lateral move is shown as the
+  route, not only the endpoint); the engine's actionable remediation
+  recommendation; the ATT&CK technique(s) the step maps to (from the engine's
+  ATT&CK material); and its evidence (captured traffic, screenshots, the retest
+  record) attached as evidence documents (hashed over their wire form per
+  audit-trail.md).
+- Terminal status moves ONLY through case_lifecycle.apply_transition (the
+  closure gate); case notifications go only to the case's defined contacts
+  (case-notifications.md).
+- Separate-module mode: the bridge calls Imperum's PUBLIC API with a service
+  credential; "create casebook if installed as a separate software module" is
+  this outbound path and is the same mapping.
+- Embedded mode: the bridge calls the in-process casebook store/service.
+- Dedup: a finding that the poller sees again updates its entry rather than
+  opening a second case; the poller holds a cursor per engagement.
+- Detections (bonus, phase 3): the engine's sigma/suricata/ATT&CK material can
+  seed Imperum Detections, and an engagement's actions become a validation run
+  against the tenant's own detections - the defensible "did we catch it?" loop.
+
+
+7. LICENSING AND AGPL (must be settled before any code ships)
+-------------------------------------------------------------
+- The engine and its ARTEX upstream are AGPL-3.0. AGPL's network clause means
+  anyone offered the engine's functionality over a network must be offered its
+  (modified) source. Imperum's own code is proprietary, so the two must stay at
+  arm's length: a NETWORK boundary (section 2), never linking the engine's Go
+  code into Imperum's Python/Go, in BOTH modes. The embedded mode is still a
+  separate container, not linked code.
+- Reuse the endpoint-agent precedent (agent-licence-notice.md): ship the
+  engine's source (and any Imperum modifications to it) as a source offer with
+  the image, render the AGPL notice, and add the engine image to the CI licence
+  gate (scripts/ci/verify-agent-licence.py) and a refusal case in
+  test_agent_licence_gate.py, in the same MR that adds the image - the gate
+  judges only the artefacts it names.
+- The new LICENSED module `virtus_redteam` (D1) is an Imperum licence tier
+  over the ADAPTER (Imperum's proprietary code), not a relicensing of the
+  engine. The licence gate controls access to the Imperum surface and API; the
+  engine stays AGPL underneath. Legal review sign-off is a hard gate (D2).
+- Module registry: `virtus_redteam` joins BOTH registries in lockstep
+  (licensing.md), with its seat/engagement counter.
+
+
+8. DEPLOYMENT
+-------------
+8.1 Embedded (docker-compose + HA + chart), imperum-cli.md
+    - A new service in docker-compose*.yml for the engine image (pinned, built
+      and shipped by Imperum; self-update off), on the internal network, not
+      published to users; the Caddy gateway seed covers it but routes no UI.
+    - A new HA overlay entry and a charts/imperum-ha value; one process role for
+      the adapter poller (IMPERUM_PROCESS_ROLE), one engine container per tenant
+      scope as the design requires.
+    - The engine's data lives in the SAME common PostgreSQL instance, in the
+      engine's own database / schema (D5), read by Imperum only through the
+      engine's REST API; back it up with the platform's snapshot path.
+    - Render every overlay through all_compose_files; retire nothing silently.
+8.2 Separate module
+    - The engine is deployed by the customer (its own compose/Helm); Imperum is
+      given its base URL + a service credential through the module settings.
+    - On-prem/cloud parity: the governed shim and the adapter are identical; only
+      the engine's location differs.
+
+
+9. BUILD PLAN (lanes; each its own worktree, review, MR, green CI)
+------------------------------------------------------------------
+Wave A - contract and governance (no engine calls yet):
+  A1 The adapter skeleton: services/virtus_redteam/ package, the typed engine client,
+     the module id `virtus_redteam` in both registries + licence gate +
+     counter, routers/virtus_redteam.py behind authorized_scope. Tests: licence gate,
+     tenant scoping (two tenants, a 404 across tenants).
+  A2 Scope authority: scope_authority.py, the engagement + written-authorisation
+     + allow-list + deny-list + permitted technique classes + optional schedule
+     model and migration, the one-gate refusal. Tests: no run without an approved
+     in-window scope; a target outside the allow-list or on the deny-list refused;
+     a technique class the engagement does not permit refused.
+  A3 Governed LLM shim: the OpenAI-compatible endpoint backed by the Veil LLM
+     factory, local_only enforced, per-engagement budget, the refused-call audit
+     row. Tests: a call reaches only the DGX/governed model; a policy denial is
+     `refused`; redaction applied; no engine-held model secret.
+Wave B - run and ingest:
+  B1 Run control under AI-PAM + authority + the autonomy ceiling (D3/D4); the
+     tenant halt / kill switch; identity as the engagement's named authority.
+  B2 The poller + casebook_bridge: findings/assets/graph in on a cursor; one case
+     per engagement, entries carrying severity, impact, the attack path, the
+     remediation and the ATT&CK technique + evidence; dedup; case lifecycle +
+     audit.
+  B3 The approval surfacing: the engine's intercept/intent approvals become
+     Imperum approvals (a non-requester human approves escalating actions).
+Wave C - UI and deployment:
+  C1 The Imperum UI surface (app/redteam/**): engagements, runs, graph,
+     findings, run-control, the approval queue, the case link; 7-locale i18n,
+     Wiki, How-it-works, pagination, no purple.
+  C2 Embedded deployment: the engine image (self-update off, UI not served),
+     docker-compose + HA overlay + chart, the CI licence gate + source offer.
+  C3 Separate-module settings path + the public-API casebook bridge.
+Wave D - defensive value (optional, high ROI):
+  D1 Feed the engine's detections into Imperum Detections; an engagement becomes
+     a validation run against the tenant's own detections.
+
+Dependencies: A1 -> A2, A3 -> B1 -> B2/B3 -> C1; C2/C3 after B2; D1 last.
+Every lane: its own worktree, the imperum-code-review skill, an MR landed green,
+and a rules/findings update per CLAUDE.md "Keep the rules current" (a new rule
+file for the Red Team module under the map, since it is a new chokepoint set).
+
+
+10. RISKS AND OPEN QUESTIONS
+----------------------------
+R1 AGPL arm's-length must survive legal review before any engine code ships;
+   the embedded image is the sensitive case (D2). Mitigation: network boundary,
+   source offer, CI gate; legal sign-off a hard gate.
+R2 An autonomous offensive engine is the highest-blast-radius automation in the
+   platform, and the authorised full-auto level (D3/D4) removes the per-action
+   human approval for exploitation. Mitigation: full-auto is reached only under
+   an explicit written authorisation of that level, and only against a staging /
+   controlled / isolated target with a signed authorisation; production is always
+   refused at every level. The unwaivable controls remain in force at full-auto -
+   the scope authority and allow-list (nothing runs outside a written-authorised,
+   in-window, allow-listed scope), the reserved-target refusal, the tenant halt /
+   kill switch, the per-engagement budget / deadline, and the full audit - so the
+   blast radius is bounded by the scope and stoppable at any moment even when no
+   per-action approval is required.
+R3 The engine speaks its own data model; drift between it and the adapter is a
+   source of silent gaps. Mitigation: read only through its API, pin its version,
+   a contract test per endpoint the adapter uses.
+R4 LLM governance gap if the engine ever reaches the DGX directly. Mitigation:
+   the engine holds only the shim address; a network policy blocks the engine
+   from any egress but the shim.
+R5 Go 1.26 + Imperum's pinned toolchain (VERSIONS.lock) - the engine image uses
+   its own toolchain; it is a separate build, so no clash, but CI must build it.
+Q1 D1-D7 above.
+Q2 Does an engagement map to one tenant, or can an MSSP root run engagements for
+   child tenants? (Follow mssp-hub-delegation.md if so.)
+Q3 Licensing metric: per concurrent engagement, per target, or per seat?

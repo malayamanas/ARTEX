@@ -1,0 +1,30 @@
+# traffic/socks5.go
+
+- SOCKS5Config · struct · L84-L129 — SOCKS5Config
+- RawTCPCapture · struct · L133-L144 — RawTCPCapture
+- SOCKS5ConfigFromEnv · function · L148-L185 — func SOCKS5ConfigFromEnv() (SOCKS5Config, bool)
+- withDefaults · method · L187-L231 — func (c SOCKS5Config) withDefaults() SOCKS5Config
+- socks5Server · struct · L233-L244 — socks5Server
+- StartSOCKS5 · method · L248-L274 — func (t *Traffic) StartSOCKS5(cfg SOCKS5Config) (string, error)
+- SOCKS5Addr · method · L277-L284 — func (t *Traffic) SOCKS5Addr() string
+- SOCKS5UDPEnabled · method · L288-L292 — func (t *Traffic) SOCKS5UDPEnabled() bool
+- Close · method · L294-L307 — func (s *socks5Server) Close() error
+- stopping · method · L309-L316 — func (s *socks5Server) stopping() bool
+- trackConn · method · L318-L326 — func (s *socks5Server) trackConn(c io.Closer) bool
+- untrackConn · method · L328-L332 — func (s *socks5Server) untrackConn(c io.Closer)
+- serve · method · L334-L361 — func (s *socks5Server) serve()
+- handleConn · method · L363-L418 — func (s *socks5Server) handleConn(client net.Conn)
+- relayCaptured · function · L420-L449 — func relayCaptured(client, upstream net.Conn, maxBytes int64, idle time.Duration) RawTCPCapture
+- recordCapture · method · L451-L460 — func (s *socks5Server) recordCapture(rec RawTCPCapture)
+- negotiateAuth · method · L462-L509 — func (s *socks5Server) negotiateAuth(conn net.Conn) (paced bool, ok bool)
+- readSOCKS5UserPass · function · L515-L542 — func readSOCKS5UserPass(conn net.Conn) (paced bool, ok bool)
+- readSOCKS5Request · function · L544-L614 — func readSOCKS5Request(conn net.Conn, enableUDP bool) (cmd byte, atyp byte, host string, port int, rep byte)
+- writeSOCKS5Reply · function · L616-L649 — func writeSOCKS5Reply(conn net.Conn, rep byte, bindAddr net.Addr) error
+- dialTarget · method · L651-L689 — func (s *socks5Server) dialTarget(targetAddr string) (net.Conn, byte)
+- mapDialErrorToSOCKS5Reply · function · L691-L721 — func mapDialErrorToSOCKS5Reply(err error) byte
+- isLoopbackRemote · function · L723-L738 — func isLoopbackRemote(addr net.Addr) bool
+- limitedCapture · struct · L740-L745 — limitedCapture
+- record · method · L747-L763 — func (c *limitedCapture) record(p []byte)
+- relayHalf · function · L765-L786 — func relayHalf(dst, src net.Conn, cap *limitedCapture, idle time.Duration)
+- closeWrite · function · L788-L795 — func closeWrite(c net.Conn)
+- halfCloser · interface · L789-L791 — halfCloser

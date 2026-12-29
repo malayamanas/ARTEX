@@ -1,0 +1,21 @@
+# agent/noa_toolorder_test.go
+
+- brokenNoaProjection · function · L20-L35 — func brokenNoaProjection() []llm.Message
+- TestOrderNoaToolResultsMovesSummaryAfterToolResults · function · L37-L56 — func TestOrderNoaToolResultsMovesSummaryAfterToolResults(t *testing.T)
+- TestOrderNoaToolResultsFixesMixedUserMessage · function · L58-L80 — func TestOrderNoaToolResultsFixesMixedUserMessage(t *testing.T)
+- TestOrderNoaToolResultsLeavesValidOrderAlone · function · L82-L95 — func TestOrderNoaToolResultsLeavesValidOrderAlone(t *testing.T)
+- toolOrderTestCompactor · struct · L97-L100 — toolOrderTestCompactor
+- Pre · method · L102-L105 — func (c *toolOrderTestCompactor) Pre(_ context.Context, msgs []llm.Message, _ int) []llm.Message
+- Reactive · method · L106-L108 — func (c *toolOrderTestCompactor) Reactive(_ context.Context, msgs []llm.Message) ([]llm.Message, bool)
+- IsOverflow · method · L109-L109 — func (c *toolOrderTestCompactor) IsOverflow(error) bool
+- View · method · L110-L113 — func (c *toolOrderTestCompactor) View(_ context.Context, msgs []llm.Message) []llm.Message
+- TestEnableNoaWrapsContextViewWithToolResultOrder · function · L115-L136 — func TestEnableNoaWrapsContextViewWithToolResultOrder(t *testing.T)
+- roundTripFunc · type · L138-L138 — roundTripFunc func(*http.Request) (*http.Response, error)
+- RoundTrip · method · L140-L140 — func (f roundTripFunc) RoundTrip(r *http.Request) (*http.Response, error)
+- captureAnthropicMessages · function · L144-L185 — func captureAnthropicMessages(t *testing.T, msgs []llm.Message) []llm.Message
+- assertAnthropicToolPairing · function · L190-L230 — func assertAnthropicToolPairing(t *testing.T, wire []llm.Message)
+- findCompressTool · function · L232-L241 — func findCompressTool(t *testing.T, tools []tool.CoreTool) tool.CoreTool
+- TestNoaRealCompressionSplitAssistantTurnLiveAndReload · function · L243-L392 — func TestNoaRealCompressionSplitAssistantTurnLiveAndReload(t *testing.T)
+- TestOrderNoaToolResultsStablyPartitionsContiguousMixedUserRun · function · L394-L450 — func TestOrderNoaToolResultsStablyPartitionsContiguousMixedUserRun(t *testing.T)
+- TestOrderNoaToolResultsDoesNotMergeDistinctTurnsOrCrossUserInstruction · function · L452-L503 — func TestOrderNoaToolResultsDoesNotMergeDistinctTurnsOrCrossUserInstruction(t *testing.T)
+- TestOrderNoaToolResultsReunitesLeadingThinkingAndTrailingTextOfSameTurn · function · L505-L552 — func TestOrderNoaToolResultsReunitesLeadingThinkingAndTrailingTextOfSameTurn(t *testing.T)

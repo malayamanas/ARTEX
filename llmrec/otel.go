@@ -59,7 +59,7 @@ func captureContent(span trace.Span) bool {
 }
 
 // captureReasoning reports whether span will carry the model's reasoning as
-// well as its reply: that needs ARTEX_OTEL_CAPTURE_REASONING on top of content
+// well as its reply: that needs PURPLESPIDER_OTEL_CAPTURE_REASONING on top of content
 // capture.
 func captureReasoning(span trace.Span) bool {
 	return captureContent(span) && telemetry.CaptureReasoning()

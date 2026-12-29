@@ -1,0 +1,39 @@
+# agent/impact_judges_test.go
+
+- impactTest · struct · L35-L38 — impactTest
+- impactOutcome · function · L40-L53 — func impactOutcome(t *testing.T, name string, v impactVerdict) string
+- runImpactTests · function · L55-L82 — func runImpactTests(t *testing.T, tests []impactTest)
+- timed · function · L84-L84 — func timed(x citedExchange, ms int64) citedExchange
+- called · function · L86-L86 — func called(x citedExchange, n int) citedExchange
+- post · function · L88-L94 — func post(x citedExchange, body string, headers ...string) citedExchange
+- TestImpactClasses · function · L96-L161 — func TestImpactClasses(t *testing.T)
+- TestImpactQuietClaims · function · L164-L185 — func TestImpactQuietClaims(t *testing.T)
+- TestImpactSupportingExchangeKeepsAFinding · function · L189-L208 — func TestImpactSupportingExchangeKeepsAFinding(t *testing.T)
+- TestImpactOnlyABaseline · function · L210-L216 — func TestImpactOnlyABaseline(t *testing.T)
+- TestImpactSQLi · function · L218-L390 — func TestImpactSQLi(t *testing.T)
+- heavyJSON · function · L394-L400 — func heavyJSON() string
+- TestImpactPageComparisonIsBounded · function · L403-L457 — func TestImpactPageComparisonIsBounded(t *testing.T)
+- TestImpactSSTI · function · L459-L548 — func TestImpactSSTI(t *testing.T)
+- TestImpactRCE · function · L550-L629 — func TestImpactRCE(t *testing.T)
+- TestImpactLFI · function · L631-L743 — func TestImpactLFI(t *testing.T)
+- TestImpactSSRFAndXXE · function · L745-L797 — func TestImpactSSRFAndXXE(t *testing.T)
+- testJWT · function · L799-L802 — func testJWT(alg, claims, signature string) string
+- TestImpactJWT · function · L804-L881 — func TestImpactJWT(t *testing.T)
+- TestImpactXSSRendering · function · L883-L969 — func TestImpactXSSRendering(t *testing.T)
+- TestImpactAccessPairs · function · L971-L1017 — func TestImpactAccessPairs(t *testing.T)
+- TestImpactRedirectShown · function · L1019-L1054 — func TestImpactRedirectShown(t *testing.T)
+- TestImpactRedirectTestHosts · function · L1057-L1065 — func TestImpactRedirectTestHosts(t *testing.T)
+- TestImpactVerdictsHoldNoTargetText · function · L1069-L1085 — func TestImpactVerdictsHoldNoTargetText(t *testing.T)
+- TestImpactBounds · function · L1088-L1179 — func TestImpactBounds(t *testing.T)
+- TestImpactIncompleteRequestIsNotRefused · function · L1182-L1214 — func TestImpactIncompleteRequestIsNotRefused(t *testing.T)
+- TestImpactTokensAreBounded · function · L1217-L1245 — func TestImpactTokensAreBounded(t *testing.T)
+- TestSentExpressions · function · L1247-L1280 — func TestSentExpressions(t *testing.T)
+- TestSentExpressionNumbers · function · L1284-L1295 — func TestSentExpressionNumbers(t *testing.T)
+- TestImpactGroupedResult · function · L1298-L1309 — func TestImpactGroupedResult(t *testing.T)
+- TestStandsIn · function · L1311-L1323 — func TestStandsIn(t *testing.T)
+- TestImpactSigns · function · L1326-L1438 — func TestImpactSigns(t *testing.T)
+- callbackRecorder · struct · L1440-L1445 — callbackRecorder
+- FindingCallbacks · method · L1447-L1452 — func (r callbackRecorder) FindingCallbacks(context.Context, int64, traffic.AccessExchange) (int, error)
+- TestCheckFindingImpactReadsCallbacks · function · L1454-L1484 — func TestCheckFindingImpactReadsCallbacks(t *testing.T)
+- TestCheckFindingImpactBounds · function · L1486-L1518 — func TestCheckFindingImpactBounds(t *testing.T)
+- TestReportFindingImpactJudges · function · L1521-L1574 — func TestReportFindingImpactJudges(t *testing.T)

@@ -40,7 +40,7 @@ func (g *requestGuard) Requestheaders(f *mproxy.Flow) {
 }
 
 func refusal(status int, why string) *mproxy.Response {
-	body := "[ARTEX-PROXY: " + why + "]"
+	body := "[PurpleSpider-PROXY: " + why + "]"
 	return &mproxy.Response{
 		StatusCode: status,
 		Header: http.Header{

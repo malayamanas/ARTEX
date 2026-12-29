@@ -15,8 +15,8 @@ import (
 // the live server's agents, and the second marks its retests and side questions as
 // interrupted.
 func TestBusyPortStopsBeforeDatabase(t *testing.T) {
-	if addr := os.Getenv("ARTEX_TEST_BUSY_ADDR"); addr != "" {
-		os.Args = []string{os.Args[0], "-addr", addr, "-proxy", "", "-data", os.Getenv("ARTEX_TEST_DATA"), "-exec-uid", "-1"}
+	if addr := os.Getenv("PURPLESPIDER_TEST_BUSY_ADDR"); addr != "" {
+		os.Args = []string{os.Args[0], "-addr", addr, "-proxy", "", "-data", os.Getenv("PURPLESPIDER_TEST_DATA"), "-exec-uid", "-1"}
 		os.Exit(run())
 	}
 
@@ -45,13 +45,13 @@ func TestBusyPortStopsBeforeDatabase(t *testing.T) {
 	dir := t.TempDir()
 	cmd := exec.Command(os.Args[0], "-test.run=^TestBusyPortStopsBeforeDatabase$")
 	cmd.Env = append(os.Environ(),
-		"ARTEX_TEST_BUSY_ADDR="+live.Addr().String(),
-		"ARTEX_TEST_DATA="+filepath.Join(dir, "data"),
-		"ARTEX_PG_DSN=postgres://artex@"+database.Addr().String()+"/artex?sslmode=disable",
-		"ARTEX_CONFIG="+filepath.Join(dir, "config.json"),
-		"ARTEX_JWT_KEY_DIR="+filepath.Join(dir, "keys"),
-		"ARTEX_SKILL_DIR="+filepath.Join(dir, "skills"),
-		"ARTEX_ALLOW_UNISOLATED=1",
+		"PURPLESPIDER_TEST_BUSY_ADDR="+live.Addr().String(),
+		"PURPLESPIDER_TEST_DATA="+filepath.Join(dir, "data"),
+		"PURPLESPIDER_PG_DSN=postgres://purplespider@"+database.Addr().String()+"/purplespider?sslmode=disable",
+		"PURPLESPIDER_CONFIG="+filepath.Join(dir, "config.json"),
+		"PURPLESPIDER_JWT_KEY_DIR="+filepath.Join(dir, "keys"),
+		"PURPLESPIDER_SKILL_DIR="+filepath.Join(dir, "skills"),
+		"PURPLESPIDER_ALLOW_UNISOLATED=1",
 	)
 	out, err := cmd.CombinedOutput()
 	if code := cmd.ProcessState.ExitCode(); code != 1 || !strings.Contains(string(out), "[http] listen failed") {

@@ -21,7 +21,7 @@ import (
 )
 
 // SchemaVersion identifies the JSON document emitted and accepted by this package.
-const SchemaVersion = "artex.source_surface.v1"
+const SchemaVersion = "purplespider.source_surface.v1"
 
 // AuthHint values classified on extracted routes.
 const (
@@ -30,7 +30,7 @@ const (
 	AuthHintUnknown   = "unknown"
 )
 
-// Canonical sink kinds mapped to ARTEX risk areas.
+// Canonical sink kinds mapped to PurpleSpider risk areas.
 const (
 	SinkSQLi            = "sqli"
 	SinkRCE             = "rce"
@@ -1210,7 +1210,7 @@ func (s *Surface) SurfaceHash() string {
 }
 
 // ParseSurfaceJSON parses, validates, redacts, and normalizes an
-// artex.source_surface.v1 JSON document.
+// purplespider.source_surface.v1 JSON document.
 func ParseSurfaceJSON(raw []byte) (*Surface, error) {
 	if len(raw) == 0 {
 		return nil, errors.New("source surface JSON is empty")

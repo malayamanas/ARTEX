@@ -1,0 +1,24 @@
+# cmd/artex-exec-wrap/main_linux_test.go
+
+- TestMain · function · L27-L35 — func TestMain(m *testing.M)
+- stopAtStart · function · L39-L48 — func stopAtStart()
+- TestExecModeAppliesWorkerPolicy · function · L54-L67 — func TestExecModeAppliesWorkerPolicy(t *testing.T)
+- TestExecModeRequiredEnforces · function · L71-L78 — func TestExecModeRequiredEnforces(t *testing.T)
+- TestExecModeWithoutFlagKeepsLegacyBehaviour · function · L83-L90 — func TestExecModeWithoutFlagKeepsLegacyBehaviour(t *testing.T)
+- TestExecModeOffSkipsThePolicy · function · L94-L101 — func TestExecModeOffSkipsThePolicy(t *testing.T)
+- TestExecModePolicyIsInheritedByDetachedChild · function · L107-L135 — func TestExecModePolicyIsInheritedByDetachedChild(t *testing.T)
+- requireLandlock · function · L139-L144 — func requireLandlock(t *testing.T)
+- skipOrFail · function · L149-L155 — func skipOrFail(t *testing.T, format string, args ...any)
+- writableDevShmCanary · function · L160-L168 — func writableDevShmCanary(t *testing.T) string
+- writableTmpCanary · function · L173-L181 — func writableTmpCanary(t *testing.T) string
+- copyWrapper · function · L185-L220 — func copyWrapper(t *testing.T) string
+- runWrappedPrepared · function · L223-L243 — func runWrappedPrepared(t *testing.T, args []string, env map[string]string) string
+- runWrapped · function · L246-L254 — func runWrapped(t *testing.T, mode, script string, env map[string]string) string
+- runWrappedArgs · function · L257-L261 — func runWrappedArgs(t *testing.T, flags []string, timeoutMS int, script string, env map[string]string) string
+- runWrappedRaw · function · L265-L280 — func runWrappedRaw(t *testing.T, args []string) (string, int)
+- TestNoArgsPrintsUsage · function · L282-L287 — func TestNoArgsPrintsUsage(t *testing.T)
+- TestInvalidDirectoryGrantFailsClosed · function · L289-L314 — func TestInvalidDirectoryGrantFailsClosed(t *testing.T)
+- TestAbsentGrantPreservesConfinement · function · L316-L341 — func TestAbsentGrantPreservesConfinement(t *testing.T)
+- TestExecModeGrantOpensAPath · function · L345-L372 — func TestExecModeGrantOpensAPath(t *testing.T)
+- TestKillExecStopsOnlyTargetCommandAndLeavesSiblingAlive · function · L374-L442 — func TestKillExecStopsOnlyTargetCommandAndLeavesSiblingAlive(t *testing.T)
+- TestStopDuringTheStartEndsTheCommand · function · L446-L463 — func TestStopDuringTheStartEndsTheCommand(t *testing.T)

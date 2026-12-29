@@ -20,26 +20,26 @@ jobs:
         shell: bash
         run: |
           want="${GITHUB_REF_NAME#v}"
-          tags="$(grep -oE 'ARTEX_IMAGE_TAG:-[^}]+' docker-compose.ghcr.yml || true)"
+          tags="$(grep -oE 'PURPLESPIDER_IMAGE_TAG:-[^}]+' docker-compose.ghcr.yml || true)"
           if [ -z "$tags" ]; then
-            echo "::error::docker-compose.ghcr.yml has no ARTEX_IMAGE_TAG:-<version> defaults"
+            echo "::error::docker-compose.ghcr.yml has no PURPLESPIDER_IMAGE_TAG:-<version> defaults"
             exit 1
           fi
-          bad="$(printf '%s\n' "$tags" | grep -vxF "ARTEX_IMAGE_TAG:-${want}" || true)"
+          bad="$(printf '%s\n' "$tags" | grep -vxF "PURPLESPIDER_IMAGE_TAG:-${want}" || true)"
           if [ -n "$bad" ]; then
-            echo "::error::docker-compose.ghcr.yml default tag mismatch for ${GITHUB_REF_NAME} (want ARTEX_IMAGE_TAG:-${want}):"
+            echo "::error::docker-compose.ghcr.yml default tag mismatch for ${GITHUB_REF_NAME} (want PURPLESPIDER_IMAGE_TAG:-${want}):"
             printf '%s\n' "$bad"
             exit 1
           fi
           while IFS= read -r line; do
             case "$line" in
-              *"ARTEX_IMAGE_TAG:-${want}"*|*":${want}"|*":${want}"[[:space:]\}\'\"]*) ;;
+              *"PURPLESPIDER_IMAGE_TAG:-${want}"*|*":${want}"|*":${want}"[[:space:]\}\'\"]*) ;;
               *)
                 echo "::error::docker-compose.ghcr.yml image reference does not match ${want}: ${line}"
                 exit 1
                 ;;
             esac
-          done < <(grep -E '^[[:space:]]*[^#]*ghcr\.io/baarai/artex' docker-compose.ghcr.yml || true)
+          done < <(grep -E '^[[:space:]]*[^#]*ghcr\.io/baarai/purplespider' docker-compose.ghcr.yml || true)
           echo "Verified docker-compose.ghcr.yml pins ${want}"
 
   # ① Frontend static export (once), reused by the cross-compiled platform builds
@@ -86,22 +86,22 @@ jobs:
           path: server/webui/dist
       - name: Build and package with build.sh
         env:
-          ARTEX_TARGET_OS: ${{ matrix.goos }}
-          ARTEX_TARGET_ARCH: ${{ matrix.goarch }}
-          ARTEX_BUILD_VERSION: ${{ github.ref_name }}
-          ARTEX_SKIP_FRONTEND: "1"
-          ARTEX_SKIP_NPM_CI: "1"
+          PURPLESPIDER_TARGET_OS: ${{ matrix.goos }}
+          PURPLESPIDER_TARGET_ARCH: ${{ matrix.goarch }}
+          PURPLESPIDER_BUILD_VERSION: ${{ github.ref_name }}
+          PURPLESPIDER_SKIP_FRONTEND: "1"
+          PURPLESPIDER_SKIP_NPM_CI: "1"
           # UPX self-extracting ELF binaries crash on some Linux kernels, virtualization
           # setups, and security policies. Releases use Go linker trimming and zip
           # compression, prioritizing portability.
-          ARTEX_COMPRESS: "0"
-          ARTEX_PACKAGE: "1"
-          ARTEX_PACKAGE_DIR: dist
+          PURPLESPIDER_COMPRESS: "0"
+          PURPLESPIDER_PACKAGE: "1"
+          PURPLESPIDER_PACKAGE_DIR: dist
         run: |
-          ./build.sh --target "${ARTEX_TARGET_OS}/${ARTEX_TARGET_ARCH}"
+          ./build.sh --target "${PURPLESPIDER_TARGET_OS}/${PURPLESPIDER_TARGET_ARCH}"
       - name: Smoke test Linux amd64 binary
         if: matrix.goos == 'linux' && matrix.goarch == 'amd64'
-        run: dist/artex-linux-amd64/artex -h
+        run: dist/purplespider-linux-amd64/purplespider -h
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pkg-${{ matrix.goos }}-${{ matrix.goarch }}
@@ -111,7 +111,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: bin-linux-amd64
-          path: dist/artex-linux-amd64/artex
+          path: dist/purplespider-linux-amd64/purplespider
 
   # ③ Collect all zips → create the GitHub Release
   release:
@@ -150,8 +150,8 @@ jobs:
           mkdir -p "$SRC/web"
           cp go.mod go.sum "$SRC/"
           cp web/package-lock.json "$SRC/web/"
-          sbom="dist/artex-${TAG}.cdx.json"
-          "$SYFT" scan "dir:$SRC" --source-name artex --source-version "$TAG" -o "cyclonedx-json=$sbom"
+          sbom="dist/purplespider-${TAG}.cdx.json"
+          "$SYFT" scan "dir:$SRC" --source-name purplespider --source-version "$TAG" -o "cyclonedx-json=$sbom"
           grep -q '"pkg:golang/' "$sbom" || { echo "::error::SBOM has no pkg:golang entries"; exit 1; }
           grep -q '"pkg:npm/' "$sbom" || { echo "::error::SBOM has no pkg:npm entries"; exit 1; }
           echo "SBOM_PATH=$sbom" >> "$GITHUB_ENV"
@@ -187,8 +187,8 @@ jobs:
 
   # ④ Sandbox images: the runner, the per-task worker and the egress proxy.
   # The panel image above is useless for agent execution without them when
-  # ARTEX_SANDBOX=required, so they are published from the same tag. The
-  # optional world model sidecar (artex-jepa, docs/jepa.md) is published with
+  # PURPLESPIDER_SANDBOX=required, so they are published from the same tag. The
+  # optional world model sidecar (purplespider-jepa, docs/jepa.md) is published with
   # them: the Helm chart pulls it by the release tag.
   sandbox-images:
     needs: verify-release-pins
@@ -199,9 +199,9 @@ jobs:
     strategy:
       matrix:
         include:
-          - { name: runner, dockerfile: Dockerfile.runner, verify_bin: /usr/local/bin/artex-runner }
-          - { name: worker, dockerfile: Dockerfile.worker, verify_bin: /usr/local/bin/artex-exec-wrap }
-          - { name: egress-proxy, dockerfile: Dockerfile.egress-proxy, verify_bin: /usr/local/bin/artex-egress-proxy }
+          - { name: runner, dockerfile: Dockerfile.runner, verify_bin: /usr/local/bin/purplespider-runner }
+          - { name: worker, dockerfile: Dockerfile.worker, verify_bin: /usr/local/bin/purplespider-exec-wrap }
+          - { name: egress-proxy, dockerfile: Dockerfile.egress-proxy, verify_bin: /usr/local/bin/purplespider-egress-proxy }
           - { name: jepa, dockerfile: Dockerfile.jepa, verify_bin: "" }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -217,7 +217,7 @@ jobs:
       - uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         id: meta
         with:
-          images: ghcr.io/baarai/artex-${{ matrix.name }}
+          images: ghcr.io/baarai/purplespider-${{ matrix.name }}
           tags: |
             type=ref,event=tag
             type=semver,pattern={{version}}
@@ -231,15 +231,15 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
-            ARTEX_VERSION=${{ github.ref_name }}
-            ARTEX_REVISION=${{ github.sha }}
+            PURPLESPIDER_VERSION=${{ github.ref_name }}
+            PURPLESPIDER_REVISION=${{ github.sha }}
           provenance: true
           sbom: true
       - name: Verify the image pulls anonymously
         if: github.event_name == 'push'
         run: |
           tag="${GITHUB_REF_NAME}"
-          image="ghcr.io/baarai/artex-${{ matrix.name }}:${tag}"
+          image="ghcr.io/baarai/purplespider-${{ matrix.name }}:${tag}"
           cfg="$(mktemp -d)"
           for attempt in 1 2 3; do
             if DOCKER_CONFIG="$cfg" docker manifest inspect "$image" >/dev/null; then
@@ -257,7 +257,7 @@ jobs:
       - name: Verify each published platform's binary architecture
         if: github.event_name == 'push' && matrix.verify_bin != ''
         env:
-          IMAGE: ghcr.io/baarai/artex-${{ matrix.name }}:${{ github.ref_name }}
+          IMAGE: ghcr.io/baarai/purplespider-${{ matrix.name }}:${{ github.ref_name }}
           BIN: ${{ matrix.verify_bin }}
         run: |
           for spec in linux/amd64:3e00 linux/arm64:b700; do
@@ -317,8 +317,8 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
-            ARTEX_VERSION=${{ github.ref_name }}
-            ARTEX_REVISION=${{ github.sha }}
+            PURPLESPIDER_VERSION=${{ github.ref_name }}
+            PURPLESPIDER_REVISION=${{ github.sha }}
           provenance: true
           sbom: true
           cache-from: type=gha

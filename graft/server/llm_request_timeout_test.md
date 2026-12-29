@@ -1,0 +1,15 @@
+# server/llm_request_timeout_test.go
+
+- TestConnectionConfirmsProfileTimeout · function · L19-L31 — func TestConnectionConfirmsProfileTimeout(t *testing.T)
+- TestConnectionRetestsSavedTimeout · function · L33-L67 — func TestConnectionRetestsSavedTimeout(t *testing.T)
+- TestSavedOllamaRetest · function · L69-L113 — func TestSavedOllamaRetest(t *testing.T)
+- TestProfileSaveReportsReloadFailure · function · L115-L222 — func TestProfileSaveReportsReloadFailure(t *testing.T)
+- TestProfileEditsKeepInstalledPoolUntilRetry · function · L224-L306 — func TestProfileEditsKeepInstalledPoolUntilRetry(t *testing.T)
+- TestProfileReloadKeepsBoundLimiter · function · L308-L385 — func TestProfileReloadKeepsBoundLimiter(t *testing.T)
+- TestProfileReloadSkipsBrokenFallback · function · L387-L450 — func TestProfileReloadSkipsBrokenFallback(t *testing.T)
+- TestProfileReloadRejectsIncompleteSnapshot · function · L452-L530 — func TestProfileReloadRejectsIncompleteSnapshot(t *testing.T)
+- TestGlobalProfileReloadKeepsNewerTimeout · function · L532-L561 — func TestGlobalProfileReloadKeepsNewerTimeout(t *testing.T)
+- TestProfileChatCacheRejectsLateBuild · function · L563-L577 — func TestProfileChatCacheRejectsLateBuild(t *testing.T)
+- TestConfigFromProfileRequestTimeout · function · L579-L609 — func TestConfigFromProfileRequestTimeout(t *testing.T)
+- TestProfileTimeoutDefaults · function · L611-L623 — func TestProfileTimeoutDefaults(t *testing.T)
+- TestProfileSaveRequestTimeoutPreservedAndClamped · function · L625-L668 — func TestProfileSaveRequestTimeoutPreservedAndClamped(t *testing.T)

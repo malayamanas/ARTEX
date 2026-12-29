@@ -68,7 +68,7 @@ func parseWorkerHeavyMemoryMiB(raw string, standardMiB int64) (int64, error) {
 	return n, nil
 }
 
-// parseDNSList splits ARTEX_TASK_DNS (comma, space, tab or newline separated
+// parseDNSList splits PURPLESPIDER_TASK_DNS (comma, space, tab or newline separated
 // IPv4/IPv6 addresses) into the DockerConfig.TaskDNS slice. Invalid entries
 // are dropped with a warning rather than failing the runner: DNS placement
 // is a performance tuning knob, not a security control.
@@ -80,7 +80,7 @@ func parseDNSList(v string) []string {
 			continue
 		}
 		if net.ParseIP(f) == nil {
-			log.Printf("[runner] ARTEX_TASK_DNS: ignoring invalid address %q", f)
+			log.Printf("[runner] PURPLESPIDER_TASK_DNS: ignoring invalid address %q", f)
 			continue
 		}
 		out = append(out, f)
@@ -93,9 +93,9 @@ func validExtraHostName(host string) bool {
 		return false
 	}
 	lower := strings.ToLower(host)
-	if lower == "artex" || lower == "artex-runner" || lower == "localhost" || strings.HasSuffix(lower, ".localhost") ||
-		strings.HasPrefix(lower, "artex-proxy-") || strings.HasPrefix(lower, "artex-egress-") ||
-		strings.HasPrefix(lower, "artex-worker-") || strings.HasPrefix(lower, "artex-mcp-") {
+	if lower == "purplespider" || lower == "purplespider-runner" || lower == "localhost" || strings.HasSuffix(lower, ".localhost") ||
+		strings.HasPrefix(lower, "purplespider-proxy-") || strings.HasPrefix(lower, "purplespider-egress-") ||
+		strings.HasPrefix(lower, "purplespider-worker-") || strings.HasPrefix(lower, "purplespider-mcp-") {
 		return false
 	}
 	for _, label := range strings.Split(host, ".") {
@@ -130,12 +130,12 @@ func parseExtraHosts(v, captureUpstream string) []string {
 	for _, f := range strings.FieldsFunc(v, func(r rune) bool { return r == ',' || unicode.IsSpace(r) }) {
 		host, address, ok := strings.Cut(f, ":")
 		if !ok || !validExtraHostName(host) || strings.EqualFold(host, captureHost) || !validExtraHostAddress(address) {
-			log.Printf("[runner] ARTEX_TASK_EXTRA_HOSTS: ignoring invalid or reserved entry %q", f)
+			log.Printf("[runner] PURPLESPIDER_TASK_EXTRA_HOSTS: ignoring invalid or reserved entry %q", f)
 			continue
 		}
 		key := strings.ToLower(host)
 		if _, exists := seen[key]; exists {
-			log.Printf("[runner] ARTEX_TASK_EXTRA_HOSTS: ignoring duplicate hostname entry %q", f)
+			log.Printf("[runner] PURPLESPIDER_TASK_EXTRA_HOSTS: ignoring duplicate hostname entry %q", f)
 			continue
 		}
 		seen[key] = struct{}{}
@@ -178,7 +178,7 @@ func logLandlockState(mode string) {
 	log.Printf("[runner] with ABI 0 on this host, a worker that cannot enforce the policy runs the command unconfined and warns on stderr; set %s=required to fail closed instead", sandbox.EnvLandlockMode)
 }
 
-// buildBackend selects the container backend from ARTEX_RUNNER_BACKEND
+// buildBackend selects the container backend from PURPLESPIDER_RUNNER_BACKEND
 // ("docker", the default, or "kubernetes").
 func buildBackend() (sandbox.Backend, error) {
 	landlockMode, err := sandbox.ParseLandlockMode(os.Getenv(sandbox.EnvLandlockMode))
@@ -200,26 +200,26 @@ func buildBackend() (sandbox.Backend, error) {
 
 	switch kind := strings.ToLower(envOr(sandbox.EnvRunnerBackend, sandbox.BackendDocker)); kind {
 	case sandbox.BackendDocker:
-		profiles, err := sandbox.LoadMCPProfiles(os.Getenv("ARTEX_MCP_PROFILES_FILE"))
+		profiles, err := sandbox.LoadMCPProfiles(os.Getenv("PURPLESPIDER_MCP_PROFILES_FILE"))
 		if err != nil {
 			return nil, fmt.Errorf("load MCP profiles: %w", err)
 		}
-		budget, err := strconv.ParseInt(envOr("ARTEX_MCP_MEMORY_BUDGET_MIB", "0"), 10, 32)
+		budget, err := strconv.ParseInt(envOr("PURPLESPIDER_MCP_MEMORY_BUDGET_MIB", "0"), 10, 32)
 		if err != nil || budget < 0 || (budget > 0 && budget < 128) {
-			return nil, fmt.Errorf("ARTEX_MCP_MEMORY_BUDGET_MIB must be zero or at least 128 MiB")
+			return nil, fmt.Errorf("PURPLESPIDER_MCP_MEMORY_BUDGET_MIB must be zero or at least 128 MiB")
 		}
 		for name, p := range profiles {
 			if budget > 0 && max(p.MemoryMiB, p.HeavyMemoryMiB) > budget {
-				return nil, fmt.Errorf("MCP profile %s exceeds ARTEX_MCP_MEMORY_BUDGET_MIB", name)
+				return nil, fmt.Errorf("MCP profile %s exceeds PURPLESPIDER_MCP_MEMORY_BUDGET_MIB", name)
 			}
 		}
 		sock := envOr("DOCKER_SOCK", "/var/run/docker.sock")
 		if dh := strings.TrimSpace(os.Getenv("DOCKER_HOST")); strings.HasPrefix(dh, "unix://") {
 			sock = strings.TrimPrefix(dh, "unix://")
 		}
-		adbEndpoints, droppedADB := sandbox.ParseADBAllowEndpoints(os.Getenv("ARTEX_ADB_ENDPOINTS"))
+		adbEndpoints, droppedADB := sandbox.ParseADBAllowEndpoints(os.Getenv("PURPLESPIDER_ADB_ENDPOINTS"))
 		if len(droppedADB) > 0 {
-			log.Printf("[runner] ignoring invalid ARTEX_ADB_ENDPOINTS entries: %s", strings.Join(droppedADB, ","))
+			log.Printf("[runner] ignoring invalid PURPLESPIDER_ADB_ENDPOINTS entries: %s", strings.Join(droppedADB, ","))
 		}
 		adbSerial := strings.TrimSpace(os.Getenv(sandbox.EnvADBSerial))
 		if adbSerial != "" && !sandbox.ValidADBSerial(adbSerial) {
@@ -256,17 +256,17 @@ func buildBackend() (sandbox.Backend, error) {
 			WorkerImage:          workerImage,
 			ProxyImage:           proxyImage,
 			WorkspaceRoot:        wsRoot,
-			HostWorkspaceRoot:    envOr("ARTEX_HOST_WORKSPACE_ROOT", wsRoot),
+			HostWorkspaceRoot:    envOr("PURPLESPIDER_HOST_WORKSPACE_ROOT", wsRoot),
 			AuditRoot:            auditRoot,
-			HostAuditRoot:        envOr("ARTEX_HOST_AUDIT_ROOT", auditRoot),
+			HostAuditRoot:        envOr("PURPLESPIDER_HOST_AUDIT_ROOT", auditRoot),
 			KeysRoot:             keysRoot,
-			HostKeysRoot:         envOr("ARTEX_HOST_KEYS_ROOT", keysRoot),
+			HostKeysRoot:         envOr("PURPLESPIDER_HOST_KEYS_ROOT", keysRoot),
 			TaskNetPrefix:        envOr(sandbox.EnvTaskNetPrefix, sandbox.DefaultTaskNetPrefix),
 			EgressNet:            envOr(sandbox.EnvEgressNet, sandbox.DefaultEgressNet),
-			TaskDNS:              parseDNSList(os.Getenv("ARTEX_TASK_DNS")),
-			TaskExtraHosts:       parseExtraHosts(os.Getenv("ARTEX_TASK_EXTRA_HOSTS"), captureUpstream),
-			WorkerKVM:            envBool("ARTEX_WORKER_KVM"),
-			WorkerKVMGID:         envInt("ARTEX_WORKER_KVM_GID"),
+			TaskDNS:              parseDNSList(os.Getenv("PURPLESPIDER_TASK_DNS")),
+			TaskExtraHosts:       parseExtraHosts(os.Getenv("PURPLESPIDER_TASK_EXTRA_HOSTS"), captureUpstream),
+			WorkerKVM:            envBool("PURPLESPIDER_WORKER_KVM"),
+			WorkerKVMGID:         envInt("PURPLESPIDER_WORKER_KVM_GID"),
 			CaptureUpstream:      captureUpstream,
 			CaptureNet:           envOr(sandbox.EnvCaptureNet, sandbox.DefaultCaptureNet),
 			WorkerMemoryMiB:      workerMemoryMiB,
@@ -300,7 +300,7 @@ func buildBackend() (sandbox.Backend, error) {
 	}
 }
 
-// runnerToken reads ARTEX_RUNNER_TOKEN. The runner does not start without a
+// runnerToken reads PURPLESPIDER_RUNNER_TOKEN. The runner does not start without a
 // token, nor with one that nothing expanded (sandbox.CheckRunnerToken).
 func runnerToken() (string, error) {
 	token := strings.TrimSpace(os.Getenv(sandbox.EnvRunnerToken))
@@ -318,7 +318,7 @@ func main() {
 	if err != nil {
 		log.Fatalf("[runner] %v", err)
 	}
-	addr := envOr("ARTEX_RUNNER_ADDR", sandbox.DefaultRunnerAddr)
+	addr := envOr("PURPLESPIDER_RUNNER_ADDR", sandbox.DefaultRunnerAddr)
 	backend, err := buildBackend()
 	if err != nil {
 		log.Fatalf("[runner] %v", err)

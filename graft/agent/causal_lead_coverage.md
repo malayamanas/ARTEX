@@ -1,0 +1,33 @@
+# agent/causal_lead_coverage.go
+
+- WireRouteCoverage · struct · L18-L22 — WireRouteCoverage
+- WireVhostObservation · struct · L27-L30 — WireVhostObservation
+- WireCallCoverage · struct · L36-L41 — WireCallCoverage
+- wireCoverageHeader · struct · L43-L46 — wireCoverageHeader
+- wireCoveragePart · struct · L48-L56 — wireCoveragePart
+- wireCoverageWAF · struct · L58-L61 — wireCoverageWAF
+- wireCoverageDesync · struct · L63-L68 — wireCoverageDesync
+- wireCoverageRace · struct · L70-L74 — wireCoverageRace
+- stripWireToolPrefix · function · L76-L86 — func stripWireToolPrefix(tool, raw string) string
+- ParseWireCallCoverage · function · L92-L140 — func ParseWireCallCoverage(tool, input string) WireCallCoverage
+- ParseExecutedWireCallCoverage · function · L147-L237 — func ParseExecutedWireCallCoverage(tool, input, result string, isError bool) WireCallCoverage
+- parseExecutedRawDesync · function · L239-L283 — func parseExecutedRawDesync(root *wireCoveragePart, rawResult string, out *WireCallCoverage)
+- parseExecutedRawWAF · function · L285-L311 — func parseExecutedRawWAF(root *wireCoveragePart, rawResult string, out *WireCallCoverage)
+- rebaseWireCoverage · function · L313-L320 — func rebaseWireCoverage(base *url.URL, part *wireCoveragePart) *url.URL
+- resolveWireCoverageURL · function · L322-L338 — func resolveWireCoverageURL(raw string, base *url.URL) *url.URL
+- parseWireCoverageLeaf · function · L343-L348 — func parseWireCoverageLeaf(in wireCoveragePart, base *url.URL, depth int, pinnedAsset, overrideHost string, out *WireCallCoverage)
+- parseWireCoveragePart · function · L350-L461 — func parseWireCoveragePart(in wireCoveragePart, base *url.URL, depth int, pinnedAsset, overrideHost string, out *WireCallCoverage)
+- addWireCoverageRoute · function · L463-L473 — func addWireCoverageRoute(out *WireCallCoverage, route WireRouteCoverage)
+- addWireCoverageVhost · function · L475-L500 — func addWireCoverageVhost(out *WireCallCoverage, vhost, asset string)
+- parseRawWireCoverage · function · L502-L534 — func parseRawWireCoverage(raw string) (method, path string, hosts []string)
+- wireURLAuthority · function · L536-L549 — func wireURLAuthority(u *url.URL) string
+- canonicalWireAuthority · function · L551-L578 — func canonicalWireAuthority(raw string) string
+- normalizeWirePort · function · L580-L586 — func normalizeWirePort(raw string) string
+- wireSplitAuthority · function · L588-L631 — func wireSplitAuthority(raw string) (host, port string)
+- wireAuthoritiesMatch · function · L633-L649 — func wireAuthoritiesMatch(a, b string) bool
+- wireMethodsMatch · function · L651-L658 — func wireMethodsMatch(a, b string) bool
+- wirePathClean · function · L660-L669 — func wirePathClean(raw string) string
+- wirePathMatchesTemplate · function · L671-L706 — func wirePathMatchesTemplate(path, template string) bool
+- CoversRoute · method · L710-L727 — func (c WireCallCoverage) CoversRoute(host, method, template string) bool
+- TestsVhost · method · L732-L743 — func (c WireCallCoverage) TestsVhost(vhost string) bool
+- TestsVhostOnAsset · method · L747-L759 — func (c WireCallCoverage) TestsVhostOnAsset(vhost, asset string) bool

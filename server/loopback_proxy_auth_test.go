@@ -21,7 +21,7 @@ import (
 )
 
 func TestLoopbackRecordingProxyAuthInternalCallers(t *testing.T) {
-	t.Setenv("ARTEX_RECORDING_PROXY_REQUIRE_AUTH", "")
+	t.Setenv("PURPLESPIDER_RECORDING_PROXY_REQUIRE_AUTH", "")
 	prevProfile := egress.CurrentProfile()
 	t.Cleanup(func() { egress.SetProfile(prevProfile) })
 	egress.SetProfile(egress.Profile{Name: "off"})

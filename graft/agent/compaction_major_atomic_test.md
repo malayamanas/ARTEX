@@ -1,0 +1,41 @@
+# agent/compaction_major_atomic_test.go
+
+- majorFakeState · struct · L31-L43 — majorFakeState
+- record · method · L45-L49 — func (s *majorFakeState) record(event string)
+- snapshot · method · L51-L55 — func (s *majorFakeState) snapshot() (events, execs []string)
+- majorFakeConnector · struct · L57-L57 — majorFakeConnector
+- Connect · method · L59-L61 — func (c majorFakeConnector) Connect(context.Context) (driver.Conn, error)
+- Driver · method · L62-L62 — func (c majorFakeConnector) Driver() driver.Driver
+- majorFakeDriver · struct · L64-L64 — majorFakeDriver
+- Open · method · L66-L68 — func (majorFakeDriver) Open(string) (driver.Conn, error)
+- majorFakeConn · struct · L70-L70 — majorFakeConn
+- Prepare · method · L72-L74 — func (c *majorFakeConn) Prepare(string) (driver.Stmt, error)
+- Close · method · L75-L75 — func (c *majorFakeConn) Close() error
+- Begin · method · L76-L76 — func (c *majorFakeConn) Begin() (driver.Tx, error)
+- BeginTx · method · L77-L79 — func (c *majorFakeConn) BeginTx(context.Context, driver.TxOptions) (driver.Tx, error)
+- begin · method · L80-L86 — func (c *majorFakeConn) begin() (driver.Tx, error)
+- majorFakeTx · struct · L88-L88 — majorFakeTx
+- Commit · method · L90-L90 — func (tx majorFakeTx) Commit() error
+- Rollback · method · L91-L91 — func (tx majorFakeTx) Rollback() error
+- majorNodeRow · function · L93-L95 — func majorNodeRow(id int64, kind, payload, state string) []driver.Value
+- QueryContext · method · L97-L152 — func (c *majorFakeConn) QueryContext(_ context.Context, query string, args []driver.NamedValue) (driver.Rows, error)
+- ExecContext · method · L154-L172 — func (c *majorFakeConn) ExecContext(_ context.Context, query string, args []driver.NamedValue) (driver.Result, error)
+- majorFakeRows · struct · L174-L178 — majorFakeRows
+- Columns · method · L180-L180 — func (r *majorFakeRows) Columns() []string
+- Close · method · L181-L181 — func (r *majorFakeRows) Close() error
+- Next · method · L182-L189 — func (r *majorFakeRows) Next(dest []driver.Value) error
+- majorFakeProvider · struct · L191-L195 — majorFakeProvider
+- Complete · method · L197-L217 — func (p majorFakeProvider) Complete(_ context.Context, _ llm.CompletionRequest) (llm.Message, string, llm.Usage, error)
+- runMajorWithFake · function · L219-L224 — func runMajorWithFake(t *testing.T, provErr error) (events, execs []string)
+- run · method · L226-L233 — func (state *majorFakeState) run(ctx context.Context, provErr error) bool
+- TestMajorCompactionCompressFailureLeavesDigestsUntouched · function · L235-L248 — func TestMajorCompactionCompressFailureLeavesDigestsUntouched(t *testing.T)
+- TestMajorCompactionReplacesDigestsAtomicallyAfterCompress · function · L250-L298 — func TestMajorCompactionReplacesDigestsAtomicallyAfterCompress(t *testing.T)
+- TestMajorCompactionBatches · function · L302-L344 — func TestMajorCompactionBatches(t *testing.T)
+- TestMajorCompactionCancellation · function · L346-L374 — func TestMajorCompactionCancellation(t *testing.T)
+- TestCompactorPendingRetriesOffThreshold · function · L376-L403 — func TestCompactorPendingRetriesOffThreshold(t *testing.T)
+- addColdChain · function · L405-L431 — func addColdChain(t *testing.T, s *db.ExplorationStore, count int, firstRound int64) []int64
+- advanceColdRounds · function · L433-L440 — func advanceColdRounds(t *testing.T, s *db.ExplorationStore, n int)
+- TestMajorCompactionLateLowID · function · L444-L477 — func TestMajorCompactionLateLowID(t *testing.T)
+- TestMajorCompactionHeadRevival · function · L481-L518 — func TestMajorCompactionHeadRevival(t *testing.T)
+- TestMajorCompactionRevivalDuringBatch · function · L522-L572 — func TestMajorCompactionRevivalDuringBatch(t *testing.T)
+- TestMajorCompactionChangedWhilePreparing · function · L574-L596 — func TestMajorCompactionChangedWhilePreparing(t *testing.T)

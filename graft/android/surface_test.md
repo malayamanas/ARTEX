@@ -1,0 +1,23 @@
+# android/surface_test.go
+
+- buildZip · function · L17-L38 — func buildZip(t *testing.T, files map[string][]byte) string
+- findComponent · function · L40-L49 — func findComponent(t *testing.T, s *Surface, kind, name string) Component
+- TestParseAPKPlainXMLManifest · function · L51-L198 — func TestParseAPKPlainXMLManifest(t *testing.T)
+- TestParseAPKBinaryManifest · function · L200-L275 — func TestParseAPKBinaryManifest(t *testing.T)
+- TestParseAPKErrors · function · L277-L289 — func TestParseAPKErrors(t *testing.T)
+- TestNormalizeComponentName · function · L291-L303 — func TestNormalizeComponentName(t *testing.T)
+- axmlAttrKind · type · L307-L307 — axmlAttrKind byte
+- axmlAttr · struct · L317-L322 — axmlAttr
+- axmlElem · struct · L324-L328 — axmlElem
+- encodeAXML · function · L341-L451 — func encodeAXML(root *axmlElem) []byte
+- writeChunkHeader · function · L453-L457 — func writeChunkHeader(w *bytes.Buffer, typ, headerSize uint16, size uint32)
+- writeU16 · function · L459-L463 — func writeU16(w *bytes.Buffer, v uint16)
+- writeU32 · function · L465-L469 — func writeU32(w *bytes.Buffer, v uint32)
+- writePoolString · function · L471-L495 — func writePoolString(w *bytes.Buffer, s string)
+- TestAPKInfoHashMatches · function · L497-L515 — func TestAPKInfoHashMatches(t *testing.T)
+- TestAXMLUTF16HugeVarLenDoesNotOOM · function · L517-L546 — func TestAXMLUTF16HugeVarLenDoesNotOOM(t *testing.T)
+- TestXMLDeepNestingRejected · function · L548-L559 — func TestXMLDeepNestingRejected(t *testing.T)
+- TestThirdPartySDKHostsTagged · function · L561-L584 — func TestThirdPartySDKHostsTagged(t *testing.T)
+- TestAssetsDeterministicCapAndBinarySkip · function · L586-L617 — func TestAssetsDeterministicCapAndBinarySkip(t *testing.T)
+- TestNativeLibStreamingHashMatches · function · L619-L635 — func TestNativeLibStreamingHashMatches(t *testing.T)
+- TestNetworkSecurityConfigTrustUserCerts · function · L637-L696 — func TestNetworkSecurityConfigTrustUserCerts(t *testing.T)

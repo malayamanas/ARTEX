@@ -1,0 +1,69 @@
+# sourceintel/types.go
+
+- ExtractOptions · struct · L57-L67 — ExtractOptions
+- withDefaults · method · L69-L86 — func (o ExtractOptions) withDefaults() ExtractOptions
+- Surface · struct · L89-L99 — Surface
+- SourceRoute · struct · L102-L112 — SourceRoute
+- routeSeen · struct · L116-L120 — routeSeen
+- SourceSink · struct · L124-L136 — SourceSink
+- sinkSeen · struct · L139-L143 — sinkSeen
+- ExtractStats · struct · L146-L153 — ExtractStats
+- scanQuotedLiteral · function · L212-L228 — func scanQuotedLiteral(s string, start int) (quote byte, closeIdx int, closed bool)
+- redactSecretAssignments · function · L235-L282 — func redactSecretAssignments(s string) string
+- findSecretAssignment · function · L286-L315 — func findSecretAssignment(line string, minLen int) (key, val string, ok bool)
+- RedactSecrets · function · L320-L347 — func RedactSecrets(s string) string
+- redactUnquotedAssignments · function · L358-L412 — func redactUnquotedAssignments(s string) string
+- nonCredentialAssignKey · function · L424-L426 — func nonCredentialAssignKey(key string) bool
+- isAssignValueStop · function · L431-L439 — func isAssignValueStop(c byte, commaInValue bool) bool
+- isStructuredAuthScheme · function · L444-L464 — func isStructuredAuthScheme(value string) bool
+- inAuthorizationParameterList · function · L466-L481 — func inAuthorizationParameterList(s string, pos int, cache *authLineCache) bool
+- authLineCache · struct · L487-L502 — authLineCache
+- at · method · L507-L555 — func (c *authLineCache) at(s string, pos int) (start, nameEnd int, beforeDQ, beforeSQ, afterDQ, afterSQ int, ok bool)
+- credentialShaped · function · L559-L577 — func credentialShaped(val string) bool
+- normalizeSnippet · function · L579-L604 — func normalizeSnippet(s string, maxRunes int) string
+- BoundSnippet · function · L608-L613 — func BoundSnippet(s string, maxRunes int) string
+- sanitizeSinkSnippet · function · L615-L627 — func sanitizeSinkSnippet(kind, raw string, maxRunes int) string
+- ValidSinkKind · function · L630-L638 — func ValidSinkKind(kind string) bool
+- NormalizeSinkKind · function · L641-L665 — func NormalizeSinkKind(raw string) string
+- normalizeAuthHint · function · L667-L676 — func normalizeAuthHint(raw string) string
+- normalizeHTTPMethod · function · L678-L688 — func normalizeHTTPMethod(raw string) string
+- stripControl · function · L699-L709 — func stripControl(s string) string
+- normalizeRoutePath · function · L711-L740 — func normalizeRoutePath(raw string) string
+- normalizeRelFile · function · L742-L753 — func normalizeRelFile(raw string) string
+- dedupeSortedStrings · function · L755-L780 — func dedupeSortedStrings(in []string, lower bool) []string
+- sortedSetKeys · function · L782-L792 — func sortedSetKeys(set map[string]struct{}) []string
+- routeKey · struct · L794-L797 — routeKey
+- routeAcc · struct · L799-L806 — routeAcc
+- routeKeyLess · function · L808-L819 — func routeKeyLess(a, b routeKey) bool
+- routeMaxHeap · type · L823-L823 — routeMaxHeap []*routeAcc
+- Len · method · L825-L825 — func (h routeMaxHeap) Len() int
+- Less · method · L826-L826 — func (h routeMaxHeap) Less(i, j int) bool
+- Swap · method · L827-L827 — func (h routeMaxHeap) Swap(i, j int)
+- Push · method · L828-L828 — func (h *routeMaxHeap) Push(x any)
+- Pop · method · L829-L836 — func (h *routeMaxHeap) Pop() any
+- boundedRouteCollector · struct · L838-L843 — boundedRouteCollector
+- newBoundedRouteCollector · function · L845-L854 — func newBoundedRouteCollector(maxItems int) *boundedRouteCollector
+- mergeRouteField · function · L856-L885 — func mergeRouteField(dst *routeAcc, handler, authHint string, params, riskHints []string)
+- add · method · L887-L930 — func (c *boundedRouteCollector) add(r SourceRoute)
+- finalize · method · L932-L967 — func (c *boundedRouteCollector) finalize() ([]SourceRoute, bool)
+- sinkKey · struct · L969-L972 — sinkKey
+- sinkAcc · struct · L974-L979 — sinkAcc
+- least · function · L983-L988 — func least(a, b string) string
+- sinkKeyLess · function · L990-L1001 — func sinkKeyLess(a, b sinkKey) bool
+- sinkMaxHeap · type · L1003-L1003 — sinkMaxHeap []*sinkAcc
+- Len · method · L1005-L1005 — func (h sinkMaxHeap) Len() int
+- Less · method · L1006-L1006 — func (h sinkMaxHeap) Less(i, j int) bool
+- Swap · method · L1007-L1007 — func (h sinkMaxHeap) Swap(i, j int)
+- Push · method · L1008-L1008 — func (h *sinkMaxHeap) Push(x any)
+- Pop · method · L1009-L1016 — func (h *sinkMaxHeap) Pop() any
+- boundedSinkCollector · struct · L1020-L1026 — boundedSinkCollector
+- newBoundedSinkCollector · function · L1028-L1038 — func newBoundedSinkCollector(maxItems, maxSnippetRunes int) *boundedSinkCollector
+- add · method · L1040-L1097 — func (c *boundedSinkCollector) add(sk SourceSink)
+- finalize · method · L1099-L1133 — func (c *boundedSinkCollector) finalize() ([]SourceSink, bool)
+- normalizeWithCaps · method · L1135-L1165 — func (s *Surface) normalizeWithCaps(maxRoutes, maxSinks, maxSnippetRunes int)
+- Normalize · method · L1169-L1183 — func (s *Surface) Normalize(maxRoutes, maxSinks, maxSnippetRunes int)
+- writeHashString · function · L1185-L1187 — func writeHashString(h hash.Hash, s string)
+- writeHashInt · function · L1189-L1191 — func writeHashInt(h hash.Hash, v int)
+- writeHashStrings · function · L1193-L1199 — func writeHashStrings(h hash.Hash, ss []string)
+- SurfaceHash · method · L1204-L1239 — func (s *Surface) SurfaceHash() string
+- ParseSurfaceJSON · function · L1243-L1259 — func ParseSurfaceJSON(raw []byte) (*Surface, error)

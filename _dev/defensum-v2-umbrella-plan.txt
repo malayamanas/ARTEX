@@ -1,0 +1,1476 @@
+DEFENSUM V2 - UMBRELLA PLAN
+A CISO-DRIVEN SECURITY PRACTICE: GOVERN, SCOPE, DISCOVER, ASSESS, VALIDATE, PRIORITISE,
+MOBILISE, PROVE, REPORT
+==========================================================================================
+
+Status:    PROPOSED; owner decisions D1-D16 recorded 2026-12-22 (plan only, no build;
+           section 9 holds each answer).
+Date:      2026-12-22
+Owner:     the Defensum product owner (decisions D1-D16, section 9, decided 2026-12-22)
+Umbrella:  #TBD (filed when the owner accepts the plan; each epic in section 8 becomes a
+           child issue and a Beads epic)
+Code base: read on origin/main (b353083daa, line numbers rechecked on 4870b7c3e8). Nothing
+           was built or run. A claim about what exists cites code where it gives a path;
+           paths are under packages/api/imperum_api/ unless they start with frontend/,
+           docker/ or docs/. Facts about CISO Assistant come from its public repository and
+           documentation; licence facts from the publishers' own pages (URLs in 5.7, 5.8).
+Efforts:   every engineer-week (ew) figure is this plan's own estimate.
+
+Related documents (in this repository)
+  docs/defensum-external-exposure-plan.txt ..... EASM gap plan, F1-F6, D1-D5 (!4193)
+  docs/virtus-redteam-module-plan.txt .......... RedTeam, D1-D7 (!4186, !4187, !4190, !4195)
+  docs/virtus-codeanalyzer-module-plan.txt ..... CodeAnalyzer, D1-D8 (!4191, !4192)
+  docs/security-module-plans-index.txt ......... index of the three (!4196); gains a line
+                                                 pointing here
+  docs/easm-engine-install.md .................. operator guide for the EASM engine
+  docs/identity-access-control/PLAN.txt ........ the IAM design every new principal follows
+  docs/images/defensum-v2-umbrella.png ......... figure 1.6 (rendered)
+  docs/images/defensum-v2-umbrella.svg ......... figure 1.6 (editable source)
+
+Related issues
+  - #3228 ...... a risk-acceptance exception records the requester as its approver
+  - #3229 ...... a scope cycle can be approved straight from draft by its creator
+  - #3223-#3226  four confidential EASM defects (Phase 0, item 0.1; detail in the issues)
+  - #3218-#3221  release IP protection (a dependency for on-prem worker images only)
+
+Rules this plan must satisfy (source of truth; not copied here)
+  CLAUDE.md (on-prem + cloud parity, multi-tenant, snake_case query params)
+  .claude/rules/tenant-ownership.md, governance-policy.md, iam.md, audit-trail.md,
+  licensing.md, mssp-hub-delegation.md, veil-llm.md, tenant-lifecycle.md,
+  case-lifecycle.md, case-restriction.md, case-notifications.md, agent-licence-notice.md,
+  playbook-templates.md, no-purple.md, frontend/CLAUDE.md
+
+What this plan re-decides in the three plans (each becomes a proposed amendment in that
+plan, made in the plan's own lane once the owner answers the matching D below)
+  RedTeam D1 ......... module virtus_redteam (top-level) -> add-on defensum_validation
+                       requiring defensivus; "Virtus RedTeam" may stay a feature brand.
+                       Meter per concurrent engagement is kept.                     (D1)
+  RedTeam D3/D4 ...... the amended full-auto level ships in v2.0 (Phase 4b), behind a
+                       release gate: a legal and an insurance review completed.        (D6)
+  RedTeam D5 ......... kept (the engine's own schema, read only through its REST API).
+  RedTeam 8.1 ........ the adapter-poller process role -> the validation.run job kind on
+                       the shared worker fabric.                                       (D7)
+  RedTeam D6 ......... one case per engagement -> one case per (subject, weakness class)
+                       with an engagement roll-up view.                               (D9)
+  RedTeam 5.1 / 3 .... services/virtus_redteam/scope_authority.py -> the one Exposure
+                       Scope Authority; app/redteam/ -> the Defensum Validation stage.
+  RedTeam Q2 ......... MSSP root-runs-for-child: refused until D11 is decided.
+  CodeAnalyzer D1 .... virtus_codeanalyzer -> add-on defensum_appsec, meter per
+                       application kept.                                              (D1)
+  CodeAnalyzer D6 .... one case per application -> per (subject, weakness class) with an
+                       application roll-up.                                           (D9)
+  CodeAnalyzer D7 .... the substance is kept (dev/staging, production only with a signed
+                       authorisation) but expressed as Scope Authority environment class
+                       and activity ceiling; its own scope_authority.py is dropped.    (D8)
+  CodeAnalyzer 2/10 .. the scanner process role -> typed job kinds on the shared worker
+                       fabric; the unspecified findings store -> the posture-side weakness
+                       table; ticket_bridge.py -> posture_itsm_bridge.          (D7, D10)
+  CodeAnalyzer Q3 .... as RedTeam Q2.
+  Exposure plan ...... D1, D3, D4 kept. D2/D5's reserved-range clause amended: the
+                       reserved-range hard block stays absolute for managed workers and
+                       the external zone, and does not apply to an authorised internal
+                       subject on a self-hosted worker. F1's candidate state moves into
+                       the Scope Authority.                                            (D8)
+
+
+EXECUTIVE SUMMARY
+-----------------
+Defensum today is a real, narrow CTEM product: an asset and identity posture engine, an EASM
+scanner for declared and ownership-verified targets, risk scoring with KEV/EPSS, attack
+paths on a graph, validation-lite, and a mobilisation spine of owners, campaigns, exceptions
+and SLAs. It has no GRC system of record: no requirement trees, no assessments, no evidence
+store, no policies, no risk register, no audits, no third-party risk. Defensum v2 turns it
+into the practice a CISO runs, and GRC is its main entry point (D1): the Defensum page opens
+on a GRC home like CISO Assistant's (frameworks, assessments, risk register, evidence), and
+AppSec (CodeAnalyzer), Validation (RedTeam) and Insider Threat follow as add-ons, in that
+order. GRC is built natively from CISO Assistant's concepts, never its code or content, and
+with no connector to it (D3); it sets what must be true. A new Target Project model (project
+-> products -> deployments -> components) says where it must be true. Exposure management,
+AppSec and Validation find where it is not. The differentiator is continuous control
+monitoring: controls proven by Imperum's own live telemetry, with "unknown" never counted as
+a pass, which CISO Assistant does not do. The plan unifies the three earlier module plans
+behind one Scope Authority, one worker fabric, one findings model, one case policy and one
+risk model. It also fixes seven known defects before anything new ships. The quick win is
+Phase 1: GRC core plus control monitoring over data Imperum already collects, about 19.5
+engineer-weeks after a Phase 0 of about 9-9.5. The full v2.0 programme is about 79-83
+engineer-weeks, and about 82-87 with the optional Phase 2b (the plan's own estimates).
+Full-auto exploitation ships in v2.0 (Phase 4b, D6), but only once a legal and an insurance
+review has been completed, a release gate; every guard of the plan holds at every level.
+
+FIGURE 1.6  DEFENSUM V2: THE CISO-DRIVEN EXPOSURE PRACTICE
+--------------------------------------------------------
+Image: docs/images/defensum-v2-umbrella.png (source: docs/images/defensum-v2-umbrella.svg)
+
+Numbers 1 to 7 follow the explanation under the figure.
+  1  The CISO works in Govern, the entry point (frameworks, assessments, risk register, evidence,
+     policies), on a Target Project (Project > Products > Deployments > Assets), and starts work
+     by schedule, CI pipeline, engagement or a manual run.
+  2  The Scope Authority checks ownership, zone and environment class, the activity ceiling, the
+     signed authorisation and the window; anything out of scope is refused here, before any worker
+     runs.
+  3  Discover and assess: the exposure engine (outbound-only; managed or self-hosted) and the
+     CodeAnalyzer workers (SAST / DAST) run on the shared job contract; identity and insider
+     posture is read from Imperum (pseudonymised person views).
+  4  Validate: the adversary-emulation engine runs in its own container; each escalating action
+     waits for a human who is not the requester; full-auto runs only on authorised staging or
+     isolated targets and ships behind a legal and insurance gate (D6).
+  5  Prioritise: one risk model combines severity, known-exploited, exploit probability, business
+     criticality, validated exploitability and control state; the local AI model only suggests
+     (on-prem, redacted).
+  6  Prove: continuous control monitoring reads Imperum telemetry (SIEM coverage, endpoints,
+     identities, cases) and sets each control Active, Degraded or Unknown; unknown never passes.
+  7  Mobilise: cases, remediation, ITSM and retest; progress per project and framework. Steps 5 to
+     7 write to the shared platform (findings and risk, approvals, Casebook and ITSM, audit and
+     SIEM, views and reports); authority, policy and the tenant halt come from the platform into
+     every step.
+
+
+1. VISION AND POSITIONING
+-------------------------
+1.1 The loop
+Defensum v2 is one closed loop. The CISO drives it, and every stage writes into the next.
+
+  GOVERN ......... pick frameworks per project, set the risk appetite, own policies and
+                   controls (P1)
+  SCOPE &
+  AUTHORISE ...... declare what may be touched, how hard and when; record who signed
+                   (section 4.1)
+  DISCOVER ....... passive attribution of candidate assets, repositories, cloud accounts
+                   and identities (P3, P6)
+  ASSESS ......... posture, EASM scans, SAST/DAST/SCA, identity posture, requirement
+                   assessments (P1, P3, P4, P6)
+  VALIDATE ....... BAS, validation-lite, approval-gated exploitation (P5)
+  PRIORITISE ..... one risk model across findings, assets, deployments, products and
+                   projects (P7)
+  MOBILISE ....... owners, tasks, SLAs, campaigns, cases, tickets, approvals, retest (P9)
+  PROVE .......... control tests turn telemetry into evidence on the controls and
+                   requirements it satisfies (P2)
+  REPORT ......... command centre, board report, auditor evidence pack (P8)
+
+PROVE closes the loop. A fixed finding, a recovered EDR agent or a passed retest changes a
+control's state. That state is the evidence on every requirement the control satisfies,
+across every framework mapped to it, without anyone uploading a screenshot.
+
+1.2 The differentiator: continuous control monitoring (CCM)
+CISO Assistant has people set control status and never collects evidence on its own
+(its documentation: applied-control status is set by a person,
+https://intuitem.gitbook.io/ciso-assistant/concepts/operations/applied-controls.md; evidence
+is uploaded, .../concepts/compliance/evidence.md; technical postures are pushed in and off
+by default, .../concepts/compliance/technical-postures.md). Imperum already
+holds the telemetry a control test needs:
+  - tool coverage per asset (AssetControlCoverage, models/posture.py:185; 18 technical
+    controls in services/posture_frameworks.py:43-60)
+  - identity posture (UserHealthState, models/posture.py:709-780)
+  - internet exposure and CVEs (AssetExposureState, AssetVulnerabilityObservation)
+  - SIEM detection coverage and rule health (services/optimus/coverage.py, the Optimus
+    Watch checks in services/optimus/checks/)
+  - case closure evidence on the hash-chained audit log (services/closure_evidence.py)
+  - validation verdicts (services/posture_validation.py)
+  - later, the AppSec gate and RedTeam verdicts
+Turning those into named, fresh, hashed evidence on controls is the product's reason to
+exist.
+
+1.3 Who it is for
+  Persona                 Primary surfaces                              Writes?
+  CISO                    command centre, risk register, board report   approves appetite,
+                                                                        accepts risk
+  GRC analyst             frameworks, assessments, controls, evidence,  yes
+                          policies, TPRM
+  Auditor (read-only)     assessments, evidence pack, audit trail       comments only
+  Security architect      project model, scope, control design          yes
+  AppSec lead             AppSec stage, gate policy, code hotspots      yes
+  Red-team lead           Validation stage, engagements                 yes, under approval
+  SOC analyst             cases, detection-coverage controls            yes (cases)
+  Product/asset owner     "my" tasks, deployments, exceptions           remediation, requests
+  MSSP provider           portfolio roll-up across child tenants        read-only until D11
+  (The MSSP portfolio is offered only when tenant_root.tenant_level_present() is true; it
+  never decides isolation, tenant-ownership.md rule 21.)
+
+
+2. THE TARGET PROJECT MODEL (THE CORE NEW CONCEPT)
+--------------------------------------------------
+2.1 Why
+Today the only grouping above an asset is the tenant, plus business services and crown
+jewels (PostureBusinessService, models/posture.py:2513-2568; PostureServiceMember,
+:2571-2611). Environment, asset type and owner are free-text columns on AssetPostureState
+(:77-86). There is no project, product, deployment, release or repository model under
+models/ (AssetApplicationInventory is installed software, not an application the
+organisation builds). Without one, Defensum cannot answer the owner's
+questions: where is the gap, which asset is most vulnerable, which product has the worst
+code, how is the engagement progressing.
+
+2.2 The hierarchy
+  Organisation (= the tenant; tenant_id on every row)
+    Project (the engagement target; the name is decision D4)
+      lead (an iam identity), scope statement, frameworks in scope, risk appetite,
+      start/target dates, status
+      Product (something the organisation builds or runs)
+        product owner, business value, data classification, linked business services
+        Deployment
+          environment class: production | staging | development | isolated | controlled
+          zone: external | internal
+          hosting: cloud (provider, account, region) | on-prem (site)
+          release / version label, go-live date
+          Component (a membership row pointing at an existing object, never a copy)
+            host | ip | domain | url/app | api | repository | container image (SBOM) |
+            cloud account | identity (human or non-human) | vendor / third party
+
+Every Project, Product, Deployment and Component carries: owner (an iam_identities ref,
+resolved like services/posture_owner_resolver.py does today), business value, data
+classification, criticality, CIA objectives on a configurable scale, and RTO/RPO/MTD. A
+child inherits each attribute unless it sets its own. This is the same inheritance
+posture_business_context.py already applies to asset criticality from business services
+(build_service_criticality_map, :108; docstring :10-12).
+
+2.3 How it builds on what exists
+  - Components REFERENCE existing records: canonical assets (AssetPostureState and the
+    entity resolver, services/posture_entity_resolver.py), identities (UserHealthState,
+    the NHI records of services/posture_nhi.py), EASM scope subjects and, later,
+    repositories and images. No second asset inventory is created.
+  - Business services stay. They are the business-capability axis that feeds the scorer
+    and the reachability edges. A Product links to one or more business services, so
+    crown-jewel status flows down to its deployments' components.
+  - CMDB connectors already declare posture_type "asset_inventory" (services/
+    posture_types.py:29; ServiceNow, Axonius, Lansweeper, runZero and others). A new
+    mapper may propose products and deployments from CMDB application/CI relations. A
+    proposal is a suggestion a person confirms, never an automatic grouping.
+  - The free-text environment column becomes a derived value: a component's environment
+    class is its deployment's. Assets in no deployment keep their free text and show as
+    "unassigned", a gap in itself.
+  - Scope cycles (PostureScopeCycle, models/posture.py:2614) become a project's periodic
+    re-scoping record. They still do not gate collection (:2615); gating is the Scope
+    Authority's job (section 4.1).
+
+2.4 Traceability chain
+  Finding -> Component/Asset -> Deployment -> Product -> Project
+  Finding -> Control(s) it degrades -> Requirement(s) -> Framework(s)
+  Finding -> Risk scenario(s) it raises the likelihood of
+  Control -> Evidence (test runs, uploads) -> Requirement assessments
+The finding key already spans ten surfaces (services/posture_identity.py:1-17, finding_ref
+= "{surface}:{key}", make_ref/parse_ref). v2 extends it with the surfaces control,
+requirement, risk, vendor, weakness and engagement, so every link above is one stored ref,
+not a join on display names.
+
+2.5 Roll-ups and progress
+Every level shows the same five numbers, computed on read from the levels below. Nothing
+is stored twice.
+  - compliance: per framework, result and status kept apart (P1.4)
+  - exposure: open findings by risk band, KEV count, internet-exposed criticals
+  - control health: Active / Degraded / Failing / Unknown counts (P2)
+  - risk: the top residual risk scenarios against the project's appetite (P7)
+  - remediation: SLA attainment and burn-down (P9)
+An aggregation never averages a hot spot away. The roll-up shows the maximum and the
+top-N, and an average only beside them (P7.4).
+
+2.6 Tenancy
+A project belongs to exactly one tenant. Every new table carries tenant_id
+(tenant-ownership.md rule 5). By-id writes carry a tenant clause (rule 4). A lookup across
+tenants answers one 404 (rule 15). A component may only reference an object of the same
+tenant; the reference is re-checked on read (rule 11). In v2.0 a project never spans two
+tenants. A cross-tenant MSSP portfolio is a read-only roll-up (section 4.11).
+
+
+3. PILLARS
+----------
+
+P1  GOVERNANCE, RISK AND CONTROL (native, clean-room)
+.....................................................
+What: the GRC system of record. It is built from CISO Assistant's published concepts (its
+README, https://github.com/intuitem/ciso-assistant-community, its data-model document,
+documentation/architecture/data-model.md in that repository, and its documentation site,
+https://intuitem.gitbook.io/ciso-assistant/) by people who have not read its source. None
+of its code, YAML libraries, text or UI is used (AGPLv3; section 5.7).
+
+Today (each line cites the code it rests on):
+  - Framework tool coverage ............ PARTIAL. posture_frameworks.py:78-456 maps 18
+                                         technical controls to CIS v8 / NIST CSF 2.0 /
+                                         ISO 27001 ids and scores "healthy" by asset share
+                                         (:467-624). No requirement or manual control.
+  - Framework catalogues ............... PARTIAL, ids and names only: 31 families in
+                                         services/framework_taxonomies_compliance.py
+                                         (COMPLIANCE_FAMILIES :1264)
+  - Compliance report templates ........ PARTIAL. "Coverage" is the share of entries with
+                                         a tagged agent template (services/
+                                         report_generator.py:1799-1832)
+  - Tenant framework selection ......... REAL (tenants.metadata.compliance_frameworks;
+                                         ComplianceSection.tsx)
+  - Framework governance floors ........ REAL (tenant_governance_policy.py:447,
+                                         FRAMEWORK_FLOORS); no test names it
+  - Risk acceptance / exceptions ....... REAL but weak: PostureException
+                                         (models/posture.py:2339) has expiry and revoke,
+                                         but the route records the requester as the
+                                         approver (#3228, Phase 0 item 0.5)
+  - GRC vendor connectors .............. PARTIAL, actions only (connectors/definitions/
+                                         vanta.py, drata, servicenow_grc, archer_grc,
+                                         onetrust, ...); no posture_type in
+                                         services/posture_types.py consumes them
+  - Requirements, assessments, evidence,
+    policies, risk register, audits,
+    TPRM, maturity ..................... ABSENT
+
+What is built (entities in section 4.4):
+  P1.1 Framework library. A Framework is a tree of RequirementNodes, each identified by a
+       URN (urn:imperum:req:<provider>:<framework>:<version>:<ref>). Libraries are
+       versioned and read-only once published, and carry provider, copyright and licence
+       fields. A new version is imported beside the old one, and a migration helper maps
+       assessments from one to the other. Bundled libraries are shared because they are
+       bundled, never because the root tenant holds them (tenant-ownership.md rule 25).
+       A BYOL import is owned by the importing tenant.
+  P1.2 Content strategy per licence (table in section 5.8):
+       bundle  NIST CSF 2.0, SP 800-53 r5 and SP 800-171, imported from NIST's OSCAL
+               catalogues (usnistgov/oscal-content); EU law (GDPR, NIS2, DORA, AI Act,
+               CRA), authored by us from EUR-Lex text under the EU reuse decision, with
+               attribution and a note that only the Official Journal is authentic.
+       BYOL    ISO/IEC 27001, 27701 and 42001, SOC 2, PCI DSS 4.0, CIS Controls v8 and CSA
+               CCM. The customer imports a file they are licensed to hold (OSCAL, our
+               CSV/XLSX template, or Imperum's own documented library format, P1.12). A
+               licensed bundle later, if the owner buys one (D2).
+       maps    our own mappings, plus NIST's OLIR mappings where NIST publishes them.
+               Never the Secure Controls Framework (its licence bars a GRC platform
+               without a paid licence).
+       The existing catalogue already ships ISO Annex A, SOC 2 and PCI names
+       (framework_taxonomies_compliance.py:30, :482, :347). Legal confirms that this is
+       acceptable, or the names are reduced to ids (D2, Phase 0 item 0.9).
+  P1.3 Mappings. A MappingSet holds source -> target rules with an OLIR relation (equal,
+       subset, superset, intersects, not related) and a 0-10 strength. Inference chains
+       through pivot frameworks, at most three hops by default. Coverage degrades to the
+       weakest hop, and a partial mapping is flagged, never shown as full. A mapping
+       drafts the target assessment; a person confirms it.
+  P1.4 Assessments. A ComplianceAssessment is one framework applied to one project (or to
+       a product or deployment). Each RequirementAssessment keeps two fields: the RESULT
+       (compliant, partially compliant, non compliant, not applicable, not assessed) and
+       the workflow STATUS (to do, in progress, in review, done). Progress is an
+       activity signal, not a compliance signal, and the UI never merges the two. The
+       record also holds an author and a reviewer (the reviewer is never the author) and
+       a lock at sign-off. A Campaign generates one assessment per (framework x project)
+       for a period.
+  P1.5 Controls. A ReferenceControl is a template (bundled or tenant-authored). An
+       AppliedControl is the organisation's own measure: owner, status, ETA, effort,
+       cost, and the deployments it covers. It satisfies many requirements and mitigates
+       many risk scenarios. Its state comes from P2 when it has a test, else from
+       attestation.
+  P1.6 Evidence. An Evidence item has revisions. Each revision records its content hash
+       (SHA-256 over the stored bytes, the canonical form of hash_chain.py for
+       structured evidence), its source (upload, control-test run, connector, audit
+       export), its collection time and its expiry. Approval is per revision, and a new
+       revision resets it. An "expires soon" queue lists items close to expiry. Evidence
+       is an audit-grade dataset: retention is never below the owning tenant's floor
+       (audit-trail.md rule 7), and the floor check lands in the same MR.
+  P1.7 Policies. A Policy is a versioned document (Markdown stored, rendered PDF) with an
+       owner, an approver (never the author), a review date and a target audience. An
+       acknowledgement campaign records who read which version, and the record links to
+       the controls the policy establishes.
+  P1.8 Risk register. RiskMatrix definitions (likelihood x impact grids, configurable
+       scales). A RiskAssessment holds RiskScenarios. Each scenario links threats,
+       assets/deployments, weaknesses (findings), and existing and planned controls, and
+       records inherent, current and residual likelihood x impact with a consistency
+       check: residual can only be lower than current if planned controls exist.
+       Scenarios carry a treatment (mitigate, accept, transfer, avoid), a treatment plan
+       of tasks, and strength of knowledge. Open FAIR quantification is optional, in
+       Phase 5 (P7.6).
+  P1.9 Risk acceptance and exceptions. A RiskAcceptance (on scenarios) and a
+       SecurityException (on a finding, control or requirement) each record a requester,
+       an approver who is an independent human (approval_authority.assert_may_approve
+       refuses the requester; a non-human never approves, iam.md rule 6), an expiry, and
+       a frozen snapshot of what was accepted. The posture exceptions table
+       (models/posture.py:2339-2387) is extended, not duplicated: the scorer, SLA and
+       campaign readers of services/posture_exceptions.py keep working. An expired
+       acceptance re-opens what it covered and notifies its owner.
+  P1.10 Audits. An Audit has a period, a framework scope, the auditors (an "Auditor"
+       read-only role), sampled requirements, findings with owners and due dates, and a
+       sign-off record. The auditor reads assessments, evidence and the hash-chained
+       audit trail, and may comment, but never edits.
+  P1.11 TPRM. Entities (vendors) with Solutions, Contracts and Representatives;
+       questionnaires sent online (a vendor portal login, reusing the Self-Service
+       Portal pattern) or offline (XLSX round trip); a tier that is assessed or forced,
+       kept apart from the assessment; external ratings stored as evidence (the BitSight
+       action definitions exist but are inert today); and the DORA register of ICT
+       third parties as an export. A vendor is also a Component kind (section 2.2), so
+       its solutions appear on the deployments that use them.
+  P1.12 Interoperability. Native only (D3): there is no CISO Assistant connector and no
+       reader or writer of its library format.
+       - OSCAL import of catalogues and profiles (Phase 1), and export of component
+         definitions and assessment results (Phase 5).
+       - BYOL import in Imperum's own documented format (a CSV/XLSX template with a
+         published column contract), so a customer brings content they are licensed to
+         hold. A customer converting a file from another tool does it outside the product.
+  P1.13 Incidents and regulatory reporting. The existing clock (services/
+       compliance_reporting.py:97-104; report_generator.py:1898-1962) measures up to 50
+       open or recent cases, unclassified, against the NIS2, DORA, GDPR, HIPAA, CMMC and
+       NERC CIP deadlines. v2 adds a reportability
+       classification per case: significant (NIS2 Art.23), major ICT-related (DORA) or
+       personal-data breach (GDPR Art.33). A person decides it, the AI may suggest it,
+       and it is recorded with criteria and time. Only classified cases start a clock.
+       Draft report forms come per regime, and a submission record notes when, to whom
+       and by whom. No automatic submission to a regulator.
+  P1.14 Maturity. Maturity models as libraries (for example C2M2-style levels per
+       domain), with a level per domain assessed by a person and the CCM evidence shown
+       beside it. The Outcome view's "Framework Maturity" label (OutcomeReportView.tsx:
+       626), which today means coverage percent, is renamed until a real model exists.
+
+Depends on: Phase 0 (Target Project model, governance fixes), the durable approval store
+(P9), legal review of the content table (D2).
+
+
+P2  CONTINUOUS CONTROL MONITORING
+.................................
+What: a control test binds an AppliedControl to a named Imperum evidence source and turns
+that source's live answer into a test run, an evidence revision and a control state.
+
+A control test declares:
+  source .......... one entry of the evidence-source registry below, by id
+  query ........... the parameters of that source's fixed query (no free text)
+  scope ........... project / product / deployment / component filter
+  pass criterion .. threshold (for example ">= 98% of in-scope endpoints EDR healthy")
+  freshness ....... max age of the source's data; older means Unknown
+  cadence ......... how often it runs (it also runs on demand)
+  severity ........ whether a fail makes the control Failing or only Degraded
+
+Each run stores its inputs, the result (pass, fail, partial, unknown), the counts, a
+sample of failing subjects (bounded), the source's own data timestamp and a hash. A run is
+an evidence revision on the control (P1.6), so the requirements the control satisfies
+show it.
+
+Control state:
+  Active ....... every test passed with fresh data
+  Degraded ..... at least one non-critical test failed or was partial
+  Failing ...... a critical test failed
+  Unknown ...... a source is absent, unlicensed, unreadable or stale. Unknown is never a
+                 pass, and an Unknown control never contributes "compliant" to a
+                 requirement (the rule of .claude/rules/optimus-checks.md: sampled or
+                 unread is Not verified, never absent)
+  Attested ..... the control has no test. A person attests it with evidence and an
+                 expiry, and it is shown as attested, never as monitored. This is the
+                 honest limit: most organisational controls (training, contracts, HR
+                 procedures) stay attested.
+A transition to Degraded, Failing or Unknown raises a drift alert. The control owner is
+notified and a task opens (P9). The return to Active closes the task and writes the
+evidence revision.
+
+Evidence-source registry (initial; each entry is a fixed reader with its own tests):
+  Source                          Reads                                         Data today
+  asset.tool_coverage             AssetControlCoverage per control (EDR, MFA,   REAL
+                                  backup, patch, logging, DLP ...;
+                                  posture_frameworks.py:43-60)
+  identity.posture                UserHealthState: MFA, standing admin,         REAL
+                                  dormant, guest, password age
+                                  (models/posture.py:709-780)
+  identity.nhi                    stale/shadow non-human identities             REAL
+                                  (posture_nhi.py)
+  exposure.internet               open critical/KEV exposures on external-zone  REAL
+                                  components (AssetExposureState,
+                                  AssetVulnerabilityObservation)
+  vuln.sla                        findings past their SLA (posture_sla.py,      REAL (computed
+                                  computed on read)                              on read)
+  detection.coverage              Optimus estate gaps over priority ATT&CK      REAL, needs
+                                  techniques (services/optimus/coverage.py)      Optimus
+  detection.health                Optimus Watch issues: silent rules, volume    REAL, needs
+                                  anomalies (services/optimus/checks/            Optimus
+                                  rule_silent.py, volume_anomaly.py)
+  logging.status                  connectors declaring logging_status           PARTIAL (only
+                                  (posture_types.py)                             where declared)
+  connect.readiness               capability readiness from deployed            REAL
+                                  connectors (services/posture_coverage.py)
+  case.closure                    closure evidence with second approver,        REAL
+                                  verified on the audit chain
+                                  (services/closure_evidence.py)
+  case.mttr                       MTTR / MTTA by severity (posture_outcomes.py, REAL
+                                  SOC metrics)
+  audit.chain                     audit chain verify ok over the period         REAL
+                                  (services/audit_chain_verify; ok only with
+                                  unchained == 0 and not truncated)
+  governance.floors               the tenant's effective governance policy      REAL
+                                  meets the framework floor
+                                  (tenant_governance_policy.resolve_policy)
+  validation.verdicts             BAS / validation-lite verdicts per technique  REAL (BAS only
+                                  (posture_validation.py)                        with a
+                                                                                 connector)
+  appsec.gate                     CodeAnalyzer gate verdicts per application    Phase 3
+  redteam.validation              engagement verdicts                           Phase 4
+  access.review                   certification campaign completion             Phase 5
+A source whose module is not licensed (Optimus, AppSec, Validation) answers Unknown with
+the reason "not licensed", never a pass. A new source joins the registry with a test that
+it answers Unknown on an empty or unreadable store.
+
+Depends on: P1 (controls), Phase 0 project model (scope filters). Reuses: the posture
+scheduler cadence, the HA leader gate of services/easm_scheduler.py as a pattern.
+
+
+P3  EXPOSURE MANAGEMENT
+.......................
+What: EASM as it ships, made safe, then the exposure plan's F1-F6.
+
+Today: REAL for scope declaration and ownership proof (services/easm_scope_manager.py),
+port/service scan and TLS checks (docker/easm-engine/engine.py:302-334, :511-610),
+scheduled scans (services/easm_scheduler.py), cases and playbooks (services/
+easm_scan_orchestrator.py), and the EASM dashboard (posture_dashboards.easm_dashboard).
+PARTIAL for technology fingerprinting (no version kept, docker/easm-engine/
+engine.py:368-372), CVE detection (CVE tags only at full intensity; only the id kept) and
+the Shodan/Censys passive tier. CLAIM ONLY for subdomains, CT logs, passive DNS, unknown
+asset discovery, change detection, screenshots, typosquatting and cloud discovery (no code
+under services/easm_* or docker/easm-engine; docs/defensum-external-exposure-plan.txt
+section 1 lists them as missing). The EASM agent template is a STUB
+(data/agent_templates/external_attack_surface.json). The ASM pollers of the connector
+catalogue are inert scaffolds (for example connectors/pollers/cybelangel_easm.py:21-24).
+
+Built:
+  - Phase 0: the four confidential EASM fixes (#3223-#3226) and, as a separate item, the
+    move of EASM scope into the Scope Authority (section 4.1).
+  - Phase 2: F1 passive candidate discovery, F2 subdomains and app/API inventory, F4
+    change detection with a new-exposure alert, F5 EASM metrics, richer detection
+    (version capture, nuclei details beyond the CVE id), a real EASM inventory view, and
+    integration tests that run the real tool binaries. Candidates land in the Scope
+    Authority as UNCONFIRMED subjects and are never scanned before a person approves
+    their ownership (exposure plan D2).
+  - Later: F3 cloud exposure (managed mode stays passive attribution, exposure plan Q2)
+    and F6 the discovery/triage agent at autonomy none (P10).
+  - The stub agent template is rewritten or removed in Phase 0.
+
+Depends on: Phase 0; worker fabric typed job kinds (section 4.2).
+
+
+P4  APPSEC (CODEANALYZER)
+.........................
+What: SAST, DAST and (Wave D of that plan, pulled forward) SCA and secret scanning on the
+repositories and dev/staging deployments of a project's products. The plan's substance is
+kept: permissive engines first (its D2), AI fix suggestions with an approval-gated PR and
+never auto-merge (D3), Casebook always with external tickets optional and off (D4), and an
+advisory gate first, blocking per application (D5).
+
+Re-decided onto the shared fabric:
+  - An "application" is a Product (or a Deployment for DAST). Repositories and image
+    references are Components. Repository proof (a scoped app installation the tenant
+    grants) and app-URL proof (a well-known file) are new proof methods of the Scope
+    Authority.
+  - SAST, DAST and SCA run as worker job kinds appsec.sast, appsec.dast and appsec.sca in
+    a separate appsec-worker image. A self-hosted worker reaches internal dev/staging.
+  - Findings: CWE/location findings go to the new posture weakness table (section 4.3).
+    SCA CVE findings go to AssetVulnerabilityObservation against the image or
+    repository component, so KEV/EPSS enrichment and the SLA apply unchanged. Dedup
+    keeps the plan's identity (rule id + normalised location + CWE).
+  - The triage AI uses the one governed LLM path (P10), not a module shim.
+  - Tickets go through posture_itsm_bridge, which must first learn to close the gap
+    when the ticket closes (P9).
+  - The gate verdict is also a CCM source (appsec.gate).
+  - SBOM: container images and repositories gain an SBOM component (CycloneDX/SPDX
+    import). Within services/ only optimus/content/backends.py (unrelated) mentions
+    CycloneDX/SPDX; 24 connector definitions expose SBOM actions that no posture reader
+    consumes, so SBOM import is new work (and those connectors are candidate sources).
+
+Depends on: Phase 0 Scope Authority, Phase 2 typed job kinds, legal review per engine
+(CodeAnalyzer D2).
+
+
+P5  VALIDATION (REDTEAM, BAS, AEV)
+..................................
+What: prove exploitability, and prove that controls and detections work.
+
+Today: REAL. Validation-lite from telemetry, BAS dispatch through any connector declaring
+posture_type validation_status ("NEVER fabricates", services/posture_validation.py:30-35,
+list_validation_providers :1192), PostureValidationRun (models/posture.py:2390), and the
+AEV retest queue with kill switch DEFENSIVUS_AEV_RETEST_DISABLED and a daily cap (services/
+posture_validation_retest.py). Whether a BAS connector is deployed anywhere is not
+verified.
+
+Built:
+  - RedTeam becomes one more validation provider behind the posture_validation seam. Its
+    run is a PostureValidationRun with provider "redteam" and an engagement id, and its
+    verdicts use the same frozen Verdict shape (posture_validation.py:1110). The AGPL
+    engine stays a separate service behind its adapter (RedTeam D2 kept, legal sign-off a
+    hard gate).
+  - An engagement is a Scope Authority authorisation of kind "engagement" over a set of
+    subjects, with technique classes, windows and an activity ceiling (section 4.1).
+  - v2.0 ships recon, non-destructive validation and exploitation-class validation, each
+    escalating act approved by a non-requester human through the durable approval store
+    (Phase 4), unless a full-auto grant covers it (next bullet). Exploitation is allowed
+    only on staging, isolated or controlled environment classes with a signed
+    authorisation (RedTeam D4 kept). Destructive or exploitation-class acts against a
+    production-classed target are refused at every level.
+  - Full-auto (the amended RedTeam D3/D4) ships in v2.0 as Phase 4b (D6, decided by the
+    owner against the plan's first recommendation). It needs a signed authorisation AND an
+    explicit full-auto grant on it, and runs on authorised staging, controlled or isolated
+    targets only. Scope, halt, budget and audit are never waivable. RELEASE GATE: it ships
+    only once a legal and an insurance review is completed (section 5.12).
+  - "Validated exploitable" feeds the risk model (P7) and the redteam.validation CCM
+    source. The engine's detection content feeds "did we catch it" against the tenant's
+    own detections (RedTeam Wave D).
+
+Depends on: Phase 0, the worker fabric (validation.run job kind), the governed LLM path,
+legal sign-off.
+
+
+P6  INSIDER-THREAT POSTURE
+..........................
+What: the organisational exposure to insider misuse, as gaps on controls and identities.
+It does not monitor or score employees by default (section 5.9, D12).
+
+Today (imperum-grc-inventory.txt section 2):
+  - Identity posture: MFA, privilege, standing admin, dormant, guest, password age,
+    forwarding, OAuth, credential exposure ........ REAL (UserHealthState; IdP connectors
+                                                    plus posture_telemetry_identities.py)
+  - Identity toxic combinations, SoD, peer
+    baselines .................................... REAL, but ID-TC-05 SoD yields nothing
+                                                    without effective_privilege
+                                                    (posture_identity_risk.py:25-30)
+  - Non-human identities ......................... REAL (posture_nhi.py)
+  - Shadow SaaS / OAuth grants ................... REAL (posture_saas_identity.py)
+  - UEBA ......................................... PARTIAL, evidence only, never a score
+                                                    (services/uth_ueba/__init__.py)
+  - Insider hunt signals ......................... PARTIAL (uth_low_and_slow.py LS3; Intent
+                                                    Guard INSIDER_RISK_TACTICS in
+                                                    sentinel_injection_intent_policy.py)
+  - AI-PAM ....................................... REAL, for AI agents only
+                                                    (services/sentinel_pam_*.py)
+  - Veil PII redaction ........................... REAL for LLM paths (veil-llm.md)
+  - Identity gap mobilisation .................... STUB on real data: UserPostureGap
+                                                    (models/posture.py:851) is read by
+                                                    campaigns, SLA, outcomes, assignments,
+                                                    the policy engine and the toolkit, but
+                                                    no code outside services/
+                                                    demo_posture.py writes it
+  - Access reviews, joiner-mover-leaver, HR feed . ABSENT. hr_sync.py syncs analyst PTO
+                                                    only; connectors/pollers/workday_iam.py
+                                                    and workday.py are inert scaffolds
+                                                    returning "skipped"
+
+Built:
+  - Phase 0: a production writer for UserPostureGap, derived from UserHealthState and the
+    identity risk rules, so identity gaps mobilise like asset gaps.
+  - Phase 5 (the Insider and Identity Governance pack):
+    * access review / certification campaigns: per application or entitlement, reviewer =
+      the manager or the resource owner (never the subject), decisions keep / revoke /
+      delegate, revoke handed to the IdP connector's approval-gated action, completion
+      as the access.review CCM source;
+    * joiner-mover-leaver from an HR feed (finish the Workday scaffold, plus a generic
+      SCIM/CSV feed): a leaver with live access, a mover keeping old entitlements, a
+      joiner with admin on day one each become an identity gap;
+    * insider risk scenarios as risk-register templates mapped to controls (access
+      control, separation of duties, privileged access management, data loss
+      prevention, logging of privileged actions, offboarding);
+    * an insider-threat gap view (P8);
+    * a standing insider-risk score per person only if D12 allows it, off by default,
+      behind a DPIA.
+
+Depends on: P1 risk register, P9 approvals, IdP connectors with write actions, legal (D12).
+
+
+P7  ONE RISK MODEL AND PRIORITISATION
+.....................................
+Today: REAL CVE/KEV/EPSS scoring with asset tier (posture_risk_scorer.py:19-36; EPSS from
+first.org, posture_epss_feed.py). PARTIAL SSVC: the tier is derived from the numeric score
+(_ssvc_from_score, posture_risk_scorer.py:294, used at :689), not from the SSVC decision
+tree. Validation-lite lowers effective priority by one level when every expected control
+is healthy (posture_validation.py docstring).
+
+P7.1 Finding priority. These inputs, each stored with its own evidence:
+  - severity: CVSS base, or CWE-class severity for weaknesses
+  - exploitation: none / PoC / active, from KEV, EPSS, threat intel and validation
+  - SSVC computed by the actual decision tree: exploitation, automatable, technical
+    impact, and mission and well-being from business value and data classification
+  - asset criticality and business value, inherited from deployment, product and
+    business services
+  - exposure: zone and environment class from the deployment, internet exposure observed
+    by EASM
+  - validated exploitability from P5 or DAST
+  - the state of the controls that mitigate it
+P7.2 Raise freely, lower only on evidence. A validated exploit, a KEV listing or observed
+  internet exposure raises priority. A compensating control lowers it by at most one band,
+  and only while the control is Active with fresh test evidence; an Unknown or attested
+  control lowers nothing. The validation-lite downgrade is kept under that rule.
+  Suppression is a recorded exception (P1.9), never a silent drop.
+P7.3 Score explanation. Every score carries its factor breakdown, shown in the UI and the
+  API, so a CISO can defend a ranking.
+P7.4 Aggregation. Component, then deployment, product and project: the maximum, the
+  count per band, and a top-N weighted sum. Never a plain mean. "Most vulnerable asset"
+  is the component with the highest priority-weighted open finding mass, ties broken by
+  criticality.
+P7.5 Risk appetite and residual risk. A project declares its appetite as the highest
+  acceptable residual level per risk category, plus SLA targets. Scenarios above
+  appetite are flagged on the command centre. Residual risk counts only controls whose
+  state is Active (or attested and unexpired, flagged as attested); a Failing control
+  gives no mitigation.
+P7.6 Quantification (Phase 5, optional). Open FAIR loss-event frequency and magnitude
+  with a lognormal Monte Carlo, per scenario and aggregated per project, with inputs and
+  seeds kept so a run reproduces. Shown beside the matrix, never instead of it.
+
+
+P8  VISUAL ANALYTICS AND REPORTING
+..................................
+Today: REAL executive summary (posture_exec_summary.py, routers/defensivus_exec.py), board
+report and peer benchmark (defensivus.py:3601-3619, :3732-3756), outcome report
+(posture_outcomes.py, printed with window.print), framework heatmap (tool coverage),
+Kuzu attack-path graph (docker/graph-service), cytoscape asset graph, and scheduled
+PDF/XLSX/CSV reports (report_generator.py: weasyprint, xlsx). ABSENT: risk matrix,
+compliance scorecard per audit, DOCX output (no docx use in report_generator.py), maturity
+model.
+
+Views. Each names its data source, interaction and main persona. Charts use the platform
+palette with no purple (no-purple.md), and every live table paginates.
+  V1  Project command centre (CISO). The five roll-up numbers of 2.5 for the selected
+      project, appetite breaches, controls that drifted in the last 7 days, the top 5
+      risks, the top 5 most vulnerable components, and the upcoming audit and evidence
+      expiries. Every tile drills into its stage view filtered to the project.
+  V2  Compliance progress per framework (GRC analyst, auditor). Two stacked bars per
+      framework: result distribution and status distribution, never merged. Drills to
+      the requirement tree with each node's result, status, controls and evidence
+      freshness.
+  V3  Product x deployment heat map (CISO, architect). Rows are products, columns are
+      deployments grouped by environment class, and the cell shows the aggregated
+      priority (P7.4) and a KEV marker. Click for the component list.
+  V4  Top-N most vulnerable assets (architect, owner). Ranked components with their
+      factor breakdown (P7.3), owner, deployment and open-finding mass; filter by zone
+      and environment class; server-paged.
+  V5  Vulnerable software and SBOM components (AppSec lead). Package/version x
+      components using it, with CVE count, KEV, EPSS and the fix version; from
+      AssetApplicationInventory (posture_app_inventory.py, posture_app_vulns.py) and
+      SBOM components from P4.
+  V6  Code weakness hotspots (AppSec lead). Repository -> module/path tree map, sized by
+      open weaknesses and coloured by top CWE class priority; a CWE Top-25 bar; trend
+      per release.
+  V7  Exploitation paths (red-team lead, CISO). A graph from the graph service: internet
+      -> external component -> weakness -> validated exploit -> lateral edge -> crown
+      jewel. Edges are drawn as observed (EASM, validation, telemetry) or derived
+      (posture_reachability.py is derived from subnet and service membership, never
+      observed, :1-6) and labelled so; the path score uses P7.
+  V8  Insider-threat gap view (CISO, IAM lead). Counts and lists of standing admins,
+      dormant privileged accounts, leavers with access, SoD conflicts, unreviewed
+      entitlements, stale NHIs and risky OAuth grants, each linked to the control it
+      degrades. Per-person names only to roles holding the insider-view permission (D12).
+  V9  Control coverage matrix (GRC analyst, auditor). Requirements x applied controls,
+      cell = control state and evidence age (fresh, aging, expired), filterable by
+      framework and project; export to XLSX.
+  V10 Risk matrix and register burn-down (CISO). A likelihood x impact grid with current
+      and residual positions per scenario (arrows), the appetite line, and open
+      scenarios above appetite over time.
+  V11 Remediation SLA and campaign burn-down (owner, SOC). Per campaign and per owner:
+      due vs done, SLA attainment by severity, from posture_campaigns and posture_sla.
+  V12 Trends (CISO). Monthly series of the five roll-up numbers per project
+      (posture_trending.py snapshots, extended with project keys).
+  V13 Maturity radar (CISO). Domain levels, target vs assessed, with CCM evidence beside
+      each domain; shown only when a maturity model is assessed.
+  V14 Board report and auditor evidence pack (CISO, auditor). Generated by
+      report_generator: board PDF (narrative, appetite, top risks, trend); an evidence
+      pack as a ZIP holding an ISO-SoA-style applicability statement (XLSX/PDF), the
+      requirement assessments, the control states, the evidence revisions with hashes,
+      and the audit-chain verify result for the period. The pack ships in Phase 5
+      (lane 5.3). DOCX output is new; its library is chosen, licence checked, in lane
+      5.3 (Q4).
+
+
+P9  MOBILISE AND WORKFLOW
+.........................
+Today: REAL owners and assignment (posture_assignments.py), campaigns with due dates and
+progress (models/posture.py:2173-2302), SLA computed on read (posture_sla.py, no
+background watcher), remediation with an opt-in policy engine and kill switch
+(posture_policy_engine.py), and cases (posture_case_manager.py, dedup on entity, finding
+type and score band). PARTIAL: the ITSM bridge works through case sync, but a closed
+ticket does not close the gap (posture_itsm_bridge.py:1-5). MIXED approvals: remediation
+uses Redis approval jobs (posture_remediation.py:109-187), while the durable PG approval
+store (services/approval_store.py) serves playbooks only and is keyed on (execution_id,
+node_id). ABSENT: posture notifications (no posture_*.py calls a notifier) and a GRC task
+type.
+
+Built:
+  - A Task entity: owner, due date, SLA class, links to finding, control, requirement,
+    scenario or audit finding, and status. Campaign items stay; a task can be a campaign
+    item.
+  - One case policy (D9): one case per (subject, weakness class) under the posture dedup,
+    plus roll-up views per engagement, application and project. Case opening goes through
+    the case-restriction family gate; terminal moves only through
+    case_lifecycle.apply_transition.
+  - Durable approvals for every Defensum act that needs a person: remediation, risk
+    acceptance, exception, scope authorisation, escalating validation acts, fix PRs and
+    ticket writes. They move to the PG approval store, generalised to carry a subject
+    type and ref beside (execution_id, node_id) (D14). The requester never approves;
+    levels come from permissions in the row's tenant (tenant-ownership.md rule 7).
+  - Notifications through the platform notification service (an always-on core surface,
+    licensing.md): SLA at risk and breached, task due, evidence expiring, acceptance
+    expiring, control drift. Recipients are the owner and their delegate, never a list
+    typed into the event.
+  - ITSM: ticket closure triggers a verification (rescan, retest or control test) and
+    closes the gap only on its pass. A ticket closed with no verification leaves the gap
+    "fix claimed, unverified".
+  - Retest loop: one retest queue dispatching to the worker or provider that found the
+    issue (posture_validation_retest.py generalised), with the existing kill switch and
+    cap.
+  - Playbooks: the existing opt-in remediation playbook stays. Connector writes from a
+    template stay behind an approval (playbook-templates.md).
+
+
+P10 AI LAYER (VIRTUS AGENTS)
+............................
+Principle: AI only suggests; a person decides. Every model call goes through the Veil
+redacting manager with the owning tenant (veil-llm.md; tenant-ownership.md rule 2) and is
+asked of the tenant governance policy (governance-policy.md rules 4-6). No AI verdict
+closes, accepts or approves anything. Results are marked as AI suggestions, with the model
+and prompt id on the audit row.
+
+Agents (all built on the bounded tool loop of services/posture_chat.py, with its
+plan-then-execute fallback for local models without native tools):
+  - GRC copilot: suggests mappings between a control and requirements, reviews an
+    uploaded evidence item against the requirement text (accept/needs-more with
+    reasons), drafts policies and questionnaire answers from existing evidence, and
+    explains a gap or a failing control in plain words.
+  - Discovery/triage agent (exposure plan F6): proposes seeds and candidates; autonomy
+    none for anything that sends a packet or changes scope (exposure plan D3).
+  - AppSec triage (CodeAnalyzer section 4): correlation, false-positive suppression with
+    a kept reason, fix drafts.
+  - Validation planner: proposes an engagement plan within the authorisation; every
+    escalating act waits for a human unless a full-auto grant (Phase 4b) covers it.
+  - One governed OpenAI-compatible shim serves the engine-side calls of every worker
+    (RedTeam engine, AppSec triage), replacing the two per-module shims of the earlier
+    plans. local_only is enforced through the one locality rule
+    (tenant_governance_policy.local_for_governance).
+  - The stub template data/agent_templates/external_attack_surface.json is replaced by
+    the discovery/triage agent.
+  - Under an All Tenants scope no model is asked (governance-policy.md rule 4).
+
+
+4. SHARED ARCHITECTURE
+----------------------
+4.1 The one Exposure Scope Authority
+One package, services/defensum_scope/, generalised from services/easm_scope_manager.py. It
+replaces both planned scope_authority.py files (RedTeam plan section 5.1, CodeAnalyzer
+plan section 6.1).
+  Subject ......... domain | ip | cidr | url | api | repository | image | cloud account |
+                    engagement target set; also project, product and deployment, which
+                    resolve to their components
+  Ownership proof . DNS TXT, HTTP well-known, RDAP plus admin approval (existing; self-
+                    approval refused today, easm_scope_manager.py:636); new: repository
+                    app installation, app-URL well-known, cloud account role assumption
+  Zone ............ external | internal. Internal subjects are served only by self-hosted
+                    workers (section 4.2).
+  Environment ..... production | staging | development | isolated | controlled, from the
+                    deployment
+  Activity ceiling  passive < active scan < non-destructive validation < exploitation <
+                    full-auto (Phase 4b, grant required). A subject's ceiling caps every
+                    run on it.
+  Authorisation ... signed document (stored hash, signer identity, scope statement, window,
+                    technique classes), approved by a person other than the requester.
+                    Required for anything above active scan, and for active scan in the
+                    internal zone.
+  Deny-list ....... refused even when an allow entry matches
+  Windows ......... allowed hours and dates per subject or engagement
+  Candidates ...... UNCONFIRMED subjects from discovery; never claimable
+
+  authorize(subject, act, *, tenant, worker) -> Allowed | Refused(reason)
+  It is called at run creation, again at every claim, and again by the worker before
+  every act inside a run. The worker asks for each resolved address (a resolved address
+  is authorised only if it is itself owned or attributed to the tenant) and for each
+  escalating act. It refuses on: proof expired or revoked, subject disabled, outside the
+  window, above the ceiling, deny-listed, reserved range in the external zone or on a
+  managed worker, zone mismatch with the worker, tenant halt set, or an unreadable store
+  (fail closed). Every refusal is audited. The reserved-range and metadata-address guard
+  in the engine (engine.py:191-247) stays as defence in depth.
+
+4.2 The worker fabric
+The EASM pull queue (EasmEngineRegistration and EasmScanRun in models/easm.py;
+claim_next_job with SKIP LOCKED, easm_scan_orchestrator.py:656-710; per-run job tokens;
+outbound-only workers) is generalised into typed job kinds: easm.scan, easm.discover,
+cloud.check, appsec.sast, appsec.dast, appsec.sca, validation.run.
+  - Each worker acts as an iam_identities principal (iam.md rule 2: one identity per
+    engine per tenant) and declares the kinds and zone it serves. A self-hosted worker
+    belongs to one tenant and claims only that tenant's jobs. A managed worker is shared:
+    today a managed EasmEngineRegistration has tenant_id NULL (models/easm.py:216-222).
+    In v2 a managed worker holds one identity per tenant it serves, claims only
+    external-zone jobs, and each claim acts as the job tenant's identity. A test covers
+    the claim isolation (no test under packages/api/tests calls claim_next_job today).
+  - A job token is bound to the worker, the run and the run's live state. Result bodies
+    are size-bounded, and each result is checked against the run's authorised subjects
+    before ingest.
+  - Separate images: easm-engine (exists, docker/easm-engine), appsec-worker (new),
+    validation-adapter with the RedTeam engine as its own AGPL service (new). No
+    mega-container.
+  - Workers fail closed when the platform is unreachable and stop on the tenant halt.
+  - On-prem delivery of worker images follows the release IP-protection work
+    (#3218-#3221) once it lands; that is a dependency for Phases 3-4 on-prem, not for
+    the design.
+
+4.3 The findings model
+  - CVE findings: AssetVulnerabilityObservation as today (cve_id NOT NULL,
+    models/posture.py:275).
+  - Configuration and posture gaps: AssetPostureGap and UserPostureGap as today, with
+    UserPostureGap given its writer (Phase 0).
+  - New AssetWeaknessObservation: tenant_id, canonical component id, CWE, rule id, tool,
+    normalised location (repo, path, line, endpoint, parameter), data-flow path ref,
+    evidence ref, first and last seen, state (open, fixed, suppressed with a reason),
+    validated flag and source. Its dedup key is (tenant_id, component, rule id,
+    normalised location, CWE).
+  - Exposure observations as today (AssetExposureState).
+  - The finding_ref surfaces gain weakness, control, requirement, risk, vendor and
+    engagement (posture_identity.py make_ref).
+  - The raw staging table easm_scan_findings_raw, which has no retention today, gains a
+    retention window, and so does each new raw buffer.
+
+4.4 GRC data model (ER sketch; every table tenant_id unless marked)
+  Libraries are split into two tables: bundled libraries (and their frameworks, nodes,
+  reference controls and mappings) in global tables, each justified in
+  tests/fixtures/tenant_baseline/global_tables.txt; tenant-imported (BYOL) libraries in
+  tenant tables with a NOT NULL tenant_id. No NULL-means-global column, so
+  tenant-ownership.md rule 6 does not arise.
+  Library(bundled|tenant) 1-* Framework 1-* RequirementNode(urn, parent, ref, text?,
+       assessable, weight)
+  Library 1-* ReferenceControl, Threat, RiskMatrix, MappingSet, MaturityModel
+  MappingSet(src Framework, tgt Framework) 1-* MappingRule(src_urn, tgt_urn, relation,
+       strength)
+  Project 1-* Product 1-* Deployment 1-* Component(kind, ref)
+  Project *-* Framework (in scope);  Project 1-1 RiskAppetite
+  ComplianceAssessment(Framework, Project|Product|Deployment, period) 1-*
+       RequirementAssessment(result, status) *-* AppliedControl, Evidence
+  AppliedControl *-1 ReferenceControl?; *-* Deployment|Component; 1-* ControlTest 1-*
+       ControlTestRun -> EvidenceRevision
+  Evidence 1-* EvidenceRevision(hash, source, collected_at, expires_at, approved_by)
+  Policy 1-* PolicyVersion 1-* PolicyAck(identity);  Policy *-* AppliedControl
+  RiskAssessment(RiskMatrix, Project) 1-* RiskScenario *-* Threat, Component,
+       Weakness(finding_ref), AppliedControl
+  RiskAcceptance *-* RiskScenario (requester, approver, expiry, snapshot)
+  SecurityException -> finding_ref | control | requirement (extends PostureException)
+  Audit(period, Framework[]) 1-* AuditFinding -> Task;  Audit *-* Auditor(identity)
+  Vendor(Entity) 1-* Solution *-* Contract; Vendor 1-* Representative;
+       VendorAssessment(Questionnaire)
+  Task -> any finding_ref;  Campaign 1-* Task|CampaignItem
+Bundled libraries are justified as a global catalogue in tests/fixtures/tenant_baseline/
+global_tables.txt; tenant-imported libraries carry tenant_id. Every table joins the
+tenant hard-delete registry (services/tenant_hard_delete.py; tenant-lifecycle.md).
+
+4.5 Evidence and control-test engine
+services/defensum_ccm/: a registry of evidence sources (P2), a runner on the posture
+scheduler (HA-leader gated), runs written with their hashes, state transitions written
+strictly (audit_logger.record_required) because a control state is a governance fact, and
+drift events to P9. A run is idempotent per (test, scheduled slot).
+
+4.6 Risk engine
+posture_risk_scorer.py is extended, not forked: the real SSVC tree, the validated and
+control-state factors, the factor breakdown, and aggregation functions per level. Risk
+scenario residual computation lives beside it in services/defensum_risk/.
+
+4.7 Graph
+The Kuzu graph service (docker/graph-service) gains Project, Product, Deployment,
+Weakness, Control, Requirement and RiskScenario nodes, and observed-vs-derived edge
+labels. Every edge is tenant-stamped and every Cypher query filters it (the pattern of
+posture_validation.py). The graph is a read model, rebuilt from Postgres, never the store
+of record.
+
+4.8 APIs
+Under the existing /api/v1/defensivus/ prefix, gated with require_module("defensivus") or
+the add-on module, plus new permission codes (defensivus.grc.view, .grc.edit,
+.grc.assess, .risk.accept, .audit.read, .scope.authorise, .validation.run). Query params
+are snake_case (project_id, product_id, deployment_id, framework_id, tenant_id), and
+tenant_id is optional on every endpoint (CLAUDE.md). A by-id read answers one 404 for
+"not there" and "not yours" (tenant-ownership.md rule 15). The auditor role holds only
+read codes and is seeded with nothing more (iam.md rule 16).
+
+4.9 Data retention
+Evidence, assessments, acceptances and audits are audit-grade: their window comes from
+retention_service of the owning tenant, never below its floor, and deleters resolve it
+strictly (audit-trail.md rules 7 and 9). Raw scan buffers get short windows. Worker
+workspaces are ephemeral.
+
+4.10 On-prem and cloud parity
+Everything runs on the existing Postgres, Redis, OpenSearch and graph sidecar. No cloud-
+only service. Managed workers serve the external zone only and keep the cloud-provider
+scanning note (docker-compose.yml:1983-1985; docs/easm-engine-install.md). The internal
+zone needs a self-hosted worker, the same image. Generated links use FRONTEND_URL. The
+XLSX questionnaire round trip works with no public URL; the vendor portal works where the
+operator publishes it.
+
+4.11 MSSP
+One answer for the whole product (RedTeam Q2, CodeAnalyzer Q3): every Defensum object
+belongs to one tenant, and a child tenant's own users run its scans, engagements and
+assessments. Until D11 is decided, a root user acting for a child (creating a run, an
+engagement, an assessment or an approval in the child) is refused. A root may read a
+portfolio roll-up across the tenants listable_tenant_ids gives it (tenant-ownership.md
+rule 13), read-only and without any model call. The portfolio is offered only when
+tenant_root.tenant_level_present() is true; it never decides isolation
+(tenant-ownership.md rule 21). Passive-source credentials are the tenant's own. Bundled
+libraries are shared by bundling, BYOL libraries per tenant.
+
+
+5. SAFETY, LEGAL AND TRUST
+--------------------------
+5.1 Authorisation evidence: ownership proof per subject, and a signed authorisation for
+    anything above active scan (section 4.1). The approver is never the requester.
+5.2 Scope freeze and re-check: a run freezes its subjects at creation and re-asks
+    authorize() at claim and before every act.
+5.3 Per-target ceilings: a run never exceeds any subject's own ceiling. Destructive or
+    exploitation-class acts against a production-classed target are refused at every
+    level.
+5.4 Resolved-IP ownership: a name's resolved addresses are scanned only when each address
+    is itself owned or attributed, for EASM, DAST and validation alike.
+5.5 Blast radius: the CIDR cap (today /24), a rate budget, max concurrent hosts, a token
+    and side-effect budget, a deadline, technique-class allow-lists.
+5.6 Kill switch: one tenant halt for every Defensum worker and agent, modelled on
+    services/sentinel_pam_halt.py, plus a per-run stop and the platform kill switch
+    (iam.md rule 20). DEFENSIVUS_AEV_RETEST_DISABLED becomes one documented switch among
+    them.
+5.7 AGPL boundaries. CISO Assistant: clean room. A written spec from its public
+    documentation, implementers who have not read its source, no copied text, YAML, UI or
+    converter, no connector, no reader or writer of its library format (D3), and the name
+    used only to refer to it. Licence references: its LICENSE.md (AGPLv3 outside
+    enterprise/), https://www.gnu.org/licenses/agpl-3.0.html and
+    https://www.gnu.org/licenses/gpl-faq.html. RedTeam engine: arm's length over the
+    network, source offer, CI licence gate (scripts/ci/verify-agent-licence.py), legal
+    sign-off a hard gate (RedTeam D2 kept, its owner note recorded but not applied).
+5.8 Framework content licensing (this table is research, not legal advice)
+      Content                        Licence situation                     Plan
+      NIST CSF 2.0, 800-53r5, 800-171 US government work; NIST reprint     bundle (OSCAL)
+                                     right incl. derivatives
+      GDPR, NIS2, DORA, AI Act, CRA  EU reuse, CC BY 4.0 by default; OJ    bundle with
+                                     text authentic                        attribution
+      ISO 27001 / 27701 / 42001      ISO written permission needed         BYOL or licence
+      SOC 2 (AICPA)                  copyright AICPA                       BYOL or licence
+      PCI DSS                        all rights reserved                   BYOL or licence
+      CIS Controls v8                CC BY-NC-ND; commercial use needs CIS BYOL or approval
+      CIS Benchmarks                 CC BY-NC-SA                           not bundled
+      CSA CCM                        CSA terms                             BYOL
+      SCF and its mappings           CC BY-ND; GRC platforms need licence  not used
+      CISO Assistant YAMLs           AGPLv3 plus publisher copyright       not used (no
+                                                                           importer, D3)
+      Existing id/name catalogue     ISO/SOC 2/PCI names shipped today     legal review
+      (framework_taxonomies_compliance.py)                                 (Phase 0)
+    The licence texts of PCI SSC, AICPA, CSA and the reach of ISO's carve-out are not
+    verified (section 12); legal confirms each row before content ships.
+    Sources: NIST, https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-
+    srd-data-software-and-technical-series-publications and
+    https://github.com/usnistgov/oscal-content; EU, https://european-union.europa.eu/
+    legal-notice_en and https://eur-lex.europa.eu/eli/dec/2011/833/oj; ISO,
+    https://www.iso.org/copyright.html; PCI, https://www.pcisecuritystandards.org/
+    about_us/policies; CIS, https://www.cisecurity.org/terms-of-use-for-non-member-cis-
+    products; SCF, https://securecontrolsframework.com/commercial-license; CISO
+    Assistant libraries, https://github.com/intuitem/ciso-assistant-community/tree/main/
+    backend/library/libraries (headers carry the publisher's copyright field).
+5.9 Privacy for insider-threat features. Employee monitoring is regulated: GDPR Art.88
+    and national employment law, works-council co-determination in several EU states,
+    and a DPIA for systematic monitoring. A named legal review (D12) decides before
+    Phase 5: purpose limitation, data minimisation (organisational gaps first; person-
+    level views pseudonymised by default), role-gated reveal with an audit row, retention
+    limits, a works-council information pack, and whether a per-person insider score is
+    offered at all. Default: no per-person score.
+5.10 Customer data: source code and findings never reach a cloud model unless the
+    tenant's policy allows it (local_only); evidence uploads are stored per tenant; the
+    vendor portal shows a vendor only its own questionnaire.
+5.11 Audit: every scope change, authorisation, run, act, control state change,
+    acceptance and approval is written to the hash-chained audit log, governance
+    decisions strictly (audit-trail.md rule 2). The log is stamped with subject,
+    environment class, authorisation id and autonomy level, and forwarded to the
+    customer SIEM per destination and tenant (iam.md rule 12).
+5.12 Full-auto exploitation (D6, Phase 4b). Every guard above holds unchanged: authorised
+    staging, controlled or isolated targets only, production never; a signed authorisation
+    plus an explicit full-auto grant, each approved by a person other than the requester;
+    scope, halt, budget and audit never waivable; the tenant halt and per-run stop as the
+    kill switch, tested to stop a running engagement within 30 s. RELEASE GATE: a legal and
+    an insurance review completed before the phase ships; until the gate passes the code
+    may exist but the grant is not offered and the module answers refused. The decision
+    to ship it in v2.0 is the owner's, against the plan's first recommendation (R11).
+
+
+6. LICENSING AND PACKAGING
+--------------------------
+Today Defensum is a module product: _module_product("defensum", "Defensum", "defensivus",
+40) in PRODUCT_REGISTRY (services/licensing.py:470), mirrored in PRODUCTS and the product
+registry of frontend/src/lib/licenseModules.ts (PRODUCTS :84-93, defensum entry :303).
+Add-ons use _MODULE_REQUIRES (licensing.py:562: virtus_sentry -> detections and
+white_label_advanced -> white_label, :563-567), mirrored as MODULE_REQUIRES
+(licenseModules.ts:183-185). Line numbers rechecked on origin/main 4870b7c3e8 and on
+b353083daa.
+
+Decided (D1, owner, 2026-12-22): GRC is Defensum's main entry point, then AppSec, Validation
+and Insider Threat as add-ons in that order. The add-on module ids stay as proposed.
+  Defensum Core = defensivus (unchanged slug): GRC (P1.1-P1.10, P1.12-P1.14), the Target
+       Project model, posture, exposure/EASM, CCM, TPRM and the command centre. GRC is the
+       CISO's entry point and the first thing the page opens on; a Defensum without it is
+       the narrow product of today.
+  Add-on defensum_appsec (CodeAnalyzer), requires defensivus; meter: onboarded
+       applications.
+  Add-on defensum_validation (RedTeam), requires defensivus; meter: concurrent
+       engagements. BAS and validation-lite stay in Core, since they ship today.
+  Add-on defensum_insider (Insider Threat), requires defensivus: access reviews, JML,
+       insider gap view, the optional per-person score. Built only if legal allows it (D12).
+  No meter on projects: modelling more of the estate must never cost more.
+Each add-on joins BOTH registries in lockstep (licensing.md rules 1-4): the slug in MODULES
+in the same order and spelling, the slug in _STANDALONE_MODULES so a platform tier does not
+grant it by default (as virtus_sentry is in both that set and _MODULE_REQUIRES,
+licensing.py:380 comment; set from :386), MODULE_TIER on the frontend, require_module on
+every route, a hasModule or useModuleGate gate, and test_license_modules_mirror.py green.
+Each meter is a new seat counter threaded through the full chain (support payload, DB, form,
+heartbeat, instance getter, enforcement, status field, panel), failing open and off for a
+legacy licence without the field (licensing.md, seat counters). A worker that starts an
+agent run asks agent_run_licence.licence_refusal at its own door (licensing.md, "An agent
+run asks the licence at every door"). If "Virtus RedTeam" or "CodeAnalyzer" stays a feature
+brand, it joins BRAND_LABELS so the label stays English (licensing.md rule 5).
+
+
+7. UI
+-----
+The Defensum page (frontend/src/app/defensivus/page.tsx; tabs today :607-676: Dashboards,
+Asset Posture, Identities, Shadow Identity, Exposure, Scoping, Validation, Mobilization,
+Trends, AI-SPM) is restructured around the loop's stages, with a Project selector in the page
+header. GRC is the entry point (D1): the page opens on Govern, a CISO-Assistant-like home
+(frameworks, assessments, risk register, evidence), then the project selector, then the other
+stages in the order below. "All projects" is the default and keeps today's behaviour.
+  Govern .......... the home: framework progress, assessments, the risk register summary and
+                    evidence freshness; then Frameworks, Assessments, Controls (with CCM
+                    state), Evidence, Policies, Audits, Maturity
+  Overview ........ command centre (V1); today's Dashboards move here as sub-tabs
+  Risk ............ Register, Matrix (V10), Acceptances and exceptions (today's Exceptions
+                    move here), Vendors (TPRM)
+  Exposure ........ today's Asset Posture, Exposure and AI-SPM; Scope (today's Scoping
+                    becomes the Scope Authority: subjects, candidates, authorisations,
+                    projects); Changes (F4)
+  AppSec .......... applications, weaknesses, hotspots (V6), SBOM (V5), gate policy
+  Validation ...... today's Validation plus engagements, the approval queue and, when
+                    Phase 4b ships, the full-auto grant
+  Identity &
+  Insider ......... today's Identities and Shadow Identity, plus access reviews, JML and
+                    the gap view (V8)
+  Mobilise ........ today's Mobilization (Policies, Campaigns, SLA) plus Tasks and
+                    approvals; today's Policies tab (remediation policies) is renamed
+                    "Remediation policies" so it is not confused with GRC policies
+  Reports ......... today's Trends, Board report and Outcomes, plus the evidence pack
+Each stage hides behind its module gate. Every new surface ships, on its first commit:
+7-locale i18n with pseudo regenerated, a Wiki article (in guideContent.ts, then
+generate_wiki_seed.py), a How-it-works modal built from HowItWorksModal with an id
+"defensivus:<surface>", pagination (useClientTable or useServerPage, with the tenant and
+project in the reset key), MorphButton toolbars, RowAction row actions, the translated
+label hook for enums, the tenant on every request and cache key with the project id
+beside it, and no purple (no-purple.md; chart series in teal, cyan, orange, green, pink
+and gray). Brand names stay English. The vendor portal for questionnaires is a separate
+minimal surface with its own i18n, and it shows nothing of the tenant beyond the
+questionnaire.
+
+
+8. PHASED ROADMAP
+-----------------
+Efforts are this plan's own rough estimates in engineer-weeks (ew) for one experienced
+engineer; none of the three earlier plans gives one. They include tests, i18n, Wiki and
+review but not legal lead time. Each phase header is the sum of its items. Lanes are
+candidate epics: each becomes a GitLab issue and a Beads epic, then one worktree, review and
+MR per lane. "Files" notes the disjoint area where it is obvious.
+
+PHASE 0 - Safety, governance fixes, Scope Authority, Target Project model .. 9-9.5 ew
+  0.1 EASM: #3223, #3224, #3225, #3226 (confidential; four EASM defects; detail in the
+      issues)                     files: services/easm_*, docker/easm-engine .. 1-1.5 ew
+  0.2 Worker result path hardening and the claim-isolation test
+      (routers/easm_engine.py, easm_scan_orchestrator.py)          ............ 0.5 ew
+  0.3 Scope Authority package with zone, environment class, ceiling,
+      authorisation, deny-list, windows, authorize() at create, claim
+      and act; EASM moved onto it      files: services/defensum_scope/ (new) .. 3 ew
+  0.4 Tenant halt for Defensum workers and agents (sentinel_pam_halt pattern) .. 0.5 ew
+  0.5 #3228: a risk-acceptance exception records the requester as its
+      approver (routers/defensivus.py:8596-8597). The request files an
+      approval and an independent human decides it                  ............ 0.5 ew
+  0.6 #3229: a scope cycle can be approved straight from draft by its
+      creator (services/posture_business_context.py:632-658,
+      approve_scope_cycle accepts 'draft' and records no submitter to compare).
+      Approval only from pending_approval, submitter recorded, approver
+      never the creator or submitter                                ............ 0.25 ew
+  0.7 UserPostureGap has no writer except the demo seeder (models/posture.py:851;
+      services/demo_posture.py): a production writer from identity
+      posture                                                       ............ 1 ew
+  0.8 Target Project model: projects, products, deployments, components,
+      attribute inheritance, the finding_ref surfaces, minimal UI (project
+      selector and a project editor)    files: models/defensum_project.py,
+      migrations, services/defensum_projects.py, frontend Overview ... 2 ew
+  0.9 Content legal review started (section 5.8, existing catalogue); stale
+      "not yet available" note (defensivus.py:7228); stub agent template
+      removed                                                       ............ 0.25 ew
+  Dependency note: #3218-#3221 (release IP protection) gate on-prem delivery of new
+  worker images in Phases 3-4, not Phase 0.
+  Ships: a safer EASM with the same features, four-eyes on acceptances and scope
+  cycles, mobilisable identity gaps, and projects you can define and filter by.
+
+PHASE 1 - GRC core, CCM over existing data, command centre v1 ........ 19.5 ew (17)
+  (the quick win: everything runs on data Imperum already has)
+  1.1 Library model, URN trees, OSCAL importer, NIST bundle, BYOL import in
+      Imperum's own format (CSV/XLSX; was 3 ew, the CISO Assistant YAML
+      importer dropped, D3)                  files: services/grc_library/ ... 2.5 ew
+  1.2 EU law libraries authored (GDPR, NIS2, DORA, AI Act, CRA)  ............ 1.5 ew
+  1.3 Assessments, campaigns, result vs status, reviewer lock ... services/grc_assess/ 2 ew
+  1.4 Reference and applied controls, mappings with OLIR and weakest
+      hop                                                          ............ 2 ew
+  1.5 Evidence store with revisions, hashes, approval and expiry, with
+      the retention floor                                          ............ 1.5 ew
+  1.6 CCM engine and the first sources (asset.tool_coverage,
+      identity.posture, exposure.internet, vuln.sla, detection.*,
+      case.*, audit.chain, governance.floors)   files: services/defensum_ccm/ 3 ew
+  1.7 Durable approvals generalised (D14) and posture notifications ......... 1.5 ew
+  1.8 Command centre V1, compliance progress V2, coverage matrix V9 (with
+      its XLSX export), Govern stage UI
+                           files: frontend/src/components/defensivus/govern/  3 ew
+  1.9 Policies with acknowledgement; risk register with matrix, scenarios,
+      acceptance on the fixed four-eyes path; V10            ............ 2.5 ew
+  (1.9, 2.5 ew, can slip to Phase 2; Phase 1 is then 17 ew.)
+  Ships: Defensum Core v2.0-beta. A CISO picks frameworks per project, assesses, sees
+  controls proven live by Imperum telemetry, and exports the coverage matrix and
+  assessment reports (XLSX/PDF through report_generator). The full auditor evidence pack
+  ships in Phase 5 (lane 5.3).
+
+PHASE 2 - Discovery and change (exposure plan F1, F2, F4, F5) ................ 10 ew
+  2.1 Typed job kinds on the worker fabric (contract, tokens, tests) ........ 1.5 ew
+  2.2 F1 passive discovery into Scope Authority candidates ..................... 2.5 ew
+  2.3 F2 subdomains, app/API inventory, version capture, richer nuclei
+      detail                                       files: docker/easm-engine 2 ew
+  2.4 F4 change detection and the new-exposure alert; Changes view ............. 1.5 ew
+  2.5 F5 EASM metrics; EASM inventory view; heat map V3, top-N V4 ............. 1.5 ew
+  2.6 Real-binary integration tests for the engine ............................. 1 ew
+  (F3 cloud exposure and F6 agent: Phase 2b, +3-4 ew, if wanted before AppSec)
+  Ships: Exposure that finds unknown assets and alerts on new exposures. The most
+  saleable EASM step.
+
+PHASE 3 - AppSec (defensum_appsec) .............................................. 13 ew
+  3.1 Add-on module in both registries, application meter ..................... 1 ew
+  3.2 Repository and app-URL proof in the Scope Authority ...................... 1 ew
+  3.3 AssetWeaknessObservation, finding_ref, scorer signal ...................... 1.5 ew
+  3.4 appsec-worker image: SAST, DAST, SCA, secrets (permissive engines);
+      SBOM import                                    files: docker/appsec-worker 3 ew
+  3.5 Governed shim for worker LLM calls (shared with Phase 4); triage ......... 1.5 ew
+  3.6 ITSM bridge closes on verification; fix PR behind approval ............... 1.5 ew
+  3.7 Advisory gate plus CI steps; appsec.gate CCM source ....................... 1.5 ew
+  3.8 AppSec stage UI, V5, V6                                    ............ 2 ew
+  Depends: Phases 0-2, legal per engine. Ships: AppSec add-on with an advisory gate.
+
+PHASE 4 - Validation, approval-gated (defensum_validation) .................... 9.5 ew
+  4.1 Add-on module, engagement meter ......................................... 0.5 ew
+  4.2 Engagements as Scope Authority authorisations; technique classes .......... 1.5 ew
+  4.3 validation-adapter plus engine service behind the provider seam;
+      AGPL source offer and CI gate          files: services/defensum_validation/ 3 ew
+  4.4 Per-act approval surfacing on the durable store ........................... 1.5 ew
+  4.5 Retest wiring, redteam.validation source, exploitation paths V7 ............ 2 ew
+  4.6 Validation stage UI with engagement roll-up ................................ 1 ew
+  Depends: legal sign-off (RedTeam D2), Phase 0, the Phase 3 shim. Ships: Validation
+  add-on with human-approved exploitation.
+
+PHASE 4b - Full-auto validation (v2.0, behind a release gate) ................ 4-6 ew
+  (D6: the owner moved it from v2.1 into v2.0, right after Phase 4)
+  4b.1 Full-auto grant on a signed authorisation; ceiling level in the Scope Authority;
+       the grant approved by a non-requester ..................................... 1 ew
+  4b.2 The amended RedTeam D3/D4 autonomy loop in the validation adapter: staging,
+       controlled and isolated classes only, budgets, per-act audit .......... 2-3 ew
+  4b.3 Kill switch hardening and its red-team exercise; halt within 30 s test
+       ........................................................................... 0.5-1 ew
+  4b.4 Grant surface in the Validation stage, Wiki, How-it-works, i18n .......... 0.5-1 ew
+  RELEASE GATE: a legal and an insurance review completed. Without it the phase does not
+  ship in v2.0. Every guard of section 5 and 5.12 holds; the earlier "one quarter of field
+  data" condition is replaced by this gate. Depends: Phase 4, legal and insurance.
+  Ships: authorised full-auto validation on staging, controlled and isolated targets.
+
+PHASE 5 - Insider pack, TPRM, regulatory reporting, CRQ .................. 14-15.5 ew
+  5.1 TPRM: vendors, solutions, contracts, questionnaires (portal and
+      XLSX), tiering, DORA register                files: services/grc_tprm/ 4 ew
+  5.2 Reportability classification, regime forms, submission record ............. 2 ew
+  5.3 Audits with auditor role and sign-off; evidence pack ZIP with DOCX
+      (V14; DOCX library chosen here, Q4)                          ............ 2 ew
+  5.4 Insider pack (if D12 allows): access reviews, JML from HR feed
+      (Workday finished, SCIM/CSV), insider scenarios, V8    ............ 4-5 ew
+  5.5 Open FAIR quantification; maturity models and V13 ...................... 1.5-2 ew
+  5.6 OSCAL export (was 1.5 ew; the CISO Assistant YAML writer and REST
+      connector dropped, D3) ................................................... 0.5 ew
+  Ships: v2.0 GA scope (TPRM and audits in Core; Insider as an add-on).
+
+Total v2.0 (Phases 0-5, including Phase 4b): 79-83 ew (the plan's own estimate); with the optional
+Phase 2b (3-4), 82-87 ew. The sums: low 9 + 19.5 + 10 + 13 + 9.5 + 4 + 14 = 79; high
+9.5 + 19.5 + 10 + 13 + 9.5 + 6 + 15.5 = 83. All are this plan's own estimates. With
+three engineers in parallel lanes, Phase 1 and Phase 2 can overlap after Phase 0 (they
+touch disjoint files: services/grc_* and services/defensum_ccm/ vs services/easm_* and
+docker/easm-engine). Phase 4b is the last lane of the validation line and can ship after
+the rest of v2.0 if its release gate is late; the rest of v2.0 does not wait for it.
+
+
+9. DECISIONS FOR THE OWNER
+--------------------------
+D1  Packaging. (a) GRC as a separate product; (b) one Defensum: Core (defensivus) with
+    GRC, plus add-ons defensum_appsec, defensum_validation and defensum_insider; (c) keep
+    virtus_redteam and virtus_codeanalyzer as top-level modules. RECOMMEND (b). It
+    re-decides RedTeam D1 and CodeAnalyzer D1; their meters are kept. No project meter.
+    DECIDED 2026-12-22 (owner): GRC is Defensum's MAIN ENTRY POINT (a CISO-Assistant-like
+    home: frameworks, assessments, risk register, evidence), then AppSec (CodeAnalyzer),
+    Validation (RedTeam) and Insider Threat as add-ons in that order; ids defensum_appsec,
+    defensum_validation, defensum_insider; Core = defensivus with GRC, posture, Exposure.
+D2  Framework content. (a) bundle NIST and EU law only, BYOL the rest; (b) also license
+    ISO/SOC 2/PCI content for bundling; (c) ship outlines as some competitors do.
+    RECOMMEND (a) now and (b) as a commercial option later. Never (c) without legal
+    sign-off. Legal also rules on the id/name catalogue already shipped.
+    DECIDED 2026-12-22 (owner): (a) as recommended.
+D3  Native vs connector order. (a) native GRC first, CISO Assistant connector later; (b)
+    connector first; (c) native only. RECOMMEND (a): the YAML reader in Phase 1, the REST
+    connector in Phase 5.
+    DECIDED 2026-12-22 (owner): NATIVE ONLY. No CISO Assistant connector at all: the REST
+    connector is removed from Phase 5 (item 5.6, 1.5 -> 0.5 ew) and from P1.12, and the
+    CISO Assistant-format YAML importer is dropped (item 1.1, 3 -> 2.5 ew). Framework
+    content arrives via OSCAL for NIST, built-in EU law, and a BYOL import in Imperum's own
+    documented format / XLSX. Phase 1 is now 19.5 ew (17), Phase 5 14-15.5 ew.
+D4  Name of the target-project object. (a) "Project"; (b) "Program"; (c) reuse "Business
+    service". RECOMMEND (a) "Project" with a tenant-renameable label (as UTH's name is).
+    Business service stays the business-capability axis; (c) would overload a table the
+    scorer reads.
+    DECIDED 2026-12-22 (owner): (a) as recommended, "Project" with a tenant-renameable
+    label.
+D5  Hierarchy depth. (a) Project > Product > Deployment > Component as proposed; (b) drop
+    Product. RECOMMEND (a); a one-product project simply has one product.
+    DECIDED 2026-12-22 (owner): (a) as recommended; Project > Product > Deployment >
+    Component.
+D6  Full-auto exploitation in v2.0. RECOMMEND no; v2.1 after field data, legal and
+    insurance review (re-decides the shipping date of amended RedTeam D3/D4, not their
+    substance).
+    DECIDED 2026-12-22 (owner): FULL-AUTO EXPLOITATION SHIPS IN v2.0, against the
+    recommendation. Phase 6 is now Phase 4b, right after Phase 4, with every guard kept
+    (authorised staging, controlled or isolated targets only, production never; a signed
+    authorisation plus an explicit full-auto grant; scope, halt, budget and audit never
+    waivable; kill switch) and RedTeam D3/D4 as amended. RELEASE GATE: a legal and an
+    insurance review completed; the phase ships in v2.0 only once the gate passes.
+D7  Engine architecture. (a) one job contract, separate worker images; (b) one
+    mega-container; (c) per-module protocols. RECOMMEND (a). RedTeam D5 is kept; it
+    re-decides RedTeam 8.1 (the adapter-poller process role becomes the validation.run
+    job kind on the shared worker fabric) and the scanner process role of CodeAnalyzer
+    section 10.
+    DECIDED 2026-12-22 (owner): as recommended.
+D8  Scope model. One Scope Authority with zone and environment class; the reserved-range
+    block stays absolute for managed workers and the external zone, and does not apply
+    to an authorised internal subject on a self-hosted worker. RECOMMEND yes. It replaces
+    both planned scope_authority.py files.
+    DECIDED 2026-12-22 (owner): as recommended.
+D9  Case policy. One case per (subject, weakness class) with posture-style dedup and
+    roll-up views per engagement, application and project. RECOMMEND yes. It re-decides
+    RedTeam D6 and CodeAnalyzer D6.
+    DECIDED 2026-12-22 (owner): as recommended.
+D10 Findings store. A posture-side AssetWeaknessObservation; no module-private store.
+    RECOMMEND yes.
+    DECIDED 2026-12-22 (owner): as recommended.
+D11 MSSP. Root acting for a child refused in v2.0; read-only portfolio roll-up allowed,
+    offered only when tenant_root.tenant_level_present() is true.
+    RECOMMEND yes, revisited after v2.0 under mssp-hub-delegation.md.
+    DECIDED 2026-12-22 (owner): as recommended.
+D12 Insider-threat legal stance. (a) organisational gaps only; (b) plus pseudonymised
+    person views with role-gated reveal; (c) plus a per-person insider score. RECOMMEND
+    (a)+(b) after a named legal review and DPIA template. (c) stays off by default and is
+    only built if legal clears it.
+    DECIDED 2026-12-22 (owner): (a)+(b) as recommended: organisational gaps plus
+    pseudonymised person views with role-gated reveal, after a named legal review and a
+    DPIA template; no per-person score by default.
+D13 Where the existing Exceptions live. Extend PostureException into SecurityException
+    (one table) vs a new table. RECOMMEND extend.
+    DECIDED 2026-12-22 (owner): as recommended.
+D14 Durable approvals. Generalise approval_store with a subject type and ref (one store)
+    vs a Defensum-only approval table. RECOMMEND generalise; it needs a reviewed
+    migration of playbook_approval_requests.
+    DECIDED 2026-12-22 (owner): as recommended.
+D15 AI posture. AI suggests mappings, evidence verdicts and drafts only; no AI decision
+    on result, acceptance or approval. RECOMMEND yes.
+    DECIDED 2026-12-22 (owner): as recommended.
+D16 Existing plan decisions re-decided: RedTeam D1, D6, 5.1, 8.1 and the timing of
+    D3/D4 (D5 kept); CodeAnalyzer D1, D6, D7 form, sections 2 and 10; the exposure
+    plan's D2/D5 reserved-range clause. RECOMMEND approve as listed in the header, each
+    amended in its own plan's lane.
+    DECIDED 2026-12-22 (owner): as recommended, approved as listed; the RedTeam D3/D4
+    timing now follows D6: full-auto in v2.0.
+
+
+10. SUCCESS METRICS AND ACCEPTANCE
+----------------------------------
+Phase 0
+  - Each of #3223-#3226 closed with a red-then-green test.
+  - Scope Authority (item 0.3): authorize() is called at claim and act; tests prove a
+    revoked, expired or windowed-out subject stops a queued run.
+  - #3228, #3229: an exception or scope cycle approved by its requester is refused (a
+    test per channel: web, Platform API).
+  - UserPostureGap rows appear on a real (non-demo) tenant from identity posture.
+  - Two-tenant test: a project, component or run of tenant A is a 404 for tenant B.
+Phase 1
+  - A NIST CSF 2.0 assessment on a project shows at least 30% of its assessable
+    requirements backed by at least one monitored (non-attested) control on a pilot
+    tenant.
+  - Every control test answers Unknown on an empty, unlicensed or stale source (one test
+    per source). No requirement is "compliant" from an Unknown control.
+  - Every evidence revision hash re-computes from the stored bytes.
+  - The command centre loads in under 3 s at p95 for 10k components.
+Phase 2
+  - No candidate is ever scanned before approval (test). An unchanged rescan raises zero
+    alerts; a new critical exposure raises exactly one.
+  - The unknown-to-known asset ratio is reported, with unknown never shown as zero.
+Phase 3
+  - Correlated SAST+DAST findings rank above single-source ones. Re-scans open no
+    duplicates. A ticket closed without verification leaves the gap open.
+Phase 4
+  - Every escalating act has an approval row by a non-requester. Destructive or
+    exploitation-class acts against a production-classed target are refused at every
+    level. The halt stops a running engagement within 30 s.
+Phase 4b
+  - No full-auto act runs without a signed authorisation AND an explicit grant, both
+    approved by a non-requester; a test per refusal (no grant, production class, expired
+    window, halt set, budget spent). Scope, halt, budget and audit rows exist for every
+    act; the halt stops a running full-auto engagement within 30 s. The phase is not
+    enabled in a release until its legal and insurance review is recorded.
+Phase 5
+  - The XLSX questionnaire round trip works with no public URL; the portal works where
+    the operator publishes it.
+  - The evidence pack verifies: every revision hash re-computes, and the audit-chain
+    verify of the period is included with its unchained and truncated fields.
+  - A leaver with live access appears as a gap within one HR-feed poll.
+Programme
+  - Time from Defensum install to the first CISO-ready board report under one day on a
+    tenant with posture data.
+  - Share of controls monitored vs attested, tracked per release.
+
+
+11. RISKS AND MITIGATIONS
+-------------------------
+R1  Scope creep: GRC is a deep domain. Mitigation: Phase 1 ships only what CCM makes
+    distinctive; TPRM, audits and CRQ wait for Phase 5.
+R2  False assurance: a green control computed from partial data. Mitigation: Unknown is
+    never a pass; freshness per test; sampled counts are shown as sampled.
+R3  Content licensing exposure. Mitigation: the section 5.8 table, legal before bundling,
+    BYOL by default, a review of the existing catalogue in Phase 0.
+R4  AGPL contamination (CISO Assistant, RedTeam engine). Mitigation: clean room, network
+    boundary, CI licence gate, legal sign-off as a hard gate.
+R5  Unauthorised scanning or exploitation. Mitigation: the Scope Authority re-checked at
+    claim and act, resolved-IP ownership, ceilings, halt, no production exploitation,
+    full-auto only behind a grant and the section 5.12 release gate.
+R6  Employee-monitoring law. Mitigation: D12, DPIA, organisational gaps first, no
+    per-person score by default.
+R7  Approval migration breaks playbooks. Mitigation: D14 behind a reviewed migration with
+    the playbook approval tests unchanged and green.
+R8  Performance of roll-ups over large estates. Mitigation: computed on read with
+    snapshot tables for trends; server-paged lists; graph as a read model.
+R9  Three plans' lanes started before this plan is decided. Mitigation: the earlier plans
+    are plan-only (RedTeam D7, CodeAnalyzer D8); no lane starts before D1, D7, D8 and D9.
+R10 Local-model quality for copilots. Mitigation: suggestions only, bounded loop,
+    plan-then-execute fallback.
+R11 Shipping full-auto exploitation in v2.0 (D6, the owner's decision against the first
+    recommendation): less field data, legal and insurance exposure, an autonomous act
+    outside its scope. Mitigation: the legal and insurance review is a RELEASE GATE of
+    Phase 4b; a signed authorisation plus an explicit grant; staging, controlled and
+    isolated targets only, production never; scope, halt, budget and audit never
+    waivable; the kill-switch exercise in item 4b.3; Phase 4b can ship after the rest of
+    v2.0 if the gate is late.
+
+
+12. NOT VERIFIED AND OPEN QUESTIONS
+-----------------------------------
+Not verified (all evidence is from reading code and public docs; nothing was run):
+  - The confidential issues #3223-#3226 and the release issues #3218-#3221 were not
+    read for this plan; they are cited by number only.
+  - Runtime behaviour of EASM (whether naabu SYN-scans as non-root), whether Censys v2
+    credentials still work, and what the UI shows for real (non-demo) EASM data.
+  - Whether any BAS validation connector is deployed, and how mature AEV is in the field.
+  - That no raw-SQL writer of user_posture_gaps exists under another spelling (a grep for
+    the model and table names found only the demo seeder and the hard-delete registry).
+  - Whether FRAMEWORK_FLOORS is exercised by any test.
+  - Whether the GRC, TPRM and rating connector definitions work against live vendor APIs.
+  - The licence texts of PCI SSC, AICPA, CSA CCM and ENISA material, and the reach of
+    ISO's implementation carve-out; CISO Assistant's Community/PRO split for some features.
+  - Whether approval_store's (execution_id, node_id) key can carry non-playbook subjects
+    without a schema change (D14 assumes it cannot).
+  - The depth of each of the 63 posture_*.py services beyond their headers and sampled
+    cores.
+  - All effort numbers are this plan's estimates; none of the three plans gives one.
+Open questions (with recommendation):
+  Q1 Should a component be in more than one deployment (a shared database)? Recommend
+     yes, many-to-many, with roll-ups counting it once per level.
+  Q2 Should requirement text of BYOL libraries be stored? Recommend yes, per tenant and
+     never exported to another tenant.
+  Q3 Is Optimus required for the detection CCM sources? Recommend no: without it they
+     answer Unknown "not licensed", which itself is an upsell signal.
+  Q4 Which DOCX library (licence)? Recommend a permissive one, chosen in lane 5.3.
+  Q5 Should the vendor portal be part of the Self-Service Portal or its own app?
+     Recommend reuse the portal's auth and hosting with a separate route and i18n
+     namespace.

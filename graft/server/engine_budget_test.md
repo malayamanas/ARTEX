@@ -1,0 +1,28 @@
+# server/engine_budget_test.go
+
+- clearBudgetEnv · function · L23-L34 — func clearBudgetEnv(t *testing.T)
+- testBudgetLedger · function · L36-L43 — func testBudgetLedger(t *testing.T, e *Engine, id string) *agent.BudgetLedger
+- TestEngineBudgetPassthroughAndGate · function · L48-L77 — func TestEngineBudgetPassthroughAndGate(t *testing.T)
+- TestEngineBudgetCacheFactorFromEnv · function · L79-L100 — func TestEngineBudgetCacheFactorFromEnv(t *testing.T)
+- TestEngineBudgetCacheFactorRoundingMatchesRestore · function · L102-L132 — func TestEngineBudgetCacheFactorRoundingMatchesRestore(t *testing.T)
+- TestBudgetRestoreFailureBlocksWithoutCaching · function · L134-L179 — func TestBudgetRestoreFailureBlocksWithoutCaching(t *testing.T)
+- TestResetSettledRunRestartsBudget · function · L183-L202 — func TestResetSettledRunRestartsBudget(t *testing.T)
+- TestResetSettledRunReseedsBudgetFromUsage · function · L208-L261 — func TestResetSettledRunReseedsBudgetFromUsage(t *testing.T)
+- TestHardExhaustedBudgetSkipsFinalPlannerRound · function · L266-L291 — func TestHardExhaustedBudgetSkipsFinalPlannerRound(t *testing.T)
+- TestDeadlineSettleHonorsHardBudget · function · L293-L348 — func TestDeadlineSettleHonorsHardBudget(t *testing.T)
+- TestBudgetStopReservesPlannerRoundCost · function · L353-L394 — func TestBudgetStopReservesPlannerRoundCost(t *testing.T)
+- TestReviveGuardsPreventTimeoutSettlingAndBudgetLoops · function · L400-L456 — func TestReviveGuardsPreventTimeoutSettlingAndBudgetLoops(t *testing.T)
+- usageEchoProvider · struct · L458-L460 — usageEchoProvider
+- Complete · method · L462-L464 — func (p usageEchoProvider) Complete(context.Context, llm.CompletionRequest) (llm.Message, string, llm.Usage, error)
+- Stream · method · L466-L473 — func (p usageEchoProvider) Stream(context.Context, llm.CompletionRequest) iter.Seq2[llm.StreamEvent, error]
+- TestEngineCostBudgetLiveMeteringAndWrapup · function · L475-L551 — func TestEngineCostBudgetLiveMeteringAndWrapup(t *testing.T)
+- TestEngineCostBudgetUnpricedProfileWarnsOnceNonBlocking · function · L553-L593 — func TestEngineCostBudgetUnpricedProfileWarnsOnceNonBlocking(t *testing.T)
+- TestEngineCostBudgetRestoresSpendFromUsage · function · L595-L656 — func TestEngineCostBudgetRestoresSpendFromUsage(t *testing.T)
+- TestEngineCostBudgetPricingFailureReconcilesWithoutFalseUnpricedWarning · function · L658-L730 — func TestEngineCostBudgetPricingFailureReconcilesWithoutFalseUnpricedWarning(t *testing.T)
+- TestEngineProfilePricingRejectsStaleSnapshotAfterInvalidation · function · L732-L775 — func TestEngineProfilePricingRejectsStaleSnapshotAfterInvalidation(t *testing.T)
+- deadlineBudgetProbeProvider · struct · L777-L783 — deadlineBudgetProbeProvider
+- recordReq · method · L785-L797 — func (p *deadlineBudgetProbeProvider) recordReq(req llm.CompletionRequest) int
+- Complete · method · L799-L801 — func (p *deadlineBudgetProbeProvider) Complete(ctx context.Context, req llm.CompletionRequest) (llm.Message, string, llm.Usage, error)
+- Stream · method · L803-L827 — func (p *deadlineBudgetProbeProvider) Stream(_ context.Context, req llm.CompletionRequest) iter.Seq2[llm.StreamEvent, error]
+- TestDeadlineFinalPlannerRoundMetersCostAndEnforcesHardCeiling · function · L829-L874 — func TestDeadlineFinalPlannerRoundMetersCostAndEnforcesHardCeiling(t *testing.T)
+- TestDeadlineFinalPlannerRoundCtxMetersWithoutBudgetWrapup · function · L876-L902 — func TestDeadlineFinalPlannerRoundCtxMetersWithoutBudgetWrapup(t *testing.T)

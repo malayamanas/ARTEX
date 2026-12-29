@@ -59,7 +59,7 @@ func browserResolveAllowedTarget(ctx context.Context, host string, gateways brow
 
 // browserProxyForTask returns a browser proxy listener dedicated to one task.
 // When traffic capture is on, it pins connections through the recording proxy.
-// When ARTEX_SANDBOX=required and traffic capture is off, it still starts a
+// When PURPLESPIDER_SANDBOX=required and traffic capture is off, it still starts a
 // policy-only (non-recording) BrowserProxy enforcing browserTaskPinDial so
 // Chromium cannot bypass connect-time egress checks. Outside required sandbox
 // mode with capture off, it returns nil so the browser keeps its normal proxy
@@ -184,7 +184,7 @@ func (m *Manager) browserRetestDialContext(ctx context.Context, convID int64, ta
 
 // browserTaskPinDial is the upstream policy decision for every target a
 // task's (or finding retest's) browser opens through the recording proxy. It
-// applies the task's sandbox egress policy when ARTEX_SANDBOX=required and the
+// applies the task's sandbox egress policy when PURPLESPIDER_SANDBOX=required and the
 // task/conversation TargetGate for every browser hop, and refuses
 // localhost/platform/LLM hosts outright so a rendered SPA request, XHR or
 // WebSocket handshake cannot reach panel-local services or an LLM gateway.
@@ -457,7 +457,7 @@ func browserGatewayHosts(ctx context.Context, m *Manager) ([]string, error) {
 			add(p.BaseURL)
 		}
 	}
-	for _, env := range []string{"ARTEX_LLM_BASE_URL", "LLM_BASE_URL"} {
+	for _, env := range []string{"PURPLESPIDER_LLM_BASE_URL", "LLM_BASE_URL"} {
 		add(os.Getenv(env))
 	}
 	return hosts, nil

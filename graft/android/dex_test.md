@@ -1,0 +1,51 @@
+# android/dex_test.go
+
+- dexTBuilder · struct · L21-L37 — dexTBuilder
+- dexTMethodRef · struct · L39-L43 — dexTMethodRef
+- dexTProto · struct · L45-L48 — dexTProto
+- dexTClass · struct · L50-L56 — dexTClass
+- dexTCode · struct · L58-L61 — dexTCode
+- newDexT · function · L63-L65 — func newDexT() *dexTBuilder
+- str · method · L67-L74 — func (b *dexTBuilder) str(s string) uint32
+- typ · method · L76-L83 — func (b *dexTBuilder) typ(desc string) uint32
+- proto · method · L86-L94 — func (b *dexTBuilder) proto(ret string, params ...string) uint16
+- method · method · L98-L98 — func (b *dexTBuilder) method(class, name string) uint16
+- methodP · method · L101-L110 — func (b *dexTBuilder) methodP(class, name string, proto uint16) uint16
+- class · method · L112-L120 — func (b *dexTBuilder) class(desc, source string) *dexTClass
+- add · method · L123-L125 — func (c *dexTClass) add(b *dexTBuilder, name string, parts ...[]uint16)
+- addP · method · L128-L130 — func (c *dexTClass) addP(b *dexTBuilder, name string, proto uint16, parts ...[]uint16)
+- addDirect · method · L133-L135 — func (c *dexTClass) addDirect(b *dexTBuilder, name string, parts ...[]uint16)
+- dexTJoin · function · L137-L143 — func dexTJoin(parts ...[]uint16) []uint16
+- dexTULEB · function · L145-L156 — func dexTULEB(v uint32) []byte
+- build · method · L158-L314 — func (b *dexTBuilder) build() []byte
+- dexTConstString · function · L317-L317 — func dexTConstString(reg uint16, idx uint32) []uint16
+- dexTConstStringJumbo · function · L320-L322 — func dexTConstStringJumbo(reg uint16, idx uint32) []uint16
+- dexTInvoke · function · L326-L336 — func dexTInvoke(op uint16, method uint16, regs ...uint16) []uint16
+- dexTInvokeRange · function · L340-L342 — func dexTInvokeRange(op uint16, method uint16, first, count uint16) []uint16
+- dexTNops · function · L344-L344 — func dexTNops(n int) []uint16
+- dexTWriteFile · function · L350-L357 — func dexTWriteFile(t *testing.T, data []byte) string
+- dexTScan · function · L359-L369 — func dexTScan(files ...[]byte) *CodeAnchors
+- TestCodeAnchorsFindCallers · function · L371-L440 — func TestCodeAnchorsFindCallers(t *testing.T)
+- TestCodeAnchorsSkipDataTables · function · L444-L478 — func TestCodeAnchorsSkipDataTables(t *testing.T)
+- TestCodeAnchorsCallerCapAndOrder · function · L480-L510 — func TestCodeAnchorsCallerCapAndOrder(t *testing.T)
+- TestCodeAnchorsMethodNames · function · L514-L537 — func TestCodeAnchorsMethodNames(t *testing.T)
+- TestCodeAnchorsStringWindow · function · L539-L560 — func TestCodeAnchorsStringWindow(t *testing.T)
+- TestCodeAnchorsStringArgRegister · function · L565-L608 — func TestCodeAnchorsStringArgRegister(t *testing.T)
+- TestCodeAnchorsLongStringArg · function · L613-L658 — func TestCodeAnchorsLongStringArg(t *testing.T)
+- TestDexInvokeRegister · function · L660-L689 — func TestDexInvokeRegister(t *testing.T)
+- dexTSample · function · L691-L699 — func dexTSample() (*dexTBuilder, []byte)
+- TestCodeAnchorsRejectsWhatIsNotDex · function · L701-L732 — func TestCodeAnchorsRejectsWhatIsNotDex(t *testing.T)
+- TestCodeAnchorsSurvivesDamage · function · L736-L774 — func TestCodeAnchorsSurvivesDamage(t *testing.T)
+- TestCodeAnchorsBudgetsAndLimits · function · L776-L859 — func TestCodeAnchorsBudgetsAndLimits(t *testing.T)
+- TestCodeAnchorsPrototypeCacheAndBudget · function · L863-L896 — func TestCodeAnchorsPrototypeCacheAndBudget(t *testing.T)
+- TestCodeAnchorsRegisterOverwritten · function · L899-L920 — func TestCodeAnchorsRegisterOverwritten(t *testing.T)
+- TestDexDestRegister · function · L922-L957 — func TestDexDestRegister(t *testing.T)
+- TestCodeAnchorsOverloads · function · L960-L985 — func TestCodeAnchorsOverloads(t *testing.T)
+- TestDexDecodeMUTF8 · function · L987-L1012 — func TestDexDecodeMUTF8(t *testing.T)
+- TestCodeAnchorsDexContainer · function · L1016-L1039 — func TestCodeAnchorsDexContainer(t *testing.T)
+- TestCodeAnchorsUnreadableEntry · function · L1042-L1073 — func TestCodeAnchorsUnreadableEntry(t *testing.T)
+- TestCodeAnchorsDexOverReadLimit · function · L1077-L1116 — func TestCodeAnchorsDexOverReadLimit(t *testing.T)
+- TestCodeAnchorsDuplicateDexEntryReported · function · L1120-L1151 — func TestCodeAnchorsDuplicateDexEntryReported(t *testing.T)
+- TestCodeAnchorsInTheDocument · function · L1153-L1201 — func TestCodeAnchorsInTheDocument(t *testing.T)
+- TestDexOpWidthTable · function · L1203-L1227 — func TestDexOpWidthTable(t *testing.T)
+- TestRiskyAPITable · function · L1229-L1248 — func TestRiskyAPITable(t *testing.T)

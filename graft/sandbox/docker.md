@@ -1,0 +1,101 @@
+# sandbox/docker.go
+
+- DockerConfig · struct · L34-L101 — DockerConfig
+- captureRequest · struct · L104-L107 — captureRequest
+- taskContainers · struct · L136-L180 — taskContainers
+- setProxyAddr · method · L187-L197 — func (tc *taskContainers) setProxyAddr(addr string, started int64)
+- retireProxyAddr · method · L202-L209 — func (tc *taskContainers) retireProxyAddr()
+- proxyAddrKnown · method · L211-L215 — func (tc *taskContainers) proxyAddrKnown() bool
+- cleanupContext · function · L224-L229 — func cleanupContext(ctx context.Context) (context.Context, context.CancelFunc)
+- DockerBackend · struct · L232-L254 — DockerBackend
+- hostRoot · method · L257-L261 — func (b *DockerBackend) hostRoot(field *string) string
+- setHostRoot · method · L264-L268 — func (b *DockerBackend) setHostRoot(field *string, v string)
+- workerMemoryBytes · method · L270-L276 — func (b *DockerBackend) workerMemoryBytes() int64
+- NewDockerBackend · function · L279-L333 — func NewDockerBackend(cfg DockerConfig) *DockerBackend
+- dockerDo · method · L335-L356 — func (b *DockerBackend) dockerDo(ctx context.Context, method, path string, body any) (*http.Response, error)
+- dockerExecStart · method · L365-L413 — func (b *DockerBackend) dockerExecStart(ctx context.Context, execID string) (*http.Response, error)
+- stopOnCloseBody · struct · L415-L418 — stopOnCloseBody
+- Close · method · L420-L423 — func (s *stopOnCloseBody) Close() error
+- drainClose · function · L428-L431 — func drainClose(resp *http.Response)
+- Ping · method · L434-L446 — func (b *DockerBackend) Ping(ctx context.Context) error
+- tmpfsOwner · method · L451-L459 — func (b *DockerBackend) tmpfsOwner(ctx context.Context) string
+- LandlockMode · method · L462-L467 — func (b *DockerBackend) LandlockMode() string
+- WorkerCount · method · L470-L474 — func (b *DockerBackend) WorkerCount() int
+- TaskIDs · method · L477-L480 — func (b *DockerBackend) TaskIDs() []string
+- taskInventory · method · L482-L496 — func (b *DockerBackend) taskInventory() ([]string, map[string]string, bool)
+- Recover · method · L500-L604 — func (b *DockerBackend) Recover(ctx context.Context) (int, error)
+- isPodman · method · L616-L619 — func (b *DockerBackend) isPodman(ctx context.Context) bool
+- checkNetwork · method · L621-L662 — func (b *DockerBackend) checkNetwork(ctx context.Context, name string, internal bool, taskID string) error
+- ensureNetwork · method · L664-L726 — func (b *DockerBackend) ensureNetwork(ctx context.Context, name string, internal bool, taskID string) error
+- createNetwork · method · L729-L746 — func (b *DockerBackend) createNetwork(ctx context.Context, name string, payload map[string]any) (bool, error)
+- EgressUpstreamProxyConfigured · method · L750-L752 — func (b *DockerBackend) EgressUpstreamProxyConfigured() bool
+- InfrastructureNeverCIDRs · method · L756-L766 — func (b *DockerBackend) InfrastructureNeverCIDRs(ctx context.Context) ([]string, error)
+- proxyNeverList · method · L776-L782 — func (b *DockerBackend) proxyNeverList(ctx context.Context, taskNet string, chained bool) (string, error)
+- collectDockerNeverPrefixes · method · L784-L840 — func (b *DockerBackend) collectDockerNeverPrefixes(ctx context.Context, taskNet string, chained, requireEgress bool) ([]netip.Prefix, error)
+- connectNetwork · method · L842-L858 — func (b *DockerBackend) connectNetwork(ctx context.Context, netName, containerID string) error
+- removeNetwork · method · L863-L880 — func (b *DockerBackend) removeNetwork(ctx context.Context, name string) error
+- containerRemovalInProgress · function · L883-L892 — func containerRemovalInProgress(idOrName string, body []byte) bool
+- waitContainerGone · method · L896-L925 — func (b *DockerBackend) waitContainerGone(ctx context.Context, idOrName string) error
+- removeContainer · method · L928-L945 — func (b *DockerBackend) removeContainer(ctx context.Context, idOrName string) error
+- startContainer · method · L947-L950 — func (b *DockerBackend) startContainer(ctx context.Context, id string) error
+- startContainerStatus · method · L954-L968 — func (b *DockerBackend) startContainerStatus(ctx context.Context, id string) (started bool, err error)
+- createContainer · method · L987-L1041 — func (b *DockerBackend) createContainer(ctx context.Context, name string, spec map[string]any) (string, error)
+- reclaimNameHolder · method · L1056-L1102 — func (b *DockerBackend) reclaimNameHolder(ctx context.Context, name string, spec map[string]any) (string, error)
+- mountPair · struct · L1107-L1118 — mountPair
+- selfMounts · method · L1123-L1171 — func (b *DockerBackend) selfMounts(ctx context.Context) []mountPair
+- hostPathForDest · method · L1177-L1185 — func (b *DockerBackend) hostPathForDest(ctx context.Context, dest string) string
+- workerSkillsBind · method · L1193-L1245 — func (b *DockerBackend) workerSkillsBind(ctx context.Context) string
+- skillsBindInRootHome · function · L1250-L1259 — func skillsBindInRootHome(src string) bool
+- skillsRefusedHostRoots · method · L1267-L1280 — func (b *DockerBackend) skillsRefusedHostRoots(ctx context.Context) []string
+- resolveHostWorkspaceRoot · method · L1282-L1284 — func (b *DockerBackend) resolveHostWorkspaceRoot(ctx context.Context) string
+- resolveHostAuditRoot · method · L1286-L1288 — func (b *DockerBackend) resolveHostAuditRoot(ctx context.Context) string
+- resolveHostRoot · method · L1290-L1305 — func (b *DockerBackend) resolveHostRoot(ctx context.Context, field *string, root string) string
+- resolveHostKeysRoot · method · L1321-L1338 — func (b *DockerBackend) resolveHostKeysRoot(ctx context.Context) string
+- buildExtraBindPolicy · method · L1343-L1393 — func (b *DockerBackend) buildExtraBindPolicy(ctx context.Context) extraBindPolicy
+- hostTaskDir · method · L1395-L1397 — func (b *DockerBackend) hostTaskDir(ctx context.Context, taskID string) string
+- localTaskDir · method · L1399-L1401 — func (b *DockerBackend) localTaskDir(taskID string) string
+- hostAuditDir · method · L1403-L1405 — func (b *DockerBackend) hostAuditDir(ctx context.Context, taskID string) string
+- localAuditDir · method · L1407-L1409 — func (b *DockerBackend) localAuditDir(taskID string) string
+- hostCaptureDir · method · L1415-L1417 — func (b *DockerBackend) hostCaptureDir(ctx context.Context, taskID string) string
+- localCaptureDir · method · L1419-L1421 — func (b *DockerBackend) localCaptureDir(taskID string) string
+- taskResolverFile · function · L1426-L1433 — func taskResolverFile(servers []string) []byte
+- isGVisorRuntime · function · L1444-L1449 — func isGVisorRuntime(name, path string) bool
+- usesGVisorRuntime · method · L1456-L1494 — func (b *DockerBackend) usesGVisorRuntime(ctx context.Context) bool
+- writeTaskResolverFile · method · L1504-L1563 — func (b *DockerBackend) writeTaskResolverFile() error
+- writeCaptureCA · method · L1568-L1575 — func (b *DockerBackend) writeCaptureCA(taskID, pem string) error
+- writeCaptureFile · method · L1577-L1579 — func (b *DockerBackend) writeCaptureFile(taskID, name, tmpPattern string, data []byte) error
+- writeCaptureFileIn · function · L1586-L1616 — func writeCaptureFileIn(dir, name, tmpPattern string, data []byte) error
+- captureExecEnv · function · L1624-L1654 — func captureExecEnv(env map[string]string, capture, chained, mounted bool, proxyHost, callToken string) map[string]string
+- scopeFingerprint · function · L1660-L1697 — func scopeFingerprint(domains, cidrs []string, deny []DenyRule) string
+- ensureTask · method · L1699-L1701 — func (b *DockerBackend) ensureTask(ctx context.Context, taskID string, scopeDomains, scopeCIDRs []string, denyRules []DenyRule) (*taskContainers, error)
+- taskAdmission · struct · L1708-L1712 — taskAdmission
+- ensureTaskCapture · method · L1716-L1719 — func (b *DockerBackend) ensureTaskCapture(ctx context.Context, taskID string, scopeDomains, scopeCIDRs []string, denyRules []DenyRule, capture *captureRequest) (*taskContainers, error)
+- ensureTaskCaptureAdmitted · method · L1723-L1734 — func (b *DockerBackend) ensureTaskCaptureAdmitted(ctx context.Context, taskID string, scopeDomains, scopeCIDRs []string, denyRules []DenyRule, capture *captureRequest) (*taskContainers, taskAdmission, error)
+- ensureTaskState · method · L1737-L1739 — func (b *DockerBackend) ensureTaskState(ctx context.Context, tc *taskContainers, scopeDomains, scopeCIDRs []string, denyRules []DenyRule, epoch *uint64) (*taskContainers, error)
+- ensureTaskStateCapture · method · L1741-L1743 — func (b *DockerBackend) ensureTaskStateCapture(ctx context.Context, tc *taskContainers, scopeDomains, scopeCIDRs []string, denyRules []DenyRule, epoch *uint64, capture *captureRequest) (*taskContainers, error)
+- canonicalExtraHost · function · L1745-L1757 — func canonicalExtraHost(mapping string) string
+- extraHostsFingerprint · function · L1759-L1771 — func extraHostsFingerprint(hosts []string) string
+- applyTaskExtraHosts · method · L1773-L1777 — func (b *DockerBackend) applyTaskExtraHosts(hostCfg map[string]any)
+- workerKVMSpec · function · L1782-L1792 — func workerKVMSpec(gid int) (devices []map[string]string, groups []string)
+- ensureTaskStateCaptureAdmitted · method · L1798-L2150 — func (b *DockerBackend) ensureTaskStateCaptureAdmitted(ctx context.Context, tc *taskContainers, scopeDomains, scopeCIDRs []string, denyRules []DenyRule, epoch *uint64, capture *captureRequest, admitted *taskAdmission) (*taskContainers, error)
+- inspectContainerExtraHosts · method · L2152-L2174 — func (b *DockerBackend) inspectContainerExtraHosts(ctx context.Context, id string) ([]string, error)
+- ensureWorkerStarted · method · L2179-L2209 — func (b *DockerBackend) ensureWorkerStarted(ctx context.Context, tc *taskContainers) error
+- Exec · method · L2213-L2310 — func (b *DockerBackend) Exec(ctx context.Context, taskID string, req ExecRequest) (ExecResponse, error)
+- containerAddr · method · L2316-L2340 — func (b *DockerBackend) containerAddr(ctx context.Context, id, netName string) (string, int64)
+- ensureExecWorkdir · method · L2403-L2515 — func (b *DockerBackend) ensureExecWorkdir(ctx context.Context, workerID string, req ExecRequest, landlockMode string, cleanup func(context.Context) error) (string, bool, error)
+- prependSetupStderr · function · L2522-L2535 — func prependSetupStderr(stderr, setupStderr string) (string, bool)
+- execEnvList · function · L2539-L2546 — func execEnvList(env map[string]string) []string
+- admissionGate · struct · L2553-L2559 — admissionGate
+- execContainer · method · L2568-L2782 — func (b *DockerBackend) execContainer(ctx context.Context, workerID string, req ExecRequest, cleanup func(context.Context) error, landlockMode string, admit *admissionGate) (ExecResponse, error)
+- wrappedExecArgv · function · L2788-L2800 — func wrappedExecArgv(req ExecRequest, landlockMode string) []string
+- pathGrantArgs · function · L2805-L2820 — func pathGrantArgs(grants []PathGrant) []string
+- removeExecWorker · method · L2829-L2842 — func (b *DockerBackend) removeExecWorker(ctx context.Context, tc *taskContainers, workerID string) (alreadyGone bool, err error)
+- Kill · method · L2851-L2870 — func (b *DockerBackend) Kill(ctx context.Context, taskID string) error
+- killCaptured · method · L2875-L2904 — func (b *DockerBackend) killCaptured(ctx context.Context, tc *taskContainers) error
+- clearWorkerID · method · L2906-L2914 — func (b *DockerBackend) clearWorkerID(tc *taskContainers, workerID string)
+- CancelExec · method · L2919-L2939 — func (b *DockerBackend) CancelExec(ctx context.Context, taskID, execID string) error
+- killWorkerByProcScan · method · L2941-L2943 — func (b *DockerBackend) killWorkerByProcScan(ctx context.Context, workerID string) error
+- runWorkerWrapCmd · method · L2945-L3016 — func (b *DockerBackend) runWorkerWrapCmd(ctx context.Context, workerID string, cmd []string, label string) error
+- Delete · method · L3023-L3025 — func (b *DockerBackend) Delete(ctx context.Context, taskID string) error
+- deleteTask · method · L3027-L3089 — func (b *DockerBackend) deleteTask(ctx context.Context, taskID, generation string) error
+- demuxDockerStream · function · L3093-L3135 — func demuxDockerStream(r io.Reader, maxBytes int) (stdout, stderr string, truncated bool, err error)

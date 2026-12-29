@@ -1,0 +1,15 @@
+# web/src/app/(main)/chat/_state/chat-page.reducer.ts
+
+- ChatPageRequest · type · L15-L15 — type ChatPageRequest = "bulkDelete";
+- ComposerDraft · type · L18-L18 — type ComposerDraft = { input?: string; attachments?: ChatAttachment[] };
+- ChatCatalog · type · L20-L23 — type ChatCatalog = { agents: Agent[]; profiles: LLMProfile[]; };
+- ChatSidebar · type · L25-L34 — type ChatSidebar = { /** null = all agents. */ agentFilter: string | null; visibleCount: number; /** * Agent groups the user collapsed. Persisted to localStorage by the page and hydrated * after mount (not in the initial state) so the server and client render the same first pass. */ collapsedAgents: Set<string>; };
+- ChatRename · type · L36-L39 — type ChatRename = { id: number | null; text: string; };
+- ChatPageState · type · L41-L52 — type ChatPageState = { catalog: ChatCatalog; list: ListState<Conversation>; sidebar: ChatSidebar; rename: ChatRename; selectionMode: boolean; selection: Set<number>; bulkDeleteOpen: boolean; requests: Requests<ChatPageRequest>; /** Unsent composer content by conversation id; an empty composer has no entry. */ draftByConv: Record<number, ComposerDraft>; };
+- ChatPageAction · type · L54-L77 — type ChatPageAction = | ListAction<Conversation> | SelectionAction<number> | RequestAction<ChatPageRequest> | { type: "catalogChanged"; patch: Partial<ChatCatalog> } // The selected conversation lives in the URL (?c=); these keep the list in step with it. | { type: "conversationStarted"; conversation: Conversation; pending?: ComposerDraft } | { type: "draftChanged"; id: number; draft: ComposerDraft } | { type: "sendFailed"; id: number; draft: ComposerDraft } | { type: "attachmentsUploaded"; id: number; attachments: ChatAttachment[] } | { type: "conversationDeleted"; id: number } // sidebar | { type: "agentFilterChanged"; agentFilter: string | null } | { type: "moreConversationsShown" } | { type: "agentGroupToggled"; key: string } | { type: "collapsedAgentsRestored"; keys: string[] } // rename | { type: "renameChanged"; patch: Partial<ChatRename> } // multi-select + bulk delete | { type: "selectionModeEntered" } | { type: "selectionModeExited" } | { type: "conversationCheckedChanged"; id: number; checked: boolean } | { type: "bulkDeleteOpenChanged"; open: boolean } | { type: "bulkDeleteSettled"; deleted: number[]; allSucceeded: boolean };
+- initChatPageState · function · L79-L91 — function initChatPageState(): ChatPageState
+- conversationIsPinned · function · L93-L95 — function conversationIsPinned(conversation: Conversation): boolean
+- withoutDrafts · function · L97-L105 — function withoutDrafts(drafts: Record<number, ComposerDraft>, ids: Iterable<number>): Record<number, ComposerDraft>
+- withoutIds · function · L107-L111 — function withoutIds(selection: Set<number>, ids: Iterable<number>): Set<number>
+- changeAgentFilter · function · L115-L123 — function changeAgentFilter(state: ChatPageState, agentFilter: string | null): ChatPageState
+- chatPageReducer · function · L125-L233 — function chatPageReducer(state: ChatPageState, action: ChatPageAction): ChatPageState

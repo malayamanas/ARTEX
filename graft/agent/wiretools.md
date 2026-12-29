@@ -1,0 +1,54 @@
+# agent/wiretools.go
+
+- WireRecorder · interface · L23-L25 — WireRecorder
+- wireTransportErrorRecorder · interface · L29-L31 — wireTransportErrorRecorder
+- wirePolicyStarter · interface · L35-L37 — wirePolicyStarter
+- captureWirePolicyStart · function · L39-L45 — func captureWirePolicyStart(ctx context.Context) *db.ConstraintPolicySnapshot
+- wireRequestMethod · function · L47-L57 — func wireRequestMethod(req wire.RawHTTPRequest) string
+- notifyWireTransportError · function · L59-L73 — func notifyWireTransportError(ctx context.Context, req wire.RawHTTPRequest)
+- withWireTools · function · L84-L90 — func withWireTools(ctx context.Context, tsx *ToolSet, tools []actool.CoreTool) []actool.CoreTool
+- wireRecorderKey · struct · L92-L92 — wireRecorderKey
+- wireUpstreamProxyKey · struct · L93-L93 — wireUpstreamProxyKey
+- wireRuntimeKey · struct · L94-L94 — wireRuntimeKey
+- WireRuntime · interface · L98-L101 — WireRuntime
+- WithWireRuntime · function · L104-L106 — func WithWireRuntime(ctx context.Context, rt WireRuntime) context.Context
+- wireRuntimeFrom · function · L108-L111 — func wireRuntimeFrom(ctx context.Context) WireRuntime
+- WithWireRecorder · function · L114-L116 — func WithWireRecorder(ctx context.Context, r WireRecorder) context.Context
+- WireRecorderFrom · function · L119-L125 — func WireRecorderFrom(ctx context.Context) WireRecorder
+- WithWireUpstreamProxy · function · L129-L135 — func WithWireUpstreamProxy(ctx context.Context, proxy string) context.Context
+- WireUpstreamProxyFrom · function · L138-L144 — func WireUpstreamProxyFrom(ctx context.Context) string
+- desyncProbeInput · struct · L146-L152 — desyncProbeInput
+- rawHTTPInput · struct · L154-L166 — rawHTTPInput
+- wafDifferentialInput · struct · L168-L172 — wafDifferentialInput
+- isPlaceholder · method · L174-L182 — func (in rawHTTPInput) isPlaceholder() bool
+- isPlaceholder · method · L184-L193 — func (dp *desyncProbeInput) isPlaceholder() bool
+- isPlaceholder · method · L195-L202 — func (wd *wafDifferentialInput) isPlaceholder() bool
+- rawHTTPRequestsActive · function · L204-L211 — func rawHTTPRequestsActive(reqs []rawHTTPInput) bool
+- rawHTTPInputHasNestedModes · function · L213-L215 — func rawHTTPInputHasNestedModes(in *rawHTTPInput) bool
+- toRequest · method · L217-L228 — func (in rawHTTPInput) toRequest() wire.RawHTTPRequest
+- raceHTTPInput · struct · L234-L241 — raceHTTPInput
+- desyncPartSchema · function · L243-L251 — func desyncPartSchema(isCarrier bool) map[string]any
+- rawHTTPInputProperties · function · L253-L275 — func rawHTTPInputProperties() map[string]any
+- rawHTTPInputSchema · function · L277-L283 — func rawHTTPInputSchema() map[string]any
+- structuredRawHTTPInputSchema · function · L285-L290 — func structuredRawHTTPInputSchema() map[string]any
+- wafDifferentialSchema · function · L292-L310 — func wafDifferentialSchema() map[string]any
+- desyncProbeSchema · function · L312-L334 — func desyncProbeSchema() map[string]any
+- wireTaskID · function · L336-L347 — func wireTaskID(ctx context.Context) string
+- validateWireRequests · function · L349-L370 — func validateWireRequests(ctx context.Context, toolName string, reqs []wire.RawHTTPRequest) error
+- wireLoginChecker · interface · L374-L376 — wireLoginChecker
+- wireLoginURL · function · L381-L383 — func wireLoginURL(req wire.RawHTTPRequest, head []byte) string
+- reserveWireLogins · function · L389-L411 — func reserveWireLogins(ctx context.Context, toolName string, times int, reqs ...wire.RawHTTPRequest) (func(), error)
+- wirePolicyDial · function · L413-L449 — func wirePolicyDial(ctx context.Context, toolName string) wire.DialContext
+- wireErrString · function · L451-L456 — func wireErrString(err error) string
+- rawHTTPHostMismatchHint · function · L458-L467 — func rawHTTPHostMismatchHint(err error) string
+- rawWireMethodFromHead · function · L469-L482 — func rawWireMethodFromHead(head []byte) string
+- recordingWireURL · function · L486-L521 — func recordingWireURL(req wire.RawHTTPRequest, head []byte) string
+- recordWireExchange · function · L523-L573 — func recordWireExchange(ctx context.Context, req wire.RawHTTPRequest, res wire.RawHTTPResult, failure string, policyStart ...*db.ConstraintPolicySnapshot) (string, error)
+- rawHTTPResponseSummary · function · L575-L594 — func rawHTTPResponseSummary(r wire.RawHTTPResult, id string) map[string]any
+- wireJSONResult · function · L596-L602 — func wireJSONResult(out map[string]any, incomplete bool) actool.Result
+- rawHTTPTool · method · L604-L830 — func (t *ToolSet) rawHTTPTool() actool.CoreTool
+- runRawHTTPWAF · function · L832-L995 — func runRawHTTPWAF(ctx context.Context, input json.RawMessage, wd *wafDifferentialInput) (actool.Result, error)
+- runRawHTTPDesync · function · L997-L1155 — func runRawHTTPDesync(ctx context.Context, input json.RawMessage, dp *desyncProbeInput) (actool.Result, error)
+- errString · function · L1157-L1162 — func errString(err error) string
+- raceHTTPTool · method · L1164-L1434 — func (t *ToolSet) raceHTTPTool() actool.CoreTool
+- attemptSummary · struct · L1374-L1382 — attemptSummary

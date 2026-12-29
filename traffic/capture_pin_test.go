@@ -731,7 +731,7 @@ func TestTaskProxyURLAttributesLocalRequestsAndRejectsForgery(t *testing.T) {
 		path string
 	}{
 		{"forged_task_sig", TaskMarkerUser, "77.00000000000000000000000000000000", "/forged-task"},
-		{"forged_pace_sig", "artex-pace", "77.deadbeef", "/forged-pace"},
+		{"forged_pace_sig", "purplespider-pace", "77.deadbeef", "/forged-pace"},
 	} {
 		fu := *u
 		fu.User = url.UserPassword(tc.user, tc.pass)
@@ -758,7 +758,7 @@ func TestTaskProxyURLAttributesLocalRequestsAndRejectsForgery(t *testing.T) {
 	// Legacy plain pace marker is rejected by default under RequireAuth, and
 	// stays unowned (never attributed to task 77) when explicitly opted out.
 	fu := *u
-	fu.User = url.UserPassword("artex-pace", "artex-pace")
+	fu.User = url.UserPassword("purplespider-pace", "purplespider-pace")
 	client := proxyClient(t, tr, fu.String())
 	client.Transport.(*http.Transport).DisableKeepAlives = true
 	resp, err := client.Get(plain.URL + "/plain-pace-default")

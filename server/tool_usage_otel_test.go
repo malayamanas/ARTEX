@@ -18,7 +18,7 @@ import (
 	"github.com/Autumn-27/artex/telemetry"
 )
 
-// captureToolSpans makes an in-memory exporter ARTEX's tracer provider for
+// captureToolSpans makes an in-memory exporter PurpleSpider's tracer provider for
 // the test and turns content capture off unless the test turns it on.
 func captureToolSpans(t *testing.T) *tracetest.InMemoryExporter {
 	t.Helper()
@@ -81,13 +81,13 @@ func TestMeterToolEmitsExecuteToolSpan(t *testing.T) {
 	}
 	attrs := toolSpanAttrs(s)
 	want := map[attribute.Key]string{
-		"gen_ai.operation.name": "execute_tool",
-		"gen_ai.tool.name":      "record_fact",
-		"gen_ai.tool.type":      "function",
-		"gen_ai.tool.call.id":   "call-1",
-		"gen_ai.agent.name":     "worker",
-		"artex.task.id":         "42",
-		"artex.intent.id":       "9",
+		"gen_ai.operation.name":  "execute_tool",
+		"gen_ai.tool.name":       "record_fact",
+		"gen_ai.tool.type":       "function",
+		"gen_ai.tool.call.id":    "call-1",
+		"gen_ai.agent.name":      "worker",
+		"purplespider.task.id":   "42",
+		"purplespider.intent.id": "9",
 	}
 	for k, v := range want {
 		if got := attrs[k].AsString(); got != v {
@@ -226,8 +226,8 @@ func TestMeterToolSpanWithoutRecorder(t *testing.T) {
 	if _, ok := attrs["gen_ai.tool.call.id"]; ok {
 		t.Error("gen_ai.tool.call.id is set although the call has no ToolUseID")
 	}
-	if _, ok := attrs["artex.intent.id"]; ok {
-		t.Error("artex.intent.id is set although the run has no intent")
+	if _, ok := attrs["purplespider.intent.id"]; ok {
+		t.Error("purplespider.intent.id is set although the run has no intent")
 	}
 }
 

@@ -282,7 +282,7 @@ func TestIngestSourceSurfaceScopeEnforcement(t *testing.T) {
 	in, _ := json.Marshal(map[string]any{
 		"target_host": "https://outside.example.org",
 		"surface_json": `{
-			"schema": "artex.source_surface.v1",
+			"schema": "purplespider.source_surface.v1",
 			"repo_name": "demo",
 			"routes": [{"method": "GET", "path": "/api/users", "file": "main.go", "line": 10, "auth_hint": "unknown"}]
 		}`,
@@ -318,7 +318,7 @@ func TestIngestSourceSurfaceIdempotentSecretRedactionAndPreserveCompleted(t *tes
 
 	rawSecret := "superSecretProdTokenValue_991122"
 	surfaceJSON := fmt.Sprintf(`{
-		"schema": "artex.source_surface.v1",
+		"schema": "purplespider.source_surface.v1",
 		"repo_name": "shop",
 		"languages": ["go"],
 		"routes": [
@@ -398,14 +398,14 @@ func TestIngestSourceSurfaceCappedZeroAddedPreservesFactIdentityAndRetries(t *te
 	in1, _ := json.Marshal(map[string]any{
 		"target_host": "app.example.test",
 		"surface_json": `{
-			"schema": "artex.source_surface.v1",
+			"schema": "purplespider.source_surface.v1",
 			"routes": [{"method": "GET", "path": "/admin/one", "file": "admin.go", "line": 7, "auth_hint": "protected"}]
 		}`,
 	})
 	in2, _ := json.Marshal(map[string]any{
 		"target_host": "app.example.test",
 		"surface_json": `{
-			"schema": "artex.source_surface.v1",
+			"schema": "purplespider.source_surface.v1",
 			"routes": [{"method": "GET", "path": "/admin/two", "file": "admin.go", "line": 7, "auth_hint": "protected"}]
 		}`,
 	})
@@ -495,7 +495,7 @@ func TestIngestSourceSurfaceExactFillAndBaseURLDistinction(t *testing.T) {
 	in, _ := json.Marshal(map[string]any{
 		"target_host": "https://app.example.test",
 		"surface_json": `{
-			"schema": "artex.source_surface.v1",
+			"schema": "purplespider.source_surface.v1",
 			"routes": [{"method": "GET", "path": "/healthz", "file": "h.go", "line": 1, "auth_hint": "public"}]
 		}`,
 	})
@@ -535,7 +535,7 @@ func TestIngestSourceSurfaceExactFillAndBaseURLDistinction(t *testing.T) {
 	// 2. Goal-mode prior-fact match must distinguish normalized baseURL (/v1 vs /v2).
 	goalBackend := newFakeSourceIngestBackend("app.example.test")
 	goalBackend.taskMode = db.TaskModeGoal
-	surf := `{"schema":"artex.source_surface.v1","routes":[{"method":"GET","path":"/users","file":"u.go","line":1,"auth_hint":"unknown"}]}`
+	surf := `{"schema":"purplespider.source_surface.v1","routes":[{"method":"GET","path":"/users","file":"u.go","line":1,"auth_hint":"unknown"}]}`
 	inV1, _ := json.Marshal(map[string]any{"target_host": "https://app.example.test/v1", "surface_json": surf})
 	inV2, _ := json.Marshal(map[string]any{"target_host": "https://app.example.test/v2", "surface_json": surf})
 

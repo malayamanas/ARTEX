@@ -1,0 +1,72 @@
+# traffic/causal.go
+
+- ProxyStack · struct · L52-L66 — ProxyStack
+- causalEndpointKey · struct · L68-L71 — causalEndpointKey
+- causalReadFingerprint · struct · L73-L81 — causalReadFingerprint
+- causalDirtyMutator · struct · L83-L91 — causalDirtyMutator
+- causalSessionState · struct · L93-L97 — causalSessionState
+- causalTopologyState · struct · L99-L104 — causalTopologyState
+- causalTimingKey · struct · L106-L108 — causalTimingKey
+- causalTimingState · struct · L110-L114 — causalTimingState
+- causalTaskState · struct · L116-L122 — causalTaskState
+- CausalAnalyzer · struct · L127-L131 — CausalAnalyzer
+- NewCausalAnalyzer · function · L134-L136 — func NewCausalAnalyzer() *CausalAnalyzer
+- CausalAnalyzer · method · L139-L151 — func (t *Traffic) CausalAnalyzer() *CausalAnalyzer
+- CausalSignalsForTask · method · L155-L161 — func (t *Traffic) CausalSignalsForTask(taskID int64) []PassiveSignal
+- ProxyStacksForTask · method · L164-L170 — func (t *Traffic) ProxyStacksForTask(taskID int64) []ProxyStack
+- nextSeqLocked · method · L172-L175 — func (a *CausalAnalyzer) nextSeqLocked() uint64
+- taskLocked · method · L177-L195 — func (a *CausalAnalyzer) taskLocked(taskID string) *causalTaskState
+- evictOldest · function · L197-L209 — func evictOldest[K comparable, V any](m map[K]V, seq func(V) uint64)
+- sessionLocked · method · L211-L225 — func (a *CausalAnalyzer) sessionLocked(task *causalTaskState, key string) *causalSessionState
+- causalDetailLimit · function · L227-L232 — func causalDetailLimit(kind string) int
+- addSignalLocked · method · L234-L263 — func (a *CausalAnalyzer) addSignalLocked(task *causalTaskState, sig PassiveSignal)
+- Observe · method · L268-L319 — func (a *CausalAnalyzer) Observe(o Observed)
+- Reset · method · L323-L330 — func (a *CausalAnalyzer) Reset()
+- invalidateCausalState · method · L336-L346 — func (t *Traffic) invalidateCausalState()
+- causalFormatChangedFields · function · L348-L364 — func causalFormatChangedFields(fields []string) string
+- observeDirtyStateLocked · method · L366-L436 — func (a *CausalAnalyzer) observeDirtyStateLocked(task *causalTaskState, o Observed, host, scopeKey, method, template, mime string, sh jepa.Shape, sessionHash string, dirty bool, curBody []byte, resourceHash string, now time.Time, seq uint64)
+- setDirtyHostLocked · method · L438-L459 — func (a *CausalAnalyzer) setDirtyHostLocked(sess *causalSessionState, host string, mut *causalDirtyMutator)
+- causalReadChanged · function · L461-L479 — func causalReadChanged(prev *causalReadFingerprint, o Observed, mime string, sh jepa.Shape, curBody []byte) (bool, []string)
+- causalResourceHash · function · L481-L495 — func causalResourceHash(rawURL, template string) string
+- causalShortHash · function · L497-L500 — func causalShortHash(domain, value string) string
+- causalFingerprintBody · function · L507-L546 — func causalFingerprintBody(body []byte, mime string) []byte
+- causalFingerprintHTML · function · L553-L615 — func causalFingerprintHTML(body []byte) ([]byte, bool)
+- causalHashJSONKey · function · L617-L622 — func causalHashJSONKey(k string) string
+- causalHashJSONValues · function · L624-L652 — func causalHashJSONValues(v any) any
+- causalReadMethod · function · L654-L660 — func causalReadMethod(method string) bool
+- causalMutationMethod · function · L662-L668 — func causalMutationMethod(method string) bool
+- causalDirtyRequest · function · L676-L695 — func causalDirtyRequest(o Observed, mime string) bool
+- causalSessionHash · function · L697-L727 — func causalSessionHash(h http.Header) string
+- causalJepaHeaders · function · L729-L745 — func causalJepaHeaders(h http.Header) []jepa.Header
+- observeTimingLocked · method · L747-L790 — func (a *CausalAnalyzer) observeTimingLocked(task *causalTaskState, o Observed, host, method, template string)
+- causalTimingThreshold · function · L795-L805 — func causalTimingThreshold(median, mad int64) (threshold, effectiveMAD int64)
+- medianOf · function · L807-L811 — func medianOf(values []int64) int64
+- causalMAD · function · L813-L826 — func causalMAD(values []int64, median int64) int64
+- splitCausalHostPort · function · L856-L895 — func splitCausalHostPort(raw string) (host, port string)
+- canonicalCausalHost · function · L897-L927 — func canonicalCausalHost(rawURL, rawHost string) string
+- causalDirtyScopeKey · function · L929-L943 — func causalDirtyScopeKey(canonicalHost, reqHost string) string
+- isPureNumericHost · function · L945-L959 — func isPureNumericHost(s string) bool
+- isAlphaOnly · function · L961-L971 — func isAlphaOnly(s string) bool
+- normalizeCausalAuthority · function · L973-L1114 — func normalizeCausalAuthority(raw string) string
+- addCausalUnique · function · L1116-L1129 — func addCausalUnique(list *[]string, value string, max int)
+- cleanCausalValue · function · L1131-L1141 — func cleanCausalValue(s string, max int) string
+- parseCausalURLHost · function · L1143-L1168 — func parseCausalURLHost(rawURL string) string
+- causalRequestSecrets · function · L1170-L1204 — func causalRequestSecrets(h http.Header) []string
+- causalMatchesRequestSecret · function · L1206-L1220 — func causalMatchesRequestSecret(candidate string, secrets []string) bool
+- extractCausalAuthorities · function · L1222-L1259 — func extractCausalAuthorities(text string, allowRawDomains bool, add func(string))
+- causalPrepareTopologyText · function · L1261-L1274 — func causalPrepareTopologyText(text string) string
+- causalBodyVhostAllowed · function · L1279-L1322 — func causalBodyVhostAllowed(candidate, asset string) bool
+- extractCausalBodyAuthorities · function · L1326-L1367 — func extractCausalBodyAuthorities(text, asset string, add func(string))
+- causalPrecomputedTopology · struct · L1369-L1374 — causalPrecomputedTopology
+- causalHTTPProtocolToken · function · L1379-L1395 — func causalHTTPProtocolToken(raw string) bool
+- sameCausalAssetAuthority · function · L1397-L1410 — func sameCausalAssetAuthority(candidate, asset string) bool
+- precomputeCausalTopology · function · L1412-L1456 — func precomputeCausalTopology(o Observed, host string, sh jepa.Shape) causalPrecomputedTopology
+- observeTopologyLocked · method · L1458-L1480 — func (a *CausalAnalyzer) observeTopologyLocked(task *causalTaskState, pre causalPrecomputedTopology)
+- SignalsForTask · method · L1484-L1531 — func (a *CausalAnalyzer) SignalsForTask(taskID string) []PassiveSignal
+- causalTopologyVersion · function · L1536-L1544 — func causalTopologyVersion(stack ProxyStack) string
+- causalSignalsForTasks · method · L1548-L1570 — func (a *CausalAnalyzer) causalSignalsForTasks(taskIDs []int64) []PassiveSignal
+- causalSignalHostMatches · function · L1572-L1597 — func causalSignalHostMatches(rawHost, hostName, port string, includeSub bool) bool
+- causalSignalsForSignalTool · method · L1602-L1617 — func (t *Traffic) causalSignalsForSignalTool(taskIDs []int64, hostName, port string, includeSub bool) []PassiveSignal
+- mergeCausalSignalReport · function · L1619-L1687 — func mergeCausalSignalReport(rep SignalReport, causal []PassiveSignal, limit int) SignalReport
+- stacksLocked · method · L1689-L1709 — func (a *CausalAnalyzer) stacksLocked(task *causalTaskState) []ProxyStack
+- ProxyStacksForTask · method · L1713-L1725 — func (a *CausalAnalyzer) ProxyStacksForTask(taskID string) []ProxyStack

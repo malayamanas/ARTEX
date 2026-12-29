@@ -1,0 +1,21 @@
+# sandbox/runner.go
+
+- Backend · interface · L20-L28 — Backend
+- RunnerServer · struct · L31-L36 — RunnerServer
+- NewRunnerServer · function · L40-L65 — func NewRunnerServer(token, version string, backend Backend) (*RunnerServer, error)
+- Handler · method · L68-L68 — func (rs *RunnerServer) Handler() http.Handler
+- parseBearerToken · function · L70-L76 — func parseBearerToken(header string) string
+- withAuth · method · L78-L91 — func (rs *RunnerServer) withAuth(next http.HandlerFunc) http.HandlerFunc
+- idleReaper · interface · L95-L98 — idleReaper
+- taskIDLister · interface · L100-L102 — taskIDLister
+- landlockManifest · function · L106-L113 — func landlockManifest() []PolicyPath
+- healthMetadataContext · function · L120-L132 — func healthMetadataContext(parent context.Context, maxWait time.Duration) (context.Context, context.CancelFunc)
+- handleHealth · method · L134-L194 — func (rs *RunnerServer) handleHealth(w http.ResponseWriter, r *http.Request)
+- handleExec · method · L196-L224 — func (rs *RunnerServer) handleExec(w http.ResponseWriter, r *http.Request)
+- handleCancelExec · method · L226-L242 — func (rs *RunnerServer) handleCancelExec(w http.ResponseWriter, r *http.Request)
+- handleKill · method · L244-L255 — func (rs *RunnerServer) handleKill(w http.ResponseWriter, r *http.Request)
+- handleDeleteIdle · method · L259-L271 — func (rs *RunnerServer) handleDeleteIdle(w http.ResponseWriter, r *http.Request)
+- handleDelete · method · L273-L284 — func (rs *RunnerServer) handleDelete(w http.ResponseWriter, r *http.Request)
+- writeBackendErr · method · L286-L302 — func (rs *RunnerServer) writeBackendErr(w http.ResponseWriter, err error)
+- writeRunnerJSON · function · L304-L308 — func writeRunnerJSON(w http.ResponseWriter, code int, v any)
+- writeRunnerErr · function · L310-L312 — func writeRunnerErr(w http.ResponseWriter, code int, msg string)

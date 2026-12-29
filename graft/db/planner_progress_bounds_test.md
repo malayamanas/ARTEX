@@ -1,0 +1,21 @@
+# db/planner_progress_bounds_test.go
+
+- planningFixture · function · L15-L32 — func planningFixture(t *testing.T) (*DB, *ExplorationStore, int64)
+- tripBreaker · function · L35-L52 — func tripBreaker(t *testing.T, s *ExplorationStore)
+- planningAllowedLater · function · L54-L61 — func planningAllowedLater(t *testing.T, s *ExplorationStore) bool
+- TestPlanningRetryDelaySchedule · function · L64-L75 — func TestPlanningRetryDelaySchedule(t *testing.T)
+- TestPlanningWaitDelaySchedule · function · L78-L89 — func TestPlanningWaitDelaySchedule(t *testing.T)
+- TestPlanningStaticWaitBackoffThenNeedsAttention · function · L96-L225 — func TestPlanningStaticWaitBackoffThenNeedsAttention(t *testing.T)
+- TestPlanningRetryBackoffThenNeedsAttention · function · L232-L286 — func TestPlanningRetryBackoffThenNeedsAttention(t *testing.T)
+- TestPlanningFingerprintPlannerWritesVersusNewInput · function · L291-L352 — func TestPlanningFingerprintPlannerWritesVersusNewInput(t *testing.T)
+- TestPlanningFingerprintIgnoresCredentialResave · function · L356-L380 — func TestPlanningFingerprintIgnoresCredentialResave(t *testing.T)
+- snapshotFingerprint · function · L382-L389 — func snapshotFingerprint(t *testing.T, s *ExplorationStore) string
+- TestPlannerProgressMigration · function · L393-L430 — func TestPlannerProgressMigration(t *testing.T)
+- TestPlanningWaitCandidatesAndCodes · function · L432-L491 — func TestPlanningWaitCandidatesAndCodes(t *testing.T)
+- TestPlanningWaitCandidatesSkipInvalidNewerNodes · function · L493-L522 — func TestPlanningWaitCandidatesSkipInvalidNewerNodes(t *testing.T)
+- TestPlanningWaitCandidatesBoundAndValidate · function · L524-L554 — func TestPlanningWaitCandidatesBoundAndValidate(t *testing.T)
+- TestPlanningWaitLegacyMetadata · function · L556-L605 — func TestPlanningWaitLegacyMetadata(t *testing.T)
+- TestPlanningWaitArchiveScheduleKeys · function · L607-L643 — func TestPlanningWaitArchiveScheduleKeys(t *testing.T)
+- TestPlanningWaitArchiveRejectsOversizedDateWithoutEcho · function · L645-L651 — func TestPlanningWaitArchiveRejectsOversizedDateWithoutEcho(t *testing.T)
+- TestPlanningWaitArchiveReopen · function · L653-L694 — func TestPlanningWaitArchiveReopen(t *testing.T)
+- TestPlanningWaitCandidatesScanBudget · function · L696-L712 — func TestPlanningWaitCandidatesScanBudget(t *testing.T)

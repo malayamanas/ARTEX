@@ -37,7 +37,7 @@ func capabilityStrictEnabled() bool {
 	case 2:
 		return true
 	default:
-		return os.Getenv("ARTEX_CAPABILITY_STRICT") == "1"
+		return os.Getenv("PURPLESPIDER_CAPABILITY_STRICT") == "1"
 	}
 }
 

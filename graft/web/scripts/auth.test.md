@@ -1,0 +1,15 @@
+# web/scripts/auth.test.mjs
+
+- transpile · function · L49-L52 — transpile = (file)
+- browser · function · L62-L157 — function browser(respond, protocol = "https:")
+- appendChild · method · L70-L72 — appendChild(link)
+- createElement · method · L74-L84 — createElement(tag)
+- click · method · L77-L79 — click()
+- remove · method · L80-L82 — remove()
+- load · function · L89-L129 — load = (name)
+- createObjectURL · method · L102-L104 — static createObjectURL()
+- revokeObjectURL · method · L105-L107 — static revokeObjectURL(url)
+- require · function · L130-L144 — function require(name)
+- constructor · method · L138-L140 — constructor(...args)
+- direct · function · L363-L395 — direct = (file, text)
+- visit · function · L374-L392 — visit = (node)

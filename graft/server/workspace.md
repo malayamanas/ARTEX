@@ -1,0 +1,28 @@
+# server/workspace.go
+
+- wsRelToRoot · function · L61-L70 — func wsRelToRoot(realRoot, path string) (string, error)
+- wsConfinedRel · function · L74-L76 — func wsConfinedRel(cp confinedPath) (string, error)
+- wsEntryRel · function · L81-L83 — func wsEntryRel(cp confinedPath) (string, error)
+- validSingleSegment · function · L85-L96 — func validSingleSegment(name string) bool
+- openRootRealDir · function · L102-L183 — func openRootRealDir(root *os.Root, relDir string, create bool, perm os.FileMode) (*os.Root, error)
+- verifyRootRealDir · function · L187-L193 — func verifyRootRealDir(root *os.Root, relDir string) error
+- wsOpenWriteTarget · function · L202-L283 — func wsOpenWriteTarget(parentRoot *os.Root, name string) (*os.File, bool, error)
+- removeIfSameFile · function · L285-L292 — func removeIfSameFile(parentRoot *os.Root, name string, expected os.FileInfo)
+- wsWriteInRoot · function · L294-L335 — func wsWriteInRoot(realRoot, rel string, content []byte) error
+- wsMkdirInRoot · function · L337-L344 — func wsMkdirInRoot(realRoot, rel string) error
+- saveRootUpload · function · L346-L387 — func saveRootUpload(root *os.Root, rel string, hdr *multipart.FileHeader) error
+- wsResolveConfined · method · L392-L401 — func (s *Server) wsResolveConfined(rel string) (confinedPath, bool)
+- workspacePathDenied · function · L424-L430 — func workspacePathDenied(realRoot, realPath string) bool
+- workspaceRelativePathDenied · function · L432-L447 — func workspaceRelativePathDenied(rel string) bool
+- workspaceHoldsDenied · function · L452-L468 — func workspaceHoldsDenied(realRoot, path string) bool
+- wsRel · method · L471-L481 — func (s *Server) wsRel(abs string) string
+- wsEntry · struct · L483-L489 — wsEntry
+- wsList · method · L492-L592 — func (s *Server) wsList(w http.ResponseWriter, r *http.Request)
+- wsRead · method · L596-L715 — func (s *Server) wsRead(w http.ResponseWriter, r *http.Request)
+- wsWrite · method · L718-L740 — func (s *Server) wsWrite(w http.ResponseWriter, r *http.Request)
+- wsMkdir · method · L743-L760 — func (s *Server) wsMkdir(w http.ResponseWriter, r *http.Request)
+- wsDelete · method · L764-L821 — func (s *Server) wsDelete(w http.ResponseWriter, r *http.Request)
+- wsDownload · method · L824-L918 — func (s *Server) wsDownload(w http.ResponseWriter, r *http.Request)
+- wsUpload · method · L921-L991 — func (s *Server) wsUpload(w http.ResponseWriter, r *http.Request)
+- sanitizeFilename · function · L994-L1000 — func sanitizeFilename(name string) string
+- wsWriteTarget · method · L1002-L1017 — func (s *Server) wsWriteTarget(w http.ResponseWriter, path string) (confinedPath, string, bool)

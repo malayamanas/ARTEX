@@ -35,7 +35,7 @@ import (
 
 // PocRepairStepsEnv is the number of repair contexts for one claim, 0 = off.
 const (
-	PocRepairStepsEnv = "ARTEX_POC_REPAIR_STEPS"
+	PocRepairStepsEnv = "PURPLESPIDER_POC_REPAIR_STEPS"
 
 	maxPocRepairSteps = 4
 	// pocRepairClaims times the steps of one claim is the limit of a whole intent.

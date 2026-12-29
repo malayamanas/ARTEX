@@ -1,0 +1,35 @@
+# agent/filetools.go
+
+- defaultTools · function · L50-L65 — func defaultTools(base string) []actool.CoreTool
+- colOffsetSchema · function · L68-L77 — func colOffsetSchema(schema map[string]any) map[string]any
+- hasResolvedTool · function · L91-L98 — func hasResolvedTool(tools []actool.CoreTool, name string) bool
+- searchHint · struct · L101-L101 — searchHint
+- missingSearchHints · function · L103-L117 — func missingSearchHints(body string, hints ...searchHint) string
+- confinedFileTool · struct · L121-L125 — confinedFileTool
+- Call · method · L131-L185 — func (t *confinedFileTool) Call(ctx context.Context, in json.RawMessage, tc *actool.ToolContext) (actool.Result, error)
+- workRoot · struct · L189-L198 — workRoot
+- capture · method · L201-L204 — func (w *workRoot) capture(s string) string
+- openWorkRoot · function · L220-L261 — func openWorkRoot(base, dir string) (*workRoot, error)
+- rel · method · L266-L285 — func (w *workRoot) rel(p string) (string, error)
+- refuseOutsidePath · function · L289-L291 — func refuseOutsidePath() actool.Result
+- readFile · method · L297-L299 — func (w *workRoot) readFile(rel string) ([]byte, error)
+- readFileLimit · method · L301-L333 — func (w *workRoot) readFileLimit(rel string, maxBytes int64) ([]byte, error)
+- readGrepFile · method · L337-L387 — func (s *grepSearch) readGrepFile(rel, shown string, size, remaining, work int64) (int, fs.FileInfo, error)
+- writeFile · method · L398-L420 — func (w *workRoot) writeFile(rel string, data []byte) error
+- checkOpened · function · L422-L433 — func checkOpened(f *os.File) error
+- lineWindow · function · L442-L449 — func lineWindow(line string, col int) (string, int)
+- runeEdges · function · L453-L466 — func runeEdges(s string, i int) (int, int)
+- runConfinedRead · function · L468-L538 — func runConfinedRead(w *workRoot, input json.RawMessage, tc *actool.ToolContext) (actool.Result, error)
+- confinedReadCapture · function · L546-L557 — func confinedReadCapture(tc *actool.ToolContext, s string, start int) (string, int)
+- isBinaryData · function · L560-L562 — func isBinaryData(data []byte) bool
+- runConfinedWrite · function · L566-L599 — func runConfinedWrite(w *workRoot, input json.RawMessage, _ *actool.ToolContext) (actool.Result, error)
+- runConfinedEdit · function · L601-L640 — func runConfinedEdit(w *workRoot, input json.RawMessage, _ *actool.ToolContext) (actool.Result, error)
+- runConfinedMultiEdit · function · L642-L689 — func runConfinedMultiEdit(w *workRoot, input json.RawMessage, _ *actool.ToolContext) (actool.Result, error)
+- runConfinedLS · function · L693-L734 — func runConfinedLS(w *workRoot, input json.RawMessage, tc *actool.ToolContext) (actool.Result, error)
+- relUnder · function · L741-L749 — func relUnder(base, p string) string
+- runConfinedGlob · function · L751-L798 — func runConfinedGlob(w *workRoot, input json.RawMessage, tc *actool.ToolContext) (actool.Result, error)
+- match · struct · L764-L767 — match
+- globMatch · function · L802-L811 — func globMatch(pattern, p string) bool
+- globSegs · function · L815-L834 — func globSegs(pat, name []string) bool
+- grepTypeGlobs · function · L868-L876 — func grepTypeGlobs(t string) []string
+- grepMatchAny · function · L878-L885 — func grepMatchAny(globs []string, name string) bool

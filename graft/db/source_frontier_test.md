@@ -1,0 +1,24 @@
+# db/source_frontier_test.go
+
+- TestNormalizeSourceFrontierCellsDedupeClampAndCap · function · L14-L56 — func TestNormalizeSourceFrontierCellsDedupeClampAndCap(t *testing.T)
+- TestNormalizeSourceFrontierCellsRejectsInvalidInput · function · L58-L68 — func TestNormalizeSourceFrontierCellsRejectsInvalidInput(t *testing.T)
+- fakeSourceFrontierKey · struct · L70-L72 — fakeSourceFrontierKey
+- fakeSourceLedgerKey · struct · L74-L76 — fakeSourceLedgerKey
+- fakeSourceFrontierState · struct · L78-L86 — fakeSourceFrontierState
+- fakeSourceFrontierConnector · struct · L88-L90 — fakeSourceFrontierConnector
+- Connect · method · L92-L94 — func (c *fakeSourceFrontierConnector) Connect(context.Context) (driver.Conn, error)
+- Driver · method · L95-L95 — func (c *fakeSourceFrontierConnector) Driver() driver.Driver
+- fakeSourceFrontierConn · struct · L97-L99 — fakeSourceFrontierConn
+- Prepare · method · L101-L103 — func (c *fakeSourceFrontierConn) Prepare(string) (driver.Stmt, error)
+- Close · method · L104-L104 — func (c *fakeSourceFrontierConn) Close() error
+- Begin · method · L105-L107 — func (c *fakeSourceFrontierConn) Begin() (driver.Tx, error)
+- fakeSourceFrontierTx · struct · L109-L109 — fakeSourceFrontierTx
+- Commit · method · L111-L111 — func (fakeSourceFrontierTx) Commit() error
+- Rollback · method · L112-L112 — func (fakeSourceFrontierTx) Rollback() error
+- fakeSourceFrontierRows · struct · L114-L118 — fakeSourceFrontierRows
+- Columns · method · L120-L120 — func (r *fakeSourceFrontierRows) Columns() []string
+- Close · method · L121-L121 — func (r *fakeSourceFrontierRows) Close() error
+- Next · method · L122-L129 — func (r *fakeSourceFrontierRows) Next(dest []driver.Value) error
+- QueryContext · method · L131-L182 — func (c *fakeSourceFrontierConn) QueryContext(_ context.Context, query string, args []driver.NamedValue) (driver.Rows, error)
+- ExecContext · method · L184-L226 — func (c *fakeSourceFrontierConn) ExecContext(_ context.Context, query string, args []driver.NamedValue) (driver.Result, error)
+- TestIngestSourceSurfaceCellsReconcilesExistingLedgerWhenFrontierFull · function · L228-L298 — func TestIngestSourceSurfaceCellsReconcilesExistingLedgerWhenFrontierFull(t *testing.T)

@@ -1,0 +1,42 @@
+# intercept/target_request_test.go
+
+- TestPendingWakesAllWaiters · function · L17-L53 — func TestPendingWakesAllWaiters(t *testing.T)
+- targetTestDB · function · L55-L67 — func targetTestDB(t *testing.T) *db.DB
+- taskScope · function · L71-L85 — func taskScope(t *testing.T, d *db.DB, ic *Interceptor, wait time.Duration) TargetScope
+- dbRef · method · L87-L94 — func (s TargetScope) dbRef(t *testing.T) db.TargetScopeRef
+- target · function · L96-L98 — func target(host string, port int, ips ...string) TargetRequest
+- request · function · L104-L108 — func request(ctx context.Context, ic *Interceptor, scope TargetScope, ask *Decision, targets ...TargetRequest) <-chan TargetResult
+- result · function · L110-L119 — func result(t *testing.T, ch <-chan TargetResult) TargetResult
+- promptResult · function · L121-L130 — func promptResult(t *testing.T, ch <-chan TargetResult) TargetResult
+- stillWaiting · function · L132-L139 — func stillWaiting(t *testing.T, ch <-chan TargetResult)
+- eventually · function · L141-L150 — func eventually(t *testing.T, what string, cond func() bool)
+- openRows · function · L153-L171 — func openRows(t *testing.T, d *db.DB, scope TargetScope) []int64
+- allRows · function · L173-L181 — func allRows(t *testing.T, d *db.DB, scope TargetScope) int
+- onlyTargetRow · function · L185-L197 — func onlyTargetRow(t *testing.T, d *db.DB, scope TargetScope) int64
+- waiters · function · L200-L204 — func waiters(ic *Interceptor, id int64) int
+- oneOpenRow · function · L207-L215 — func oneOpenRow(t *testing.T, d *db.DB, scope TargetScope) int64
+- pins · function · L217-L224 — func pins(t *testing.T, d *db.DB, scope TargetScope) []*db.TargetPin
+- TestConcurrentCallsSameHostShareOneRequest · function · L229-L274 — func TestConcurrentCallsSameHostShareOneRequest(t *testing.T)
+- TestWaiterLeavingKeepsRequestOpen · function · L278-L314 — func TestWaiterLeavingKeepsRequestOpen(t *testing.T)
+- TestWaitBoundReturnsPendingCode · function · L316-L353 — func TestWaitBoundReturnsPendingCode(t *testing.T)
+- askRule · function · L355-L365 — func askRule(t *testing.T, d *db.DB, timeoutEnabled bool, seconds int, action string) Decision
+- TestMergedRequestSettledWhenCreatorLeaves · function · L369-L400 — func TestMergedRequestSettledWhenCreatorLeaves(t *testing.T)
+- TestTargetGateSwitchOffReleasesPlainRequest · function · L402-L437 — func TestTargetGateSwitchOffReleasesPlainRequest(t *testing.T)
+- TestDecideLateApprovalUsesGateOffRelease · function · L439-L492 — func TestDecideLateApprovalUsesGateOffRelease(t *testing.T)
+- TestTargetGateSwitchOffClosesMergedRequest · function · L494-L520 — func TestTargetGateSwitchOffClosesMergedRequest(t *testing.T)
+- TestTargetGateOffOpensNoRequest · function · L524-L541 — func TestTargetGateOffOpensNoRequest(t *testing.T)
+- TestTargetGateSwitchedOffWhileOpeningClosesRows · function · L546-L586 — func TestTargetGateSwitchedOffWhileOpeningClosesRows(t *testing.T)
+- TestTargetGateSwitchOffReleasesAttachedRetry · function · L591-L635 — func TestTargetGateSwitchOffReleasesAttachedRetry(t *testing.T)
+- TestHumanTargetApprovalWinsGateSwitchOff · function · L640-L671 — func TestHumanTargetApprovalWinsGateSwitchOff(t *testing.T)
+- TestCloseTargetRequestsWakesWaiter · function · L673-L687 — func TestCloseTargetRequestsWakesWaiter(t *testing.T)
+- TestCloseTargetRequestsGateOffReasonBeatsLaggingFlag · function · L689-L704 — func TestCloseTargetRequestsGateOffReasonBeatsLaggingFlag(t *testing.T)
+- TestTimeoutNeverPins · function · L708-L728 — func TestTimeoutNeverPins(t *testing.T)
+- TestDecidePinsDisplayedIPs · function · L732-L758 — func TestDecidePinsDisplayedIPs(t *testing.T)
+- TestDeniedRequestPinsNothing · function · L760-L791 — func TestDeniedRequestPinsNothing(t *testing.T)
+- TestAttachedWaiterRequeuesAfterMergedDenial · function · L796-L843 — func TestAttachedWaiterRequeuesAfterMergedDenial(t *testing.T)
+- TestWaiterStopsWhenRowDeleted · function · L847-L873 — func TestWaiterStopsWhenRowDeleted(t *testing.T)
+- TestDecideRecordsApproverAndAddress · function · L878-L929 — func TestDecideRecordsApproverAndAddress(t *testing.T)
+- TestPinUnderGlobalProxyIsNameOnly · function · L935-L1003 — func TestPinUnderGlobalProxyIsNameOnly(t *testing.T)
+- TestNewIPRequestShowsOldAndNewAddresses · function · L1007-L1045 — func TestNewIPRequestShowsOldAndNewAddresses(t *testing.T)
+- TestSeveralTargetsNeedEveryApproval · function · L1049-L1082 — func TestSeveralTargetsNeedEveryApproval(t *testing.T)
+- TestRequestTargetsRejectsBadScope · function · L1086-L1098 — func TestRequestTargetsRejectsBadScope(t *testing.T)

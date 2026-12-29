@@ -1,0 +1,28 @@
+# server/customtool_target_gate_test.go
+
+- countingServer · function · L36-L54 — func countingServer(t *testing.T) (srv *httptest.Server, hits *atomic.Int64, host, port string)
+- gatedCtx · function · L58-L61 — func gatedCtx(task *Task, wait time.Duration) context.Context
+- execJSON · function · L63-L70 — func execJSON(t *testing.T, v any) json.RawMessage
+- callTool · function · L73-L80 — func callTool(t *testing.T, tool actool.CoreTool, ctx context.Context, input string, tc *actool.ToolContext) (string, bool)
+- openTargetRequest · function · L83-L91 — func openTargetRequest(t *testing.T, pg *db.DB, taskID, key string) (id int64, toolName, toolInput string, ok bool)
+- targetRowCount · function · L93-L100 — func targetRowCount(t *testing.T, pg *db.DB, taskID string) int
+- TestCustomHTTPRenderedTargetGated · function · L106-L200 — func TestCustomHTTPRenderedTargetGated(t *testing.T)
+- result · struct · L141-L144 — result
+- TestCustomCommandRenderedTargetGated · function · L205-L257 — func TestCustomCommandRenderedTargetGated(t *testing.T)
+- TestCustomToolTestEndpointUngated · function · L261-L286 — func TestCustomToolTestEndpointUngated(t *testing.T)
+- countingResolver · struct · L289-L293 — countingResolver
+- Name · method · L295-L295 — func (r *countingResolver) Name() string
+- LookupIPs · method · L297-L309 — func (r *countingResolver) LookupIPs(_ context.Context, host string) ([]netip.Addr, error)
+- lookups · method · L311-L315 — func (r *countingResolver) lookups() int
+- scriptedCall · struct · L318-L318 — scriptedCall
+- fetches · function · L320-L326 — func fetches(urls ...string) []scriptedCall
+- toolScript · struct · L331-L336 — toolScript
+- Stream · method · L338-L368 — func (p *toolScript) Stream(ctx context.Context, req llm.CompletionRequest) iter.Seq2[llm.StreamEvent, error]
+- Complete · method · L370-L372 — func (p *toolScript) Complete(ctx context.Context, req llm.CompletionRequest) (llm.Message, string, llm.Usage, error)
+- next · method · L374-L383 — func (p *toolScript) next(t *testing.T) string
+- lastToolResult · function · L386-L403 — func lastToolResult(msgs []llm.Message) string
+- runScriptedWorker · function · L407-L430 — func runScriptedWorker(t *testing.T, g *gateServer, task *Task, p llm.Provider, extra ...actool.CoreTool) <-chan struct{}
+- TestTargetGateEndToEnd · function · L435-L502 — func TestTargetGateEndToEnd(t *testing.T)
+- TestDenyRuleWinsBeforeRenderedTarget · function · L508-L574 — func TestDenyRuleWinsBeforeRenderedTarget(t *testing.T)
+- TestCustomScriptRenderedTargetGated · function · L580-L616 — func TestCustomScriptRenderedTargetGated(t *testing.T)
+- TestGateOffTaskIsUnchanged · function · L621-L663 — func TestGateOffTaskIsUnchanged(t *testing.T)

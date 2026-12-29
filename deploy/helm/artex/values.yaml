@@ -1,5 +1,5 @@
-# ARTEX on Kubernetes: the panel, PostgreSQL and artex-runner with the
-# Kubernetes sandbox backend (ARTEX_RUNNER_BACKEND=kubernetes). Every agent
+# PurpleSpider on Kubernetes: the panel, PostgreSQL and purplespider-runner with the
+# Kubernetes sandbox backend (PURPLESPIDER_RUNNER_BACKEND=kubernetes). Every agent
 # command runs in a per-task worker pod behind its own egress-proxy pod. Needs
 # Kubernetes 1.31+ and a CNI that enforces NetworkPolicy. The release
 # namespace needs Pod Security "baseline" or looser: the panel and the runner
@@ -22,24 +22,24 @@ images:
   # have no Kubernetes backend. A tag or digest per image overrides it.
   tag: ""
   # Panel (web UI, API and agent engine).
-  artex:
-    repository: ghcr.io/baarai/artex
+  purplespider:
+    repository: ghcr.io/baarai/purplespider
     tag: ""
     # sha256:... pulls the image by digest instead of tag.
     digest: ""
   # Sandbox runner: creates the task pods through the Kubernetes API.
   runner:
-    repository: ghcr.io/baarai/artex-runner
+    repository: ghcr.io/baarai/purplespider-runner
     tag: ""
     digest: ""
   # Task worker and egress proxy. The runner creates task pods with exactly
   # these references, and the admission policies admit no other image.
   worker:
-    repository: ghcr.io/baarai/artex-worker
+    repository: ghcr.io/baarai/purplespider-worker
     tag: ""
     digest: ""
   egressProxy:
-    repository: ghcr.io/baarai/artex-egress-proxy
+    repository: ghcr.io/baarai/purplespider-egress-proxy
     tag: ""
     digest: ""
   # World model sidecar, used only with jepa.enabled. Releases publish it from
@@ -47,7 +47,7 @@ images:
   # tag or your own build of Dockerfile.jepa, set a repository the nodes can
   # pull from and a tag or digest here.
   jepa:
-    repository: ghcr.io/baarai/artex-jepa
+    repository: ghcr.io/baarai/purplespider-jepa
     tag: ""
     digest: ""
   pullPolicy: IfNotPresent
@@ -59,9 +59,9 @@ images:
 # Name of an existing Secret in the release namespace (required). The chart
 # creates no Secret. Keys:
 #   POSTGRES_PASSWORD   database password (bundled or external database)
-#   ARTEX_RUNNER_TOKEN  token the panel sends to the runner
-#   ANTHROPIC_API_KEY, OPENAI_API_KEY, ARTEX_SECRET_KEY  optional
-#   ARTEX_JEPA_TOKEN    with jepa.enabled: token the panel sends to the world
+#   PURPLESPIDER_RUNNER_TOKEN  token the panel sends to the runner
+#   ANTHROPIC_API_KEY, OPENAI_API_KEY, PURPLESPIDER_SECRET_KEY  optional
+#   PURPLESPIDER_JEPA_TOKEN    with jepa.enabled: token the panel sends to the world
 #                       model sidecar (at least 16 characters)
 # Pods read it at start: restart them after a change.
 existingSecret: ""
@@ -70,7 +70,7 @@ existingSecret: ""
 # start. As with docker-compose.ghcr.yml, which uses the image's built-in
 # skills, skills added or changed in the UI do not survive a new pod.
 panel:
-  # Extra plain environment (ARTEX_LLM_PROVIDER, ARTEX_LLM_MODEL, ...). The
+  # Extra plain environment (PURPLESPIDER_LLM_PROVIDER, PURPLESPIDER_LLM_MODEL, ...). The
   # schema refuses secret-looking names and the names the chart sets.
   env: {}
   resources:
@@ -107,18 +107,18 @@ runner:
   nodeSelector: {}
   tolerations: []
 
-# Optional world model sidecar (artex-jepa, docs/jepa.md): a scorer the panel
+# Optional world model sidecar (purplespider-jepa, docs/jepa.md): a scorer the panel
 # asks about the traffic its recording proxy captured for a task. Only the
 # panel reaches it, on 8790, and it reaches nothing. It runs on the panel's
-# node. Needs ARTEX_JEPA_TOKEN in existingSecret, images.jepa and
+# node. Needs PURPLESPIDER_JEPA_TOKEN in existingSecret, images.jepa and
 # persistence.jepa. It starts untrained and the panel acts on nothing until a
 # model is trained on recorded transitions, or weights are downloaded.
 jepa:
   enabled: false
-  # ARTEX_JEPA_MODE of the panel: shadow (compare only, act on nothing) or
+  # PURPLESPIDER_JEPA_MODE of the panel: shadow (compare only, act on nothing) or
   # active (advisory hints and held WebFetch calls).
   mode: shadow
-  # ARTEX_JEPA_RECORD of the panel: keep the transition archive the trainer
+  # PURPLESPIDER_JEPA_RECORD of the panel: keep the transition archive the trainer
   # reads, under /app/data/jepa.
   record: true
   resources:
@@ -243,8 +243,8 @@ postgres:
   image: postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
   # Separate from images.pullPolicy, which may be Never for side-loaded images.
   pullPolicy: IfNotPresent
-  user: artex
-  database: artex
+  user: purplespider
+  database: purplespider
   # Fixed after install (StatefulSet volume claim template).
   storage:
     size: 10Gi
@@ -293,5 +293,5 @@ ingress:
   enabled: false
   className: ""
   annotations: {}
-  host: artex.example.com
+  host: purplespider.example.com
   tls: []

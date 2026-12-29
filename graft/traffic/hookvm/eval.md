@@ -1,0 +1,60 @@
+# traffic/hookvm/eval.go
+
+- PanicError · struct · L16-L16 — PanicError
+- Error · method · L18-L18 — func (e *PanicError) Error() string
+- Request · struct · L22-L28 — Request
+- Response · struct · L31-L35 — Response
+- RunOptions · struct · L38-L41 — RunOptions
+- vmErr · struct · L43-L43 — vmErr
+- multiVal · type · L44-L44 — multiVal []any
+- flowSignal · type · L45-L45 — flowSignal int
+- env · struct · L54-L57 — env
+- newEnv · function · L59-L59 — func newEnv(p *env) *env
+- define · method · L60-L64 — func (sc *env) define(name string, v any)
+- get · method · L65-L72 — func (sc *env) get(name string) (any, bool)
+- assign · method · L73-L84 — func (sc *env) assign(name string, v any) bool
+- vm · struct · L86-L94 — vm
+- fail · method · L96-L96 — func (e *vm) fail(err error)
+- failf · method · L97-L97 — func (e *vm) failf(f string, a ...any)
+- step · method · L99-L107 — func (e *vm) step()
+- alloc · method · L109-L116 — func (e *vm) alloc(n int64)
+- run · method · L118-L146 — func (p *Program) run(ctx context.Context, opts RunOptions, args []any) (retErr error)
+- RunRequest · method · L149-L158 — func (p *Program) RunRequest(ctx context.Context, req *Request, opts RunOptions) error
+- RunResponse · method · L161-L173 — func (p *Program) RunResponse(ctx context.Context, req *Request, resp *Response, opts RunOptions) error
+- callFunc · method · L175-L204 — func (e *vm) callFunc(fn *ast.FuncDecl, args []any) any
+- execBlock · method · L206-L214 — func (e *vm) execBlock(b *ast.BlockStmt, sc *env) (flowSignal, any)
+- execStmt · method · L216-L312 — func (e *vm) execStmt(stmt ast.Stmt, sc *env) (flowSignal, any)
+- kvPair · struct · L314-L314 — kvPair
+- sortedMapPairs · function · L316-L327 — func sortedMapPairs[V any](m map[string]V) []kvPair
+- execRange · method · L329-L389 — func (e *vm) execRange(s *ast.RangeStmt, sc *env) (flowSignal, any)
+- execAssign · method · L391-L443 — func (e *vm) execAssign(s *ast.AssignStmt, sc *env)
+- assignTarget · method · L445-L458 — func (e *vm) assignTarget(lhs ast.Expr, v any, sc *env)
+- setField · method · L460-L504 — func (e *vm) setField(obj any, field string, v any)
+- setIndex · method · L506-L523 — func (e *vm) setIndex(col, key, val any)
+- checkIdx · function · L525-L530 — func checkIdx(i int64, n int) int
+- eval · method · L532-L597 — func (e *vm) eval(expr ast.Expr, sc *env) any
+- cmpOrdered · function · L599-L611 — func cmpOrdered[T cmp.Ordered](op token.Token, a, b T) (bool, bool)
+- evalBinary · method · L613-L672 — func (e *vm) evalBinary(op token.Token, lv, rv any) any
+- evalIndex · method · L674-L694 — func (e *vm) evalIndex(x *ast.IndexExpr, sc *env) (any, bool)
+- evalSlice · method · L696-L721 — func (e *vm) evalSlice(x *ast.SliceExpr, sc *env) any
+- evalCompositeLit · method · L723-L755 — func (e *vm) evalCompositeLit(x *ast.CompositeLit, sc *env) any
+- evalCall · method · L757-L789 — func (e *vm) evalCall(x *ast.CallExpr, sc *env) any
+- evalMake · method · L791-L821 — func (e *vm) evalMake(rawArgs []ast.Expr, sc *env) any
+- callBuiltin · method · L823-L889 — func (e *vm) callBuiltin(name string, args []any) any
+- callMethod · method · L891-L949 — func (e *vm) callMethod(obj any, name string, args []any) any
+- evalTypeAssert · method · L951-L982 — func (e *vm) evalTypeAssert(x *ast.TypeAssertExpr, sc *env) (any, bool)
+- getField · method · L984-L1017 — func (e *vm) getField(obj any, field string) any
+- parseBasicLit · function · L1019-L1035 — func parseBasicLit(l *ast.BasicLit) (any, error)
+- zeroValue · function · L1037-L1059 — func zeroValue(t ast.Expr) any
+- elemTypeName · function · L1061-L1066 — func elemTypeName(e ast.Expr) string
+- valueLen · function · L1068-L1084 — func valueLen(v any) int
+- valuesEqual · function · L1086-L1101 — func valuesEqual(a, b any) bool
+- toInt · function · L1103-L1113 — func toInt(v any) (int64, bool)
+- toFloat · function · L1115-L1123 — func toFloat(v any) (float64, bool)
+- isFloat · function · L1125-L1125 — func isFloat(v any) bool
+- bool · method · L1127-L1133 — func (e *vm) bool(v any) bool
+- str · method · L1134-L1140 — func (e *vm) str(v any) string
+- bytes · method · L1141-L1151 — func (e *vm) bytes(v any) []byte
+- strSlice · method · L1152-L1166 — func (e *vm) strSlice(v any) []string
+- int · method · L1167-L1173 — func (e *vm) int(v any) int64
+- float · method · L1174-L1183 — func (e *vm) float(v any) float64

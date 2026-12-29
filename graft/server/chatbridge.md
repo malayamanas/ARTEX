@@ -1,0 +1,26 @@
+# server/chatbridge.go
+
+- chatBridgeStatus · struct · L44-L52 — chatBridgeStatus
+- chatBridgeState · struct · L54-L61 — chatBridgeState
+- chatBridgeStore · interface · L63-L66 — chatBridgeStore
+- chatBridgeRunner · struct · L68-L80 — chatBridgeRunner
+- newChatBridgeRunner · function · L82-L94 — func newChatBridgeRunner(pg *db.DB) *chatBridgeRunner
+- bridgeStore · method · L96-L107 — func (r *chatBridgeRunner) bridgeStore() chatBridgeStore
+- chatBridgeHandlerSet · struct · L110-L114 — chatBridgeHandlerSet
+- defaultChatBridgeHandlers · function · L118-L120 — func defaultChatBridgeHandlers(kind string) chatBridgeHandlerSet
+- defaultChatBridgeCommands · function · L124-L132 — func defaultChatBridgeCommands(string) []chatbridge.Command
+- get · method · L134-L143 — func (r *chatBridgeRunner) get(kind string) *chatBridgeState
+- Status · method · L146-L159 — func (r *chatBridgeRunner) Status(kind string) chatBridgeStatus
+- Reload · method · L163-L179 — func (r *chatBridgeRunner) Reload(kind string)
+- Run · method · L182-L195 — func (r *chatBridgeRunner) Run(ctx context.Context)
+- loop · method · L197-L214 — func (r *chatBridgeRunner) loop(ctx context.Context, kind string)
+- step · method · L219-L413 — func (r *chatBridgeRunner) step(ctx context.Context, kind string) time.Duration
+- openBridge · method · L421-L448 — func (r *chatBridgeRunner) openBridge(ctx context.Context, kind string) (chatbridge.Transport, map[string]any, *db.ChatBridge, error)
+- stillAllowed · function · L453-L458 — func stillAllowed(b *db.ChatBridge, req chatbridge.Request) bool
+- Deliver · method · L465-L476 — func (r *chatBridgeRunner) Deliver(ctx context.Context, req chatbridge.Request, text string) error
+- handleCallback · method · L480-L496 — func (r *chatBridgeRunner) handleCallback(ctx context.Context, tr chatbridge.Transport, cfg map[string]any, router *chatbridge.Router, acc chatbridge.Access, kind string, u chatbridge.Update)
+- setOff · method · L498-L504 — func (r *chatBridgeRunner) setOff(kind string)
+- setState · method · L506-L511 — func (r *chatBridgeRunner) setState(kind, state string)
+- fail · method · L516-L539 — func (r *chatBridgeRunner) fail(kind string, err error) time.Duration
+- configSig · function · L541-L544 — func configSig(cfg []byte) string
+- chatBridgeLogTag · function · L548-L553 — func chatBridgeLogTag(kind string) string

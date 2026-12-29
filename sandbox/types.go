@@ -17,30 +17,30 @@ const (
 
 	// EnvDockerMemoryObserve enables the read-only configured-memory health
 	// snapshot on the Docker backend. Default false.
-	EnvDockerMemoryObserve = "ARTEX_DOCKER_MEMORY_OBSERVE"
+	EnvDockerMemoryObserve = "PURPLESPIDER_DOCKER_MEMORY_OBSERVE"
 
-	EnvSandboxMode   = "ARTEX_SANDBOX"
-	EnvRunnerURL     = "ARTEX_RUNNER_URL"
-	EnvRunnerToken   = "ARTEX_RUNNER_TOKEN"
-	EnvWorkerImage   = "ARTEX_WORKER_IMAGE"
-	EnvProxyImage    = "ARTEX_EGRESS_PROXY_IMAGE"
-	EnvWorkspaceRoot = "ARTEX_WORKSPACE_ROOT"
-	EnvAuditRoot     = "ARTEX_AUDIT_ROOT"
-	EnvKeysRoot      = "ARTEX_KEYS_ROOT"
-	EnvTaskNetPrefix = "ARTEX_TASK_NET_PREFIX"
-	EnvEgressNet     = "ARTEX_EGRESS_NET"
-	EnvRunnerBackend = "ARTEX_RUNNER_BACKEND"
+	EnvSandboxMode   = "PURPLESPIDER_SANDBOX"
+	EnvRunnerURL     = "PURPLESPIDER_RUNNER_URL"
+	EnvRunnerToken   = "PURPLESPIDER_RUNNER_TOKEN"
+	EnvWorkerImage   = "PURPLESPIDER_WORKER_IMAGE"
+	EnvProxyImage    = "PURPLESPIDER_EGRESS_PROXY_IMAGE"
+	EnvWorkspaceRoot = "PURPLESPIDER_WORKSPACE_ROOT"
+	EnvAuditRoot     = "PURPLESPIDER_AUDIT_ROOT"
+	EnvKeysRoot      = "PURPLESPIDER_KEYS_ROOT"
+	EnvTaskNetPrefix = "PURPLESPIDER_TASK_NET_PREFIX"
+	EnvEgressNet     = "PURPLESPIDER_EGRESS_NET"
+	EnvRunnerBackend = "PURPLESPIDER_RUNNER_BACKEND"
 	// EnvLandlockMode selects the worker filesystem policy: "enforce" (default,
 	// degrades with a warning where the kernel or runtime cannot enforce it),
 	// "required" (fails such an exec closed) or "off". See docs/SANDBOX.md.
-	EnvLandlockMode = "ARTEX_LANDLOCK"
+	EnvLandlockMode = "PURPLESPIDER_LANDLOCK"
 	// EnvAllowUnisolatedPodmanBridge explicitly opts in to creating or reusing
 	// Podman task bridges without Docker Engine 28+ isolated gateway options.
-	EnvAllowUnisolatedPodmanBridge = "ARTEX_ALLOW_UNISOLATED_PODMAN_BRIDGE"
+	EnvAllowUnisolatedPodmanBridge = "PURPLESPIDER_ALLOW_UNISOLATED_PODMAN_BRIDGE"
 
 	// Worker memory limits, in MiB.
-	EnvWorkerMemoryMiB      = "ARTEX_WORKER_MEMORY_MIB"
-	EnvWorkerHeavyMemoryMiB = "ARTEX_WORKER_HEAVY_MEMORY_MIB"
+	EnvWorkerMemoryMiB      = "PURPLESPIDER_WORKER_MEMORY_MIB"
+	EnvWorkerHeavyMemoryMiB = "PURPLESPIDER_WORKER_HEAVY_MEMORY_MIB"
 	DefaultWorkerMemoryMiB  = 2048
 	MinWorkerMemoryMiB      = 512
 	MaxWorkerMemoryMiB      = 32768
@@ -48,14 +48,14 @@ const (
 	BackendDocker     = "docker"
 	BackendKubernetes = "kubernetes"
 
-	DefaultRunnerURL     = "http://artex-runner:8789"
+	DefaultRunnerURL     = "http://purplespider-runner:8789"
 	DefaultRunnerAddr    = ":8789"
-	DefaultWorkerImage   = "artex-worker:local"
-	DefaultProxyImage    = "artex-egress-proxy:local"
+	DefaultWorkerImage   = "purplespider-worker:local"
+	DefaultProxyImage    = "purplespider-egress-proxy:local"
 	DefaultWorkspaceRoot = "/app/data/tasks"
 	DefaultAuditRoot     = "/app/data/egress-audit"
 	DefaultKeysRoot      = "/app/keys"
-	DefaultTaskNetPrefix = "artex-task-"
+	DefaultTaskNetPrefix = "purplespider-task-"
 	DefaultEgressNet     = "egress-net"
 
 	DefaultProxyPort = 3128
@@ -68,29 +68,29 @@ const (
 	// panel and the chained task proxies: the panel is not on the egress
 	// network, where every task proxy and any container an operator attaches
 	// could reach its ports.
-	EnvCaptureUpstream = "ARTEX_CAPTURE_UPSTREAM"
-	EnvCaptureNet      = "ARTEX_CAPTURE_NET"
+	EnvCaptureUpstream = "PURPLESPIDER_CAPTURE_UPSTREAM"
+	EnvCaptureNet      = "PURPLESPIDER_CAPTURE_NET"
 	DefaultCaptureNet  = "capture-net"
 	// EnvCaptureToken carries the recording proxy's capture token to a
 	// chained egress proxy (ExecCapture.Token).
-	EnvCaptureToken = "ARTEX_CAPTURE_TOKEN"
+	EnvCaptureToken = "PURPLESPIDER_CAPTURE_TOKEN"
 	// DefaultCaptureDirectPort is the egress proxy's direct leg: the recording
 	// proxy sends a chained connection back here, and it is checked, pinned
 	// and dialled like any other connection of the proxy.
 	DefaultCaptureDirectPort = 3129
 	// CaptureMarkerUser is the Proxy-Authorization user the egress proxy sends
 	// to the recording proxy; the password is "<direct leg port>:<token>[:<task id>[:<call token>]]".
-	CaptureMarkerUser = "artex-capture"
+	CaptureMarkerUser = "purplespider-capture"
 	// HostOverrideUser is the Proxy-Authorization user the recording proxy sends
 	// to the direct leg with a plain-HTTP request whose Host is not the host of
 	// its URL (traffic.HostOverrideUser). The password is that Host.
-	HostOverrideUser = "artex-host"
+	HostOverrideUser = "purplespider-host"
 	// CallTokenUser is the Proxy-Authorization user injected into per-exec
 	// worker HTTP(S)_PROXY URLs so the egress proxy can forward a per-Bash-call
 	// attribution token to the recording proxy.
-	CallTokenUser = "artex-call"
+	CallTokenUser = "purplespider-call"
 	// WorkerCaptureDir holds the recording proxy CA in the worker (read-only).
-	WorkerCaptureDir = "/etc/artex-capture"
+	WorkerCaptureDir = "/etc/purplespider-capture"
 	// MaxCaptureCAPEMBytes bounds ExecCapture.CACertPEM.
 	MaxCaptureCAPEMBytes = 16 << 10
 	// MaxCaptureTokenBytes bounds ExecCapture.Token.
@@ -107,25 +107,25 @@ const (
 	// MaxDenyKindBytes bounds a rule kind. A kind is one of the fixed names the
 	// policy understands, so anything long is malformed input.
 	MaxDenyKindBytes = 32
-	// MaxDenyEnvBytes bounds the whole ARTEX_DENY_RULES environment entry,
+	// MaxDenyEnvBytes bounds the whole PURPLESPIDER_DENY_RULES environment entry,
 	// including the variable name. Linux rejects an entry above MAX_ARG_STRLEN
 	// (128 KiB) with E2BIG, which would keep the proxy from starting.
 	MaxDenyEnvBytes = 120 << 10
 
-	LabelTask      = "artex.task"
-	LabelComponent = "artex.component"
-	LabelManagedBy = "artex.managed_by"
+	LabelTask      = "purplespider.task"
+	LabelComponent = "purplespider.component"
+	LabelManagedBy = "purplespider.managed_by"
 	// LabelLandlock records the filesystem policy mode a worker was created
 	// with, so a runner started with a different mode replaces the worker (and
 	// the interactive sessions it holds) instead of reusing a weaker one.
-	LabelLandlock = "artex.landlock"
+	LabelLandlock = "purplespider.landlock"
 	// LabelWorkerMemoryProfile records the task-selected worker memory profile
 	// so recovery and reuse verify the same contract.
-	LabelWorkerMemoryProfile = "artex.worker_memory_profile"
+	LabelWorkerMemoryProfile = "purplespider.worker_memory_profile"
 
 	ComponentWorker = "worker"
 	ComponentProxy  = "egress-proxy"
-	ManagedByRunner = "artex-runner"
+	ManagedByRunner = "purplespider-runner"
 
 	WorkerUID = 10001
 	WorkerGID = 10001
@@ -135,7 +135,7 @@ const (
 	WorkerSkillsDir = "/app/skills"
 
 	// WorkerPycachePrefix is prebuilt by Dockerfile.worker on the read-only rootfs.
-	WorkerPycachePrefix = "/usr/local/lib/artex-pycache"
+	WorkerPycachePrefix = "/usr/local/lib/purplespider-pycache"
 
 	// WorkerExtraBindRoot is the dedicated, root-owned, read-only container
 	// prefix under which operator-configured extra bind mounts may land. Keeping
@@ -147,7 +147,7 @@ const (
 
 // ProxyName is the Docker container name of a task's egress proxy. The worker
 // reaches it by that name through HTTP_PROXY and ALL_PROXY.
-func ProxyName(taskID string) string { return "artex-egress-" + taskID }
+func ProxyName(taskID string) string { return "purplespider-egress-" + taskID }
 
 // Typed client / runner errors.
 var (
@@ -352,7 +352,7 @@ type WorkerMemoryProfilesHealth struct {
 // HealthResponse is the response body for GET /v1/health.
 type HealthResponse struct {
 	// Memory is the optional read-only Docker memory observation. It is
-	// omitted unless ARTEX_DOCKER_MEMORY_OBSERVE is enabled.
+	// omitted unless PURPLESPIDER_DOCKER_MEMORY_OBSERVE is enabled.
 	Memory *DockerMemorySnapshot `json:"memory,omitempty"`
 	// Configured mode only. An empty value means the backend did not report it.
 	LandlockMode string `json:"landlock_mode"`
@@ -371,7 +371,7 @@ type HealthResponse struct {
 	// LandlockPaths lists base grants including inherited policy rights.
 	// Neither this table nor the ABI probe confirms per-worker enforcement.
 	LandlockPaths []PolicyPath `json:"landlock_paths,omitempty"`
-	// EgressUpstreamProxyConfigured reports whether ARTEX_EGRESS_UPSTREAM_PROXY
+	// EgressUpstreamProxyConfigured reports whether PURPLESPIDER_EGRESS_UPSTREAM_PROXY
 	// is configured on the runner without exposing the proxy URL or credentials.
 	EgressUpstreamProxyConfigured bool `json:"egress_upstream_proxy_configured,omitempty"`
 	// NeverCIDRs reports infrastructure hard-deny CIDRs known to this runner
@@ -401,7 +401,7 @@ type PanelConfig struct {
 	RunnerToken string
 }
 
-// ModeFromEnv reads ARTEX_SANDBOX. Unset/empty defaults to "required".
+// ModeFromEnv reads PURPLESPIDER_SANDBOX. Unset/empty defaults to "required".
 func ModeFromEnv() (string, error) {
 	raw := strings.ToLower(strings.TrimSpace(os.Getenv(EnvSandboxMode)))
 	switch raw {
@@ -425,7 +425,7 @@ func CheckRunnerToken(token string) error {
 	return nil
 }
 
-// PanelConfigFromEnv parses panel sandbox env vars (ARTEX_SANDBOX, ARTEX_RUNNER_URL, ARTEX_RUNNER_TOKEN).
+// PanelConfigFromEnv parses panel sandbox env vars (PURPLESPIDER_SANDBOX, PURPLESPIDER_RUNNER_URL, PURPLESPIDER_RUNNER_TOKEN).
 func PanelConfigFromEnv() (PanelConfig, error) {
 	mode, err := ModeFromEnv()
 	if err != nil {

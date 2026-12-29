@@ -1,0 +1,25 @@
+# traffic/stream_test.go
+
+- localhostURL · function · L27-L27 — func localhostURL(u string) string
+- waitFor · function · L30-L39 — func waitFor(t *testing.T, what string, cond func() bool)
+- wsDialer · function · L42-L54 — func wsDialer(t *testing.T, tr *Traffic, proxyURL string) *websocket.Dialer
+- streamExchange · struct · L56-L60 — streamExchange
+- streamExchanges · function · L63-L79 — func streamExchanges(t *testing.T, tr *Traffic, contentLike string) []streamExchange
+- allMessages · function · L81-L94 — func allMessages(t *testing.T, tr *Traffic, id string) []StreamMessage
+- echoWSServer · function · L98-L128 — func echoWSServer(t *testing.T) *httptest.Server
+- closeWS · function · L130-L139 — func closeWS(c *websocket.Conn)
+- TestWebSocketMessagesRecorded · function · L141-L219 — func TestWebSocketMessagesRecorded(t *testing.T)
+- TestSSEEventsRecorded · function · L221-L283 — func TestSSEEventsRecorded(t *testing.T)
+- unitStream · function · L287-L299 — func unitStream(t *testing.T, host string) (*Traffic, *sink, *mproxy.Flow)
+- addWS · function · L301-L303 — func addWS(f *mproxy.Flow, fromClient bool, mt int, content []byte)
+- onlyExchange · function · L305-L312 — func onlyExchange(t *testing.T, tr *Traffic) string
+- metaCounts · function · L314-L324 — func metaCounts(t *testing.T, m StreamMessage) (msgs, bytes int64)
+- TestStreamPayloadTruncatedToLimit · function · L326-L344 — func TestStreamPayloadTruncatedToLimit(t *testing.T)
+- TestStreamMessageLimitStoresOneMetaRow · function · L346-L372 — func TestStreamMessageLimitStoresOneMetaRow(t *testing.T)
+- TestStreamByteLimitStoresOneMetaRow · function · L374-L413 — func TestStreamByteLimitStoresOneMetaRow(t *testing.T)
+- TestStreamPayloadSpillsAboveInlineLimit · function · L417-L450 — func TestStreamPayloadSpillsAboveInlineLimit(t *testing.T)
+- TestWebSocketFinalMessageOnClose · function · L454-L488 — func TestWebSocketFinalMessageOnClose(t *testing.T)
+- TestDeleteHostRemovesStreamMessagesAndBlobs · function · L490-L515 — func TestDeleteHostRemovesStreamMessagesAndBlobs(t *testing.T)
+- TestWebSocketSurvivesRecordingFailure · function · L518-L545 — func TestWebSocketSurvivesRecordingFailure(t *testing.T)
+- TestWebSocketConcurrentDirections · function · L549-L623 — func TestWebSocketConcurrentDirections(t *testing.T)
+- TestLibMutexFound · function · L627-L635 — func TestLibMutexFound(t *testing.T)

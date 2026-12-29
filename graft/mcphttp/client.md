@@ -1,0 +1,40 @@
+# mcphttp/client.go
+
+- ToolName · function · L42-L42 — func ToolName(server, name string) string
+- rpcRequest · struct · L44-L49 — rpcRequest
+- rpcResponse · struct · L51-L56 — rpcResponse
+- rpcError · struct · L58-L61 — rpcError
+- Error · method · L63-L63 — func (e *rpcError) Error() string
+- Client · struct · L67-L97 — Client
+- normalizeHeaders · function · L99-L109 — func normalizeHeaders(headers map[string]string) (map[string]string, error)
+- applyHeaders · function · L113-L121 — func applyHeaders(req *http.Request, headers map[string]string)
+- originKey · function · L126-L148 — func originKey(u *url.URL) string
+- sameOrigin · function · L152-L155 — func sameOrigin(base, u *url.URL) bool
+- redirectPolicy · function · L159-L169 — func redirectPolicy(base *url.URL) func(*http.Request, []*http.Request) error
+- parseMCPURL · function · L172-L181 — func parseMCPURL(raw string) (*url.URL, error)
+- New · function · L190-L216 — func New(ctx context.Context, server, url string, headers map[string]string, insecure bool, timeoutSeconds int) (*Client, error)
+- NewSSE · function · L221-L296 — func NewSSE(ctx context.Context, server, sseURL string, headers map[string]string, insecure bool) (*Client, error)
+- readLimitedLine · function · L301-L316 — func readLimitedLine(r *bufio.Reader, max int) (string, error)
+- readSSEEndpoint · function · L322-L352 — func readSSEEndpoint(r *bufio.Reader, base *url.URL) (string, error)
+- readLegacySSE · method · L354-L383 — func (c *Client) readLegacySSE(r *bufio.Reader)
+- initialize · method · L385-L417 — func (c *Client) initialize(ctx context.Context) error
+- isUnsupportedVersion · function · L423-L427 — func isUnsupportedVersion(err error) bool
+- Tools · method · L430-L446 — func (c *Client) Tools(ctx context.Context) ([]actool.CoreTool, error)
+- remoteTool · struct · L448-L452 — remoteTool
+- wrap · method · L454-L501 — func (c *Client) wrap(rt remoteTool) actool.CoreTool
+- sanitizeMCPToolOutput · function · L507-L509 — func sanitizeMCPToolOutput(s string) string
+- contentBlock · struct · L513-L518 — contentBlock
+- contentWriter · struct · L522-L525 — contentWriter
+- add · method · L527-L539 — func (w *contentWriter) add(blk contentBlock)
+- Call · method · L545-L565 — func (c *Client) Call(ctx context.Context, tool string, args any) (string, error)
+- Close · method · L569-L599 — func (c *Client) Close() error
+- call · method · L603-L619 — func (c *Client) call(ctx context.Context, method string, params any) (json.RawMessage, error)
+- notify · method · L621-L624 — func (c *Client) notify(ctx context.Context, method string, params any) error
+- roundTrip · method · L629-L647 — func (c *Client) roundTrip(ctx context.Context, body rpcRequest, expectResp bool) (*rpcResponse, error)
+- renewSession · method · L652-L690 — func (c *Client) renewSession(ctx context.Context, expired string) error
+- closeSession · method · L692-L708 — func (c *Client) closeSession(ctx context.Context)
+- post · method · L714-L767 — func (c *Client) post(ctx context.Context, body rpcRequest, expectResp bool) (_ *rpcResponse, expired string, _ error)
+- decodeRPC · function · L771-L784 — func decodeRPC(r io.Reader) (*rpcResponse, error)
+- legacyRoundTrip · method · L788-L870 — func (c *Client) legacyRoundTrip(ctx context.Context, body rpcRequest, expectResp bool) (*rpcResponse, error)
+- parseSSE · function · L874-L915 — func parseSSE(r io.Reader, wantID int) (*rpcResponse, error)
+- readSnippet · function · L920-L923 — func readSnippet(r io.Reader) string

@@ -1,0 +1,25 @@
+# server/sharedbrowser_guard.go
+
+- isSharedBrowserMCP · function · L28-L34 — func isSharedBrowserMCP(m *db.MCPServer) bool
+- browserMCPProxy · function · L40-L54 — func browserMCPProxy(args []string, env map[string]string) (proxy string, caCertPath string)
+- browserMCPRowWithProxy · function · L59-L68 — func browserMCPRowWithProxy(m *db.MCPServer, proxyURL string) *db.MCPServer
+- browserMCPRowWithCaptureCAPin · function · L74-L126 — func browserMCPRowWithCaptureCAPin(m *db.MCPServer) (*db.MCPServer, func(), error)
+- isPreparedSharedBrowserMCP · function · L132-L157 — func isPreparedSharedBrowserMCP(m *db.MCPServer) bool
+- sharedBrowserMCPArgs · function · L163-L185 — func sharedBrowserMCPArgs(args []string, endpoint string) []string
+- browserRunHolder · function · L190-L200 — func browserRunHolder(ri agent.RunInfo, agentKey string) (key, label string)
+- browserProfileScope · function · L206-L214 — func browserProfileScope(ri agent.RunInfo) string
+- sanitizeProfileScope · function · L218-L233 — func sanitizeProfileScope(in string) string
+- sharedBrowserToolBaseName · function · L235-L240 — func sharedBrowserToolBaseName(name string) string
+- blockedSharedBrowserSandboxTool · function · L246-L252 — func blockedSharedBrowserSandboxTool(base string) bool
+- blockedSharedBrowserTool · function · L254-L266 — func blockedSharedBrowserTool(name string) bool
+- filterSharedBrowserTools · function · L268-L270 — func filterSharedBrowserTools(tools []actool.CoreTool) []actool.CoreTool
+- sharedBrowserTool · struct · L274-L279 — sharedBrowserTool
+- Call · method · L281-L302 — func (t *sharedBrowserTool) Call(ctx context.Context, in json.RawMessage, tc *actool.ToolContext) (actool.Result, error)
+- rejectSharedBrowserFilesystemArgs · function · L310-L341 — func rejectSharedBrowserFilesystemArgs(toolName string, raw json.RawMessage) error
+- isSharedBrowserFilesystemKey · function · L343-L356 — func isSharedBrowserFilesystemKey(key string, isCookieTool bool) bool
+- sharedBrowserArgNonEmpty · function · L358-L370 — func sharedBrowserArgNonEmpty(v any) bool
+- sandboxCheckBrowserInput · function · L376-L385 — func sandboxCheckBrowserInput(ctx context.Context, toolName string, raw json.RawMessage) error
+- extractBrowserInputURLs · function · L387-L435 — func extractBrowserInputURLs(toolName string, raw json.RawMessage) []string
+- AcceptsRawInput · method · L438-L441 — func (t *sharedBrowserTool) AcceptsRawInput() bool
+- prepareSharedBrowserMCP · function · L447-L499 — func prepareSharedBrowserMCP(ctx context.Context, b *sharedBrowser, m *db.MCPServer, ri agent.RunInfo, holder string) (*db.MCPServer, bool, func())
+- logSharedBrowserFallback · function · L503-L505 — func logSharedBrowserFallback(err error)

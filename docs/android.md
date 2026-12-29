@@ -1,6 +1,6 @@
 # Android targets (the android_apk profile)
 
-ARTEX covers an Android app as a task against an APK artifact. The built-in `android_apk` coverage profile names the risk areas for that target, and the two shipped worker skills — `android-surface` and `android-device` — together with the deterministic extractor `artex-android-surface` and the ingest tool `ingest_android_surface` turn the APK into a tested surface: static facts first, device evidence second. Nothing executes the package's code, and the extractor makes no network connections, so the static half of the workflow is fully reproducible offline.
+PurpleSpider covers an Android app as a task against an APK artifact. The built-in `android_apk` coverage profile names the risk areas for that target, and the two shipped worker skills — `android-surface` and `android-device` — together with the deterministic extractor `purplespider-android-surface` and the ingest tool `ingest_android_surface` turn the APK into a tested surface: static facts first, device evidence second. Nothing executes the package's code, and the extractor makes no network connections, so the static half of the workflow is fully reproducible offline.
 
 ## The android_apk coverage profile
 
@@ -21,12 +21,12 @@ Seeding follows the declared scope:
 - The backend API classes seed on in-scope host and endpoint assets, exactly as on a `web_api` task.
 - A coverage-mode task that configures neither a profile nor custom classes defaults to `web_api`; `android_apk` is chosen when the task is created.
 
-## Static surface: artex-android-surface
+## Static surface: purplespider-android-surface
 
-`artex-android-surface` reads one APK and writes a versioned JSON document (`artex.android_surface.v1`). It never executes code from the package and makes no network connections, so it runs inside the sandbox like any other local tool. It accepts a single `.apk` or an archive of split APKs (`.apks`, `.xapk`, `.apkm`): it merges the members of the base package into one document and lists them under `splits.members`.
+`purplespider-android-surface` reads one APK and writes a versioned JSON document (`purplespider.android_surface.v1`). It never executes code from the package and makes no network connections, so it runs inside the sandbox like any other local tool. It accepts a single `.apk` or an archive of split APKs (`.apks`, `.xapk`, `.apkm`): it merges the members of the base package into one document and lists them under `splits.members`.
 
 ```sh
-artex-android-surface -o android_surface.json ./app.apk
+purplespider-android-surface -o android_surface.json ./app.apk
 jq '{app, permissions, components, network_security_config, hosts}' android_surface.json
 ```
 
@@ -72,7 +72,7 @@ The device-required cells (`deeplink`, `provider_access`, `insecure_logging`, `i
 - Controls are recorded, not bypassed. TLS pinning, root or emulator detection, integrity and debugger checks are controls of the app. When one stops a test, record it and leave the cell open with `needs_follow_up`. Do not patch or re-sign the APK, and do not hook a check's result.
 - Evidence is a command and its verbatim output, recorded with the APK SHA-256 and the device build. A screenshot supports a fact; it does not replace the command output.
 - No secret values in notes, findings or chat: mask tokens, passwords and personal data in the command itself, quote the masked line, and reference the file or log line that holds the value.
-- The worker's ADB is pinned to one serial (`ARTEX_ADB_SERIAL`); another serial is refused with `device is not allowed for this task`. Server-wide commands (`host:kill`, `host:forward`, another device transport) and unsafe device services (`reboot`, `tcpip`) are refused; `adb forward` to a loopback port works. The runner configuration is in [SANDBOX.md](SANDBOX.md#android-adb-endpoint-worker-and-rea-mcp): `ARTEX_ADB_ENDPOINTS` exact `ip:port` entries get a SOCKS5-only allowance from the task egress proxy, never a CIDR and never HTTP/HTTPS, and the first entry becomes the worker's `ARTEX_ADB_ENDPOINT`.
+- The worker's ADB is pinned to one serial (`PURPLESPIDER_ADB_SERIAL`); another serial is refused with `device is not allowed for this task`. Server-wide commands (`host:kill`, `host:forward`, another device transport) and unsafe device services (`reboot`, `tcpip`) are refused; `adb forward` to a loopback port works. The runner configuration is in [SANDBOX.md](SANDBOX.md#android-adb-endpoint-worker-and-rea-mcp): `PURPLESPIDER_ADB_ENDPOINTS` exact `ip:port` entries get a SOCKS5-only allowance from the task egress proxy, never a CIDR and never HTTP/HTTPS, and the first entry becomes the worker's `PURPLESPIDER_ADB_ENDPOINT`.
 - App traffic is captured only when the build accepts a user-installed certificate (`trust_user_certs`, debug-overrides trust on a debuggable build, or target SDK 23 or lower), the device already sends its traffic through the task proxy, and the task capture certificate is installed on the device as a user certificate. Otherwise fall back to replay from the worker and record the control.
 
 When there is no usable device, do not mark a device cell tested from static reading alone: record `needs_follow_up` with the reason and continue with the static cells.
@@ -84,7 +84,7 @@ When there is no usable device, do not mark a device cell tested from static rea
 ## End-to-end flow
 
 1. Create the task in coverage mode with the `android_apk` profile (or custom risk classes) and the APK as an authorized target.
-2. The worker hashes the APK, runs `artex-android-surface`, and ingests the document with `ingest_android_surface` once per build.
+2. The worker hashes the APK, runs `purplespider-android-surface`, and ingests the document with `ingest_android_surface` once per build.
 3. Dispatch intents for the seeded cells and record outcomes with `record_coverage`, reusing the seeded surface, risk_area, vector and actor verbatim.
 4. Close the device cells on the task's device with the `android-device` skill; leave blocked cells open with `needs_follow_up`.
 5. Close backend API cells with traffic or replay evidence, registering every in-scope endpoint first.

@@ -1,0 +1,42 @@
+# server/mcp_lazy_test.go
+
+- gatedMCP · struct · L32-L40 — gatedMCP
+- newGatedMCP · function · L42-L50 — func newGatedMCP(t *testing.T, tools ...string) *gatedMCP
+- serve · method · L52-L93 — func (g *gatedMCP) serve(w http.ResponseWriter, r *http.Request)
+- set · method · L95-L102 — func (g *gatedMCP) set(before func(string, *http.Request) int, tools ...string)
+- want · method · L106-L113 — func (g *gatedMCP) want(t *testing.T, step string, initialize, list, closed int)
+- lazyFixture · struct · L116-L119 — lazyFixture
+- newLazyFixture · function · L121-L128 — func newLazyFixture(t *testing.T) *lazyFixture
+- agentID · method · L130-L137 — func (f *lazyFixture) agentID(t *testing.T, key string) int64
+- skill · method · L140-L156 — func (f *lazyFixture) skill(t *testing.T, name, mcps string)
+- server · method · L159-L179 — func (f *lazyFixture) server(t *testing.T, row db.MCPServer, cached ...string) *db.MCPServer
+- version · method · L182-L190 — func (f *lazyFixture) version(t *testing.T, id int64) string
+- lazyRun · struct · L193-L198 — lazyRun
+- startLazyRun · function · L200-L206 — func startLazyRun(ctx context.Context, agentKey string) *lazyRun
+- callLazy · function · L208-L216 — func callLazy(t *testing.T, tool actool.CoreTool, in map[string]any) (string, bool)
+- use · method · L219-L229 — func (r *lazyRun) use(t *testing.T, name string) string
+- run · method · L231-L234 — func (r *lazyRun) run(t *testing.T, tool string) (string, bool)
+- wantLocked · method · L237-L249 — func (r *lazyRun) wantLocked(t *testing.T, tool string)
+- wantRuns · method · L251-L256 — func (r *lazyRun) wantRuns(t *testing.T, tool string)
+- TestGatedMCPWaitsForItsSkill · function · L258-L311 — func TestGatedMCPWaitsForItsSkill(t *testing.T)
+- TestGatedMCPConnectsOncePerRun · function · L313-L346 — func TestGatedMCPConnectsOncePerRun(t *testing.T)
+- TestGatedMCPRowsThatDifferByCase · function · L349-L370 — func TestGatedMCPRowsThatDifferByCase(t *testing.T)
+- TestGatedMCPWithoutUsableCacheConnectsAtStart · function · L374-L403 — func TestGatedMCPWithoutUsableCacheConnectsAtStart(t *testing.T)
+- TestGatedMCPThatIsDown · function · L405-L458 — func TestGatedMCPThatIsDown(t *testing.T)
+- TestGatedMCPHistoryReplayUnlocks · function · L461-L472 — func TestGatedMCPHistoryReplayUnlocks(t *testing.T)
+- TestGatedMCPStaleCache · function · L474-L496 — func TestGatedMCPStaleCache(t *testing.T)
+- TestGatedMCPRunEndsDuringConnect · function · L500-L548 — func TestGatedMCPRunEndsDuringConnect(t *testing.T)
+- TestGatedMCPProcessEndsWithTheRun · function · L551-L581 — func TestGatedMCPProcessEndsWithTheRun(t *testing.T)
+- TestGatedMCPProcessServesAfterTheConnect · function · L584-L599 — func TestGatedMCPProcessServesAfterTheConnect(t *testing.T)
+- TestLazyMCPLeavesOtherServersAlone · function · L603-L649 — func TestLazyMCPLeavesOtherServersAlone(t *testing.T)
+- TestGatedMCPInTaskSandbox · function · L653-L672 — func TestGatedMCPInTaskSandbox(t *testing.T)
+- toolScriptProvider · struct · L675-L678 — toolScriptProvider
+- Stream · method · L680-L696 — func (p *toolScriptProvider) Stream(context.Context, llm.CompletionRequest) iter.Seq2[llm.StreamEvent, error]
+- Complete · method · L698-L700 — func (p *toolScriptProvider) Complete(ctx context.Context, req llm.CompletionRequest) (llm.Message, string, llm.Usage, error)
+- TestGatedMCPInPlannerRoundAndWorkerRun · function · L703-L754 — func TestGatedMCPInPlannerRoundAndWorkerRun(t *testing.T)
+- lateMCPClient · struct · L757-L761 — lateMCPClient
+- Tools · method · L763-L767 — func (c *lateMCPClient) Tools(ctx context.Context) ([]actool.CoreTool, error)
+- Close · method · L769-L769 — func (c *lateMCPClient) Close() error
+- TestLazyMCPClosesAClientThatComesTooLate · function · L771-L794 — func TestLazyMCPClosesAClientThatComesTooLate(t *testing.T)
+- TestLazyMCPConnectTimeLimit · function · L798-L819 — func TestLazyMCPConnectTimeLimit(t *testing.T)
+- TestGatedMCPChangedDuringTheRun · function · L823-L889 — func TestGatedMCPChangedDuringTheRun(t *testing.T)

@@ -194,7 +194,7 @@ func TestWebFetchGatedScopeHasNoDirectRetry(t *testing.T) {
 // when no proxy is configured, and fails closed on proxy failure whenever an
 // explicit proxy is configured (no silent direct fallback). No database.
 func TestWebFetchRedirectGateOffUnchanged(t *testing.T) {
-	pinNoiseOff(t) // a gate-off regression test: independent of ARTEX_NOISE_PROFILE
+	pinNoiseOff(t) // a gate-off regression test: independent of PURPLESPIDER_NOISE_PROFILE
 	loop := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, r.URL.Path+"x", http.StatusFound)
 	}))

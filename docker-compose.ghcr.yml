@@ -1,20 +1,20 @@
-# ARTEX from the published GHCR image, with the same PostgreSQL service as
+# PurpleSpider from the published GHCR image, with the same PostgreSQL service as
 # docker-compose.yml. Use this file to run and update without a git checkout:
 #
 #   First merge the release's Compose changes, preserving local overrides.
 #   docker compose -f docker-compose.ghcr.yml --profile build-only pull
 #   docker compose -f docker-compose.ghcr.yml up -d
 #
-# The pull above also fetches artex-worker and artex-egress-proxy, which the
+# The pull above also fetches purplespider-worker and purplespider-egress-proxy, which the
 # runner starts per task. A plain pull skips them, and the first task then fails
 # with "No such image".
 #
 # Set POSTGRES_PASSWORD in .env. The images default to 0.7.2: an upgrade is an
-# explicit ARTEX_IMAGE_TAG edit, not an implicit `pull` of a moving tag (set
-# ARTEX_IMAGE_TAG=latest to opt back into floating images). The image carries the
+# explicit PURPLESPIDER_IMAGE_TAG edit, not an implicit `pull` of a moving tag (set
+# PURPLESPIDER_IMAGE_TAG=latest to opt back into floating images). The image carries the
 # built-in /app/skills; this file does not mount a host skills/ directory. To use
 # custom skills, copy them into a host directory, add `- ./skills:/app/skills` to
-# the artex volumes and `- ./skills:/app/skills:ro` to the artex-runner volumes,
+# the purplespider volumes and `- ./skills:/app/skills:ro` to the purplespider-runner volumes,
 # so sandboxed commands see the same skills as the panel.
 # Log rotation for the long-running services: Docker's default json-file driver
 # keeps container logs without a size limit, so a chatty task can fill the disk
@@ -29,9 +29,9 @@ services:
   postgres:
     image: postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-artex}
+      POSTGRES_USER: ${POSTGRES_USER:-purplespider}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Please set POSTGRES_PASSWORD in .env}
-      POSTGRES_DB: ${POSTGRES_DB:-artex}
+      POSTGRES_DB: ${POSTGRES_DB:-purplespider}
       # Same as docker-compose.yml: password (SCRAM) for every TCP
       # connection from another container, so the agent executor cannot
       # reach PostgreSQL without it. Applied when the database is first
@@ -53,15 +53,15 @@ services:
       - -c
       - wal_compression=on
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-artex} -d ${POSTGRES_DB:-artex}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-purplespider} -d ${POSTGRES_DB:-purplespider}"]
       interval: 5s
       timeout: 3s
       retries: 10
     logging: *default-logging
     restart: unless-stopped
 
-  artex:
-    image: ghcr.io/baarai/artex:${ARTEX_IMAGE_TAG:-0.7.2}
+  purplespider:
+    image: ghcr.io/baarai/purplespider:${PURPLESPIDER_IMAGE_TAG:-0.7.2}
     extra_hosts:
           -  "host.docker.internal:host-gateway"
     # Agent processes run as an unprivileged executor (-exec-uid): no setuid program
@@ -71,7 +71,7 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
-      artex-runner:
+      purplespider-runner:
         condition: service_healthy
     networks:
       - default
@@ -84,121 +84,121 @@ services:
     environment:
       # Parts, not a pasted URL. PostgresDSN percent-encodes the password, so a
       # value with / ? % @ : or a space still connects.
-      ARTEX_PG_HOST: postgres
-      ARTEX_PG_PORT: "5432"
-      ARTEX_PG_USER: ${POSTGRES_USER:-artex}
-      ARTEX_PG_PASSWORD: ${POSTGRES_PASSWORD:?Please set POSTGRES_PASSWORD in .env}
-      ARTEX_PG_DBNAME: ${POSTGRES_DB:-artex}
-      ARTEX_PG_SSLMODE: disable
+      PURPLESPIDER_PG_HOST: postgres
+      PURPLESPIDER_PG_PORT: "5432"
+      PURPLESPIDER_PG_USER: ${POSTGRES_USER:-purplespider}
+      PURPLESPIDER_PG_PASSWORD: ${POSTGRES_PASSWORD:?Please set POSTGRES_PASSWORD in .env}
+      PURPLESPIDER_PG_DBNAME: ${POSTGRES_DB:-purplespider}
+      PURPLESPIDER_PG_SSLMODE: disable
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
-      ARTEX_LLM_PROVIDER: ${ARTEX_LLM_PROVIDER:-}
-      ARTEX_LLM_MODEL: ${ARTEX_LLM_MODEL:-}
-      ARTEX_LLM_BASE_URL: ${ARTEX_LLM_BASE_URL:-}
-      ARTEX_LLM_API_KEY: ${ARTEX_LLM_API_KEY:-}
-      ARTEX_LLM_CUSTOM_HEADERS: ${ARTEX_LLM_CUSTOM_HEADERS:-}
-      ARTEX_LLM_PROXY: ${ARTEX_LLM_PROXY:-}
+      PURPLESPIDER_LLM_PROVIDER: ${PURPLESPIDER_LLM_PROVIDER:-}
+      PURPLESPIDER_LLM_MODEL: ${PURPLESPIDER_LLM_MODEL:-}
+      PURPLESPIDER_LLM_BASE_URL: ${PURPLESPIDER_LLM_BASE_URL:-}
+      PURPLESPIDER_LLM_API_KEY: ${PURPLESPIDER_LLM_API_KEY:-}
+      PURPLESPIDER_LLM_CUSTOM_HEADERS: ${PURPLESPIDER_LLM_CUSTOM_HEADERS:-}
+      PURPLESPIDER_LLM_PROXY: ${PURPLESPIDER_LLM_PROXY:-}
       # LLM stall-protection timeouts (empty = code defaults 5m header / 3m idle;
       # REQUEST_TIMEOUT, when set, replaces both). See .env.example.
-      ARTEX_LLM_REQUEST_TIMEOUT: ${ARTEX_LLM_REQUEST_TIMEOUT:-}
-      ARTEX_LLM_RESPONSE_HEADER_TIMEOUT: ${ARTEX_LLM_RESPONSE_HEADER_TIMEOUT:-}
-      ARTEX_LLM_STREAM_IDLE_TIMEOUT: ${ARTEX_LLM_STREAM_IDLE_TIMEOUT:-}
+      PURPLESPIDER_LLM_REQUEST_TIMEOUT: ${PURPLESPIDER_LLM_REQUEST_TIMEOUT:-}
+      PURPLESPIDER_LLM_RESPONSE_HEADER_TIMEOUT: ${PURPLESPIDER_LLM_RESPONSE_HEADER_TIMEOUT:-}
+      PURPLESPIDER_LLM_STREAM_IDLE_TIMEOUT: ${PURPLESPIDER_LLM_STREAM_IDLE_TIMEOUT:-}
       # Bounded full-detail worker trace search probe (empty = code default 2048;
       # 0 disables the probe path and keeps the original query).
-      ARTEX_TRACE_SEARCH_PROBE_LIMIT: ${ARTEX_TRACE_SEARCH_PROBE_LIMIT:-}
+      PURPLESPIDER_TRACE_SEARCH_PROBE_LIMIT: ${PURPLESPIDER_TRACE_SEARCH_PROBE_LIMIT:-}
       # Exact host:port list the model-list fetch may reach on private addresses
       # (e.g. host.docker.internal:11434 for Ollama).
-      ARTEX_LLM_PRIVATE_ENDPOINTS: ${ARTEX_LLM_PRIVATE_ENDPOINTS:-}
-      ARTEX_NOTIFY_PRIVATE_ENDPOINTS: ${ARTEX_NOTIFY_PRIVATE_ENDPOINTS:-}
-      ARTEX_ADB_ENDPOINTS: ${ARTEX_ADB_ENDPOINTS:-}
-      ARTEX_ADB_SERIAL: ${ARTEX_ADB_SERIAL:-}
-      ARTEX_JWT_KEY_DIR: /app/keys
+      PURPLESPIDER_LLM_PRIVATE_ENDPOINTS: ${PURPLESPIDER_LLM_PRIVATE_ENDPOINTS:-}
+      PURPLESPIDER_NOTIFY_PRIVATE_ENDPOINTS: ${PURPLESPIDER_NOTIFY_PRIVATE_ENDPOINTS:-}
+      PURPLESPIDER_ADB_ENDPOINTS: ${PURPLESPIDER_ADB_ENDPOINTS:-}
+      PURPLESPIDER_ADB_SERIAL: ${PURPLESPIDER_ADB_SERIAL:-}
+      PURPLESPIDER_JWT_KEY_DIR: /app/keys
       # Optional: key for secrets at rest; empty = keys/secret.key (generated at
       # first start).
-      ARTEX_SECRET_KEY: ${ARTEX_SECRET_KEY:-}
-      ARTEX_TRUSTED_PROXIES: ${ARTEX_TRUSTED_PROXIES:-}
-      ARTEX_FRAME_ANCESTORS: ${ARTEX_FRAME_ANCESTORS:-}
+      PURPLESPIDER_SECRET_KEY: ${PURPLESPIDER_SECRET_KEY:-}
+      PURPLESPIDER_TRUSTED_PROXIES: ${PURPLESPIDER_TRUSTED_PROXIES:-}
+      PURPLESPIDER_FRAME_ANCESTORS: ${PURPLESPIDER_FRAME_ANCESTORS:-}
       # Untrusted-output boundary: on by default (empty = on); set 0 to disable.
-      ARTEX_UNTRUSTED_BOUNDARY: ${ARTEX_UNTRUSTED_BOUNDARY:-}
-      ARTEX_UPDATE_CHECK: ${ARTEX_UPDATE_CHECK:-}
+      PURPLESPIDER_UNTRUSTED_BOUNDARY: ${PURPLESPIDER_UNTRUSTED_BOUNDARY:-}
+      PURPLESPIDER_UPDATE_CHECK: ${PURPLESPIDER_UPDATE_CHECK:-}
       # Clean-room re-verification of high and critical findings: off (empty) by default.
-      ARTEX_CLEAN_ROOM_RETEST: ${ARTEX_CLEAN_ROOM_RETEST:-}
+      PURPLESPIDER_CLEAN_ROOM_RETEST: ${PURPLESPIDER_CLEAN_ROOM_RETEST:-}
       # Optional S3 task-archive storage; empty = local. See docs/task-archive-storage.md.
-      ARTEX_ARCHIVE_STORAGE: ${ARTEX_ARCHIVE_STORAGE:-}
-      ARTEX_ARCHIVE_S3_ENDPOINT: ${ARTEX_ARCHIVE_S3_ENDPOINT:-}
-      ARTEX_ARCHIVE_S3_REGION: ${ARTEX_ARCHIVE_S3_REGION:-}
-      ARTEX_ARCHIVE_S3_BUCKET: ${ARTEX_ARCHIVE_S3_BUCKET:-}
-      ARTEX_ARCHIVE_S3_PREFIX: ${ARTEX_ARCHIVE_S3_PREFIX:-}
-      ARTEX_ARCHIVE_S3_ACCESS_KEY_ID: ${ARTEX_ARCHIVE_S3_ACCESS_KEY_ID:-}
-      ARTEX_ARCHIVE_S3_SECRET_ACCESS_KEY: ${ARTEX_ARCHIVE_S3_SECRET_ACCESS_KEY:-}
-      ARTEX_ARCHIVE_S3_SESSION_TOKEN: ${ARTEX_ARCHIVE_S3_SESSION_TOKEN:-}
-      ARTEX_ARCHIVE_S3_PATH_STYLE: ${ARTEX_ARCHIVE_S3_PATH_STYLE:-}
-      ARTEX_ARCHIVE_S3_SSE: ${ARTEX_ARCHIVE_S3_SSE:-}
-      ARTEX_ARCHIVE_S3_KMS_KEY_ID: ${ARTEX_ARCHIVE_S3_KMS_KEY_ID:-}
-      ARTEX_DNSLOG_POLL_INTERVAL: ${ARTEX_DNSLOG_POLL_INTERVAL:-}
+      PURPLESPIDER_ARCHIVE_STORAGE: ${PURPLESPIDER_ARCHIVE_STORAGE:-}
+      PURPLESPIDER_ARCHIVE_S3_ENDPOINT: ${PURPLESPIDER_ARCHIVE_S3_ENDPOINT:-}
+      PURPLESPIDER_ARCHIVE_S3_REGION: ${PURPLESPIDER_ARCHIVE_S3_REGION:-}
+      PURPLESPIDER_ARCHIVE_S3_BUCKET: ${PURPLESPIDER_ARCHIVE_S3_BUCKET:-}
+      PURPLESPIDER_ARCHIVE_S3_PREFIX: ${PURPLESPIDER_ARCHIVE_S3_PREFIX:-}
+      PURPLESPIDER_ARCHIVE_S3_ACCESS_KEY_ID: ${PURPLESPIDER_ARCHIVE_S3_ACCESS_KEY_ID:-}
+      PURPLESPIDER_ARCHIVE_S3_SECRET_ACCESS_KEY: ${PURPLESPIDER_ARCHIVE_S3_SECRET_ACCESS_KEY:-}
+      PURPLESPIDER_ARCHIVE_S3_SESSION_TOKEN: ${PURPLESPIDER_ARCHIVE_S3_SESSION_TOKEN:-}
+      PURPLESPIDER_ARCHIVE_S3_PATH_STYLE: ${PURPLESPIDER_ARCHIVE_S3_PATH_STYLE:-}
+      PURPLESPIDER_ARCHIVE_S3_SSE: ${PURPLESPIDER_ARCHIVE_S3_SSE:-}
+      PURPLESPIDER_ARCHIVE_S3_KMS_KEY_ID: ${PURPLESPIDER_ARCHIVE_S3_KMS_KEY_ID:-}
+      PURPLESPIDER_DNSLOG_POLL_INTERVAL: ${PURPLESPIDER_DNSLOG_POLL_INTERVAL:-}
       # Noise profile for target requests: off (default) | quiet | balanced | aggressive.
-      ARTEX_NOISE_PROFILE: ${ARTEX_NOISE_PROFILE:-}
-      ARTEX_TARGET_USER_AGENT: ${ARTEX_TARGET_USER_AGENT:-}
+      PURPLESPIDER_NOISE_PROFILE: ${PURPLESPIDER_NOISE_PROFILE:-}
+      PURPLESPIDER_TARGET_USER_AGENT: ${PURPLESPIDER_TARGET_USER_AGENT:-}
       # Slow down on a host that answers with rate limits (default on; off to disable).
-      ARTEX_TARGET_BACKOFF: ${ARTEX_TARGET_BACKOFF:-}
+      PURPLESPIDER_TARGET_BACKOFF: ${PURPLESPIDER_TARGET_BACKOFF:-}
       # "Not found" answers in a row that mark a sterile path sweep (default 400; off to disable).
-      ARTEX_NOT_FOUND_STORM: ${ARTEX_NOT_FOUND_STORM:-}
+      PURPLESPIDER_NOT_FOUND_STORM: ${PURPLESPIDER_NOT_FOUND_STORM:-}
       # Polling/failure-loop guards and Bash tool hints (empty = code defaults;
       # see .env.example). Without these lines a .env setting is silently ignored.
-      ARTEX_ANTIPOLL_REPEAT: ${ARTEX_ANTIPOLL_REPEAT:-}
-      ARTEX_ANTIPOLL_EXTRA_RESPONSE_HASH: ${ARTEX_ANTIPOLL_EXTRA_RESPONSE_HASH:-}
-      ARTEX_ANTIPOLL_EXTRA_TOOLS: ${ARTEX_ANTIPOLL_EXTRA_TOOLS:-}
-      ARTEX_ANTIPOLL_READ_TOOLS: ${ARTEX_ANTIPOLL_READ_TOOLS:-}
-      ARTEX_ANTIPOLL_WAIT_TOOLS: ${ARTEX_ANTIPOLL_WAIT_TOOLS:-}
-      ARTEX_ANTIPOLL_MUTATE_TOOLS: ${ARTEX_ANTIPOLL_MUTATE_TOOLS:-}
-      ARTEX_FAILLOOP_REPEAT: ${ARTEX_FAILLOOP_REPEAT:-}
-      ARTEX_BASH_PREEMPT_REPEAT: ${ARTEX_BASH_PREEMPT_REPEAT:-}
+      PURPLESPIDER_ANTIPOLL_REPEAT: ${PURPLESPIDER_ANTIPOLL_REPEAT:-}
+      PURPLESPIDER_ANTIPOLL_EXTRA_RESPONSE_HASH: ${PURPLESPIDER_ANTIPOLL_EXTRA_RESPONSE_HASH:-}
+      PURPLESPIDER_ANTIPOLL_EXTRA_TOOLS: ${PURPLESPIDER_ANTIPOLL_EXTRA_TOOLS:-}
+      PURPLESPIDER_ANTIPOLL_READ_TOOLS: ${PURPLESPIDER_ANTIPOLL_READ_TOOLS:-}
+      PURPLESPIDER_ANTIPOLL_WAIT_TOOLS: ${PURPLESPIDER_ANTIPOLL_WAIT_TOOLS:-}
+      PURPLESPIDER_ANTIPOLL_MUTATE_TOOLS: ${PURPLESPIDER_ANTIPOLL_MUTATE_TOOLS:-}
+      PURPLESPIDER_FAILLOOP_REPEAT: ${PURPLESPIDER_FAILLOOP_REPEAT:-}
+      PURPLESPIDER_BASH_PREEMPT_REPEAT: ${PURPLESPIDER_BASH_PREEMPT_REPEAT:-}
       # Stall escalation: LLM profile (id or name) for workers after that many finished intents in
       # a row on a target host without a verified fact, capability or finding, and for a planning
       # round after as many without progress, at most 2 when they queued no work (empty = off;
       # default 2). See .env.example.
-      ARTEX_ESCALATION_LLM_PROFILE: ${ARTEX_ESCALATION_LLM_PROFILE:-}
-      ARTEX_ESCALATION_AFTER_STALLS: ${ARTEX_ESCALATION_AFTER_STALLS:-}
+      PURPLESPIDER_ESCALATION_LLM_PROFILE: ${PURPLESPIDER_ESCALATION_LLM_PROFILE:-}
+      PURPLESPIDER_ESCALATION_AFTER_STALLS: ${PURPLESPIDER_ESCALATION_AFTER_STALLS:-}
       # Hypothesis tournament (empty = off; on, 2 or 3), LLM profile per branch, and comparisons
       # with a normal answer per claim whose proof fails (empty = 4, 0 = off). See .env.example.
-      ARTEX_HYPOTHESIS_TOURNAMENT: ${ARTEX_HYPOTHESIS_TOURNAMENT:-}
-      ARTEX_HYPOTHESIS_LLM_PROFILES: ${ARTEX_HYPOTHESIS_LLM_PROFILES:-}
-      ARTEX_POC_REPAIR_STEPS: ${ARTEX_POC_REPAIR_STEPS:-}
+      PURPLESPIDER_HYPOTHESIS_TOURNAMENT: ${PURPLESPIDER_HYPOTHESIS_TOURNAMENT:-}
+      PURPLESPIDER_HYPOTHESIS_LLM_PROFILES: ${PURPLESPIDER_HYPOTHESIS_LLM_PROFILES:-}
+      PURPLESPIDER_POC_REPAIR_STEPS: ${PURPLESPIDER_POC_REPAIR_STEPS:-}
       # DNS-enrichment resolvers (empty = /etc/resolv.conf, off = disabled),
       # per-call context-size telemetry (empty = on; 0/false/off/no disables),
       # paused-sandbox idle grace (empty = 30m) and RSI lessons mode
       # (empty/off default; shadow|inject). See .env.example.
-      ARTEX_DNS_RESOLVERS: ${ARTEX_DNS_RESOLVERS:-}
-      ARTEX_CONTEXT_TELEMETRY: ${ARTEX_CONTEXT_TELEMETRY:-}
-      ARTEX_PAUSED_SANDBOX_IDLE_WAIT: ${ARTEX_PAUSED_SANDBOX_IDLE_WAIT:-}
-      ARTEX_RSI_LESSONS: ${ARTEX_RSI_LESSONS:-}
+      PURPLESPIDER_DNS_RESOLVERS: ${PURPLESPIDER_DNS_RESOLVERS:-}
+      PURPLESPIDER_CONTEXT_TELEMETRY: ${PURPLESPIDER_CONTEXT_TELEMETRY:-}
+      PURPLESPIDER_PAUSED_SANDBOX_IDLE_WAIT: ${PURPLESPIDER_PAUSED_SANDBOX_IDLE_WAIT:-}
+      PURPLESPIDER_RSI_LESSONS: ${PURPLESPIDER_RSI_LESSONS:-}
       # Tool projection: send workers and planners only the tools closest to their intent (empty = off), and how
       # many besides the essential ones (empty = 12). See docs/OPS.md.
-      ARTEX_TOOL_RAG: ${ARTEX_TOOL_RAG:-}
-      ARTEX_TOOL_RAG_TOPK: ${ARTEX_TOOL_RAG_TOPK:-}
+      PURPLESPIDER_TOOL_RAG: ${PURPLESPIDER_TOOL_RAG:-}
+      PURPLESPIDER_TOOL_RAG_TOPK: ${PURPLESPIDER_TOOL_RAG_TOPK:-}
       # Send workers the specialised built-in tools by name only, to be loaded when needed (empty = off). See docs/OPS.md.
-      ARTEX_DEFERRED_BUILTIN_TOOLS: ${ARTEX_DEFERRED_BUILTIN_TOOLS:-}
+      PURPLESPIDER_DEFERRED_BUILTIN_TOOLS: ${PURPLESPIDER_DEFERRED_BUILTIN_TOOLS:-}
       # Shortest planner heartbeat a task may ask for, in seconds (default 600, at least 60).
-      ARTEX_MIN_PLAN_HEARTBEAT_S: ${ARTEX_MIN_PLAN_HEARTBEAT_S:-}
+      PURPLESPIDER_MIN_PLAN_HEARTBEAT_S: ${PURPLESPIDER_MIN_PLAN_HEARTBEAT_S:-}
       # Opt-in shared browser with live view and operator take-over (Function -> Browser),
       # for CAPTCHAs, 2FA and interactive logins. Default off; see README.
-      ARTEX_SHARED_BROWSER: ${ARTEX_SHARED_BROWSER:-}
+      PURPLESPIDER_SHARED_BROWSER: ${PURPLESPIDER_SHARED_BROWSER:-}
       # Headed shared browser for interactive login; also needs a DISPLAY
       # reachable from the panel (host start or an X-socket override).
-      ARTEX_BROWSER_HEADED: ${ARTEX_BROWSER_HEADED:-}
-      ARTEX_SHARED_BROWSER_LOCK_TIMEOUT: ${ARTEX_SHARED_BROWSER_LOCK_TIMEOUT:-}
+      PURPLESPIDER_BROWSER_HEADED: ${PURPLESPIDER_BROWSER_HEADED:-}
+      PURPLESPIDER_SHARED_BROWSER_LOCK_TIMEOUT: ${PURPLESPIDER_SHARED_BROWSER_LOCK_TIMEOUT:-}
       # Persistent Python interpreter of the workers, the py_exec tool (empty = on; off removes it).
-      ARTEX_PY_EXEC: ${ARTEX_PY_EXEC:-}
+      PURPLESPIDER_PY_EXEC: ${PURPLESPIDER_PY_EXEC:-}
       # Hierarchical run budgets: unset or 0 = unlimited. See README.
-      ARTEX_TASK_BUDGET_TOKENS: ${ARTEX_TASK_BUDGET_TOKENS:-}
-      ARTEX_TASK_BUDGET_TURNS: ${ARTEX_TASK_BUDGET_TURNS:-}
-      ARTEX_TASK_BUDGET_COST: ${ARTEX_TASK_BUDGET_COST:-}
-      ARTEX_TASK_BUDGET_USD: ${ARTEX_TASK_BUDGET_USD:-}
-      ARTEX_INTENT_BUDGET_TOKENS: ${ARTEX_INTENT_BUDGET_TOKENS:-}
-      ARTEX_INTENT_BUDGET_TURNS: ${ARTEX_INTENT_BUDGET_TURNS:-}
-      ARTEX_INTENT_BUDGET_COST: ${ARTEX_INTENT_BUDGET_COST:-}
-      ARTEX_INTENT_BUDGET_USD: ${ARTEX_INTENT_BUDGET_USD:-}
-      ARTEX_BUDGET_CACHE_FACTOR: ${ARTEX_BUDGET_CACHE_FACTOR:-}
+      PURPLESPIDER_TASK_BUDGET_TOKENS: ${PURPLESPIDER_TASK_BUDGET_TOKENS:-}
+      PURPLESPIDER_TASK_BUDGET_TURNS: ${PURPLESPIDER_TASK_BUDGET_TURNS:-}
+      PURPLESPIDER_TASK_BUDGET_COST: ${PURPLESPIDER_TASK_BUDGET_COST:-}
+      PURPLESPIDER_TASK_BUDGET_USD: ${PURPLESPIDER_TASK_BUDGET_USD:-}
+      PURPLESPIDER_INTENT_BUDGET_TOKENS: ${PURPLESPIDER_INTENT_BUDGET_TOKENS:-}
+      PURPLESPIDER_INTENT_BUDGET_TURNS: ${PURPLESPIDER_INTENT_BUDGET_TURNS:-}
+      PURPLESPIDER_INTENT_BUDGET_COST: ${PURPLESPIDER_INTENT_BUDGET_COST:-}
+      PURPLESPIDER_INTENT_BUDGET_USD: ${PURPLESPIDER_INTENT_BUDGET_USD:-}
+      PURPLESPIDER_BUDGET_CACHE_FACTOR: ${PURPLESPIDER_BUDGET_CACHE_FACTOR:-}
       # Opt-in OpenTelemetry traces over OTLP/HTTP; empty = off. See docs/OPS.md.
       OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
       OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: ${OTEL_EXPORTER_OTLP_TRACES_ENDPOINT:-}
@@ -208,20 +208,20 @@ services:
       OTEL_SERVICE_NAME: ${OTEL_SERVICE_NAME:-}
       OTEL_SDK_DISABLED: ${OTEL_SDK_DISABLED:-}
       OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT: ${OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT:-}
-      ARTEX_OTEL_CAPTURE_REASONING: ${ARTEX_OTEL_CAPTURE_REASONING:-}
+      PURPLESPIDER_OTEL_CAPTURE_REASONING: ${PURPLESPIDER_OTEL_CAPTURE_REASONING:-}
       OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT: ${OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT:-}
       # Agent execution runs in disposable per-task worker containers. The
       # sandbox images are published beside the panel image.
-      ARTEX_SANDBOX: ${ARTEX_SANDBOX:-required}
-      ARTEX_HEAVY_TASK_CONCURRENCY: ${ARTEX_HEAVY_TASK_CONCURRENCY:-}
-      ARTEX_STATEFUL_GUARD: ${ARTEX_STATEFUL_GUARD:-on}
-      ARTEX_STATEFUL_LEASE_TTL_S: ${ARTEX_STATEFUL_LEASE_TTL_S:-}
-      ARTEX_PUCT_SCHEDULER: ${ARTEX_PUCT_SCHEDULER:-on}
-      ARTEX_SANDBOX_INTERACTIVE_SHELL: ${ARTEX_SANDBOX_INTERACTIVE_SHELL:-}
-      ARTEX_RUNNER_URL: ${ARTEX_RUNNER_URL:-http://artex-runner:8789}
-      ARTEX_RUNNER_TOKEN: ${ARTEX_RUNNER_TOKEN:?Please set ARTEX_RUNNER_TOKEN in .env}
+      PURPLESPIDER_SANDBOX: ${PURPLESPIDER_SANDBOX:-required}
+      PURPLESPIDER_HEAVY_TASK_CONCURRENCY: ${PURPLESPIDER_HEAVY_TASK_CONCURRENCY:-}
+      PURPLESPIDER_STATEFUL_GUARD: ${PURPLESPIDER_STATEFUL_GUARD:-on}
+      PURPLESPIDER_STATEFUL_LEASE_TTL_S: ${PURPLESPIDER_STATEFUL_LEASE_TTL_S:-}
+      PURPLESPIDER_PUCT_SCHEDULER: ${PURPLESPIDER_PUCT_SCHEDULER:-on}
+      PURPLESPIDER_SANDBOX_INTERACTIVE_SHELL: ${PURPLESPIDER_SANDBOX_INTERACTIVE_SHELL:-}
+      PURPLESPIDER_RUNNER_URL: ${PURPLESPIDER_RUNNER_URL:-http://purplespider-runner:8789}
+      PURPLESPIDER_RUNNER_TOKEN: ${PURPLESPIDER_RUNNER_TOKEN:?Please set PURPLESPIDER_RUNNER_TOKEN in .env}
     ports:
-      - "${ARTEX_BIND_ADDR:-127.0.0.1}:8787:8787"
+      - "${PURPLESPIDER_BIND_ADDR:-127.0.0.1}:8787:8787"
       - "127.0.0.1:8788:8788"
     volumes:
       - ./data:/app/data
@@ -229,8 +229,8 @@ services:
     logging: *default-logging
     restart: unless-stopped
 
-  artex-runner:
-    image: ghcr.io/baarai/artex-runner:${ARTEX_IMAGE_TAG:-0.7.2}
+  purplespider-runner:
+    image: ghcr.io/baarai/purplespider-runner:${PURPLESPIDER_IMAGE_TAG:-0.7.2}
     # The runner dials the engine socket (it is the one service that holds it)
     # and chowns each task's workspace and audit directories to the worker
     # (sandbox/docker.go), so it keeps CHOWN only, as the Helm runner does,
@@ -247,68 +247,68 @@ services:
       # Only the host side of the engine socket is configurable (rootless Podman
       # exposes it under XDG_RUNTIME_DIR, issue #742). The in-container path stays
       # fixed so every deployment dials the same socket from inside the runner.
-      - ${ARTEX_DOCKER_SOCK:-/var/run/docker.sock}:/var/run/docker.sock
+      - ${PURPLESPIDER_DOCKER_SOCK:-/var/run/docker.sock}:/var/run/docker.sock
       - ./data/tasks:/app/data/tasks
       - ./data/egress-audit:/app/data/egress-audit
       # The key dir is deliberately NOT mounted here. The runner only needs the key
       # dir's HOST PATH (to refuse an extra bind that resolves into it); it derives
-      # that from the data mount above, or from ARTEX_HOST_KEYS_ROOT, so jwt.key and
+      # that from the data mount above, or from PURPLESPIDER_HOST_KEYS_ROOT, so jwt.key and
       # secret.key are never exposed to the runner.
-      # Each ARTEX_WORKER_EXTRA_BIND_ROOTS entry MUST also be identity-mounted here,
+      # Each PURPLESPIDER_WORKER_EXTRA_BIND_ROOTS entry MUST also be identity-mounted here,
       # read-only, at the SAME host path, so the runner can resolve the real
       # (symlink-followed) source and prove it stays inside the root. Example:
       # - /srv/kb:/srv/kb:ro
     environment:
       DOCKER_SOCK: /var/run/docker.sock
-      ARTEX_RUNNER_TOKEN: ${ARTEX_RUNNER_TOKEN:?Please set ARTEX_RUNNER_TOKEN in .env}
-      ARTEX_WORKER_IMAGE: ${ARTEX_WORKER_IMAGE:-ghcr.io/baarai/artex-worker:${ARTEX_IMAGE_TAG:-0.7.2}}
-      ARTEX_EGRESS_PROXY_IMAGE: ${ARTEX_EGRESS_PROXY_IMAGE:-ghcr.io/baarai/artex-egress-proxy:${ARTEX_IMAGE_TAG:-0.7.2}}
+      PURPLESPIDER_RUNNER_TOKEN: ${PURPLESPIDER_RUNNER_TOKEN:?Please set PURPLESPIDER_RUNNER_TOKEN in .env}
+      PURPLESPIDER_WORKER_IMAGE: ${PURPLESPIDER_WORKER_IMAGE:-ghcr.io/baarai/purplespider-worker:${PURPLESPIDER_IMAGE_TAG:-0.7.2}}
+      PURPLESPIDER_EGRESS_PROXY_IMAGE: ${PURPLESPIDER_EGRESS_PROXY_IMAGE:-ghcr.io/baarai/purplespider-egress-proxy:${PURPLESPIDER_IMAGE_TAG:-0.7.2}}
       # Extra operator bind mounts added to every worker (HOST:/mnt/extra/<subpath>[:ro], read-only, strictly under /mnt/extra outside /workspace); see .env.example.
-      ARTEX_WORKER_EXTRA_BINDS: ${ARTEX_WORKER_EXTRA_BINDS:-}
+      PURPLESPIDER_WORKER_EXTRA_BINDS: ${PURPLESPIDER_WORKER_EXTRA_BINDS:-}
       # Allowlist of host roots (comma-separated absolute paths) extra-bind sources
       # must sit under; each MUST also be identity-mounted RO into this runner (see
       # volumes). Empty => extra binds are refused. See .env.example.
-      ARTEX_WORKER_EXTRA_BIND_ROOTS: ${ARTEX_WORKER_EXTRA_BIND_ROOTS:-}
-      ARTEX_WORKSPACE_ROOT: /app/data/tasks
-      ARTEX_HOST_WORKSPACE_ROOT: ${ARTEX_HOST_WORKSPACE_ROOT:-./data/tasks}
-      ARTEX_AUDIT_ROOT: /app/data/egress-audit
-      ARTEX_HOST_AUDIT_ROOT: ${ARTEX_HOST_AUDIT_ROOT:-./data/egress-audit}
+      PURPLESPIDER_WORKER_EXTRA_BIND_ROOTS: ${PURPLESPIDER_WORKER_EXTRA_BIND_ROOTS:-}
+      PURPLESPIDER_WORKSPACE_ROOT: /app/data/tasks
+      PURPLESPIDER_HOST_WORKSPACE_ROOT: ${PURPLESPIDER_HOST_WORKSPACE_ROOT:-./data/tasks}
+      PURPLESPIDER_AUDIT_ROOT: /app/data/egress-audit
+      PURPLESPIDER_HOST_AUDIT_ROOT: ${PURPLESPIDER_HOST_AUDIT_ROOT:-./data/egress-audit}
       # Optional: host path of the key dir, used only to refuse extra binds that
       # resolve into it. Unset => derived from the host data dir (keys/ is a sibling
       # of data/). Set this only if your keys live outside the compose install dir.
-      ARTEX_HOST_KEYS_ROOT: ${ARTEX_HOST_KEYS_ROOT:-}
-      ARTEX_TASK_NET_PREFIX: ${ARTEX_TASK_NET_PREFIX:-artex-task-}
+      PURPLESPIDER_HOST_KEYS_ROOT: ${PURPLESPIDER_HOST_KEYS_ROOT:-}
+      PURPLESPIDER_TASK_NET_PREFIX: ${PURPLESPIDER_TASK_NET_PREFIX:-purplespider-task-}
       # Worker filesystem policy (Linux Landlock): "enforce" (default) confines
       # every agent command and degrades with a stderr warning where the kernel
       # or runtime cannot enforce it; "required" fails such an exec closed;
       # "off" skips the policy. See docs/SANDBOX.md.
-      ARTEX_LANDLOCK: ${ARTEX_LANDLOCK:-enforce}
+      PURPLESPIDER_LANDLOCK: ${PURPLESPIDER_LANDLOCK:-enforce}
       # Read-only Docker memory observation for /v1/health (default off).
-      ARTEX_DOCKER_MEMORY_OBSERVE: ${ARTEX_DOCKER_MEMORY_OBSERVE:-false}
-      ARTEX_EGRESS_NET: ${ARTEX_EGRESS_NET:-egress-net}
-      ARTEX_TASK_DNS: ${ARTEX_TASK_DNS:-}
-      ARTEX_TASK_EXTRA_HOSTS: ${ARTEX_TASK_EXTRA_HOSTS:-}
+      PURPLESPIDER_DOCKER_MEMORY_OBSERVE: ${PURPLESPIDER_DOCKER_MEMORY_OBSERVE:-false}
+      PURPLESPIDER_EGRESS_NET: ${PURPLESPIDER_EGRESS_NET:-egress-net}
+      PURPLESPIDER_TASK_DNS: ${PURPLESPIDER_TASK_DNS:-}
+      PURPLESPIDER_TASK_EXTRA_HOSTS: ${PURPLESPIDER_TASK_EXTRA_HOSTS:-}
       # Runners up to 0.7.2 ignore this setting, and tasks then connect directly:
-      # set ARTEX_IMAGE_TAG to a newer release with it (docs/SANDBOX.md).
-      ARTEX_EGRESS_UPSTREAM_PROXY: ${ARTEX_EGRESS_UPSTREAM_PROXY:-}
-      ARTEX_ALLOW_UNISOLATED_PODMAN_BRIDGE: ${ARTEX_ALLOW_UNISOLATED_PODMAN_BRIDGE:-}
-      ARTEX_WORKER_KVM: ${ARTEX_WORKER_KVM:-}
-      ARTEX_WORKER_KVM_GID: ${ARTEX_WORKER_KVM_GID:-}
-      ARTEX_WORKER_MEMORY_MIB: ${ARTEX_WORKER_MEMORY_MIB:-}
+      # set PURPLESPIDER_IMAGE_TAG to a newer release with it (docs/SANDBOX.md).
+      PURPLESPIDER_EGRESS_UPSTREAM_PROXY: ${PURPLESPIDER_EGRESS_UPSTREAM_PROXY:-}
+      PURPLESPIDER_ALLOW_UNISOLATED_PODMAN_BRIDGE: ${PURPLESPIDER_ALLOW_UNISOLATED_PODMAN_BRIDGE:-}
+      PURPLESPIDER_WORKER_KVM: ${PURPLESPIDER_WORKER_KVM:-}
+      PURPLESPIDER_WORKER_KVM_GID: ${PURPLESPIDER_WORKER_KVM_GID:-}
+      PURPLESPIDER_WORKER_MEMORY_MIB: ${PURPLESPIDER_WORKER_MEMORY_MIB:-}
       # Opt-in heavy worker memory profile (MiB > standard); unset disables heavy.
-      ARTEX_WORKER_HEAVY_MEMORY_MIB: ${ARTEX_WORKER_HEAVY_MEMORY_MIB:-}
-      ARTEX_MCP_MEMORY_BUDGET_MIB: ${ARTEX_MCP_MEMORY_BUDGET_MIB:-}
-      ARTEX_ADB_ENDPOINTS: ${ARTEX_ADB_ENDPOINTS:-}
-      ARTEX_ADB_SERIAL: ${ARTEX_ADB_SERIAL:-}
+      PURPLESPIDER_WORKER_HEAVY_MEMORY_MIB: ${PURPLESPIDER_WORKER_HEAVY_MEMORY_MIB:-}
+      PURPLESPIDER_MCP_MEMORY_BUDGET_MIB: ${PURPLESPIDER_MCP_MEMORY_BUDGET_MIB:-}
+      PURPLESPIDER_ADB_ENDPOINTS: ${PURPLESPIDER_ADB_ENDPOINTS:-}
+      PURPLESPIDER_ADB_SERIAL: ${PURPLESPIDER_ADB_SERIAL:-}
       # Recording proxy on capture-net. While traffic capture is on, each task's
       # egress proxy joins that network, checks a request against the task scope
       # first, then sends it through here to be recorded. Set to an empty value
       # to keep worker traffic out of the recording (the proxy then dials
       # targets directly).
-      ARTEX_CAPTURE_UPSTREAM: ${ARTEX_CAPTURE_UPSTREAM-artex:8788}
-      ARTEX_CAPTURE_NET: ${ARTEX_CAPTURE_NET:-capture-net}
+      PURPLESPIDER_CAPTURE_UPSTREAM: ${PURPLESPIDER_CAPTURE_UPSTREAM-purplespider:8788}
+      PURPLESPIDER_CAPTURE_NET: ${PURPLESPIDER_CAPTURE_NET:-capture-net}
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -H \"Authorization: Bearer $$ARTEX_RUNNER_TOKEN\" http://127.0.0.1:8789/v1/health"]
+      test: ["CMD-SHELL", "curl -fsS -H \"Authorization: Bearer $$PURPLESPIDER_RUNNER_TOKEN\" http://127.0.0.1:8789/v1/health"]
       interval: 5s
       timeout: 3s
       retries: 10
@@ -317,22 +317,22 @@ services:
 
   # Images the runner instantiates per task. They are pulled with
   # `docker compose -f docker-compose.ghcr.yml --profile build-only pull`.
-  artex-worker:
-    image: ghcr.io/baarai/artex-worker:${ARTEX_IMAGE_TAG:-0.7.2}
+  purplespider-worker:
+    image: ghcr.io/baarai/purplespider-worker:${PURPLESPIDER_IMAGE_TAG:-0.7.2}
     profiles: ["build-only"]
 
-  artex-egress-proxy:
-    image: ghcr.io/baarai/artex-egress-proxy:${ARTEX_IMAGE_TAG:-0.7.2}
+  purplespider-egress-proxy:
+    image: ghcr.io/baarai/purplespider-egress-proxy:${PURPLESPIDER_IMAGE_TAG:-0.7.2}
     profiles: ["build-only"]
 
 networks:
   runner-net:
     internal: true
   egress-net:
-    name: ${ARTEX_EGRESS_NET:-egress-net}
+    name: ${PURPLESPIDER_EGRESS_NET:-egress-net}
     driver: bridge
   capture-net:
-    name: ${ARTEX_CAPTURE_NET:-capture-net}
+    name: ${PURPLESPIDER_CAPTURE_NET:-capture-net}
     driver: bridge
     internal: true
 
