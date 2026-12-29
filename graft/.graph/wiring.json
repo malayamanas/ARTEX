@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": 1,
-    "nodeCount": 28489,
-    "edgeCount": 83493,
+    "nodeCount": 28492,
+    "edgeCount": 83500,
     "languages": [
       "go",
       "javascript",
@@ -13448,8 +13448,8 @@
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "02fdc381945c5c390a36a0901e2050a173db2e1fbb5444a852d10ce228c568bc",
-      "chars": 9741,
+      "body_hash": "f81dea4db30f43536cd10298be6157c3e92eed92ddb6050b4bb5654fdda68828",
+      "chars": 9896,
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -13492,7 +13492,7 @@
       "signature": "func TestCompactorCompressFramesInputWithPerCallDataEnvelope(t *testing.T)",
       "exported": true,
       "origin": "ast",
-      "body_hash": "9de1184198fec45e3f2c83b2e26b6a8a1ddb96a9a24d641fd9eb1edf465e86dd",
+      "body_hash": "df705002cda29d4df01298d575385de9a2ccce30c263c6168fbf1bd711ec6219",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -17608,8 +17608,8 @@
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "dd8a8eb06d83d1f98660bf1c2ba4e2bc05963a44b502464f805a7e33ef13db36",
-      "chars": 9107,
+      "body_hash": "cf2502609ae3ff472965026eab7de44ac45caff7ab12a22a760e0c3fbd34cd87",
+      "chars": 9106,
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -17707,7 +17707,7 @@
       "signature": "func TestCVELookupToolCapsRenderedEnvelopeAfterNeutralization(t *testing.T)",
       "exported": true,
       "origin": "ast",
-      "body_hash": "7815e8660984a6d45bed5b58126fbf916ec30cb7e50501a429e4e250126083ca",
+      "body_hash": "0951d3591184250cc13e46ef5c6d934cd2cefcdd7813e864e957f45b9501f685",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -17992,8 +17992,8 @@
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "a136ca9c96efeb8831187bac1be41343b06e539270d4dcf0392fe7c7963a797c",
-      "chars": 25989,
+      "body_hash": "4dbd71a650041ad4cdc626c03e682172a59399c0bff5606e817fd86c86cd5d30",
+      "chars": 26250,
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -18133,7 +18133,7 @@
       "signature": "func TestDataEnvelopeNeutralisesConfusableMarkers(t *testing.T)",
       "exported": true,
       "origin": "ast",
-      "body_hash": "c2443145b50301b56363b32d4912b02ce694c59e1049f5a442f1361a8594af25",
+      "body_hash": "270ce5628a61478c65d4a5a3051f557102551157ded3bdbce4ba3849fb052989",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -18189,7 +18189,7 @@
       "signature": "func TestDataEnvelopeStripsCredentialPasswordsAndSanitizesOperatorNotes(t *testing.T)",
       "exported": true,
       "origin": "ast",
-      "body_hash": "5aa377fa539fa5983e2ca8a77f0e2c270ef952c9292ebdc2e53b841bd6a9f7c6",
+      "body_hash": "8aa64f2d54be229b3214fa62f9bd6000d9ffe1a9ac14543f5af08f3d665c63b4",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -63438,8 +63438,8 @@
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "08ab8ad1fc686e7ac1199f28cc1f7c9e3cc6733f613ec16ffeaa194a09073f4b",
-      "chars": 12184,
+      "body_hash": "b6be2085f7458a4a25ea052ec854463dfb16d81c0e2caed2d49d896213012c9a",
+      "chars": 12176,
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -63527,7 +63527,7 @@
       "signature": "func TestCheckActiveLeaseForNewIntentNeutralizesForgedHolderSummary(t *testing.T)",
       "exported": true,
       "origin": "ast",
-      "body_hash": "d9c83bc935bbd25cf746ef00844d194bd8e3a607656c7ff791019cf63de0d6f3",
+      "body_hash": "b03cb4adee688fde3f08d3f207ccb1cafd221f760f8b8b387d9f12ffc964ef8c",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -158381,8 +158381,8 @@
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "6d535ba0d0bea2a8ff34ba43a10e67ec46023c754a3a00069c8a64df6f2c1954",
-      "chars": 98027,
+      "body_hash": "19219abcc572a9e064d61ba7843deab0439721beb93cc93d1a61bfafdffc3783",
+      "chars": 98011,
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -158536,7 +158536,7 @@
       "signature": "func TestMutationLeaseHolderSummary(t *testing.T)",
       "exported": true,
       "origin": "ast",
-      "body_hash": "013288d8986075e3fa2aa096d7b23d2212f538a3f219c812e503d44a8580e8ae",
+      "body_hash": "a2b7c1c12bf29fec1c70e3c420ada4349d06202e23be1cbe58b68fcbadea6307",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -170488,12 +170488,54 @@
       "name": "sanitize_test.go",
       "kind": "file",
       "path": "internal/dataenvelope/sanitize_test.go",
-      "span": "L1-L88",
+      "span": "L1-L132",
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "e856489b6bc305295481fd852279c1223ffb90d1c468a4e1867a15778348d798",
-      "chars": 3411,
+      "body_hash": "2a43073719fa84bae1e712ec267d9e4bb7700743b9c3621f27b6acb73992895d",
+      "chars": 4611,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "internal/dataenvelope/sanitize_test.go#fullwidthOf",
+      "name": "fullwidthOf",
+      "kind": "function",
+      "path": "internal/dataenvelope/sanitize_test.go",
+      "span": "L10-L20",
+      "signature": "func fullwidthOf(s string) string",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "2973d5519ee7f4b9c333f77a15c183c5840275c89d38c7c1fa6a17d039358986",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "internal/dataenvelope/sanitize_test.go#homoglyphOf",
+      "name": "homoglyphOf",
+      "kind": "function",
+      "path": "internal/dataenvelope/sanitize_test.go",
+      "span": "L41-L51",
+      "signature": "func homoglyphOf(s string) string",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "46cc9b3d9de6876806703207ee61066ef3dae9528a31f996599a66afdb3dda3d",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "internal/dataenvelope/sanitize_test.go#interleave",
+      "name": "interleave",
+      "kind": "function",
+      "path": "internal/dataenvelope/sanitize_test.go",
+      "span": "L23-L30",
+      "signature": "func interleave(s, sep string) string",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "14c4cec4e22b8c133c98905bb733f43b48c09e99d8bd865c68b25de509a470bb",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -170503,11 +170545,11 @@
       "name": "TestNeutraliseMarkersVariantsAndIdempotence",
       "kind": "function",
       "path": "internal/dataenvelope/sanitize_test.go",
-      "span": "L8-L43",
+      "span": "L53-L87",
       "signature": "func TestNeutraliseMarkersVariantsAndIdempotence(t *testing.T)",
       "exported": true,
       "origin": "ast",
-      "body_hash": "4a8b74050f1e7c3a998f135c4a7855dbc410c5a10d9830d8570bb0c295fb2265",
+      "body_hash": "81aafe4755e8bec3a0918d417675d8b5cf367db47870c18c5c7c1c45ea117cc2",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -170517,7 +170559,7 @@
       "name": "TestSanitizeUntrustedTextCleanNoAllocs",
       "kind": "function",
       "path": "internal/dataenvelope/sanitize_test.go",
-      "span": "L77-L87",
+      "span": "L121-L131",
       "signature": "func TestSanitizeUntrustedTextCleanNoAllocs(t *testing.T)",
       "exported": true,
       "origin": "ast",
@@ -170531,7 +170573,7 @@
       "name": "TestSanitizeUntrustedTextPreservesBenignContent",
       "kind": "function",
       "path": "internal/dataenvelope/sanitize_test.go",
-      "span": "L61-L75",
+      "span": "L105-L119",
       "signature": "func TestSanitizeUntrustedTextPreservesBenignContent(t *testing.T)",
       "exported": true,
       "origin": "ast",
@@ -170545,11 +170587,11 @@
       "name": "TestSanitizeUntrustedTextStripsSmuggledAndBreaksChatTokens",
       "kind": "function",
       "path": "internal/dataenvelope/sanitize_test.go",
-      "span": "L45-L59",
+      "span": "L89-L103",
       "signature": "func TestSanitizeUntrustedTextStripsSmuggledAndBreaksChatTokens(t *testing.T)",
       "exported": true,
       "origin": "ast",
-      "body_hash": "c96cc5b85bc5999696038f2ed9a3a11bd858a4c86c9eb0e7cce9a2aa21515624",
+      "body_hash": "f2d47130504d548841d545bcb0900eba06ef5b3c56a91ce20315797626715163",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -170563,8 +170605,8 @@
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "c980269bc221083df3025b93cfae9128609f5ff0a04658bba8097b4e3c2e949f",
-      "chars": 7237,
+      "body_hash": "b9f27e29588434e8ff7250fadd7b4bf51602068775587d211d5e1e8183508771",
+      "chars": 7272,
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -184865,8 +184907,8 @@
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "b603867d9f411f2fe6f674dee3fd7d43d6536625969920f11d232aecdec97f75",
-      "chars": 21551,
+      "body_hash": "08f6aea798e787ab9f4f88fa1b5f52393de718966e2d80af2fdaee075d296bc3",
+      "chars": 21803,
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -185063,7 +185105,7 @@
       "signature": "func TestWrappedMCPToolSanitizesUntrustedOutputAndErrors(t *testing.T)",
       "exported": true,
       "origin": "ast",
-      "body_hash": "f9d94c200f21fae5e29dfd8ce63ebddf2e07451a9e5c548eb6929f0f08e15611",
+      "body_hash": "f714a721de05fe0fcc0f9e6a1d68c87f9602da19c5005ce23801ecd36fa66e8b",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -189285,8 +189327,8 @@
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "8fb6b2c3de09c675312184ab9e81d541fb5cb8a692f36418d060b1b934254d95",
-      "chars": 26213,
+      "body_hash": "e4659e822badc1b43bc47a3aa0ac38d40066f90928c191cf4e0f31205548f1e7",
+      "chars": 26198,
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -189512,7 +189554,7 @@
       "signature": "func TestLineLongEmojiLinkKeepsTitle(t *testing.T)",
       "exported": true,
       "origin": "ast",
-      "body_hash": "0c83d5a4d45b6f356a400ee494bfb265118f4b8644e49572400251acd1aa4b71",
+      "body_hash": "14e9fd26c3389bd48077b451064d3120cf6c6cfd98937fa2183f85dcc2e02499",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -613964,6 +614006,24 @@
     },
     {
       "source": "internal/dataenvelope/sanitize_test.go",
+      "target": "internal/dataenvelope/sanitize_test.go#fullwidthOf",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "internal/dataenvelope/sanitize_test.go",
+      "target": "internal/dataenvelope/sanitize_test.go#homoglyphOf",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "internal/dataenvelope/sanitize_test.go",
+      "target": "internal/dataenvelope/sanitize_test.go#interleave",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "internal/dataenvelope/sanitize_test.go",
       "target": "internal/dataenvelope/sanitize_test.go#TestNeutraliseMarkersVariantsAndIdempotence",
       "relation": "contains",
       "confidence": "extracted"
@@ -614000,6 +614060,24 @@
     },
     {
       "source": "internal/dataenvelope/sanitize_test.go#TestNeutraliseMarkersVariantsAndIdempotence",
+      "target": "internal/dataenvelope/sanitize_test.go#fullwidthOf",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "internal/dataenvelope/sanitize_test.go#TestNeutraliseMarkersVariantsAndIdempotence",
+      "target": "internal/dataenvelope/sanitize_test.go#homoglyphOf",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "internal/dataenvelope/sanitize_test.go#TestNeutraliseMarkersVariantsAndIdempotence",
+      "target": "internal/dataenvelope/sanitize_test.go#interleave",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "internal/dataenvelope/sanitize_test.go#TestNeutraliseMarkersVariantsAndIdempotence",
       "target": "internal/dataenvelope/sanitize.go#NeutraliseMarkers",
       "relation": "calls",
       "confidence": "inferred"
@@ -614015,6 +614093,12 @@
       "target": "internal/dataenvelope/sanitize.go#SanitizeUntrustedText",
       "relation": "calls",
       "confidence": "inferred"
+    },
+    {
+      "source": "internal/dataenvelope/sanitize_test.go#TestSanitizeUntrustedTextStripsSmuggledAndBreaksChatTokens",
+      "target": "internal/dataenvelope/sanitize_test.go#interleave",
+      "relation": "calls",
+      "confidence": "extracted"
     },
     {
       "source": "internal/dataenvelope/sanitize_test.go#TestSanitizeUntrustedTextStripsSmuggledAndBreaksChatTokens",
