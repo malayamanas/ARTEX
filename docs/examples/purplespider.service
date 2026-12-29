@@ -1,5 +1,5 @@
 [Unit]
-Description=ARTEX application
+Description=PurpleSpider application
 After=network.target
 StartLimitIntervalSec=60
 StartLimitBurst=5
@@ -9,7 +9,7 @@ Type=simple
 User=purplespider
 Group=purplespider
 WorkingDirectory=/opt/purplespider
-Environment=ARTEX_JWT_KEY_DIR=/opt/purplespider/keys
+Environment=PURPLESPIDER_JWT_KEY_DIR=/opt/purplespider/keys
 ExecStart=/opt/purplespider/purplespider -addr 127.0.0.1:8787 -proxy 127.0.0.1:8788
 Restart=on-failure
 RestartSec=5s

@@ -85,7 +85,7 @@ func (o ExtractOptions) withDefaults() ExtractOptions {
 	return o
 }
 
-// Surface is the versioned artex.source_surface.v1 document.
+// Surface is the versioned purplespider.source_surface.v1 document.
 type Surface struct {
 	Schema    string        `json:"schema"`
 	RepoName  string        `json:"repo_name,omitempty"`
