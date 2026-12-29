@@ -1,4 +1,0 @@
-# web/src/stores/preferences/preferences-store.ts
-
-- PreferencesState · type · L8-L27 — type PreferencesState = { themeMode: ThemeMode; resolvedThemeMode: ResolvedThemeMode; themePreset: ThemePreset; font: FontKey; contentLayout: ContentLayout; navbarStyle: NavbarStyle; sidebarVariant: SidebarVariant; sidebarCollapsible: SidebarCollapsible; setThemeMode: (mode: ThemeMode) => void; setResolvedThemeMode: (mode: ResolvedThemeMode) => void; setThemePreset: (preset: ThemePreset) => void; setFont: (font: FontKey) => void; setContentLayout: (layout: ContentLayout) => void; setNavbarStyle: (style: NavbarStyle) => void; setSidebarVariant: (variant: SidebarVariant) => void; setSidebarCollapsible: (mode: SidebarCollapsible) => void; isSynced: boolean; setIsSynced: (val: boolean) => void; };
-- createPreferencesStore · function · L29-L49 — createPreferencesStore = (init?: Partial<PreferencesState>)
