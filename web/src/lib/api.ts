@@ -1453,7 +1453,19 @@ export const api = {
     rate_per_minute = 0,
     proxy = "",
     context_window_k = 0,
-  ) => post("/llm", { provider, model, base_url, proxy, api_key, rate_per_second, rate_per_minute, context_window_k }),
+    no_api_key = false,
+  ) =>
+    post("/llm", {
+      provider,
+      model,
+      base_url,
+      proxy,
+      api_key,
+      no_api_key,
+      rate_per_second,
+      rate_per_minute,
+      context_window_k,
+    }),
   testSavedLLMProfile: (profile_id: number) =>
     post<{ ok: boolean; error?: string; request_timeout_seconds?: number; latency_ms?: number; model?: string }>(
       "/llm/test",
@@ -1476,6 +1488,7 @@ export const api = {
     affinity?: Pick<LLMProfile, "session_header_mode" | "session_recovery_mode" | "prompt_cache_key_mode">,
     extra_body?: string, // JSON object merged into OpenAI Responses requests; omitted = use the stored profile's value
     request_timeout_seconds?: number, // 0 = inherit server limits, -1 = no timeout; omitted = use the stored profile's value
+    no_api_key?: boolean, // the endpoint runs without a key; omitted = the stored profile's choice
   ) =>
     // reply = the model's actual reply (truncated); the backend marks a profile that replies with nothing as failed
     post<{
@@ -1503,6 +1516,7 @@ export const api = {
       ...affinity,
       extra_body,
       request_timeout_seconds,
+      no_api_key,
     }),
   llmProfiles: () => get<{ profiles: LLMProfile[] }>("/llm/profiles").then((r) => arr(r.profiles)),
   saveLLMProfile: (p: {
@@ -1513,6 +1527,7 @@ export const api = {
     base_url?: string;
     proxy?: string;
     api_key?: string; // blank on update keeps the existing key
+    no_api_key?: boolean; // the endpoint runs without a key (hides the key field, clears any stored key)
     rate_per_second?: number;
     rate_per_minute?: number;
     context_window_k?: number;
@@ -1549,11 +1564,19 @@ export const api = {
   // Global retry policy (count + interval for each of the five layers). All zeros = built-in defaults everywhere.
   llmRetryPolicy: () => get<LLMRetryPolicy>("/llm/retry-policy"),
   saveLLMRetryPolicy: (p: LLMRetryPolicy) => post<LLMRetryPolicy>("/llm/retry-policy", p),
-  fetchLLMModels: (provider: string, base_url: string, api_key: string, proxy = "", profile_id?: number) =>
+  fetchLLMModels: (
+    provider: string,
+    base_url: string,
+    api_key: string,
+    proxy = "",
+    profile_id?: number,
+    no_api_key = false,
+  ) =>
     post<{ ok: boolean; error?: string; models?: string[]; limits?: Record<string, LLMModelLimits> }>("/llm/models", {
       provider,
       base_url,
       api_key,
+      no_api_key,
       proxy,
       profile_id,
     }),

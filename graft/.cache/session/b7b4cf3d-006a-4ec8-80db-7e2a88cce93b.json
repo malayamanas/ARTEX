@@ -2,7 +2,7 @@
   "lastQuery": "adding LLM without API key fails, support without API key LLM , read image to understand the issue https://img.freetextospeech.com/i/vut9sj2y.png and co relate in source code , add a toggle switch whether API key is required and shown if the toggle button is ON",
   "perAgentQuery": {},
   "graftReads": 2,
-  "sourceReads": 312,
+  "sourceReads": 331,
   "savedTokens": 0,
   "injectedPointers": [
     "agent/fact_scope.go:L392-L417",

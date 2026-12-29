@@ -43,6 +43,10 @@ export type ProfileForm = {
   baseUrl: string;
   proxy: string;
   apiKey: string;
+  /** "API key required" switch. Off = the endpoint runs without a key: the key
+   * field is hidden and no_api_key is sent. Always on for cloud formats that
+   * need one (bedrock-gateway); Ollama is keyless regardless. */
+  keyRequired: boolean;
   rps: string;
   rpm: string;
   /** Context window (K tokens); 0 = default 200K. */

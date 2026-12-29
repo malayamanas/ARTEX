@@ -3099,5 +3099,7 @@
   "Heavy worker memory profile is no longer available. Switched to standard.": "重型 worker 内存档位已不可用，已切换为标准档位。",
   "Could not verify the worker memory profile. Switched to standard.": "无法验证 worker 内存档位，已切换为标准档位。",
   "Task creation could not be confirmed. Check the task list before retrying.": "无法确认任务是否已创建。请先查看任务列表，再决定是否重试。",
-  "The server did not confirm the heavy profile. Check the task list before retrying.": "服务端未确认重型内存档位。请先查看任务列表，再决定是否重试。"
+  "The server did not confirm the heavy profile. Check the task list before retrying.": "服务端未确认重型内存档位。请先查看任务列表，再决定是否重试。",
+  "API key required": "需要 API 密钥",
+  "Turn off for a local or self-hosted model that runs without a key.": "对于无需密钥运行的本地或自托管模型，请关闭。"
 }

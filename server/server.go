@@ -783,7 +783,9 @@ func configFromProfile(p *db.LLMProfile) (agent.Config, bool) {
 	cfg.UserAgent = p.UserAgent
 	cfg.CustomHeaders = p.CustomHeaders
 	cfg.Options = p.Options
-	// Ollama profiles run keyless (local server); the other formats need a key.
+	cfg.NoAPIKey = p.NoAPIKey
+	// Ollama and opted-out (NoAPIKey) profiles run keyless; the other formats
+	// need a key.
 	if cfg.APIKey == "" && cfg.NeedsAPIKey() {
 		return cfg, false
 	}
@@ -2069,6 +2071,7 @@ func (s *Server) setLLM(w http.ResponseWriter, r *http.Request) {
 		BaseURL         string  `json:"base_url"`
 		Proxy           string  `json:"proxy"`
 		APIKey          string  `json:"api_key"`
+		NoAPIKey        bool    `json:"no_api_key"`
 		RatePerSecond   float64 `json:"rate_per_second"`
 		RatePerMinute   float64 `json:"rate_per_minute"`
 		ContextWindowK  int     `json:"context_window_k"`
@@ -2086,6 +2089,7 @@ func (s *Server) setLLM(w http.ResponseWriter, r *http.Request) {
 		s.cfgMu.Unlock()
 	}
 	cfg := agent.ConfigFrom(req.Provider, req.Model, req.BaseURL, req.APIKey, req.Proxy)
+	cfg.NoAPIKey = req.NoAPIKey
 	cfg.RatePerSecond, cfg.RatePerMinute = req.RatePerSecond, req.RatePerMinute
 	cfg.ThinkingType = req.ThinkingType
 	cfg.ReasoningEffort = req.ReasoningEffort
@@ -2161,6 +2165,7 @@ func (s *Server) testLLM(w http.ResponseWriter, r *http.Request) {
 		BaseURL          string  `json:"base_url"`
 		Proxy            string  `json:"proxy"`
 		APIKey           string  `json:"api_key"`
+		NoAPIKey         *bool   `json:"no_api_key"` // nil = use the stored profile's choice
 		ThinkingType     string  `json:"thinking_type"`
 		ReasoningEffort  string  `json:"reasoning_effort"`
 		ProfileID        *int64  `json:"profile_id"`         // passed when testing a stored profile: if api_key is empty, its stored key is used
@@ -2234,6 +2239,13 @@ func (s *Server) testLLM(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	cfg := agent.ConfigFrom(req.Provider, req.Model, req.BaseURL, req.APIKey, req.Proxy)
+	// A keyless (no_api_key) draft tests without a key; an omitted flag falls back
+	// to the stored profile's choice so the list-view retest button stays correct.
+	if req.NoAPIKey != nil {
+		cfg.NoAPIKey = *req.NoAPIKey
+	} else if stored != nil {
+		cfg.NoAPIKey = stored.NoAPIKey
+	}
 	// mirror production: send the SAME thinking params so a provider that rejects the
 	// reasoning_effort/thinking field fails the test too (no false "test ok, run 400").
 	cfg.ThinkingType = req.ThinkingType

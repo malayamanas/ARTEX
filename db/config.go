@@ -16,13 +16,16 @@ import (
 
 type LLMProfile struct {
 	llmpolicy.Options
-	ID                 int64   `json:"id"`
-	Name               string  `json:"name"`
-	Format             string  `json:"format"`
-	BaseURL            string  `json:"base_url,omitempty"`
-	Proxy              string  `json:"proxy,omitempty"` // LLM outbound proxy (http/https/socks5); empty = use environment variables
-	Model              string  `json:"model"`
-	APIKey             string  `json:"-"` // never serialized to UI
+	ID      int64  `json:"id"`
+	Name    string `json:"name"`
+	Format  string `json:"format"`
+	BaseURL string `json:"base_url,omitempty"`
+	Proxy   string `json:"proxy,omitempty"` // LLM outbound proxy (http/https/socks5); empty = use environment variables
+	Model   string `json:"model"`
+	APIKey  string `json:"-"` // never serialized to UI
+	// NoAPIKey marks a local/self-hosted endpoint that runs without auth: the
+	// profile is usable with an empty APIKey and the UI hides the key field.
+	NoAPIKey           bool    `json:"no_api_key"`
 	CustomHeaders      string  `json:"-"` // encrypted at rest; never serialized to UI
 	ClearCustomHeaders bool    `json:"-"`
 	APIKeyHint         string  `json:"api_key_hint,omitempty"`
@@ -121,8 +124,8 @@ type RetryOverride struct {
 // profileCols is the read column list (hint variant, no api key) shared by the
 // list query; profileColsKey is the same with api_key for the single-row loads.
 const profileRetryCols = `COALESCE(retry_connect_attempts,0),COALESCE(retry_connect_interval_ms,0),COALESCE(retry_empty_attempts,0),COALESCE(retry_empty_interval_ms,0),COALESCE(retry_stream_attempts,0),COALESCE(retry_stream_interval_ms,0)`
-const profileCols = `id,name,format,COALESCE(base_url,''),COALESCE(proxy,''),model,COALESCE(api_key_hint,''),rate_per_second,rate_per_minute,context_window_k,COALESCE(reasoning_effort,''),is_default,priority,pool_exclude,COALESCE(thinking_type,''),COALESCE(streaming,true),COALESCE(max_tokens,0),COALESCE(max_tokens_field,''),COALESCE(session_header_key,''),` + profileRetryCols + `,COALESCE(price_input_per_m,0),COALESCE(price_output_per_m,0),COALESCE(price_cache_read_per_m,0),COALESCE(price_cache_write_per_m,0),COALESCE(user_agent,''),COALESCE(custom_headers,''),COALESCE(session_header_mode,'off'),COALESCE(session_recovery_mode,'off'),COALESCE(prompt_cache_key_mode,'off'),COALESCE(extra_body,'{}'),COALESCE(request_timeout_seconds,0)`
-const profileColsKey = `id,name,format,COALESCE(base_url,''),COALESCE(proxy,''),model,COALESCE(api_key,''),rate_per_second,rate_per_minute,context_window_k,COALESCE(reasoning_effort,''),is_default,priority,pool_exclude,COALESCE(thinking_type,''),COALESCE(streaming,true),COALESCE(max_tokens,0),COALESCE(max_tokens_field,''),COALESCE(session_header_key,''),` + profileRetryCols + `,COALESCE(price_input_per_m,0),COALESCE(price_output_per_m,0),COALESCE(price_cache_read_per_m,0),COALESCE(price_cache_write_per_m,0),COALESCE(user_agent,''),COALESCE(custom_headers,''),COALESCE(session_header_mode,'off'),COALESCE(session_recovery_mode,'off'),COALESCE(prompt_cache_key_mode,'off'),COALESCE(extra_body,'{}'),COALESCE(request_timeout_seconds,0)`
+const profileCols = `id,name,format,COALESCE(base_url,''),COALESCE(proxy,''),model,COALESCE(api_key_hint,''),rate_per_second,rate_per_minute,context_window_k,COALESCE(reasoning_effort,''),is_default,priority,pool_exclude,COALESCE(thinking_type,''),COALESCE(streaming,true),COALESCE(max_tokens,0),COALESCE(max_tokens_field,''),COALESCE(session_header_key,''),` + profileRetryCols + `,COALESCE(price_input_per_m,0),COALESCE(price_output_per_m,0),COALESCE(price_cache_read_per_m,0),COALESCE(price_cache_write_per_m,0),COALESCE(user_agent,''),COALESCE(custom_headers,''),COALESCE(session_header_mode,'off'),COALESCE(session_recovery_mode,'off'),COALESCE(prompt_cache_key_mode,'off'),COALESCE(extra_body,'{}'),COALESCE(request_timeout_seconds,0),COALESCE(no_api_key,false)`
+const profileColsKey = `id,name,format,COALESCE(base_url,''),COALESCE(proxy,''),model,COALESCE(api_key,''),rate_per_second,rate_per_minute,context_window_k,COALESCE(reasoning_effort,''),is_default,priority,pool_exclude,COALESCE(thinking_type,''),COALESCE(streaming,true),COALESCE(max_tokens,0),COALESCE(max_tokens_field,''),COALESCE(session_header_key,''),` + profileRetryCols + `,COALESCE(price_input_per_m,0),COALESCE(price_output_per_m,0),COALESCE(price_cache_read_per_m,0),COALESCE(price_cache_write_per_m,0),COALESCE(user_agent,''),COALESCE(custom_headers,''),COALESCE(session_header_mode,'off'),COALESCE(session_recovery_mode,'off'),COALESCE(prompt_cache_key_mode,'off'),COALESCE(extra_body,'{}'),COALESCE(request_timeout_seconds,0),COALESCE(no_api_key,false)`
 
 // scanProfile reads one row in the profileCols / profileColsKey column order. The
 // 7th column lands in APIKeyHint or APIKey depending on which list the caller used.
@@ -135,7 +138,7 @@ func scanProfile(sc interface{ Scan(...any) error }, into *string, p *LLMProfile
 		&p.Retry.Stream.Attempts, &p.Retry.Stream.IntervalMS,
 		&p.PriceInputPerM, &p.PriceOutputPerM, &p.PriceCacheReadPerM, &p.PriceCacheWritePerM,
 		&p.UserAgent, &p.CustomHeaders, &p.SessionHeaderMode, &p.SessionRecoveryMode, &p.PromptCacheKeyMode, &p.ExtraBody,
-		&p.RequestTimeoutSeconds)
+		&p.RequestTimeoutSeconds, &p.NoAPIKey)
 	if err != nil {
 		return err
 	}
@@ -228,9 +231,20 @@ func (d *DB) ProfileByID(id int64) (*LLMProfile, error) {
 // a request — except Ollama ('ollama'), which is a keyless local server — so
 // they never enter the chain. The ordering IS the policy — callers walk the
 // slice front to back.
+// SetProfileNoAPIKey records whether the profile at id runs without an API key.
+// Turning it on also clears any stored key and hint, so a key never lingers on a
+// profile that has opted out of needing one.
+func (d *DB) SetProfileNoAPIKey(id int64, noKey bool) error {
+	_, err := d.Exec(`UPDATE llm_profiles SET no_api_key=$1,
+api_key=CASE WHEN $1 THEN '' ELSE api_key END,
+api_key_hint=CASE WHEN $1 THEN '' ELSE api_key_hint END
+WHERE id=$2`, noKey, id)
+	return err
+}
+
 func (d *DB) PoolProfiles() ([]*LLMProfile, error) {
 	rows, err := d.Query(`SELECT ` + profileColsKey + ` FROM llm_profiles
-WHERE (COALESCE(api_key,'') <> '' OR format='ollama') AND (is_default OR NOT pool_exclude)
+WHERE (COALESCE(api_key,'') <> '' OR format='ollama' OR no_api_key) AND (is_default OR NOT pool_exclude)
 ORDER BY is_default DESC, priority DESC, id ASC`)
 	if err != nil {
 		return nil, err

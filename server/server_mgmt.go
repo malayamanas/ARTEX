@@ -2449,7 +2449,7 @@ func (s *Server) pgSaveProfile(w http.ResponseWriter, r *http.Request) {
 	// stay with the provider, endpoint and proxy it was saved for, whatever the
 	// format: a changed route needs the key entered again.
 	if stored != nil && !sameRoute {
-		if strings.TrimSpace(p.APIKey) == "" {
+		if strings.TrimSpace(p.APIKey) == "" && !p.NoAPIKey {
 			if p.Format == "bedrock-gateway" {
 				writeErr(w, 400, "enter the bearer token when changing the Bedrock gateway endpoint or proxy")
 				return
@@ -2542,6 +2542,12 @@ func (s *Server) pgSaveProfile(w http.ResponseWriter, r *http.Request) {
 	}
 	id, err := pg.SaveProfile(&p)
 	if err != nil {
+		writeErr(w, 500, err.Error())
+		return
+	}
+	// Record the no-key choice (and drop any stored key when it is on), so a key
+	// never lingers on a profile that opted out of needing one.
+	if err := pg.SetProfileNoAPIKey(id, p.NoAPIKey); err != nil {
 		writeErr(w, 500, err.Error())
 		return
 	}
@@ -3168,6 +3174,7 @@ func (s *Server) pgListModels(w http.ResponseWriter, r *http.Request) {
 		Provider  string `json:"provider"` // "openai" | "anthropic" | "ollama"
 		BaseURL   string `json:"base_url"`
 		APIKey    string `json:"api_key"`
+		NoAPIKey  bool   `json:"no_api_key"` // the endpoint runs without a key
 		Proxy     string `json:"proxy"`
 		ProfileID *int64 `json:"profile_id"` // fallback: use stored key from this profile
 	}
@@ -3203,8 +3210,9 @@ func (s *Server) pgListModels(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	provider := strings.TrimSpace(req.Provider)
-	// Ollama serves its model list keyless on the local server: no key gate.
-	if apiKey == "" && provider != "ollama" {
+	noKey := req.NoAPIKey || (storedProfile != nil && storedProfile.NoAPIKey)
+	// Ollama and opted-out (no_api_key) endpoints serve their model list keyless.
+	if apiKey == "" && provider != "ollama" && !noKey {
 		msg := "no API Key provided"
 		if withheld {
 			msg = "no API Key provided: the saved key is only sent over the endpoint and proxy it was saved for; enter the key to list models from a different base URL, provider, or proxy"

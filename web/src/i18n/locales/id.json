@@ -3099,5 +3099,7 @@
   "Heavy worker memory profile is no longer available. Switched to standard.": "Profil memori worker berat tidak lagi tersedia. Beralih ke standar.",
   "Could not verify the worker memory profile. Switched to standard.": "Tidak dapat memverifikasi profil memori worker. Beralih ke standar.",
   "Task creation could not be confirmed. Check the task list before retrying.": "Pembuatan tugas tidak dapat dikonfirmasi. Periksa daftar tugas sebelum mencoba lagi.",
-  "The server did not confirm the heavy profile. Check the task list before retrying.": "Server tidak mengonfirmasi profil berat. Periksa daftar tugas sebelum mencoba lagi."
+  "The server did not confirm the heavy profile. Check the task list before retrying.": "Server tidak mengonfirmasi profil berat. Periksa daftar tugas sebelum mencoba lagi.",
+  "API key required": "Kunci API diperlukan",
+  "Turn off for a local or self-hosted model that runs without a key.": "Matikan untuk model lokal atau swakelola yang berjalan tanpa kunci."
 }

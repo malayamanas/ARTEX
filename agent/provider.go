@@ -41,7 +41,10 @@ type Config struct {
 	Format  llm.Format
 	BaseURL string
 	APIKey  string
-	Model   string
+	// NoAPIKey marks a local/self-hosted endpoint that runs without auth, so an
+	// empty APIKey is allowed (see NeedsAPIKey).
+	NoAPIKey bool
+	Model    string
 	// Proxy routes all LLM requests through the given proxy URL (http/https/socks5,
 	// optionally with user:pass@ credentials). Empty means direct — it does NOT
 	// fall back to the standard *_PROXY environment variables.
@@ -192,8 +195,22 @@ func normalizeOllamaBaseURL(raw string) string {
 }
 
 // NeedsAPIKey reports whether this provider format requires an API key to be
-// usable. Ollama (local server) is keyless; every cloud format needs one.
-func (c Config) NeedsAPIKey() bool { return c.Format != FormatOllama }
+// usable. Ollama (local server) is keyless. A profile that opted out of a key
+// (NoAPIKey) is also keyless, but only against its own base URL — the Bedrock
+// gateway always needs its token, and a blank base URL means the public cloud
+// endpoint, which always needs a key.
+func (c Config) NeedsAPIKey() bool {
+	if c.Format == FormatOllama {
+		return false
+	}
+	if c.Format == FormatBedrockGateway {
+		return true
+	}
+	if c.NoAPIKey && strings.TrimSpace(c.BaseURL) != "" {
+		return false
+	}
+	return true
+}
 
 // CompactionWindow returns the model context window in TOKENS for compaction
 // thresholds, resolved from the user-configured size (ContextWindowK). 0/unset →
@@ -453,6 +470,13 @@ func (c Config) NewProvider() (llm.Provider, error) {
 		if strings.TrimSpace(apiKey) == "" {
 			apiKey = ollamaPlaceholderKey
 		}
+	}
+	// A profile that opted out of an API key (NoAPIKey) against its own base URL
+	// still needs a non-empty token on the wire, or the SDK falls back to
+	// OPENAI_API_KEY and could ship a real cloud key to a local endpoint. The
+	// Bedrock gateway carries its own token (handled below).
+	if c.NoAPIKey && c.Format != FormatBedrockGateway && strings.TrimSpace(apiKey) == "" && strings.TrimSpace(baseURL) != "" {
+		apiKey = ollamaPlaceholderKey
 	}
 	if wireFormat == FormatBedrockGateway {
 		headers, err := validateBedrockGateway(baseURL, apiKey, c.Model, c.CustomHeaders)

@@ -1330,6 +1330,7 @@ export interface LLMProfile {
   name: string;
   format: "openai" | "anthropic" | "openai-responses" | "ollama" | "bedrock-gateway";
   base_url?: string;
+  no_api_key?: boolean;
   proxy?: string;
   model: string;
   api_key_hint?: string;

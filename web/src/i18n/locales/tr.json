@@ -3099,5 +3099,7 @@
   "Heavy worker memory profile is no longer available. Switched to standard.": "Ağır worker bellek profili artık kullanılamıyor. Standarda geçildi.",
   "Could not verify the worker memory profile. Switched to standard.": "Worker bellek profili doğrulanamadı. Standarda geçildi.",
   "Task creation could not be confirmed. Check the task list before retrying.": "Görevin oluşturulduğu doğrulanamadı. Tekrar denemeden önce görev listesini kontrol edin.",
-  "The server did not confirm the heavy profile. Check the task list before retrying.": "Sunucu ağır profili doğrulamadı. Tekrar denemeden önce görev listesini kontrol edin."
+  "The server did not confirm the heavy profile. Check the task list before retrying.": "Sunucu ağır profili doğrulamadı. Tekrar denemeden önce görev listesini kontrol edin.",
+  "API key required": "API anahtarı gerekli",
+  "Turn off for a local or self-hosted model that runs without a key.": "Anahtarsız çalışan yerel veya kendi barındırılan bir model için kapatın."
 }

@@ -3099,5 +3099,7 @@
   "Heavy worker memory profile is no longer available. Switched to standard.": "Hồ sơ bộ nhớ worker nặng không còn khả dụng. Đã chuyển sang tiêu chuẩn.",
   "Could not verify the worker memory profile. Switched to standard.": "Không thể xác minh hồ sơ bộ nhớ worker. Đã chuyển sang tiêu chuẩn.",
   "Task creation could not be confirmed. Check the task list before retrying.": "Không thể xác nhận việc tạo tác vụ. Hãy kiểm tra danh sách tác vụ trước khi thử lại.",
-  "The server did not confirm the heavy profile. Check the task list before retrying.": "Máy chủ chưa xác nhận cấu hình nặng. Hãy kiểm tra danh sách tác vụ trước khi thử lại."
+  "The server did not confirm the heavy profile. Check the task list before retrying.": "Máy chủ chưa xác nhận cấu hình nặng. Hãy kiểm tra danh sách tác vụ trước khi thử lại.",
+  "API key required": "Yêu cầu khóa API",
+  "Turn off for a local or self-hosted model that runs without a key.": "Tắt cho mô hình cục bộ hoặc tự lưu trữ chạy mà không cần khóa."
 }

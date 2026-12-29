@@ -372,6 +372,7 @@ function profileFormOf(profile: LLMProfile | null): ProfileForm {
     baseUrl: profile?.base_url ?? "",
     proxy: profile?.proxy ?? "",
     apiKey: "",
+    keyRequired: !(profile?.no_api_key ?? false),
     rps: String(profile?.rate_per_second ?? 0),
     rpm: String(profile?.rate_per_minute ?? 0),
     cw: String(profile?.context_window_k ?? 0),
@@ -443,6 +444,7 @@ function ProfileSheet({
     baseUrl,
     proxy,
     apiKey,
+    keyRequired,
     rps,
     rpm,
     prices,
@@ -469,6 +471,12 @@ function ProfileSheet({
   const { cw } = windowInfo;
   const needsBaseUrl = compatPreset || catalogNeedsBaseUrl(form);
   const missingBaseUrl = openAICompatiblePresetMissingBaseURL(needsBaseUrl, baseUrl);
+  // The "API key required" switch applies to the cloud formats that normally need
+  // a key; Ollama is keyless already and the Bedrock gateway always needs its
+  // token. When off, the key field is hidden and no_api_key is sent.
+  const showKeyToggle = format === "openai" || format === "openai-responses" || format === "anthropic";
+  const sendNoApiKey = showKeyToggle && !keyRequired;
+  const showKeyField = !showKeyToggle || keyRequired;
 
   const setField = (patch: Partial<Omit<ProfileForm, "customHeaders" | "clearCustomHeaders">>) =>
     dispatch({ type: "formFieldChanged", patch });
@@ -502,9 +510,9 @@ function ProfileSheet({
     () => ({
       id: Symbol("profile route"),
       open,
-      load: () => api.fetchLLMModels(format, baseUrl, apiKey, proxy, profileId),
+      load: () => api.fetchLLMModels(format, baseUrl, apiKey, proxy, profileId, sendNoApiKey),
     }),
-    [open, profileId, format, baseUrl, apiKey, proxy],
+    [open, profileId, format, baseUrl, apiKey, proxy, sendNoApiKey],
   );
   const timeoutSeconds = Math.min(86400, Math.max(-1, Math.trunc(Number(requestTimeout) || 0)));
   const activeRoute = React.useRef(route.id);
@@ -577,6 +585,7 @@ function ProfileSheet({
         },
         requestExtraBody,
         timeout,
+        sendNoApiKey,
       ),
     onSuccess: (r, { revision, timeout }) => {
       if (revision !== activeRoute.current || timeout !== activeTimeout.current) return;
@@ -700,6 +709,7 @@ function ProfileSheet({
       base_url: baseUrl.trim(),
       proxy: proxy.trim(),
       api_key: apiKey,
+      no_api_key: sendNoApiKey,
       rate_per_second: Number(rps) || 0,
       rate_per_minute: Number(rpm) || 0,
       context_window_k: Number(cw) || 0,
@@ -1346,23 +1356,41 @@ function ProfileSheet({
             )}
           </div>
 
-          <div className="grid gap-2">
-            <Label htmlFor="p-api-key">{keyLabel}</Label>
-            <Input
-              id="p-api-key"
-              type="password"
-              placeholder={keyPlaceholder}
-              value={apiKey}
-              onChange={(e) => dispatch({ type: "formFieldChanged", patch: { apiKey: e.target.value } })}
-              // A masked field with no autocomplete hint looks like this site's
-              // login password: password managers fill it and Save persists the
-              // wrong secret over the stored key. new-password keeps them out.
-              autoComplete="new-password"
-              spellCheck={false}
-              data-1p-ignore="true"
-              data-lpignore="true"
-            />
-          </div>
+          {showKeyToggle && (
+            <div className="flex items-center justify-between gap-3">
+              <div className="grid gap-1">
+                <Label htmlFor="p-key-required">{t("API key required")}</Label>
+                <p className="text-muted-foreground text-xs">
+                  {t("Turn off for a local or self-hosted model that runs without a key.")}
+                </p>
+              </div>
+              <Switch
+                id="p-key-required"
+                checked={keyRequired}
+                onCheckedChange={(v) => dispatch({ type: "formFieldChanged", patch: { keyRequired: v } })}
+              />
+            </div>
+          )}
+
+          {showKeyField && (
+            <div className="grid gap-2">
+              <Label htmlFor="p-api-key">{keyLabel}</Label>
+              <Input
+                id="p-api-key"
+                type="password"
+                placeholder={keyPlaceholder}
+                value={apiKey}
+                onChange={(e) => dispatch({ type: "formFieldChanged", patch: { apiKey: e.target.value } })}
+                // A masked field with no autocomplete hint looks like this site's
+                // login password: password managers fill it and Save persists the
+                // wrong secret over the stored key. new-password keeps them out.
+                autoComplete="new-password"
+                spellCheck={false}
+                data-1p-ignore="true"
+                data-lpignore="true"
+              />
+            </div>
+          )}
 
           {advancedSettings}
         </div>

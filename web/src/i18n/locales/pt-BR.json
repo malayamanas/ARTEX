@@ -3099,5 +3099,7 @@
   "Heavy worker memory profile is no longer available. Switched to standard.": "O perfil de memória do worker pesado não está mais disponível. Alternado para padrão.",
   "Could not verify the worker memory profile. Switched to standard.": "Não foi possível verificar o perfil de memória do worker. Alternado para padrão.",
   "Task creation could not be confirmed. Check the task list before retrying.": "Não foi possível confirmar a criação da tarefa. Verifique a lista de tarefas antes de tentar novamente.",
-  "The server did not confirm the heavy profile. Check the task list before retrying.": "O servidor não confirmou o perfil pesado. Verifique a lista de tarefas antes de tentar novamente."
+  "The server did not confirm the heavy profile. Check the task list before retrying.": "O servidor não confirmou o perfil pesado. Verifique a lista de tarefas antes de tentar novamente.",
+  "API key required": "Chave de API obrigatória",
+  "Turn off for a local or self-hosted model that runs without a key.": "Desative para um modelo local ou auto-hospedado que funciona sem chave."
 }
