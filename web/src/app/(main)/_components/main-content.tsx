@@ -8,6 +8,7 @@ import { X } from "lucide-react";
 
 import { Separator } from "@/components/ui/separator";
 import { SidebarTrigger } from "@/components/ui/sidebar";
+import { BRAND_RELEASES_URL } from "@/config/brand";
 import { t } from "@/i18n";
 import { api } from "@/lib/api";
 import { getLocalStorageValue, setLocalStorageValue } from "@/lib/local-storage.client";
@@ -31,8 +32,8 @@ function isFullBleed(pathname: string) {
   return normalized.startsWith("/function/tasks/");
 }
 
-const RELEASES_URL = "https://github.com/BaaRai/ARTEX/releases";
-const UPDATE_DISMISSED_KEY = "artex-update-dismissed";
+const RELEASES_URL = BRAND_RELEASES_URL;
+const UPDATE_DISMISSED_KEY = "purplespider-update-dismissed";
 
 export function MainContent({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -68,9 +69,13 @@ export function MainContent({ children }: { children: ReactNode }) {
 
   const updateBanner = latest ? (
     <div className="flex shrink-0 items-center justify-center gap-2 border-b bg-muted/50 px-4 py-1 text-xs">
-      <a href={RELEASES_URL} target="_blank" rel="noreferrer" className="underline-offset-2 hover:underline">
-        {t("ARTEX {version} is available. See the release notes.", { version: latest })}
-      </a>
+      {RELEASES_URL ? (
+        <a href={RELEASES_URL} target="_blank" rel="noreferrer" className="underline-offset-2 hover:underline">
+          {t("{brand} {version} is available. See the release notes.", { version: latest })}
+        </a>
+      ) : (
+        <span>{t("{brand} {version} is available. See the release notes.", { version: latest })}</span>
+      )}
       <button
         type="button"
         aria-label={t("Dismiss update notice")}

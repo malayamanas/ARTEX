@@ -372,7 +372,7 @@ func legacyTokenOKAt(c *sessionClaims, cutoff, now time.Time) bool {
 
 // artexUsername is the break-glass account that migration 0029 seeds: the
 // first-time setup sets its password, and /api/auth/status reports on it.
-const artexUsername = "ARTEX"
+const artexUsername = "PurpleSpider"
 
 // sessionStore is the part of *db.DB that backs session tokens. A field on
 // Server so tests can run login without PostgreSQL.

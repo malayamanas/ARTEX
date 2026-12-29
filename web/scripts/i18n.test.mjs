@@ -97,6 +97,17 @@ async function load({
   const context = {
     exports: {},
     require(path) {
+      // The brand config is a @/ alias; resolve it by compiling the real file so
+      // the test uses the same values the app does (white-label source of truth).
+      if (path === "@/config/brand") {
+        const brandURL = new URL("../src/config/brand.ts", import.meta.url);
+        const brandCode = ts.transpileModule(readFileSync(brandURL, "utf8"), {
+          compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+        }).outputText;
+        const mod = { exports: {} };
+        vm.runInNewContext(brandCode, { exports: mod.exports, module: mod });
+        return mod.exports;
+      }
       dictionaries.push(path);
       if (offline) throw new Error("Failed to load chunk");
       return require(path);
@@ -107,7 +118,7 @@ async function load({
     context.window = {
       localStorage: {
         getItem(key) {
-          assert.equal(key, "artex.locale");
+          assert.equal(key, "purplespider.locale");
           if (blocked) throw new Error("Storage blocked");
           return saved;
         },
@@ -269,7 +280,7 @@ test("German browser tags, fallback languages and blocked storage", async () => 
 test("switching to German persists the locale and reloads once", async () => {
   const state = await load();
   state.api.setLocale("de");
-  assert.deepEqual(state.writes, [["artex.locale", "de"]]);
+  assert.deepEqual(state.writes, [["purplespider.locale", "de"]]);
   assert.equal(state.reloads(), 1);
 });
 
@@ -287,7 +298,7 @@ test("existing English and Turkish preferences and formatting are preserved", as
 test("switching to Spanish persists the locale and reloads once", async () => {
   const state = await load();
   state.api.setLocale("es");
-  assert.deepEqual(state.writes, [["artex.locale", "es"]]);
+  assert.deepEqual(state.writes, [["purplespider.locale", "es"]]);
   assert.equal(state.reloads(), 1);
 });
 
@@ -296,7 +307,7 @@ test("switching persists the existing storage key and reloads once", async () =>
   state.api.setLocale("en");
   assert.equal(state.reloads(), 0);
   state.api.setLocale("zh-CN");
-  assert.deepEqual(state.writes, [["artex.locale", "zh-CN"]]);
+  assert.deepEqual(state.writes, [["purplespider.locale", "zh-CN"]]);
   assert.equal(state.reloads(), 1);
   const blocked = await load({ blocked: true });
   assert.doesNotThrow(() => blocked.api.setLocale("zh-CN"));
@@ -306,21 +317,21 @@ test("switching persists the existing storage key and reloads once", async () =>
 test("switching to Traditional Chinese persists the locale and reloads once", async () => {
   const state = await load();
   state.api.setLocale("zh-TW");
-  assert.deepEqual(state.writes, [["artex.locale", "zh-TW"]]);
+  assert.deepEqual(state.writes, [["purplespider.locale", "zh-TW"]]);
   assert.equal(state.reloads(), 1);
 });
 
 test("switching to Brazilian Portuguese persists the locale and reloads once", async () => {
   const state = await load();
   state.api.setLocale("pt-BR");
-  assert.deepEqual(state.writes, [["artex.locale", "pt-BR"]]);
+  assert.deepEqual(state.writes, [["purplespider.locale", "pt-BR"]]);
   assert.equal(state.reloads(), 1);
 });
 
 test("switching to French persists the locale and reloads once", async () => {
   const state = await load();
   state.api.setLocale("fr");
-  assert.deepEqual(state.writes, [["artex.locale", "fr"]]);
+  assert.deepEqual(state.writes, [["purplespider.locale", "fr"]]);
   assert.equal(state.reloads(), 1);
 });
 

@@ -10,6 +10,8 @@
 //
 // To translate the UI into another language, add locales/<code>.json and register it below.
 
+import { BRAND, BRAND_SLUG } from "@/config/brand";
+
 export type Locale = "tr" | "en" | "es" | "fr" | "id" | "pt-BR" | "zh-CN" | "zh-TW" | "vi" | "de";
 
 export type Direction = "ltr" | "rtl";
@@ -47,7 +49,7 @@ export const LOCALES: { code: Locale; label: string }[] = [
   { code: "de", label: "Deutsch" },
 ];
 
-const STORAGE_KEY = "artex.locale";
+const STORAGE_KEY = `${BRAND_SLUG}.locale`;
 
 type Dictionary = Record<string, string>;
 
@@ -129,10 +131,12 @@ if (typeof document !== "undefined") {
 
 export type TVars = Record<string, string | number>;
 
+// The brand name is always available as {brand} in any string, so translations
+// carry the placeholder instead of a hardcoded product name (white-label).
 export function t(key: string, vars?: TVars): string {
   const s = Object.hasOwn(dict, key) ? dict[key] : key;
-  if (!vars) return s;
-  return s.replace(/\{(\w+)\}/g, (m, name: string) => (Object.hasOwn(vars, name) ? String(vars[name]) : m));
+  const merged: TVars = vars ? { brand: BRAND, ...vars } : { brand: BRAND };
+  return s.replace(/\{(\w+)\}/g, (m, name: string) => (Object.hasOwn(merged, name) ? String(merged[name]) : m));
 }
 
 export function setLocale(next: Locale) {
