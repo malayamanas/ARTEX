@@ -431,6 +431,26 @@ func interceptPageParams(q url.Values) (int, int) {
 	return page, size
 }
 
+// errPersistenceNeedsAdmin refuses an operator's approval of a persistent change.
+const errPersistenceNeedsAdmin = "Only an administrator can approve a change to tools, MCP servers or skills"
+
+// approvalNeedsAdmin reports whether the caller may not allow pending request id:
+// it stores a custom tool, MCP server or skill, which the console routes let only
+// an administrator do, and the caller is not one. Without this check an operator
+// could have an agent request the change and then approve it. An unknown id is
+// left to the decision itself, which reports it.
+func (s *Server) approvalNeedsAdmin(r *http.Request, id int64) (bool, error) {
+	if p, _ := requestPrincipal(r); p.Role == db.RoleAdministrator {
+		return false, nil
+	}
+	pending, err := s.m.pg.GetInterceptPendingContext(r.Context(), id)
+	if err != nil || pending == nil {
+		return false, err
+	}
+	inner, _, _ := intercept.UnwrapExtraTool(pending.ToolName, []byte(pending.ToolInput))
+	return intercept.IsPersistenceTool(pending.ToolName) || intercept.IsPersistenceTool(inner), nil
+}
+
 func (s *Server) interceptDecide(w http.ResponseWriter, r *http.Request) {
 	id, ok := pathInt(r, "id")
 	if !ok {
@@ -451,6 +471,15 @@ func (s *Server) interceptDecide(w http.ResponseWriter, r *http.Request) {
 	if req.Decision != "allowed" && req.Decision != "denied" {
 		writeErr(w, 400, "decision must be allowed or denied")
 		return
+	}
+	if req.Decision == "allowed" {
+		if refused, err := s.approvalNeedsAdmin(r, id); err != nil {
+			writeErr(w, 503, errDataSourceUnavailable)
+			return
+		} else if refused {
+			writeErr(w, 403, errPersistenceNeedsAdmin)
+			return
+		}
 	}
 	// On a target request "allowed" pins the addresses the request displayed.
 	// Every human decision records who took it and from where.
@@ -550,6 +579,17 @@ func (s *Server) interceptBatchDecide(w http.ResponseWriter, r *http.Request) {
 	decided := 0
 	for _, id := range ids {
 		res := batchDecideResult{ID: id, OK: true}
+		if req.Decision == "allowed" {
+			refused, err := s.approvalNeedsAdmin(r, id)
+			if err != nil || refused {
+				res.OK, res.Error = false, errPersistenceNeedsAdmin
+				if err != nil {
+					res.Error = errDataSourceUnavailable
+				}
+				results = append(results, res)
+				continue
+			}
+		}
 		var granted []string
 		var grantedTaskID int64
 		err := s.m.interceptor.DecideBeforeRelease(id, req.Decision == "allowed", approver, addr, func(tx *sql.Tx, taskID int64, target db.InterceptTarget) error {
