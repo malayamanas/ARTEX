@@ -52,7 +52,7 @@ const (
 	kubeNetProbePollInterval  = 500 * time.Millisecond
 )
 
-// KubeConfig configures the KubernetesBackend for artex-runner.
+// KubeConfig configures the KubernetesBackend for purplespider-runner.
 type KubeConfig struct {
 	APIServer string // default https://$KUBERNETES_SERVICE_HOST:$KUBERNETES_SERVICE_PORT
 	TokenPath string // default service-account token path (re-read on every request: bound tokens rotate)
@@ -113,7 +113,7 @@ type KubeConfig struct {
 	WorkerHeavyMemoryMiB        int64 // opt-in, zero disables heavy workers
 	WorkerHeavyMemoryRequestMiB int64 // placement request, default 128 MiB
 
-	// Landlock is the filesystem policy mode passed to artex-exec-wrap:
+	// Landlock is the filesystem policy mode passed to purplespider-exec-wrap:
 	// LandlockEnforce when empty, LandlockRequired to fail closed where a node
 	// cannot enforce it, or LandlockOff.
 	Landlock string
@@ -664,7 +664,7 @@ func (b *KubernetesBackend) taskInventory() ([]string, map[string]string, bool) 
 	return ids, generations, b.inventoryReady
 }
 
-// Recover rebuilds task state from pods carrying artex.managed_by=artex-runner.
+// Recover rebuilds task state from pods carrying purplespider.managed_by=purplespider-runner.
 // Only pods named by kubePodName, a valid task annotation whose hash matches
 // their label, and services with a real ClusterIP are adopted. Other managed
 // resources can be tracked for cleanup alone. Adopted tasks are unverified:
@@ -1758,7 +1758,7 @@ esac; done; echo ` + kubeProbeBlocked
 //
 // Only the worker probe's stderr is inspected, and only for the wrapper's own
 // diagnostics: on a host that cannot enforce the policy every degraded command
-// mentions artex-exec-wrap, and an unrelated later failure must not be blamed on
+// mentions purplespider-exec-wrap, and an unrelated later failure must not be blamed on
 // an incompatible image.
 func wrapperStartFailure(code int, stderr string) error {
 	if code != 1 && code != 2 && code != 126 && code != 127 {
@@ -1803,7 +1803,7 @@ func missingTaskShell(stderr string) bool {
 
 // kubeExecArgv builds the exec argv. Kubernetes exec has no working-directory or
 // environment options, so env(1) applies both before handing off to
-// artex-exec-wrap. It starts from an empty environment (-i): kubelet injects
+// purplespider-exec-wrap. It starts from an empty environment (-i): kubelet injects
 // KUBERNETES_SERVICE_* into every container whatever enableServiceLinks says, and
 // the command must see exactly what DockerBackend gives it: the request's
 // variables plus the worker base env. The policy mode is a command-line flag
@@ -1838,7 +1838,7 @@ func kubeExecArgv(req ExecRequest, proxyIP, landlockMode string) []string {
 	return append(out, req.Argv...)
 }
 
-// Exec runs req.Argv inside the task's worker pod through artex-exec-wrap.
+// Exec runs req.Argv inside the task's worker pod through purplespider-exec-wrap.
 func (b *KubernetesBackend) Exec(ctx context.Context, taskID string, req ExecRequest) (ExecResponse, error) {
 	if err := kubeTaskID(taskID); err != nil {
 		return ExecResponse{}, err
@@ -1885,7 +1885,7 @@ func (b *KubernetesBackend) Exec(ctx context.Context, taskID string, req ExecReq
 	if kt.heavyExecs != nil {
 		kt.heavyExecs.Add(-1)
 	}
-	// Same rule as DockerBackend: artex-exec-wrap exits 124 when it enforces
+	// Same rule as DockerBackend: purplespider-exec-wrap exits 124 when it enforces
 	// timeout_ms, but the command can exit 124 itself. Only the wrapper's timeout
 	// takes timeout_ms or longer. Its process-group kill misses setsid and
 	// double-fork descendants, so kill every worker-uid process (or the pod).
@@ -1933,7 +1933,7 @@ func (b *KubernetesBackend) CancelExec(ctx context.Context, taskID, execID strin
 }
 
 // Kill terminates every worker-uid process in the task's worker pod (PID 1 excluded)
-// with artex-exec-wrap --kill-uid. A failed sweep or an outstanding heavy exec
+// with purplespider-exec-wrap --kill-uid. A failed sweep or an outstanding heavy exec
 // requires deleting the pod. /workspace stays on the volume for the next exec.
 func (b *KubernetesBackend) Kill(ctx context.Context, taskID string) error {
 	if err := kubeTaskID(taskID); err != nil {

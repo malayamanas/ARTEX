@@ -6,9 +6,9 @@ import (
 	"strings"
 )
 
-// The allowlist PurpleSpider applies to agent commands inside an artex-worker
+// The allowlist PurpleSpider applies to agent commands inside an purplespider-worker
 // container, as data: which paths a command may read, write and execute, and
-// nothing else. artex-exec-wrap applies it with Restrict, and artex-runner
+// nothing else. purplespider-exec-wrap applies it with Restrict, and purplespider-runner
 // selects the mode; keeping the decision itself separate lets a reviewer read
 // the whole of it - every path, every right - line by line.
 

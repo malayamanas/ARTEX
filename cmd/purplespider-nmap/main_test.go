@@ -496,7 +496,7 @@ func TestWorkerImageInstallsTaskProxyScan(t *testing.T) {
 		t.Fatal(err)
 	}
 	df := string(raw)
-	for _, want := range []string{"-o /out/purplespider-nmap ./cmd/artex-nmap", "COPY --from=wrap-build /out/purplespider-nmap /usr/local/bin/nmap"} {
+	for _, want := range []string{"-o /out/purplespider-nmap ./cmd/purplespider-nmap", "COPY --from=wrap-build /out/purplespider-nmap /usr/local/bin/nmap"} {
 		if !strings.Contains(df, want) {
 			t.Fatalf("Dockerfile.worker lacks %q", want)
 		}

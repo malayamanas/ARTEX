@@ -275,10 +275,10 @@ update_local(){
     ( cd web && npm ci --ignore-scripts && npm run build:static )
     rm -rf server/webui/dist && mkdir -p server/webui && cp -r web/out server/webui/dist
     info "Recompiling the embedded single binary (version ${BUILD_VERSION})…"
-    CGO_ENABLED=0 go build -tags embedui -trimpath -ldflags "${LDFLAGS}" -o purplespider ./cmd/artex
+    CGO_ENABLED=0 go build -tags embedui -trimpath -ldflags "${LDFLAGS}" -o purplespider ./cmd/purplespider
   else
     warn "npm not detected: building a backend **without the embedded frontend** (run the frontend separately with npm run dev)"
-    CGO_ENABLED=0 go build -ldflags "${LDFLAGS}" -o purplespider ./cmd/artex
+    CGO_ENABLED=0 go build -ldflags "${LDFLAGS}" -o purplespider ./cmd/purplespider
   fi
   ok "Build complete → ./purplespider"
   warn "Restart the running purplespider process to take effect (schema migrates automatically on restart)"

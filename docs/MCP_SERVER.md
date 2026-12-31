@@ -1,11 +1,11 @@
 # PurpleSpider MCP Stdio Server (`purplespider-mcp-server`)
 
-`cmd/artex-mcp-server` exposes a running PurpleSpider instance over the Model Context Protocol (MCP) JSON-RPC 2.0 stdio transport so external MCP clients and IDEs can inspect companies, tasks, coverage, findings, egress posture, and reports, or start tasks and finding retests via PurpleSpider's authenticated HTTP API.
+`cmd/purplespider-mcp-server` exposes a running PurpleSpider instance over the Model Context Protocol (MCP) JSON-RPC 2.0 stdio transport so external MCP clients and IDEs can inspect companies, tasks, coverage, findings, egress posture, and reports, or start tasks and finding retests via PurpleSpider's authenticated HTTP API.
 
 ## Build
 
 ```bash
-go build -trimpath -o purplespider-mcp-server ./cmd/artex-mcp-server
+go build -trimpath -o purplespider-mcp-server ./cmd/purplespider-mcp-server
 ```
 
 ## Configuration

@@ -27,7 +27,7 @@ import (
 //
 // Enable with PURPLESPIDER_SANDBOX_DOCKER_TEST=1 after building the sandbox images:
 //
-//	docker compose --profile build-only build artex-worker artex-egress-proxy
+//	docker compose --profile build-only build purplespider-worker purplespider-egress-proxy
 //	PURPLESPIDER_SANDBOX_DOCKER_TEST=1 go test -race ./sandbox -run PurpleSpiderPot -v
 func TestPurpleSpiderPotArtifactClassesStayContained(t *testing.T) {
 	if os.Getenv("PURPLESPIDER_SANDBOX_DOCKER_TEST") != "1" {

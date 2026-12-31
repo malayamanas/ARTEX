@@ -196,7 +196,7 @@ func TestRunDirSandboxWorkspaceWritableAsRoot(t *testing.T) {
 		return string(out), err
 	}
 
-	// The state artex-runner leaves when it starts the containers of the task.
+	// The state purplespider-runner leaves when it starts the containers of the task.
 	if err := os.Chown(task, sandbox.WorkerUID, sandbox.WorkerGID); err != nil {
 		t.Fatal(err)
 	}

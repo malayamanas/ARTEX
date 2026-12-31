@@ -84,7 +84,7 @@ Relevant regressions: [exec cleanup](../sandbox/exec_cleanup_test.go),
 [concurrency](../sandbox/exec_concurrency_test.go),
 [delete/kill retry](../sandbox/docker_cleanup_test.go),
 [real Docker containment](../sandbox/docker_e2e_test.go) and
-[exec wrapper implementation](../cmd/artex-exec-wrap/main.go).
+[exec wrapper implementation](../cmd/purplespider-exec-wrap/main.go).
 
 ## Compatibility and qualification
 

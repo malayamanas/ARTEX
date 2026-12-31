@@ -14,7 +14,7 @@ import (
 	"time"
 )
 
-// TestKubeSandboxE2E drives a real artex-runner deployed by the Helm chart with
+// TestKubeSandboxE2E drives a real purplespider-runner deployed by the Helm chart with
 // backend=kubernetes, through its HTTP API, and inspects the cluster with kubectl.
 // KEEP=1 deploy/helm/test/e2e-k3d.sh leaves a cluster it can run on (namespace
 // artex-e2e). Enable with:

@@ -1,4 +1,4 @@
-// Command artex-nmap is installed as /usr/local/bin/nmap in the task worker
+// Command purplespider-nmap is installed as /usr/local/bin/nmap in the task worker
 // image (Dockerfile.worker), ahead of the stock /usr/bin/nmap on the worker
 // PATH. The worker has no default route: its only way out is the task egress
 // proxy, which applies the task scope, the never-list and the audit log. Stock

@@ -37,12 +37,12 @@ COPY internal/managementnet/ ./internal/managementnet/
 COPY internal/proxyguard/ ./internal/proxyguard/
 COPY internal/clihelp/ ./internal/clihelp/
 COPY android/ ./android/
-COPY cmd/artex-exec-wrap/ ./cmd/artex-exec-wrap/
-COPY cmd/artex-nmap/ ./cmd/artex-nmap/
-COPY cmd/artex-adb-relay/ ./cmd/artex-adb-relay/
-COPY cmd/artex-adb-broker/ ./cmd/artex-adb-broker/
-COPY cmd/artex-adb/ ./cmd/artex-adb/
-COPY cmd/artex-android-surface/ ./cmd/artex-android-surface/
+COPY cmd/purplespider-exec-wrap/ ./cmd/purplespider-exec-wrap/
+COPY cmd/purplespider-nmap/ ./cmd/purplespider-nmap/
+COPY cmd/purplespider-adb-relay/ ./cmd/purplespider-adb-relay/
+COPY cmd/purplespider-adb-broker/ ./cmd/purplespider-adb-broker/
+COPY cmd/purplespider-adb/ ./cmd/purplespider-adb/
+COPY cmd/purplespider-android-surface/ ./cmd/purplespider-android-surface/
 # Fail closed if BuildKit did not supply the target architecture. An empty
 # TARGETARCH would let Go fall back to the build host architecture, which is
 # how an amd64 binary can end up in a linux/arm64 image (#1458). The
@@ -52,12 +52,12 @@ RUN set -eu; \
       amd64|arm64) ;; \
       *) echo "TARGETARCH must be amd64 or arm64, got '${TARGETARCH}'" >&2; exit 1 ;; \
     esac; \
-    CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -ldflags="-s -w" -o /out/purplespider-exec-wrap ./cmd/artex-exec-wrap; \
-    CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -ldflags="-s -w" -o /out/purplespider-nmap ./cmd/artex-nmap; \
-    CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -ldflags="-s -w" -o /out/purplespider-adb-relay ./cmd/artex-adb-relay; \
-    CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -ldflags="-s -w" -o /out/purplespider-adb-broker ./cmd/artex-adb-broker; \
-    CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -ldflags="-s -w" -o /out/adb ./cmd/artex-adb; \
-    CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -ldflags="-s -w" -o /out/purplespider-android-surface ./cmd/artex-android-surface; \
+    CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -ldflags="-s -w" -o /out/purplespider-exec-wrap ./cmd/purplespider-exec-wrap; \
+    CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -ldflags="-s -w" -o /out/purplespider-nmap ./cmd/purplespider-nmap; \
+    CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -ldflags="-s -w" -o /out/purplespider-adb-relay ./cmd/purplespider-adb-relay; \
+    CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -ldflags="-s -w" -o /out/purplespider-adb-broker ./cmd/purplespider-adb-broker; \
+    CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -ldflags="-s -w" -o /out/adb ./cmd/purplespider-adb; \
+    CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -ldflags="-s -w" -o /out/purplespider-android-surface ./cmd/purplespider-android-surface; \
     for bin in /out/purplespider-exec-wrap /out/purplespider-nmap /out/purplespider-adb-relay /out/purplespider-adb-broker /out/adb /out/purplespider-android-surface; do \
       go version -m "$bin" | grep -q "GOARCH=${TARGETARCH}"; \
     done
@@ -133,22 +133,22 @@ RUN set -eux; \
 COPY --from=wrap-build /out/purplespider-exec-wrap /usr/local/bin/purplespider-exec-wrap
 RUN chmod 0755 /usr/local/bin/purplespider-exec-wrap
 
-# nmap on the worker PATH is the task-proxy TCP connect scan (cmd/artex-nmap):
+# nmap on the worker PATH is the task-proxy TCP connect scan (cmd/purplespider-nmap):
 # /usr/local/bin comes before /usr/bin, and the stock /usr/bin/nmap has no route.
 COPY --from=wrap-build /out/purplespider-nmap /usr/local/bin/nmap
 RUN chmod 0755 /usr/local/bin/nmap
 
-# Worker-side ADB relay: SOCKS5 CONNECT through the task egress proxy (cmd/artex-adb-relay).
+# Worker-side ADB relay: SOCKS5 CONNECT through the task egress proxy (cmd/purplespider-adb-relay).
 COPY --from=wrap-build /out/purplespider-adb-relay /usr/local/bin/purplespider-adb-relay
 RUN chmod 0755 /usr/local/bin/purplespider-adb-relay
 
-# Task-scoped ADB client shim and broker (cmd/artex-adb, cmd/artex-adb-broker).
+# Task-scoped ADB client shim and broker (cmd/purplespider-adb, cmd/purplespider-adb-broker).
 COPY --from=wrap-build /out/adb /usr/local/bin/adb
 RUN chmod 0755 /usr/local/bin/adb
 COPY --from=wrap-build /out/purplespider-adb-broker /usr/local/bin/purplespider-adb-broker
 RUN chmod 0755 /usr/local/bin/purplespider-adb-broker
 
-# Offline APK static surface extraction (cmd/artex-android-surface).
+# Offline APK static surface extraction (cmd/purplespider-android-surface).
 COPY --from=wrap-build /out/purplespider-android-surface /usr/local/bin/purplespider-android-surface
 RUN chmod 0755 /usr/local/bin/purplespider-android-surface
 

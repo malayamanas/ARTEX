@@ -18,8 +18,8 @@ import (
 // worker filesystem policy. It covers the normal path, the three denial paths,
 // inheritance by a detached process, the "a retry changes nothing" property and
 // the per-backend opt-out. Enable it with PURPLESPIDER_SANDBOX_DOCKER_TEST=1 after
-// building artex-worker:local (and artex-egress-proxy:local) from this checkout:
-// an image with the old artex-exec-wrap fails the normal-path step with its
+// building purplespider-worker:local (and purplespider-egress-proxy:local) from this checkout:
+// an image with the old purplespider-exec-wrap fails the normal-path step with its
 // usage message.
 func TestDockerSandboxLandlockPolicy(t *testing.T) {
 	if os.Getenv("PURPLESPIDER_SANDBOX_DOCKER_TEST") != "1" {

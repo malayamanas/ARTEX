@@ -1,4 +1,4 @@
-// artex-mcp-bridge runs under Docker's init in a task's dedicated MCP container. Its
+// purplespider-mcp-bridge runs under Docker's init in a task's dedicated MCP container. Its
 // task-private Unix socket carries calls; no TCP listener or Docker access.
 package main
 

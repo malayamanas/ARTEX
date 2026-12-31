@@ -387,8 +387,8 @@ executable temporary directory. The wrapper tests also need a writable,
 executable `/tmp` and writable `/dev/shm` and `/var/tmp`.
 
 ```bash
-go test ./landlock ./cmd/artex-exec-wrap ./sandbox
-PURPLESPIDER_LANDLOCK_TEST=1 go test -count=1 -v ./landlock ./cmd/artex-exec-wrap
+go test ./landlock ./cmd/purplespider-exec-wrap ./sandbox
+PURPLESPIDER_LANDLOCK_TEST=1 go test -count=1 -v ./landlock ./cmd/purplespider-exec-wrap
 ```
 
 The second run treats unavailable Landlock support and missing wrapper

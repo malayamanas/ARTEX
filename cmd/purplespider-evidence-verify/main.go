@@ -1,4 +1,4 @@
-// artex-evidence-verify checks a findings Markdown ZIP (md-zip export) offline.
+// purplespider-evidence-verify checks a findings Markdown ZIP (md-zip export) offline.
 //
 // It needs only the ZIP: no database, no running PurpleSpider, no credentials and no
 // network. It reads the archive in place and never extracts it.

@@ -10,8 +10,8 @@ import (
 	"time"
 )
 
-// TestDockerSandboxE2EContainment exercises real artex-worker:local and
-// artex-egress-proxy:local containers via DockerBackend.
+// TestDockerSandboxE2EContainment exercises real purplespider-worker:local and
+// purplespider-egress-proxy:local containers via DockerBackend.
 // Enable with PURPLESPIDER_SANDBOX_DOCKER_TEST=1 after building the local images.
 func TestDockerSandboxE2EContainment(t *testing.T) {
 	if os.Getenv("PURPLESPIDER_SANDBOX_DOCKER_TEST") != "1" {

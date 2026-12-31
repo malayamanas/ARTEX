@@ -236,7 +236,7 @@ existing exact-IP allowance, block-rule precedence and `allow_adb`/`deny_adb`
 audit decisions are unchanged.
 
 `nmap` on the worker PATH is a TCP connect scan through the task proxy
-([cmd/artex-nmap](../cmd/artex-nmap), installed as `/usr/local/bin/nmap`). The
+([cmd/purplespider-nmap](../cmd/purplespider-nmap), installed as `/usr/local/bin/nmap`). The
 worker has no default route and stock nmap ignores `ALL_PROXY`, so
 `/usr/bin/nmap` reports every port of an approved target `filtered
 (net-unreach)`. The shim makes one SOCKS5 CONNECT through the task proxy per

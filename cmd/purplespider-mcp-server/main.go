@@ -1,4 +1,4 @@
-// Command artex-mcp-server exposes a running PurpleSpider instance over the Model
+// Command purplespider-mcp-server exposes a running PurpleSpider instance over the Model
 // Context Protocol (MCP) JSON-RPC 2.0 stdio transport so external MCP clients
 // and IDEs can inspect tasks, coverage, findings, and reports or launch tasks
 // and finding retests through PurpleSpider's authenticated HTTP API.

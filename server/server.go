@@ -46,7 +46,7 @@ import (
 	"golang.org/x/net/publicsuffix"
 )
 
-// BuildVersion is the backend application version, injected from cmd/artex at
+// BuildVersion is the backend application version, injected from cmd/purplespider at
 // startup (which in turn gets it from -ldflags "-X main.version=<tag>").
 // Defaults to "dev" for local builds. Exposed to the frontend via GET /api/health.
 var BuildVersion = "dev"
@@ -3245,7 +3245,7 @@ func scopeApprovalTarget(ts db.TaskScope) string {
 }
 
 // taskPathScopeList returns the task's filesystem grant requests and approvals.
-// Approved rows are what artex-runner forwards to the worker's Landlock policy.
+// Approved rows are what purplespider-runner forwards to the worker's Landlock policy.
 func (s *Server) taskPathScopeList(w http.ResponseWriter, r *http.Request) {
 	t, ok := s.m.Task(r.PathValue("id"))
 	if !ok {
@@ -5136,7 +5136,7 @@ func (s *Server) getTrafficBlob(w http.ResponseWriter, r *http.Request) {
 
 // settingsSandboxHealthTimeout bounds the runner health lookup performed when
 // building the settings payload so GET/PUT /api/settings never hangs when
-// artex-runner is down or unreachable.
+// purplespider-runner is down or unreachable.
 var settingsSandboxHealthTimeout = 1500 * time.Millisecond
 
 // getSettings returns the runtime app settings the UI toggles. The Brave API key

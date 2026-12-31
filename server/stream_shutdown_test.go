@@ -18,7 +18,7 @@ import (
 )
 
 // shutdownWithOpenStream opens target as a browser tab does, stops the server
-// the way cmd/artex does (cancel its context, then http.Server.Shutdown) and
+// the way cmd/purplespider does (cancel its context, then http.Server.Shutdown) and
 // reports what Shutdown returned.
 func shutdownWithOpenStream(t *testing.T, s *Server, stop context.CancelFunc, h http.HandlerFunc, target string) error {
 	t.Helper()

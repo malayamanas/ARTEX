@@ -1,4 +1,4 @@
-// Command artex-adb-relay is the worker-side TCP relay for Android Debug
+// Command purplespider-adb-relay is the worker-side TCP relay for Android Debug
 // Bridge traffic. It listens on a loopback address inside the task worker and,
 // for every accepted connection, opens one SOCKS5 CONNECT through the task
 // egress proxy (ALL_PROXY) to a single configured ADB endpoint (ip:port). An

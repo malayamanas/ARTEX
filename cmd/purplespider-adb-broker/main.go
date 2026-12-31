@@ -1,4 +1,4 @@
-// Command artex-adb-broker is the task-scoped ADB protocol broker used by the
+// Command purplespider-adb-broker is the task-scoped ADB protocol broker used by the
 // adb shim inside a sandboxed worker or REA MCP container. It listens on a
 // loopback address, connects to one exact configured ADB server endpoint
 // through the task's SOCKS5 egress proxy, pins one device serial, refuses

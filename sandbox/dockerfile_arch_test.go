@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-// The published linux/arm64 artex-runner and artex-egress-proxy images in
+// The published linux/arm64 purplespider-runner and purplespider-egress-proxy images in
 // 0.7.1 contained x86-64 binaries, so both failed at container start with
 // exec format error (#1458). The build stage cross-compiles on the build
 // platform, so it must use the target architecture BuildKit supplies, fail

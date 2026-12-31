@@ -616,7 +616,7 @@ func recordChartRequests(t *testing.T, envFile string) []chartRequest {
 	}
 	t.Setenv("KUBERNETES_SERVICE_HOST", in.ServiceHost)
 	t.Setenv("KUBERNETES_SERVICE_PORT", "443")
-	// As cmd/artex-runner's buildBackend does.
+	// As cmd/purplespider-runner's buildBackend does.
 	cfg, err := KubeConfigFromEnv()
 	if err != nil {
 		t.Fatal(err)

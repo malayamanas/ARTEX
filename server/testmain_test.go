@@ -15,7 +15,7 @@ import (
 // packages are avoided when running `go test ./...`.
 func TestMain(m *testing.M) {
 	// The executor tests (execpriv_root_linux_test.go) start this binary as the bash
-	// shim and as the MCP drop shim, the way cmd/artex's main does.
+	// shim and as the MCP drop shim, the way cmd/purplespider's main does.
 	RunExecShimIfRequested(os.Args)
 	// Norma keeps background-task output in os.TempDir()/norma. The tests get a temp
 	// directory of their own, so a session they start never writes the host's

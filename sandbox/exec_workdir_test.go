@@ -204,7 +204,7 @@ func TestExecMkdirInspectErrorReportsHTTPStatus(t *testing.T) {
 // itself: a bare mkdir would follow a task-writable symlink out of
 // /workspace and create the directory in worker-local storage the policy
 // protects (for example /dev/shm). The setup exec therefore goes through
-// artex-exec-wrap with the same mode and path grants as the real exec.
+// purplespider-exec-wrap with the same mode and path grants as the real exec.
 func TestExecWorkdirMkdirRunsUnderLandlockPolicy(t *testing.T) {
 	for _, mode := range []string{LandlockEnforce, LandlockRequired, LandlockOff} {
 		f := &fakeDocker{}
@@ -233,7 +233,7 @@ func TestExecWorkdirMkdirRunsUnderLandlockPolicy(t *testing.T) {
 	}
 }
 
-// With PURPLESPIDER_LANDLOCK=required and no enforceable policy, artex-exec-wrap
+// With PURPLESPIDER_LANDLOCK=required and no enforceable policy, purplespider-exec-wrap
 // refuses before running its argv. Because the mkdir itself goes through
 // the wrapper, that refusal happens before any directory is created: the
 // setup write is never committed and the real command never runs. It must

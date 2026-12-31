@@ -418,7 +418,7 @@ func TestMCPRecoveryRetainsUnknownProfileForCleanup(t *testing.T) {
 }
 
 // Opt-in: uses only uniquely named test containers and temporary directories.
-// The image must contain python3, artex-exec-wrap and artex-mcp-bridge.
+// The image must contain python3, purplespider-exec-wrap and purplespider-mcp-bridge.
 func TestDockerMCPIsolation(t *testing.T) {
 	image := os.Getenv("PURPLESPIDER_MCP_TEST_IMAGE")
 	if image == "" {

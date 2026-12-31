@@ -177,7 +177,7 @@ processed once the failed cleanup request returns.
 
 ## Optional connectivity check
 
-Run `go run ./cmd/artex-archive-check` with the archive environment to upload,
+Run `go run ./cmd/purplespider-archive-check` with the archive environment to upload,
 verify, download and delete a small unique object. It performs real bucket
 operations but does not touch task data, and reports cleanup failures.
 

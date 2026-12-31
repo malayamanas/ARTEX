@@ -138,7 +138,7 @@ func TestDockerBackendRecreatesProxyWhenScopeApproved(t *testing.T) {
 		t.Fatalf("revoked PURPLESPIDER_SCOPE_DOMAINS = %q, want empty", got)
 	}
 
-	// Verify artex-egress-proxy's policy builder accepts xxx.com from that env var and denies other domains.
+	// Verify purplespider-egress-proxy's policy builder accepts xxx.com from that env var and denies other domains.
 	pol, err := NewEgressPolicy("6", ParseCSV(approvedDomains), nil, nil)
 	if err != nil {
 		t.Fatalf("NewEgressPolicy: %v", err)

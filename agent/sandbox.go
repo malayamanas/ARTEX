@@ -493,7 +493,7 @@ func (ex *SandboxExecutor) CaptureState() *sandbox.ExecCapture {
 }
 
 // sandboxBashTool wraps the SDK Bash tool so all Bash invocations route through
-// artex-runner when PURPLESPIDER_SANDBOX=required (CONTRACT.md §§3, 6).
+// purplespider-runner when PURPLESPIDER_SANDBOX=required (CONTRACT.md §§3, 6).
 type sandboxBashTool struct {
 	actool.CoreTool
 }

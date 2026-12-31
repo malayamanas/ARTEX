@@ -536,7 +536,7 @@ func (t *ToolSet) findPriorAndroidSurfaceIngest(pkg, apkSHA, actor, wantedHash, 
 }
 
 // ingestAndroidSurface reads the JSON document produced by
-// artex-android-surface; it registers the app asset and declared-scope hosts,
+// purplespider-android-surface; it registers the app asset and declared-scope hosts,
 // records SDK/out-of-scope hosts only as third_party_intel facts, and seeds
 // vector/device-required frontier candidates only when the app package is a
 // declared task scope root. It never adds task_scope rows or network scope.

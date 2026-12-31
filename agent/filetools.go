@@ -83,7 +83,7 @@ const confinedGrepDescription = `Search files inside the current working directo
 
 // spillReadHint is the part of the planner's and the workers' search guidance that
 // tells them how to reach their spill files (spillDirCall). In the sandbox a stdio MCP
-// server saves its long results in the container (cmd/artex-mcp-bridge).
+// server saves its long results in the container (cmd/purplespider-mcp-bridge).
 const spillReadHint = "For a persisted-output message, " + savedFileHint
 const savedFileHint = "use the absolute file path for reading or searching and its parent directory for listings where supported. Treat saved output as read-only. Files in /workspace/.purplespider-mcp-output stay inside the worker container."
 

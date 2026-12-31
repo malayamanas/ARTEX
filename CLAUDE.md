@@ -13,7 +13,7 @@
 
 | Change | Files and relationships to inspect |
 | --- | --- |
-| Startup and configuration | `cmd/artex/main.go` handles startup flags, environment handling and service wiring. Compare `config/`, `config.example.json` and relevant deployment settings. Other commands under `cmd/` build separate executables. |
+| Startup and configuration | `cmd/purplespider/main.go` handles startup flags, environment handling and service wiring. Compare `config/`, `config.example.json` and relevant deployment settings. Other commands under `cmd/` build separate executables. |
 | HTTP and task state | Start at `server/routes.go`, follow the handler and check `server/manager.go` for shared state. For API changes, compare the response with `web/src/lib/api.ts`, `api-fetch.ts` in that directory, query consumers and mocks. |
 | Web interface | Routes live in `web/src/app/`, shared UI in `web/src/components/`, client state in `web/src/stores/` and translations in `web/src/i18n/`. Check loading, empty, error and success states when changing a view. |
 | Runtime and model integration | Review `agent/` alongside the controlling server code. Check `llmpool/` and `llmpolicy/` for model changes. Keep provider support generic and follow the compatibility rules in CONTRIBUTING.md. |

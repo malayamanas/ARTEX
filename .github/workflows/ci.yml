@@ -79,7 +79,7 @@ jobs:
             helm:
               - 'deploy/helm/**'
               - 'sandbox/**'
-              - 'cmd/artex-runner/**'
+              - 'cmd/purplespider-runner/**'
               - 'go.mod'
               - 'go.sum'
               - '.github/**'

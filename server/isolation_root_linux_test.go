@@ -158,7 +158,7 @@ func TestPrepareExecPrivilegeOwnsKeysAndConfigAsRoot(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { os.RemoveAll(filepath.SplitList(os.Getenv("PATH"))[0]) })
-	// As at startup (cmd/artex): the 0755 key dir is locked down before the self-test.
+	// As at startup (cmd/purplespider): the 0755 key dir is locked down before the self-test.
 	if err := LockDownKeyDir(keyDir); err != nil {
 		t.Fatal(err)
 	}

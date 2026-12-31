@@ -1,4 +1,4 @@
-// artex-archive-check tests the configured object store without touching tasks.
+// purplespider-archive-check tests the configured object store without touching tasks.
 package main
 
 import (

@@ -7,7 +7,7 @@ COPY landlock/ ./landlock/
 COPY sandbox/ ./sandbox/
 COPY internal/managementnet/ ./internal/managementnet/
 COPY internal/proxyguard/ ./internal/proxyguard/
-COPY cmd/artex-runner/ ./cmd/artex-runner/
+COPY cmd/purplespider-runner/ ./cmd/purplespider-runner/
 ARG PURPLESPIDER_VERSION=dev
 ARG TARGETOS=linux
 ARG TARGETARCH
@@ -22,7 +22,7 @@ RUN set -eu; \
     esac; \
     CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath \
       -ldflags="-s -w -X main.version=${PURPLESPIDER_VERSION}" \
-      -o /out/purplespider-runner ./cmd/artex-runner; \
+      -o /out/purplespider-runner ./cmd/purplespider-runner; \
     go version -m /out/purplespider-runner | grep -q "GOARCH=${TARGETARCH}"
 
 FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c

@@ -183,7 +183,7 @@ var (
 )
 
 // PathGrant is one operator-approved extra directory for a task's worker
-// filesystem policy. The runner forwards it to artex-exec-wrap, which merges it
+// filesystem policy. The runner forwards it to purplespider-exec-wrap, which merges it
 // into landlock.WorkerPolicy(); it can only add the rights it names.
 type PathGrant struct {
 	Path   string `json:"path"`

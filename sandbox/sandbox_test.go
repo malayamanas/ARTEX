@@ -405,7 +405,7 @@ func renderComposeFiles(t *testing.T, files []string, extra ...string) composePr
 	return cfg
 }
 
-// assertRunnerSocket pins the engine-socket boundary: only artex-runner mounts
+// assertRunnerSocket pins the engine-socket boundary: only purplespider-runner mounts
 // it, the host side is wantSource, and the in-container path stays fixed so the
 // runner always dials one known socket regardless of the host engine (#742).
 func assertRunnerSocket(t *testing.T, cfg composeProject, wantSource string) {

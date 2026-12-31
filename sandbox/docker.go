@@ -30,15 +30,15 @@ import (
 	"github.com/Autumn-27/artex/landlock"
 )
 
-// DockerConfig configures the DockerBackend for artex-runner.
+// DockerConfig configures the DockerBackend for purplespider-runner.
 type DockerConfig struct {
 	// MCPMemoryBudgetMiB optionally caps all resident stdio MCP containers.
 	MCPMemoryBudgetMiB int64
 
 	MCPProfiles       map[string]MCPProfile // administrator-owned; never populated from exec requests
 	SocketPath        string                // default /var/run/docker.sock
-	WorkerImage       string                // default artex-worker:local
-	ProxyImage        string                // default artex-egress-proxy:local
+	WorkerImage       string                // default purplespider-worker:local
+	ProxyImage        string                // default purplespider-egress-proxy:local
 	WorkspaceRoot     string                // panel/runner path, default /app/data/tasks
 	HostWorkspaceRoot string                // host path used in Docker bind mounts (defaults to WorkspaceRoot)
 	AuditRoot         string                // proxy-only egress audit log dir (never mounted into worker)
@@ -100,7 +100,7 @@ type DockerConfig struct {
 	// The worker runs as uid 10001, so it needs this supplementary group to open
 	// the device. 0 adds no group.
 	WorkerKVMGID int
-	// Landlock is the filesystem policy mode handed to artex-exec-wrap:
+	// Landlock is the filesystem policy mode handed to purplespider-exec-wrap:
 	// LandlockEnforce when empty, LandlockRequired to fail closed where the
 	// kernel cannot enforce it, or LandlockOff.
 	Landlock string
@@ -568,7 +568,7 @@ func (b *DockerBackend) taskInventory() ([]string, map[string]string, bool) {
 }
 
 // Recover discovers existing runner-created containers by label on startup.
-// It strictly filters by artex.managed_by=artex-runner so it never adopts foreign containers.
+// It strictly filters by purplespider.managed_by=purplespider-runner so it never adopts foreign containers.
 func (b *DockerBackend) Recover(ctx context.Context) (int, error) {
 	b.mu.Lock()
 	b.inventoryReady = false
@@ -1374,7 +1374,7 @@ func (b *DockerBackend) resolveHostRoot(ctx context.Context, field *string, root
 	if filepath.IsAbs(cur) && cur != root {
 		return cur
 	}
-	// When running inside Docker (artex-runner container), inspect our own container
+	// When running inside Docker (purplespider-runner container), inspect our own container
 	// mounts via the Docker API to discover the exact host path backing root.
 	if h := b.hostPathForDest(ctx, root); h != "" {
 		b.setHostRoot(field, h)
@@ -2358,7 +2358,7 @@ func (b *DockerBackend) ensureWorkerStarted(ctx context.Context, tc *taskContain
 	return nil
 }
 
-// Exec runs req.Argv directly inside the task's worker container via /usr/local/bin/artex-exec-wrap
+// Exec runs req.Argv directly inside the task's worker container via /usr/local/bin/purplespider-exec-wrap
 // (zero shell interpolation, isolated process group, SIGTERM -> 5s -> SIGKILL on timeout).
 func (b *DockerBackend) Exec(ctx context.Context, taskID string, req ExecRequest) (ExecResponse, error) {
 	if _, err := b.validateWorkerMemoryProfile(req.WorkerMemoryProfile); err != nil {
@@ -2507,7 +2507,7 @@ var errWorkdirSetup = errors.New("workdir setup failed")
 // one, and rejecting here keeps this helper fail-closed on its own. An empty
 // workdir and /workspace itself need no mkdir and are skipped.
 //
-// The mkdir runs through artex-exec-wrap with the same landlockMode and path
+// The mkdir runs through purplespider-exec-wrap with the same landlockMode and path
 // grants as the command it prepares for. It is a write performed on the
 // task's behalf, so it must honour the same filesystem boundary: a bare
 // mkdir would follow a task-writable symlink out of /workspace and create
@@ -2904,7 +2904,7 @@ func (b *DockerBackend) execContainer(ctx context.Context, workerID string, req 
 	}
 
 	exitCode := *ins.ExitCode
-	// artex-exec-wrap exits 124 when it enforces timeout_ms, but the command
+	// purplespider-exec-wrap exits 124 when it enforces timeout_ms, but the command
 	// itself can also exit 124 (coreutils `timeout N cmd` does). Only the
 	// wrapper's own timeout can take timeout_ms or longer, so a 124 that came
 	// back sooner is the command's exit code: keep the worker.
@@ -2930,7 +2930,7 @@ func (b *DockerBackend) execContainer(ctx context.Context, workerID string, req 
 	}, landlockMode), nil
 }
 
-// wrappedExecArgv is the argv artex-runner hands to the exec API: the wrapper
+// wrappedExecArgv is the argv purplespider-runner hands to the exec API: the wrapper
 // (process group, timeout kill, no shell interpolation) and the command. An
 // empty landlockMode omits the policy flag, which is what an administrator's
 // MCP image, built against an older wrapper, keeps working with.

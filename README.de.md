@@ -665,7 +665,7 @@ Erfordert Node.js >= 20.9 (Node 22 LTS empfohlen; das Frontend nutzt Next.js 16)
 ```bash
 cd web && npm ci && npm run build:static && cd ..
 rm -rf server/webui/dist && mkdir -p server/webui && cp -r web/out server/webui/dist
-CGO_ENABLED=0 go build -tags embedui -o purplespider ./cmd/artex
+CGO_ENABLED=0 go build -tags embedui -o purplespider ./cmd/purplespider
 ./start.sh
 ```
 
@@ -1199,7 +1199,7 @@ cp -r <extracted dir>/skills ./ && cp <extracted dir>/purplespider ./
 git pull
 cd web && npm ci && npm run build:static && cd ..
 rm -rf server/webui/dist && mkdir -p server/webui && cp -r web/out server/webui/dist
-CGO_ENABLED=0 go build -tags embedui -o purplespider ./cmd/artex
+CGO_ENABLED=0 go build -tags embedui -o purplespider ./cmd/purplespider
 # restart ./start.sh
 ```
 
@@ -1211,7 +1211,7 @@ CGO_ENABLED=0 go build -tags embedui -o purplespider ./cmd/artex
 ./dev.sh    # backend(:8787) + traffic proxy(:8788) + frontend next dev(:5173) → http://localhost:5173
 ```
 
-- Backend: `go run ./cmd/artex` (ohne `-tags embedui` wird das Frontend nicht eingebettet)
+- Backend: `go run ./cmd/purplespider` (ohne `-tags embedui` wird das Frontend nicht eingebettet)
 - Frontend: `cd web && npm run dev` (`/api` wird per Reverse-Proxy an das Backend geleitet, mit Hot Reload)
 - Tests: `go test ./...`
 - Die schnellen CI-Prüfungen lokal reproduzieren: `./scripts/verify.sh` (`--full` für `-race` und den statischen Web-Build; `--security` für `govulncheck`)

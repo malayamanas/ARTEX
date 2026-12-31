@@ -8,7 +8,7 @@
 # Environment:
 #   PURPLESPIDER_JWT_KEY_DIR  Key directory containing jwt.key and secret.key (default: ./keys)
 #   PURPLESPIDER_PG_DSN       PostgreSQL DSN (or PURPLESPIDER_PG_HOST/USER/DBNAME/PASSWORD, PURPLESPIDER_CONFIG)
-#   PURPLESPIDER_BIN          Path to the purplespider binary (default: auto-detected or `go run ./cmd/artex`)
+#   PURPLESPIDER_BIN          Path to the purplespider binary (default: auto-detected or `go run ./cmd/purplespider`)
 #
 # Guarantees:
 #   1. Tightens KEY_DIR to 0700 and creates staged keys with umask 077 (0600).
@@ -102,7 +102,7 @@ run_rotate_db() {
       PURPLESPIDER_CONFIG="$(CDPATH='' cd -- "$(dirname -- "$PURPLESPIDER_CONFIG")" && pwd)/$(basename -- "$PURPLESPIDER_CONFIG")"
       export PURPLESPIDER_CONFIG
     fi
-    (cd "$REPO_ROOT" && go run ./cmd/artex -rotate-secrets -rotate-old-secret-file "$OLD_SECRET_FOR_DB" -rotate-new-secret-file "$TMP_SECRET")
+    (cd "$REPO_ROOT" && go run ./cmd/purplespider -rotate-secrets -rotate-old-secret-file "$OLD_SECRET_FOR_DB" -rotate-new-secret-file "$TMP_SECRET")
   fi
 }
 

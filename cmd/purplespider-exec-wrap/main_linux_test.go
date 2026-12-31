@@ -18,7 +18,7 @@ import (
 	"github.com/Autumn-27/artex/landlock"
 )
 
-// testMainEnv makes the test binary act as artex-exec-wrap instead of running
+// testMainEnv makes the test binary act as purplespider-exec-wrap instead of running
 // the test suite, so the real command can be exercised without a build step.
 const testMainEnv = "PURPLESPIDER_EXECWRAP_TEST_MAIN"
 

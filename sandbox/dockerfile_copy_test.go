@@ -22,10 +22,10 @@ func TestSandboxDockerfilesCopyEveryModulePackageTheyBuild(t *testing.T) {
 		dockerfile string
 		roots      []string
 	}{
-		{"Dockerfile.runner", []string{"cmd/artex-runner"}},
-		{"Dockerfile.egress-proxy", []string{"cmd/artex-egress-proxy"}},
-		{"Dockerfile.worker", []string{"cmd/artex-exec-wrap", "cmd/artex-nmap", "cmd/artex-adb-relay", "cmd/artex-adb-broker", "cmd/artex-adb", "cmd/artex-android-surface"}},
-		{"Dockerfile.mcp-rea", []string{"cmd/artex-mcp-bridge", "cmd/artex-exec-wrap", "cmd/artex-adb-broker", "cmd/artex-adb"}},
+		{"Dockerfile.runner", []string{"cmd/purplespider-runner"}},
+		{"Dockerfile.egress-proxy", []string{"cmd/purplespider-egress-proxy"}},
+		{"Dockerfile.worker", []string{"cmd/purplespider-exec-wrap", "cmd/purplespider-nmap", "cmd/purplespider-adb-relay", "cmd/purplespider-adb-broker", "cmd/purplespider-adb", "cmd/purplespider-android-surface"}},
+		{"Dockerfile.mcp-rea", []string{"cmd/purplespider-mcp-bridge", "cmd/purplespider-exec-wrap", "cmd/purplespider-adb-broker", "cmd/purplespider-adb"}},
 	}
 	for _, tc := range cases {
 		t.Run(tc.dockerfile, func(t *testing.T) {

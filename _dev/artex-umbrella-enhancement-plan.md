@@ -167,7 +167,7 @@ The source plans assumed a blank slate. The audit found ARTEX already implements
 - Report exports exist (`md-single|md-zip|csv|json`) via `GET /api/exploration/findings/export`
   (`server/server.go:3439`, `report/findings.go`), rendering impact/repro/traffic/`## Remediation`
   prose — but as a *human report*, not a prompt addressed to a coding agent.
-- An **inbound MCP server** exists (`cmd/artex-mcp-server/main.go`, stdio JSON-RPC): tools
+- An **inbound MCP server** exists (`cmd/purplespider-mcp-server/main.go`, stdio JSON-RPC): tools
   `artex_list_findings`, `artex_get_task_report`, `artex_list_finding_retests`,
   `artex_start_finding_retest`, `artex_set_finding_status`, etc. **No** per-finding-detail or
   `get_remediation_prompt` tool; stdio-only (no HTTP transport).
@@ -338,9 +338,9 @@ is independently proven and the sequence is attested.
   endpoint) that packages impact + reproduction + request/response + remediation prose into one
   ready-to-paste prompt addressed to a coding agent. Reuse `report/findings.go` material.
 - An MCP tool `artex_get_remediation_prompt` (and a per-finding detail tool) on the existing inbound
-  MCP server (`cmd/artex-mcp-server/main.go`). HTTP transport is optional (Q4) — default keep stdio.
+  MCP server (`cmd/purplespider-mcp-server/main.go`). HTTP transport is optional (Q4) — default keep stdio.
 - No source location (ARTEX is DAST); the prompt says so and points at the HTTP evidence.
-**Where:** `server/server.go` (export handler), `report/findings.go`, `cmd/artex-mcp-server/main.go`.
+**Where:** `server/server.go` (export handler), `report/findings.go`, `cmd/purplespider-mcp-server/main.go`.
 **Tests:** prompt contains impact/repro/traffic/remediation; MCP tool returns it for a finding id;
 JSON export still strips head snapshots as today.
 **Acceptance:** one action turns a finding into a fix request a coding agent can act on.

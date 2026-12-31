@@ -1,10 +1,10 @@
 //go:build unix
 
-// Command artex-exec-wrap serves four roles inside artex-worker containers:
+// Command purplespider-exec-wrap serves four roles inside purplespider-worker containers:
 //  1. `--init`: runs as PID 1 inside the worker container, reaping all orphaned
 //     children (including setsid/nohup/double-fork descendants) on SIGCHLD until
 //     SIGTERM/SIGINT.
-//  2. `--kill-uid <uid>`: executed as uid 10001 by artex-runner on Kill() (keeps --cap-drop ALL intact without CAP_KILL); scans /proc
+//  2. `--kill-uid <uid>`: executed as uid 10001 by purplespider-runner on Kill() (keeps --cap-drop ALL intact without CAP_KILL); scans /proc
 //     directly (trusting zero agent-writable state), sends SIGTERM then SIGKILL to
 //     every process owned by <uid> other than PID 1 and the killer itself, and
 //     exits 0 only when verified zero matching processes remain.
@@ -44,7 +44,7 @@ import (
 const (
 	// landlockFlag lets the runner select the policy mode per exec. The flag is
 	// not a security boundary: it is only read by the supervising stage that
-	// artex-runner starts, and a policy can never be widened once applied, so a
+	// purplespider-runner starts, and a policy can never be widened once applied, so a
 	// nested copy of this command cannot gain access by passing it.
 	landlockFlag = "--landlock="
 	// landlockEnforce confines the command with WorkerPolicy, and degrades to

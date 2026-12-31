@@ -409,7 +409,7 @@ const sandboxTaskDirMode = runDirMode | os.ModeSticky
 // base and the leaf is root:root 0755, and the leaf alone is shared with the
 // executor group. A parent is set before the next level is touched: once it is
 // root-only, the executor cannot swap what is below it. In sandbox mode the task
-// directory has sandboxTaskDirMode: artex-runner gives it to the worker only when
+// directory has sandboxTaskDirMode: purplespider-runner gives it to the worker only when
 // it starts a container, so a root-only one here would lock /workspace again.
 func makeRunDir(base, leaf string, gid int) error {
 	return makeLeafDir(base, leaf, gid, runDirMode, agent.SandboxRequired())

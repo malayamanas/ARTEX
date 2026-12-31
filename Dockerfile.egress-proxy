@@ -6,7 +6,7 @@ COPY landlock/ ./landlock/
 COPY sandbox/ ./sandbox/
 COPY internal/managementnet/ ./internal/managementnet/
 COPY internal/proxyguard/ ./internal/proxyguard/
-COPY cmd/artex-egress-proxy/ ./cmd/artex-egress-proxy/
+COPY cmd/purplespider-egress-proxy/ ./cmd/purplespider-egress-proxy/
 ARG TARGETOS=linux
 ARG TARGETARCH
 # Fail closed if BuildKit did not supply the target architecture. An empty
@@ -20,7 +20,7 @@ RUN set -eu; \
     esac; \
     CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath \
       -ldflags="-s -w" \
-      -o /out/purplespider-egress-proxy ./cmd/artex-egress-proxy; \
+      -o /out/purplespider-egress-proxy ./cmd/purplespider-egress-proxy; \
     go version -m /out/purplespider-egress-proxy | grep -q "GOARCH=${TARGETARCH}"
 
 FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c

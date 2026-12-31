@@ -122,7 +122,7 @@ func TestDockerProxyNeverList(t *testing.T) {
 				t.Errorf("PURPLESPIDER_NEVER_CIDRS %q lacks %s from the Kubernetes list", never, k)
 			}
 		}
-		// The policy as cmd/artex-egress-proxy builds it.
+		// The policy as cmd/purplespider-egress-proxy builds it.
 		p, err := NewEgressPolicy("n1", nil, ParseCSV(f.envValue("PURPLESPIDER_SCOPE_CIDRS")), nil)
 		if err != nil {
 			t.Fatal(err)
