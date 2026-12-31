@@ -82,3 +82,6 @@ benchmark-results/
 
 # ignore local docker compose override
 /docker-compose.override.yml
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
