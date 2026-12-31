@@ -447,8 +447,15 @@ func (s *Server) approvalNeedsAdmin(r *http.Request, id int64) (bool, error) {
 	if err != nil || pending == nil {
 		return false, err
 	}
-	inner, _, _ := intercept.UnwrapExtraTool(pending.ToolName, []byte(pending.ToolInput))
-	return intercept.IsPersistenceTool(pending.ToolName) || intercept.IsPersistenceTool(inner), nil
+	return isPersistenceRequest(pending.ToolName, pending.ToolInput), nil
+}
+
+// isPersistenceRequest reports whether a pending call, directly or through the
+// ExecuteExtraTool wrapper, stores a custom tool, MCP server or skill. Every path
+// that lets a person approve a request must keep these to administrators.
+func isPersistenceRequest(toolName string, input []byte) bool {
+	inner, _, _ := intercept.UnwrapExtraTool(toolName, input)
+	return intercept.IsPersistenceTool(toolName) || intercept.IsPersistenceTool(inner)
 }
 
 func (s *Server) interceptDecide(w http.ResponseWriter, r *http.Request) {

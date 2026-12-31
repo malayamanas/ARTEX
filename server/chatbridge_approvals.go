@@ -192,6 +192,19 @@ func (s *Server) bridgeApprovalPress(ctx context.Context, req chatbridge.Request
 		// Unknown, used, expired, or pressed in another chat or message.
 		return chatbridge.CallbackReply{Toast: "This button no longer works. Decide in PurpleSpider."}
 	}
+	if allow {
+		// Such a push has no Allow button. This refuses one sent by an earlier
+		// release; the request stays open for an administrator.
+		p, err := s.m.PG().GetInterceptPendingContext(ctx, a.PendingID)
+		if err != nil || p == nil || isPersistenceRequest(p.ToolName, p.ToolInput) {
+			outcome := errPersistenceNeedsAdmin + ". Decide in PurpleSpider."
+			if err != nil || p == nil {
+				log.Printf("%s read approval request %d: %v", tag, a.PendingID, err)
+				outcome = "Could not record the decision. Decide in PurpleSpider."
+			}
+			return chatbridge.CallbackReply{Toast: outcome, Edit: a.MessageText + "\n\n" + outcome}
+		}
+	}
 	verb := map[bool]string{true: "Allowed", false: "Blocked"}[allow]
 	var outcome string
 	err = s.m.interceptor.Decide(a.PendingID, allow, by, "chat "+req.Kind+":"+req.ChatID)
@@ -273,6 +286,12 @@ func formatApprovalMessage(p db.ChatBridgePush, share bool, secrets []string, li
 	} else if !share {
 		allowOK = false
 		blockOnlyNote = "Request details are hidden while excerpts are off. Review and decide in PurpleSpider."
+	}
+
+	// A chat user has no PurpleSpider role, so chat can only refuse these.
+	if isPersistenceRequest(p.ToolName, p.ToolInput) {
+		allowOK = false
+		blockOnlyNote = errPersistenceNeedsAdmin + ". Review and decide in PurpleSpider."
 	}
 
 	if share {
