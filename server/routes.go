@@ -3,6 +3,7 @@ package server
 import (
 	"net/http"
 
+	"github.com/Autumn-27/artex/db"
 	"github.com/Autumn-27/artex/server/perm"
 )
 
@@ -45,14 +46,20 @@ func (s *Server) requirePerm(mux *apiMux) http.Handler {
 		if _, pattern := mux.Handler(r); pattern != "" {
 			switch p := mux.perms[pattern]; p {
 			case perm.Public:
-			case perm.Authenticated:
-				if _, ok := requestPrincipal(r); !ok {
-					pr, err := s.authenticate(r)
+			case perm.Authenticated, perm.ReadOnly, perm.Administrator:
+				pr, ok := requestPrincipal(r)
+				if !ok {
+					var err error
+					pr, err = s.authenticate(r)
 					if err != nil {
 						writeAuthError(w, err)
 						return
 					}
 					r = withPrincipal(r, pr)
+				}
+				if !allowsPermission(pr.Role, p) {
+					writeErr(w, 403, "Forbidden")
+					return
 				}
 			default:
 				writeErr(w, 403, "Forbidden")
@@ -61,4 +68,17 @@ func (s *Server) requirePerm(mux *apiMux) http.Handler {
 		}
 		mux.ServeHTTP(w, r)
 	})
+}
+
+func allowsPermission(role string, p perm.Perm) bool {
+	switch p {
+	case perm.ReadOnly:
+		return db.ValidUserRole(role)
+	case perm.Authenticated:
+		return role == db.RoleAdministrator || role == db.RoleOperator
+	case perm.Administrator:
+		return role == db.RoleAdministrator
+	default:
+		return false
+	}
 }

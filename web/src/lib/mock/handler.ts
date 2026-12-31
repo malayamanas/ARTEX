@@ -1111,6 +1111,22 @@ function route(m: string, path: string, seg: string[], q: URLSearchParams, b: Re
   }
 
   // ── auth: let the demo go straight to the main UI ──
+  if (path === "/me") return { id: 1, username: "PurpleSpider", role: "administrator" };
+  if (m === "GET" && path === "/settings/access/providers") {
+    return { Origin: "", SAML: false, Metadata: "", LDAP: null, BindPasswordSet: false, SAMLProviderID: "" };
+  }
+  if (m === "GET" && path === "/settings/access/users") {
+    return [
+      {
+        id: 1,
+        username: "PurpleSpider",
+        display_name: "PurpleSpider",
+        source: "local",
+        role: "administrator",
+        is_break_glass: true,
+      },
+    ];
+  }
   if (path === "/auth/status") return { initialized: true };
   if (path === "/auth/login" || path === "/auth/init") return { token: "mock-demo" };
   if (path === "/auth/change-password") return { ok: true };

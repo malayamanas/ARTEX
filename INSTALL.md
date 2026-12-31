@@ -285,3 +285,7 @@ dump without `keys/secret.key` cannot restore the encrypted secrets.
 Open an installation issue with your OS, Docker setup, installation method, `docker compose ps`,
 the exact error and the last 120 log lines. Remove the setup token, passwords, API keys and target
 data first. The issue form asks for these fields.
+
+## Enterprise login
+
+See [SAML SSO and LDAPS setup](docs/enterprise-login.md) for provider configuration, operator provisioning and rollback.

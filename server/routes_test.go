@@ -23,6 +23,10 @@ var wantPublicRoutes = []string{
 	"GET /api/auth/status",
 	"POST /api/auth/init",
 	"POST /api/auth/login",
+	"POST /api/auth/saml/start",
+	"POST /api/auth/saml/acs",
+	"GET /api/auth/saml/metadata",
+
 	"POST /api/auth/change-password",
 	"POST /api/auth/logout",
 	"GET /api/health",
@@ -43,7 +47,7 @@ func TestEveryRouteHasPermission(t *testing.T) {
 		switch p {
 		case perm.Public:
 			public = append(public, pattern)
-		case perm.Authenticated:
+		case perm.Authenticated, perm.ReadOnly, perm.Administrator:
 		default:
 			t.Errorf("%s: unknown permission %v", pattern, p)
 		}
@@ -142,7 +146,7 @@ func TestHandlerDeniesAuthenticatedRoutesWithoutSession(t *testing.T) {
 	h := s.Handler()
 	wildcard := regexp.MustCompile(`\{[^}]*\}`)
 	for pattern, p := range s.apiRoutes().perms {
-		if p != perm.Authenticated {
+		if p == perm.Public {
 			continue
 		}
 		method, path, _ := strings.Cut(pattern, " ")

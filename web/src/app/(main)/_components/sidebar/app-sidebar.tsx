@@ -5,6 +5,7 @@ import { Suspense, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 
+import { useQuery } from "@tanstack/react-query";
 import { useShallow } from "zustand/react/shallow";
 
 import {
@@ -19,6 +20,7 @@ import {
 } from "@/components/ui/sidebar";
 import { APP_CONFIG } from "@/config/app-config";
 import { useCurrentUser } from "@/hooks/use-current-user";
+import { accessApi, currentAccountKey } from "@/lib/access-api";
 import { sidebarItems } from "@/navigation/sidebar/sidebar-items";
 import { usePreferencesStore } from "@/stores/preferences/preferences-provider";
 
@@ -45,6 +47,19 @@ function AppSidebarInner(props: React.ComponentProps<typeof Sidebar>) {
   }, [pathname, searchParams, setOpenMobile]);
 
   const currentUser = useCurrentUser();
+  const account = useQuery({ queryKey: currentAccountKey, queryFn: accessApi.me }).data;
+  const groups = sidebarItems
+    .map((group) => ({
+      ...group,
+      items: group.items.filter((item) => {
+        if (account?.role === "administrator") return true;
+        if (account?.role === "operator") {
+          return group.id <= 3 ? item.id !== "sync" : item.id === "approvals";
+        }
+        return ["tasks", "findings", "assets"].includes(item.id);
+      }),
+    }))
+    .filter((group) => group.items.length > 0);
   const { sidebarVariant, sidebarCollapsible, isSynced } = usePreferencesStore(
     useShallow((s) => ({
       sidebarVariant: s.sidebarVariant,
@@ -76,12 +91,12 @@ function AppSidebarInner(props: React.ComponentProps<typeof Sidebar>) {
         <CompanySwitcher />
       </SidebarHeader>
       <SidebarContent>
-        <NavMain items={sidebarItems} />
+        <NavMain items={groups} />
         {/* <NavDocuments items={data.documents} /> */}
         {/* <NavSecondary items={data.navSecondary} className="mt-auto" /> */}
       </SidebarContent>
       <SidebarFooter>
-        <NavUser user={currentUser} />
+        <NavUser user={account ? { ...currentUser, name: account.username } : currentUser} />
       </SidebarFooter>
     </Sidebar>
   );

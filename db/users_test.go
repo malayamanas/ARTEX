@@ -1,10 +1,13 @@
 package db
 
 import (
+	"context"
 	"errors"
+	"io/fs"
 	"slices"
 	"strings"
 	"testing"
+	"testing/fstest"
 	"time"
 )
 
@@ -135,7 +138,7 @@ WHERE contype='c' AND conrelid IN ('users'::regclass, 'user_identities'::regclas
 	want := []string{
 		"user_identities_provider_nonblank", "user_identities_subject_nonblank",
 		"user_sessions_client_ip_len", "user_sessions_id_nonblank", "user_sessions_user_agent_len",
-		"users_break_glass_local", "users_password_local_only", "users_source_valid",
+		"users_break_glass_local", "users_password_local_only", "users_role_valid", "users_source_valid",
 		"users_username_limits", "users_username_nonblank",
 	}
 	if !slices.Equal(names, want) {
@@ -436,4 +439,52 @@ func TestUsersStore(t *testing.T) {
 			t.Fatalf("%d identity/session rows left after deleting the user", n)
 		}
 	})
+}
+
+func TestUserRolesUpgradePreservesExistingAccounts(t *testing.T) {
+	t.Parallel()
+	dsn := scratchDSN(t, "user_roles_upgrade")
+	ctx := context.Background()
+	beforeRoles := fstest.MapFS{}
+	embedded := migrationsFS()
+	entries, err := fs.ReadDir(embedded, ".")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, entry := range entries {
+		if entry.Name() == "user_roles.sql" {
+			continue
+		}
+		data, err := fs.ReadFile(embedded, entry.Name())
+		if err != nil {
+			t.Fatal(err)
+		}
+		beforeRoles[entry.Name()] = &fstest.MapFile{Data: data}
+	}
+	d, err := openWithMigrations(dsn, beforeRoles)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { d.Close() })
+	recovery := mustBreakGlass(t, d)
+	existing, err := d.CreateUser(NewUser{Username: "existing-user", PasswordHash: "existing-hash"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	d.Close()
+
+	upgraded, err := Open(dsn)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer upgraded.Close()
+	if role, err := upgraded.UserRole(ctx, recovery.ID, recovery.Username); err != nil || role != RoleAdministrator {
+		t.Fatalf("upgraded recovery account role = %q (%v)", role, err)
+	}
+	if role, err := upgraded.UserRole(ctx, existing.ID, strings.ToUpper(existing.Username)); err != nil || role != RoleOperator {
+		t.Fatalf("upgraded regular account role = %q (%v)", role, err)
+	}
+	if user, err := upgraded.GetUserByID(existing.ID); err != nil || user == nil || user.PasswordHash != existing.PasswordHash {
+		t.Fatalf("upgrade did not preserve the regular account credentials (%v)", err)
+	}
 }

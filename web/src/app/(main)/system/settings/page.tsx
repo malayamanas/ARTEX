@@ -22,6 +22,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { t } from "@/i18n";
+import { accessApi, currentAccountKey } from "@/lib/access-api";
 import { api } from "@/lib/api";
 import { CHAT_SEND_MODE_OPTIONS, type ChatSendMode, setChatSendMode, useChatSendMode } from "@/lib/chat-send-mode";
 import { writeQueryData } from "@/lib/query/client";
@@ -46,6 +47,7 @@ import {
   showSandboxGlobalProxyWarning,
   systemSettingsPageReducer,
 } from "./_state/system-settings-page.reducer";
+import { AccessSettings } from "./access-settings";
 import { NoiseProfileCard } from "./noise-profile-card";
 import { ProxyPoolCard } from "./proxy-pool-card";
 import { SSRFVerificationCard } from "./ssrf-verification-card";
@@ -62,6 +64,16 @@ function rich(s: string): React.ReactNode[] {
 }
 
 export default function SystemSettingsPage() {
+  const account = useQuery({ queryKey: currentAccountKey, queryFn: accessApi.me });
+  if (account.isError) return <ReadErrorNotice error={account.error} onRetry={() => void account.refetch()} />;
+  if (!account.data) return <p role="status">{t("Loading…")}</p>;
+  if (account.data.role !== "administrator") {
+    return <p>{t("System settings require an administrator account.")}</p>;
+  }
+  return <AdminSystemSettings currentID={account.data.id} />;
+}
+
+function AdminSystemSettings({ currentID }: { currentID: number }) {
   const [state, dispatch] = React.useReducer(systemSettingsPageReducer, initialSystemSettingsPageState);
   const {
     switches,
@@ -409,6 +421,7 @@ export default function SystemSettingsPage() {
         <h1 className="text-xl font-semibold tracking-tight">{t("System settings")}</h1>
         <p className="text-muted-foreground text-sm">{t("Global runtime switches")}</p>
       </div>
+      <AccessSettings currentID={currentID} />
       {!loaded && settingsQuery.isError && (
         <ReadErrorNotice error={settingsQuery.error} onRetry={() => void settingsQuery.refetch()} />
       )}

@@ -288,6 +288,15 @@ func (s *UserSession) Active(now time.Time) bool {
 // from a cryptographic random source. userAgent is cut to
 // SessionUserAgentMax and clientIP to SessionClientIPMax bytes.
 func (d *DB) CreateSession(id string, userID int64, expiresAt time.Time, userAgent, clientIP string) (*UserSession, error) {
+	return d.createSession(id, userID, expiresAt, userAgent, clientIP, nil)
+}
+
+// CreatePasswordSession checks the login hash under a row lock shared with password resets.
+func (d *DB) CreatePasswordSession(id string, userID int64, expiresAt time.Time, userAgent, clientIP, hash string) (*UserSession, error) {
+	return d.createSession(id, userID, expiresAt, userAgent, clientIP, &hash)
+}
+
+func (d *DB) createSession(id string, userID int64, expiresAt time.Time, userAgent, clientIP string, hash *string) (*UserSession, error) {
 	if id == "" {
 		return nil, ErrSessionIDNeeded
 	}
@@ -295,7 +304,8 @@ func (d *DB) CreateSession(id string, userID int64, expiresAt time.Time, userAge
 		UserAgent: cutUTF8(userAgent, SessionUserAgentMax), ClientIP: cutUTF8(clientIP, SessionClientIPMax)}
 	err := d.QueryRow(`INSERT INTO user_sessions (id, user_id, expires_at, user_agent, client_ip)
 SELECT $1, id, $3, $4, $5 FROM users WHERE id=$2 AND disabled_at IS NULL
-RETURNING created_at, expires_at, last_seen_at`, s.ID, s.UserID, s.ExpiresAt, s.UserAgent, s.ClientIP).Scan(
+AND ($6::text IS NULL OR password_hash=$6) FOR SHARE
+RETURNING created_at, expires_at, last_seen_at`, s.ID, s.UserID, s.ExpiresAt, s.UserAgent, s.ClientIP, hash).Scan(
 		&s.CreatedAt, &s.ExpiresAt, &s.LastSeenAt)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, ErrUserDisabled

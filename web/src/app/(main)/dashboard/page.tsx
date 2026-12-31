@@ -4,6 +4,7 @@ import * as React from "react";
 
 import Link from "next/link";
 
+import { useQuery } from "@tanstack/react-query";
 import {
   ActivityIcon,
   ArrowUpRightIcon,
@@ -22,6 +23,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 import { Progress } from "@/components/ui/progress";
 import { t } from "@/i18n";
+import { accessApi, currentAccountKey } from "@/lib/access-api";
 import { api } from "@/lib/api";
 import { formatTokens } from "@/lib/format";
 import { setVisibleInterval } from "@/lib/polling";
@@ -118,6 +120,8 @@ export default function DashboardPage() {
   // The sidebar's company switcher narrows the finding-derived panels to that
   // company (server-side `company` filter). Undefined means all companies.
   const company = useActiveCompany();
+  const account = useQuery({ queryKey: currentAccountKey, queryFn: accessApi.me }).data;
+  const isAdmin = account?.role === "administrator";
   const [state, dispatch] = React.useReducer(dashboardPageReducer, initialDashboardPageState);
   const { tasks, live, system, tokenView } = state;
   const { findings, stats, settings, pending, activity, convTokens } = live;
@@ -166,7 +170,7 @@ export default function DashboardPage() {
         const [findings, stats, settings, pending, activity, tokens, conversationTokens] = await Promise.all([
           api.findings(undefined, company),
           api.stats(),
-          api.settings(),
+          isAdmin ? api.settings() : null,
           api.interceptPending(),
           api.activity(undefined, { latest: true, limit: 30 }),
           api.tokenStats(),
@@ -197,7 +201,7 @@ export default function DashboardPage() {
       alive = false;
       stopPolling();
     };
-  }, [company]);
+  }, [company, isAdmin]);
 
   // slow poll: traffic, assets, system-static (every 15s)
   React.useEffect(() => {
@@ -208,7 +212,7 @@ export default function DashboardPage() {
           api.traffic(0, 50),
           api.assetCounts(),
           api.agents(),
-          api.mcpServers(),
+          isAdmin ? api.mcpServers() : [],
           api.skills(),
           api.tools(),
           api.llmProfiles(),
@@ -238,7 +242,7 @@ export default function DashboardPage() {
       alive = false;
       stopPolling();
     };
-  }, []);
+  }, [isAdmin]);
 
   // ── derived ───────────────────────────────────────────────────────────────
 
@@ -510,18 +514,20 @@ export default function DashboardPage() {
             </div>
             <div className="text-2xl font-semibold tabular-nums">{traffic.length}</div>
           </CardHeader>
-          <CardContent className="flex items-center gap-1.5 text-[10px] text-muted-foreground">
-            {settings?.traffic_capture ? (
-              <>
-                <LiveDot />
-                <span>{t("Recording")}</span>
-              </>
-            ) : (
-              <Link href="/system/settings" className="text-amber-500 hover:underline">
-                {t("Capture is off · required for provable findings")}
-              </Link>
-            )}
-          </CardContent>
+          {settings && (
+            <CardContent className="flex items-center gap-1.5 text-[10px] text-muted-foreground">
+              {settings.traffic_capture ? (
+                <>
+                  <LiveDot />
+                  <span>{t("Recording")}</span>
+                </>
+              ) : (
+                <Link href="/system/settings" className="text-amber-500 hover:underline">
+                  {t("Capture is off · required for provable findings")}
+                </Link>
+              )}
+            </CardContent>
+          )}
         </Card>
 
         {/* LLM usage */}
@@ -1115,32 +1121,34 @@ export default function DashboardPage() {
               </Badge>
             </div>
 
-            <div className="rounded-lg border bg-muted/20 px-3 py-2">
-              <div className="flex items-center justify-between">
-                <div className="text-[10px] text-muted-foreground">{t("Traffic capture")}</div>
-                <Badge
-                  variant="outline"
-                  className={cn(
-                    "text-[10px]",
-                    settings?.traffic_capture
-                      ? "border-violet-500/30 bg-violet-500/10 text-violet-400"
-                      : "border-amber-500/30 bg-amber-500/10 text-amber-500",
-                  )}
-                >
-                  {settings?.traffic_capture ? t("On") : t("Off")}
-                </Badge>
+            {settings && (
+              <div className="rounded-lg border bg-muted/20 px-3 py-2">
+                <div className="flex items-center justify-between">
+                  <div className="text-[10px] text-muted-foreground">{t("Traffic capture")}</div>
+                  <Badge
+                    variant="outline"
+                    className={cn(
+                      "text-[10px]",
+                      settings.traffic_capture
+                        ? "border-violet-500/30 bg-violet-500/10 text-violet-400"
+                        : "border-amber-500/30 bg-amber-500/10 text-amber-500",
+                    )}
+                  >
+                    {settings.traffic_capture ? t("On") : t("Off")}
+                  </Badge>
+                </div>
+                {!settings.traffic_capture && (
+                  <p className="mt-1.5 text-[10px] leading-relaxed text-amber-500">
+                    {t(
+                      "Traffic capture is off: findings stay recorded, but captured HTTP traffic is required for provable findings.",
+                    )}{" "}
+                    <Link href="/system/settings" className="underline">
+                      {t("Enable in settings")}
+                    </Link>
+                  </p>
+                )}
               </div>
-              {settings && !settings.traffic_capture && (
-                <p className="mt-1.5 text-[10px] leading-relaxed text-amber-500">
-                  {t(
-                    "Traffic capture is off: findings stay recorded, but captured HTTP traffic is required for provable findings.",
-                  )}{" "}
-                  <Link href="/system/settings" className="underline">
-                    {t("Enable in settings")}
-                  </Link>
-                </p>
-              )}
-            </div>
+            )}
 
             {activeProfile && (
               <div className="flex items-center justify-between rounded-lg border bg-muted/20 px-3 py-2">

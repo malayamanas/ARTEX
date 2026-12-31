@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useReducer, useRef } from "react";
+import { useEffect, useReducer, useRef, useState } from "react";
 
 import { useRouter } from "next/navigation";
 
@@ -20,6 +20,11 @@ import { initialLoginPageState, loginPageReducer } from "./_state/login-page.red
 
 export default function LoginPage() {
   const router = useRouter();
+  const [providers, setProviders] = useState<{ ldap?: boolean; saml?: boolean }>({});
+  const [directory, setDirectory] = useState(false);
+  const [username, setUsername] = useState("PurpleSpider");
+  const [directoryUsername, setDirectoryUsername] = useState("");
+  const started = useRef(false);
   const [state, dispatch] = useReducer(loginPageReducer, initialLoginPageState);
   const { password, agreed } = state.form;
   const { open: termsOpen, readToEnd } = state.terms;
@@ -52,10 +57,26 @@ export default function LoginPage() {
       window.location.replace("/function/tasks");
       return;
     }
+    if (started.current) return;
+    started.current = true;
+    const sso = new URLSearchParams(window.location.search).get("sso");
+    if (sso) window.history.replaceState(null, "", "/login");
     api
       .authStatus()
-      .then(({ initialized }) => {
-        if (!initialized) router.replace("/setup");
+      .then(async ({ initialized, ldap, saml }) => {
+        if (!initialized) return router.replace("/setup");
+        setProviders({ ldap, saml });
+        if (sso === "finish" && saml) {
+          try {
+            const result = await api.login("", "", "saml");
+            auth.setToken(result.token);
+            window.location.replace("/function/tasks");
+            return;
+          } catch {
+            // Leave local recovery available after an expired or unlinked sign-in.
+          }
+        }
+        if (sso) dispatch({ type: "statusCheckFailed", error: t("SSO sign-in failed") });
       })
       .catch(() => dispatch({ type: "statusCheckFailed", error: t("Unable to connect to the backend service") }))
       .finally(() => dispatch({ type: "statusChecked" }));
@@ -69,12 +90,26 @@ export default function LoginPage() {
     }
     dispatch({ type: "submitStarted" });
     try {
-      const { token } = await api.login("PurpleSpider", password);
+      const { token } = directory
+        ? await api.login(directoryUsername.trim(), password, "ldap")
+        : await api.login(username.trim(), password);
       auth.setToken(token);
       window.location.replace("/function/tasks");
     } catch {
       dispatch({ type: "submitFailed", error: t("Incorrect username or password") });
     } finally {
+      dispatch({ type: "submitFinished" });
+    }
+  }
+
+  async function startSaml() {
+    if (!agreed || loading) return;
+    dispatch({ type: "submitStarted" });
+    try {
+      const { url } = await api.startSaml();
+      window.location.assign(url);
+    } catch {
+      dispatch({ type: "submitFailed", error: t("SSO sign-in failed") });
       dispatch({ type: "submitFinished" });
     }
   }
@@ -92,7 +127,7 @@ export default function LoginPage() {
   const [agreeBefore, agreeAfter = ""] = t("I have read and agree to {terms}").split("{terms}");
 
   return (
-    <div className="flex h-dvh">
+    <div className="flex min-h-dvh">
       {/* Left panel */}
       <div className="hidden flex-col items-center justify-center bg-primary p-12 text-center lg:flex lg:w-1/3">
         <div className="relative flex items-center justify-center">
@@ -117,9 +152,35 @@ export default function LoginPage() {
             </p>
           </div>
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+            {providers.ldap && (
+              <div className="grid grid-cols-2 gap-2">
+                {[false, true].map((ldap) => (
+                  <Button
+                    key={String(ldap)}
+                    type="button"
+                    variant={directory === ldap ? "default" : "outline"}
+                    aria-pressed={directory === ldap}
+                    disabled={loading}
+                    onClick={() => {
+                      if (directory === ldap) return;
+                      setDirectory(ldap);
+                      dispatch({ type: "formChanged", patch: { password: "" } });
+                    }}
+                  >
+                    {ldap ? "LDAP" : "PurpleSpider"}
+                  </Button>
+                ))}
+              </div>
+            )}
             <div className="space-y-1.5">
               <Label htmlFor="username">{t("Username")}</Label>
-              <Input id="username" value="PurpleSpider" readOnly className="bg-muted text-muted-foreground" />
+              <Input
+                id="username"
+                autoComplete="username"
+                value={directory ? directoryUsername : username}
+                required
+                onChange={(event) => (directory ? setDirectoryUsername : setUsername)(event.target.value)}
+              />
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="password">{t("Password")}</Label>
@@ -153,9 +214,18 @@ export default function LoginPage() {
               </Label>
             </div>
             {error && <p className="text-sm text-destructive">{error}</p>}
-            <Button type="submit" className="w-full" disabled={loading || !password || !agreed}>
+            <Button
+              type="submit"
+              className="w-full"
+              disabled={loading || !password || !agreed || (directory && !username.trim())}
+            >
               {loading ? t("Signing in...") : t("Sign in")}
             </Button>
+            {providers.saml && (
+              <Button type="button" variant="outline" disabled={loading || !agreed} onClick={startSaml}>
+                {t("Sign in with SAML SSO")}
+              </Button>
+            )}
           </form>
         </div>
       </div>

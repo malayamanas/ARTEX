@@ -671,7 +671,13 @@ func (s *Server) issueSession(r *http.Request, u *db.User, version int64) (strin
 	}
 	// NumericDate keeps whole seconds; the row gets the same instant.
 	exp := time.Now().Add(jwtTTL).Truncate(time.Second)
-	if _, err := store.CreateSession(jti, u.ID, exp, sessionUserAgent(r), clientIP(r, s.trustedProxies)); err != nil {
+	agent, ip := sessionUserAgent(r), clientIP(r, s.trustedProxies)
+	if pg, ok := store.(*db.DB); ok && u.PasswordHash != "" {
+		_, err = pg.CreatePasswordSession(jti, u.ID, exp, agent, ip, u.PasswordHash)
+	} else {
+		_, err = store.CreateSession(jti, u.ID, exp, agent, ip)
+	}
+	if err != nil {
 		// db.ErrUserDisabled covers a missing user too; the caller read the
 		// user, so here it means disabled (or deleted) since then.
 		if errors.Is(err, db.ErrUserDisabled) {
@@ -895,7 +901,16 @@ func (s *Server) authStatus(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, 503, errDataSourceUnavailable)
 		return
 	}
-	writeJSON(w, 200, map[string]any{"initialized": u != nil && u.PasswordHash != ""})
+	status := map[string]any{"initialized": u != nil && u.PasswordHash != ""}
+	if e := s.activeEnterprise(); e != nil {
+		if e.directory != nil {
+			status["ldap"] = true
+		}
+		if e.sp != nil {
+			status["saml"] = true
+		}
+	}
+	writeJSON(w, 200, status)
 }
 
 // setupTokenOut is where the setup token is printed: the stderr of the process.
@@ -1223,6 +1238,21 @@ func (s *Server) authChangePassword(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, 500, "Password encryption failed")
 		return
 	}
+	if !u.IsBreakGlass {
+		ok, err := pg.ResetManagedPassword(r.Context(), u.ID, string(newHash), &u.PasswordHash)
+		if err != nil {
+			writeErr(w, 500, "Save failed")
+			return
+		}
+		if !ok {
+			writeErr(w, 409, "Password has already changed")
+			return
+		}
+		s.passwordChangeReset(r)
+		s.sessCache.revokedAll()
+		writeJSON(w, 200, map[string]any{"ok": true})
+		return
+	}
 	// Hash and version commit together, and every session of the user is
 	// revoked in the same transaction. The version is shared by all users, so
 	// this signs out every user, as before users existed. A failed write
@@ -1317,6 +1347,7 @@ func (s *Server) login(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req struct {
+		Method   string `json:"method"`
 		Username string `json:"username"`
 		Password string `json:"password"`
 	}
@@ -1339,6 +1370,10 @@ func (s *Server) login(w http.ResponseWriter, r *http.Request) {
 	store := s.sessionStore()
 	if store == nil {
 		writeErr(w, 503, errDataSourceUnavailable)
+		return
+	}
+	if req.Method != "" && req.Method != "local" {
+		s.externalLogin(w, r, req.Method, req.Username, req.Password, version)
 		return
 	}
 	var u *db.User

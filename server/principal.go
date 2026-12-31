@@ -5,6 +5,8 @@ import (
 	"errors"
 	"net/http"
 	"time"
+
+	"github.com/Autumn-27/artex/db"
 )
 
 // AuthMethod says how a principal signed in.
@@ -27,6 +29,7 @@ const (
 // handlers read it with requestPrincipal. It is built for each request and
 // never cached.
 type Principal struct {
+	Role     string
 	UserID   int64  // users.id
 	Username string // the token subject, equal to the session row's user name
 	// SessionID is the token's jti, "" for AuthLegacyToken. It must not be
@@ -74,7 +77,33 @@ func (s *Server) authenticate(r *http.Request) (Principal, error) {
 	if tok == "" {
 		return Principal{}, errNoToken
 	}
-	return s.principalForToken(r.Context(), tok)
+	p, err := s.principalForToken(r.Context(), tok)
+	if err != nil {
+		return Principal{}, err
+	}
+	p.Role = db.RoleOperator
+	if store, ok := s.sessionStore().(*db.DB); ok {
+		// Legacy tokens name the recovery account but contain no session ID.
+		// Resolve that account when the startup state has no cached user ID.
+		if p.Method == AuthLegacyToken && p.UserID == 0 {
+			u, err := store.GetUserByUsername(p.Username)
+			if err != nil {
+				return Principal{}, err
+			}
+			if u == nil || !u.IsBreakGlass {
+				return Principal{}, errInvalidSession
+			}
+			p.UserID = u.ID
+		}
+		p.Role, err = store.UserRole(r.Context(), p.UserID, p.Username)
+		if err != nil {
+			return Principal{}, err
+		}
+		if !db.ValidUserRole(p.Role) {
+			return Principal{}, errInvalidSession
+		}
+	}
+	return p, nil
 }
 
 // writeAuthError answers a failed authenticate: 401 without a valid session,
@@ -95,6 +124,7 @@ func writeAuthError(w http.ResponseWriter, err error) {
 // It has no session id and no token.
 type meResponse struct {
 	ID         int64      `json:"id"`
+	Role       string     `json:"role"`
 	Username   string     `json:"username"`
 	AuthMethod AuthMethod `json:"auth_method"`
 	IssuedAt   time.Time  `json:"issued_at"`
@@ -116,6 +146,7 @@ func (s *Server) me(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "no-store")
 	writeJSON(w, 200, meResponse{
 		ID:         p.UserID,
+		Role:       p.Role,
 		Username:   p.Username,
 		AuthMethod: p.Method,
 		IssuedAt:   p.IssuedAt.UTC(),

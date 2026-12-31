@@ -65,7 +65,15 @@ function browser(respond, protocol = "https:") {
   const downloads = [];
   const revokedObjectURLs = [];
   const document = {
-    cookie: "purplespider_token=1",
+    currentCookie: "purplespider_token=1",
+    legacyCookie: "",
+    set cookie(value) {
+      if (value.startsWith("artex_token=")) this.legacyCookie = value;
+      else this.currentCookie = value;
+    },
+    get cookie() {
+      return this.currentCookie;
+    },
     body: {
       appendChild(link) {
         downloads.push(link);
@@ -161,6 +169,7 @@ test("clearSession drops the token and the cookie and goes to /login", () => {
     const b = browser(() => assert.fail("no request expected"), protocol);
     b.clearSession();
     assert.equal(b.storage.has("purplespider_token"), false);
+    assert.ok(b.document.legacyCookie.startsWith("artex_token=;"));
     assert.ok(b.document.cookie.startsWith("purplespider_token=;"), b.document.cookie);
     assert.ok(b.document.cookie.includes("max-age=0"));
     assert.ok(b.document.cookie.includes("SameSite=Lax"));
@@ -219,6 +228,7 @@ test("clearToken expires the cookie with the attributes setToken writes", () => 
     const b = browser(() => assert.fail("no request expected"), protocol);
     b.auth.clearToken();
     assert.equal(b.storage.has("purplespider_token"), false);
+    assert.ok(b.document.legacyCookie.startsWith("artex_token=;"));
     assert.ok(b.document.cookie.startsWith("purplespider_token=;"), b.document.cookie);
     assert.ok(b.document.cookie.includes("max-age=0"));
     assert.ok(b.document.cookie.includes("path=/"));
@@ -421,4 +431,17 @@ test("the side menu asks for the number of pending approvals, not for their cont
     requests.map((r) => r.url),
     ["/api/intercept/pending/count"],
   );
+});
+
+test("enterprise login uses the selected method and keeps local login compatible", async () => {
+  const b = browser(() => ({ status: 200, body: "{}" }));
+  await b.api.login("PurpleSpider", "local");
+  await b.api.login("alice", "example", "ldap");
+  await b.api.startSaml();
+  await b.api.login("", "", "saml");
+  assert.deepEqual(JSON.parse(b.requests[0].init.body), { username: "PurpleSpider", password: "local" });
+  assert.deepEqual(JSON.parse(b.requests[1].init.body), { username: "alice", password: "example", method: "ldap" });
+  assert.ok(b.requests[2].url.endsWith("/auth/saml/start"));
+  assert.equal(b.requests[2].init.method, "POST");
+  assert.deepEqual(JSON.parse(b.requests[3].init.body), { username: "", password: "", method: "saml" });
 });

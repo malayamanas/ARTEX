@@ -69,11 +69,21 @@ func TestTargetGatePostureDatabaseFailureIsUnavailable(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	var rec *httptest.ResponseRecorder
-	logged := captureLog(t, func() { rec = postureGET(s, token) })
+	// The session check reads the user's role first, so a request through the
+	// route already fails there. Call the handler as well: its own query can
+	// fail after the session check passed.
+	direct := httptest.NewRecorder()
+	logged := captureLog(t, func() {
+		s.targetGatePosture(direct, httptest.NewRequest(http.MethodGet, "/api/target-gate/posture", nil))
+	})
 	if !strings.Contains(logged, "[target-gate] posture query failed") {
 		t.Fatalf("database error was not logged: %q", logged)
 	}
+	if direct.Code != http.StatusServiceUnavailable || strings.Contains(direct.Body.String(), "database is closed") ||
+		strings.Contains(direct.Body.String(), "_tasks") || strings.Contains(direct.Body.String(), "observed_at") {
+		t.Fatalf("handler response = %d %s, want 503 without posture or database detail", direct.Code, direct.Body.String())
+	}
+	rec := postureGET(s, token)
 	if rec.Code != http.StatusServiceUnavailable {
 		t.Fatalf("status = %d, want 503: %s", rec.Code, rec.Body.String())
 	}

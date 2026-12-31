@@ -435,8 +435,10 @@ export const api = {
     }>("/target-gate/posture", { signal }),
 
   // ---- auth ----
-  authStatus: () => get<{ initialized: boolean }>("/auth/status"),
-  login: (username: string, password: string) => post<{ token: string }>("/auth/login", { username, password }),
+  authStatus: () => get<{ initialized: boolean; ldap?: boolean; saml?: boolean }>("/auth/status"),
+  login: (username: string, password: string, method?: "ldap" | "saml") =>
+    post<{ token: string }>("/auth/login", { username, password, method }),
+  startSaml: () => post<{ url: string }>("/auth/saml/start", {}),
   initPassword: (password: string, setupToken: string) =>
     post<{ token: string }>("/auth/init", { password, setup_token: setupToken }),
   changePassword: (oldPassword: string, newPassword: string) =>
